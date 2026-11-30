@@ -2,6 +2,12 @@
 
 ## Now
 
+**Version 0.8.132**: fingerprint unlock on Linux always finds the key in the keyring: the keyring's search attributes
+(a map of text to text) are registered for D-Bus by the fingerprint code itself. Before, Qt could not send the search
+when nothing else in the program had registered that type first, as after a start at login on the laptop.
+The keyboard block on the laptop after login was in the remote desktop client (KRDC): its first connection passes no
+keys until the focus moves away from it and back; not Chrono Vault (the owner, 30 November).
+
 **Version 0.8.131**: Forget, Disconnect and Delete require a locked vault; on an open or closed vault Forget and
 Disconnect are refused as Delete. A locked vault: the warning with Continue next to Cancel, then the standard password
 dialog with Forget, Disconnect or Delete in red at the far left; Cancel the default, Enter cancels (the owner, D-060,

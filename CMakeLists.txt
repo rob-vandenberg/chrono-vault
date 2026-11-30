@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 0.8.131 LANGUAGES CXX)
+project(chrono-vault VERSION 0.8.132 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.8.131
+# CMakeLists.txt 0.8.132
 
 # --- Version history ----------------------------------------------------
+# v0.8.132: Version 0.8.132; fingerprint unlock on Linux registers the keyring's search attributes for D-Bus
 # v0.8.131: Version 0.8.131; Forget, Disconnect and Delete on a locked vault only; Continue, then the red action at the left (D-060, D-083)
 # v0.8.130: Version 0.8.130; Forget, Disconnect and Delete: first the warning, then the password dialog (D-060, D-083)
 # v0.8.129: Version 0.8.129; Forget, Disconnect and Delete: first the password dialog, then the warning (D-060, D-083)

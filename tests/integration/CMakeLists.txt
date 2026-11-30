@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 0.8.122
+# tests/integration/CMakeLists.txt 0.8.132
 
 # --- Version history ----------------------------------------------------
+# v0.8.132: test_quick_unlock_linux (the keyring's search attributes registered for D-Bus)
 # v0.8.122: test_delete_vault and test_delete_vault_windows (D-083)
 # v0.8.120: test_dialog_design and test_dialog_design_200; test_webdav_windows with the Google Drive test server (D-082)
 # v0.8.119: test_intuitive_bars (D-079), test_intuitive_sorting (D-081), test_pages_second, test_menus_second (OR-11)
@@ -252,6 +253,13 @@ qt_add_executable(test_quick_unlock test_quick_unlock.cpp)
 target_link_libraries(test_quick_unlock PRIVATE chrono_vault_ui Qt6::Gui Qt6::Test)
 chrono_vault_strict_warnings(test_quick_unlock)
 chrono_vault_add_test(test_quick_unlock)
+
+if(LINUX)
+    qt_add_executable(test_quick_unlock_linux test_quick_unlock_linux.cpp)
+    target_link_libraries(test_quick_unlock_linux PRIVATE chrono_vault_ui Qt6::DBus Qt6::Test)
+    chrono_vault_strict_warnings(test_quick_unlock_linux)
+    chrono_vault_add_test(test_quick_unlock_linux)
+endif()
 
 qt_add_executable(test_icon_picker test_icon_picker.cpp)
 target_link_libraries(test_icon_picker PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)

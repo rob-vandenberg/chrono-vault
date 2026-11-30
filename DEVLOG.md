@@ -1075,3 +1075,11 @@ next to Cancel; the password dialog (`qml/AskWindow.qml`) shows Forget, Disconne
 gone. Tests: test_delete_vault_windows (the refusals of all three, Continue beside Cancel, the red action at the left,
 Enter cancels), test_reader, test_webdav_windows (Disconnect refused while open, then locked through both dialogs);
 the related tests pass. No reviewers (the owner).
+
+## 30 November 2026: 0.8.132, fingerprint unlock always finds the key
+
+On the laptop, fingerprint unlock failed after a start at login: the journal said Qt could not send the keyring search
+(`SearchItems`) because `QMap<QString, QString>` was not registered for D-Bus. The `LinuxQuickUnlock` constructor in
+`src/ui/quick_unlock_linux.cpp` now registers it, which also covers storing the key and turning fingerprint unlock off.
+New test `test_quick_unlock_linux`. The keyboard block at a start at login is a separate fault, still open: tests on
+the laptop showed no keyboard grab by Chrono Vault, no hang, and the keys delivered by X but unused by every program.

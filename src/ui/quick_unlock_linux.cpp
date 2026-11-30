@@ -34,9 +34,10 @@
 #include <unistd.h>
 
 // --- Version ------------------------------------------------------------
-// quick_unlock_linux.cpp 0.0.23
+// quick_unlock_linux.cpp 0.8.132
 
 // --- Version history ----------------------------------------------------
+// v0.8.132: The keyring's search attributes registered for D-Bus, so the key is always found
 // v0.0.23: Initial release (D-038)
 
 // Linux (D-038, the weaker terms the owner accepted): fprintd checks the
@@ -93,6 +94,9 @@ public:
     {
         qDBusRegisterMetaType<SecretValue>();
         qDBusRegisterMetaType<SecretMap>();
+        // The keyring's search attributes (attributes()): never left to
+        // another part of the program to register first.
+        qDBusRegisterMetaType<QMap<QString, QString>>();
     }
 
     [[nodiscard]] bool available() const override
