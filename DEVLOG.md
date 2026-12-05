@@ -1138,3 +1138,11 @@ test_vault_rows split in two (OR-11); the related tests pass. The reviewers foun
 vault… dropped a working copy that did not open with the password given (it now refuses and changes nothing); a Find
 vault… on a server broken off midway is finished at the next start; a Rename that waited for a sync from a lock kept
 the old name; a working copy deleted by hand is made again from the vault found.
+
+## 5 December 2026: 1.1.137, the vaults' order by dragging
+
+`VaultController::moveVaultInList` reorders the list and writes the primary down first when none was ever made one.
+Settings > Vaults: a grip with a `DragHandler` on each row; the dragged row follows by a `Translate`, the rows it
+passes move a row's height; Esc (the window's own Esc shortcut while dragging) and letting go outside the list put it
+back. Tests: test_vault_menu (the order after a restart, the primary unchanged, positions out of range), and
+test_delete_vault_windows (a real drag with the mouse, Esc during a drag).

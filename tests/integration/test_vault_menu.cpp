@@ -34,9 +34,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_vault_menu.cpp 1.1.136
+// test_vault_menu.cpp 1.1.137
 
 // --- Version history ----------------------------------------------------
+// v1.1.137: The vaults' order (D-087)
 // v1.1.136: Rename renames the file, here and on the server (D-086)
 // v1.0.134: A vault renamed on this computer only; a WebDAV vault by its name on the server (D-084)
 // v0.8.128: Forget a locked vault only with its own password (D-060)
@@ -644,6 +645,42 @@ private slots:
         QCOMPARE(controller->vaultNameOf(renamed), QStringLiteral("Work"));
         QVERIFY(!QFileInfo::exists(workingCopy));
         QVERIFY(!QFileInfo::exists(QFileInfo(workingCopy).absolutePath())); // its folder went with it
+    }
+
+    // The vaults in any order, kept on this computer, after a restart too;
+    // the primary never changes by it, not even one never made primary
+    // (the owner, D-087).
+    void the_order_is_kept_and_never_changes_the_primary()
+    {
+        QTemporaryDir folder;
+        const QString first = folder.filePath(QStringLiteral("First.chronovault"));
+        const QString second = folder.filePath(QStringLiteral("Second.chronovault"));
+        const QString third = folder.filePath(QStringLiteral("Third.chronovault"));
+        auto controller = device();
+        QVERIFY(madeWithItem(*controller, first));
+        QVERIFY(madeWithItem(*controller, second));
+        QVERIFY(madeWithItem(*controller, third));
+        VaultsFile().remove(QStringLiteral("vaults/primary"));
+        QCOMPARE(controller->primaryVault(), first);
+        QSignalSpy changed(controller.get(), &VaultController::vaultsChanged);
+
+        controller->moveVaultInList(2, 0);
+        QCOMPARE(controller->vaults(), (QStringList{third, first, second}));
+        QCOMPARE(controller->primaryVault(), first);
+        QCOMPARE(changed.size(), 1);
+        controller->moveVaultInList(1, 2);
+        QCOMPARE(controller->vaults(), (QStringList{third, second, first}));
+        QCOMPARE(controller->primaryVault(), first);
+        for (const auto& [from, to] : {std::pair{-1, 0}, std::pair{0, 3}, std::pair{1, 1}}) {
+            controller->moveVaultInList(from, to);
+        }
+        QCOMPARE(controller->vaults(), (QStringList{third, second, first}));
+        QCOMPARE(changed.size(), 2);
+
+        controller.reset();
+        controller = device();
+        QCOMPARE(controller->vaults(), (QStringList{third, second, first}));
+        QCOMPARE(controller->primaryVault(), first);
     }
 
     void forget_takes_a_vault_off_the_list_and_leaves_its_file()

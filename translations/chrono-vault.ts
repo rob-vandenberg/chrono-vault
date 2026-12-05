@@ -2709,18 +2709,18 @@
 <context>
     <name>SettingsWindow</name>
     <message>
-        <location filename="../qml/SettingsWindow.qml" line="+401"/>
-        <location line="+373"/>
+        <location filename="../qml/SettingsWindow.qml" line="+402"/>
+        <location line="+384"/>
         <source>%1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-323"/>
+        <location line="-334"/>
         <source>Chrono Vault could not be set to start at startup. The other settings are kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+179"/>
+        <location line="+190"/>
         <location line="+248"/>
         <source>Security</source>
         <translation type="unfinished"></translation>
@@ -2768,12 +2768,12 @@
     </message>
     <message>
         <location line="-150"/>
-        <location line="+1476"/>
+        <location line="+1534"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1477"/>
+        <location line="-1535"/>
         <location line="+450"/>
         <source>Vaults</source>
         <translation type="unfinished"></translation>
@@ -2818,12 +2818,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-358"/>
+        <location line="-369"/>
         <source>Chrono Vault - Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+95"/>
         <source>Categories</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2878,7 +2878,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+108"/>
+        <location line="+166"/>
         <source>Primary vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2893,7 +2893,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="-87"/>
+        <source>Drag to change the order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+97"/>
         <source>Last synchronized: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3106,7 +3111,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1212"/>
+        <location line="-1270"/>
         <source>Day</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3192,7 +3197,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1154"/>
+        <location line="+1212"/>
         <source>Cancel, close a window</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3311,14 +3316,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1720"/>
-        <location line="+1733"/>
+        <location line="-1789"/>
+        <location line="+1802"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1733"/>
-        <location line="+1746"/>
+        <location line="-1802"/>
+        <location line="+1815"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4490,7 +4495,7 @@
 <context>
     <name>WebDavSync</name>
     <message>
-        <location filename="../src/ui/cloud_sync.cpp" line="+115"/>
+        <location filename="../src/ui/cloud_sync.cpp" line="+116"/>
         <source>Google Drive cannot be reached</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5732,7 +5737,7 @@
     <message>
         <location line="+42"/>
         <location line="+17"/>
-        <location filename="../src/ui/vault_controller_relink.cpp" line="+435"/>
+        <location filename="../src/ui/vault_controller_relink.cpp" line="+466"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+466"/>
         <source>Sign in to Google Drive first.</source>
         <translation type="unfinished"></translation>
@@ -5919,22 +5924,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+7"/>
+        <source>The changes kept on this computer do not open with that password, so they cannot go into the vault found. Nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
         <source>The changes made here could not be written into the vault found. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+58"/>
         <source>This computer cannot move the vault&apos;s working copy. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+37"/>
         <source>This computer cannot write the vault&apos;s working copy, or the disk is full. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-312"/>
+        <location line="-326"/>
         <location filename="../src/ui/vault_controller_vaults.cpp" line="+53"/>
         <source>That storage is not in this version of Chrono Vault.</source>
         <translation type="unfinished"></translation>

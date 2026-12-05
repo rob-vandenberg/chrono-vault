@@ -52,9 +52,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 1.1.136
+// vault_controller.h 1.1.137
 
 // --- Version history ----------------------------------------------------
+// v1.1.137: The vaults in any order, by dragging in Settings > Vaults (D-087)
 // v1.1.136: Not found, Find vault…, Rename of the file, Move synced first, a folder per working copy (D-086)
 // v1.1.135: A vault gets its own code; Lock and Close first try to sync what is not on the server yet (D-085)
 // v1.0.134: vaultNameOf with the name on this computer, fileNameOf, renameVault, vaultNamesRevision (D-084)
@@ -484,6 +485,9 @@ public:
     // a locked vault whose password was just proven, synced first. moveDone
     // answers (D-086).
     Q_INVOKABLE void renameVault(const QString& vaultFile, const QString& name);
+    // The vault at from goes to to in the list, kept on this computer; the
+    // primary never changes by it (the owner, D-087).
+    Q_INVOKABLE void moveVaultInList(int from, int to);
     // Move…: the locked vault whose password was just proven is synced
     // first; moveReady, or moveDone with the reason (D-086).
     Q_INVOKABLE void prepareMove(const QString& vaultFile);

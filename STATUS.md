@@ -2,6 +2,10 @@
 
 ## Now
 
+**Version 1.1.137**: the vaults can be put in any order by dragging the grip ⠿ at the left of a row in Settings >
+Vaults; Esc or letting go outside the list puts it back; the order is kept on this computer, and the primary never
+changes by it (D-087). This finishes Move, Rename and Find vault… (D-085 to D-087).
+
 **Version 1.1.136**: a vault Not found shows an amber broken chain; opening it asks Forget, Find vault…, Retry or
 Cancel; Find vault… takes the vault where it is now when it carries the same code. A vault gone from its server is no
 longer uploaded again under its old name. Move… and Rename… only on a locked vault, synced first; Rename… renames the

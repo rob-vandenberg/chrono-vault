@@ -32,9 +32,10 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_relink.cpp 1.1.136
+// vault_controller_relink.cpp 1.1.137
 
 // --- Version history ----------------------------------------------------
+// v1.1.137: The vaults' order (D-087)
 // v1.1.136: Not found, Find vault…, Rename of the file, Move synced first, a folder per working copy (D-086)
 
 namespace chrono_vault {
@@ -186,6 +187,24 @@ void VaultController::removeWorkingCopy(const QString& workingCopy)
             return;
         }
     }
+}
+
+// --- The order ---------------------------------------------------------------
+
+void VaultController::moveVaultInList(int from, int to)
+{
+    if (from < 0 || to < 0 || from >= vaultList.size() || to >= vaultList.size() || from == to) {
+        return;
+    }
+    VaultsFile settings;
+    // With none made primary the first is the primary: it is written down
+    // first, so a new order never changes it (D-030, D-087).
+    if (settings.value(QStringLiteral("vaults/primary")).toString().isEmpty()) {
+        settings.setValue(QStringLiteral("vaults/primary"), primaryVault());
+    }
+    vaultList.move(from, to);
+    settings.setValue(QStringLiteral("vaults/list"), vaultList);
+    emit vaultsChanged();
 }
 
 // --- Not found -------------------------------------------------------------

@@ -22,9 +22,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 1.1.136
+// SettingsWindow.qml 1.1.137
 
 // --- Version history ----------------------------------------------------
+// v1.1.137: The vaults' order by dragging the grip at the left of a row (the owner, D-087)
 // v1.1.136: Move… and Rename… on a locked vault, its password first; Rename… renames the file; Find vault… (D-086)
 // v1.0.134: Rename… in a vault's menu: a name on this computer only (D-084)
 // v0.8.131: Forget and Disconnect on a locked vault only, else refused as Delete; Continue next to Cancel (the owner, D-060)
@@ -560,12 +561,23 @@ ApplicationWindow {
     }
 
     // Esc is Cancel, unless the list of "Check for updates" is open: then it
-    // closes only the list.
+    // closes only the list; while a vault is dragged, it puts it back (D-087).
     Shortcut {
         sequences: [StandardKey.Cancel]
         enabled: Appearance.focusWindow === settingsWindow && !frequencyBox.popup.visible && !catchingAKey
-        onActivated: settingsWindow.close()
+        onActivated: {
+            if (settingsWindow.dragFrom >= 0)
+                settingsWindow.dragFrom = -1
+            else
+                settingsWindow.close()
+        }
     }
+    // A vault's row dragged by its grip (the owner, D-087): from where, to
+    // where, how far it is moved, and one row's height with its gap.
+    property int dragFrom: -1
+    property int dragTo: -1
+    property real dragOffset: 0
+    property real dragStep: 0
     // OK is the default button: Enter keeps the changes, unless a button has
     // the keyboard focus (then Enter presses that button) or the list of
     // "Check for updates" is open (then Enter chooses in it).
@@ -1085,6 +1097,15 @@ ApplicationWindow {
                             delegate: Frame {
                                 id: vaultRow
                                 required property string modelData
+                                required property int index
+                                // Dragged: it follows the pointer, the rows it passes make room (D-087).
+                                readonly property real shift: settingsWindow.dragFrom < 0 ? 0
+                                    : index === settingsWindow.dragFrom ? settingsWindow.dragOffset
+                                    : settingsWindow.dragFrom < index && index <= settingsWindow.dragTo ? -settingsWindow.dragStep
+                                    : settingsWindow.dragTo <= index && index < settingsWindow.dragFrom ? settingsWindow.dragStep
+                                    : 0
+                                transform: Translate { y: vaultRow.shift }
+                                z: index === settingsWindow.dragFrom ? 1 : 0
                                 // Read again whenever the vaults or their syncs change.
                                 property var place: VaultController.vaultPlace(modelData)
                                 readonly property string name: VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
@@ -1131,6 +1152,55 @@ ApplicationWindow {
                                     anchors.left: parent.left
                                     anchors.right: parent.right
                                     gap: 8 * Appearance.factor
+                                    // The grip: only it starts a drag, so a click on the row
+                                    // and scrolling by touch stay as they are (the owner, D-087).
+                                    Label {
+                                        id: vaultGrip
+                                        objectName: "vaultGrip_" + vaultRow.name
+                                        text: "⠿"
+                                        opacity: overGrip.hovered || gripDrag.active ? 0.9 : 0.5
+                                        font.pixelSize: Math.round(20 * Appearance.factor)
+                                        Layout.alignment: Qt.AlignVCenter
+                                        HoverHandler {
+                                            id: overGrip
+                                            cursorShape: gripDrag.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                                        }
+                                        ToolTip.visible: overGrip.hovered && !gripDrag.active
+                                        ToolTip.text: qsTr("Drag to change the order")
+                                        DragHandler {
+                                            id: gripDrag
+                                            objectName: "vaultGripDrag_" + vaultRow.name
+                                            target: null
+                                            xAxis.enabled: false
+                                            onActiveChanged: {
+                                                if (active) {
+                                                    settingsWindow.dragStep = vaultRow.height + vaultsPage.gap
+                                                    settingsWindow.dragOffset = 0
+                                                    settingsWindow.dragTo = vaultRow.index
+                                                    settingsWindow.dragFrom = vaultRow.index
+                                                    return
+                                                }
+                                                const from = settingsWindow.dragFrom
+                                                const to = settingsWindow.dragTo
+                                                // Let go outside the list: it goes back.
+                                                const at = vaultGrip.mapToItem(vaultsPage, centroid.position.x, centroid.position.y)
+                                                const inside = at.x >= 0 && at.x <= vaultsPage.width && at.y >= 0
+                                                               && at.y <= vaultsPage.height
+                                                settingsWindow.dragFrom = -1
+                                                settingsWindow.dragOffset = 0
+                                                if (from >= 0 && inside && to !== from)
+                                                    VaultController.moveVaultInList(from, to)
+                                            }
+                                            onTranslationChanged: {
+                                                if (settingsWindow.dragFrom !== vaultRow.index)
+                                                    return
+                                                settingsWindow.dragOffset = translation.y
+                                                const last = VaultController.vaults.length - 1
+                                                settingsWindow.dragTo = Math.max(0, Math.min(last,
+                                                    vaultRow.index + Math.round(translation.y / Math.max(1, settingsWindow.dragStep))))
+                                            }
+                                        }
+                                    }
                                     // Where it is kept (the owner, D-079).
                                     IconImage {
                                         source: vaultRow.place.placePicture
