@@ -25,14 +25,16 @@
 #include <QLocale>
 #include <QPointer>
 #include <QRegularExpression>
+#include <QUuid>
 #include <QtConcurrent/QtConcurrentRun>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_webdav.cpp 1.1.135
+// vault_controller_webdav.cpp 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: A working copy in a folder of its own, under the vault's name; a vault gone from the server is Not found (D-086)
 // v1.1.135: The unlock's sync waits for one still running from the lock (D-085)
 // v0.8.117: vaultPlace gives the account; a found account refreshes the rows (D-080 point 20)
 // v0.8.115: Create and open shared by every storage; a Google sign-in renewed in the browser (D-080)
@@ -278,7 +280,19 @@ void VaultController::syncFinished(SyncOutcome outcome, const QByteArray& certif
     if (outcome == SyncOutcome::Synced) {
         syncTrouble.clear();
         giveVaultCode(true); // the server was reached (D-085)
-    } else if (outcome != SyncOutcome::Interrupted) {
+    }
+    if (outcome == SyncOutcome::Gone) {
+        // Moved, renamed or deleted there: nothing goes up again; the vault
+        // stays open from its working copy, and is Not found (D-086).
+        const QString gone = path;
+        stopWebDav();
+        markGone(gone);
+        syncTrouble = tr("Not synchronized: %1").arg(syncOutcomeText(outcome, cloudPlaceOf(gone) ? cloudPlaceOf(gone)->kind
+                                                                                                    : QString()));
+        emit syncChanged();
+        return;
+    }
+    if (outcome != SyncOutcome::Synced && outcome != SyncOutcome::Interrupted) {
         syncTrouble = tr("Not synchronized: %1").arg(syncOutcomeText(outcome, cloudKindNow));
     }
     if (outcome == SyncOutcome::Certificate) {
@@ -510,13 +524,14 @@ QString VaultController::newWorkingCopyPath(const QString& name) const
 
 QString VaultController::newWorkingCopyPath(const QString& kind, const QString& name) const
 {
-    QDir().mkpath(cloudDataFolder(kind));
-    const QString start = cloudDataFolder(kind) + QLatin1Char('/') + name;
-    QString candidate = start + vaultSuffix;
-    for (int number = 2; QFileInfo::exists(candidate) || vaultList.contains(candidate); ++number) {
-        candidate = start + QStringLiteral(" %1").arg(number) + vaultSuffix;
-    }
-    return candidate;
+    // A folder of its own, so the working copy always has the vault's own
+    // name and never a number ("rob 2") (the owner, D-086).
+    QString folder;
+    do {
+        folder = cloudDataFolder(kind) + QLatin1Char('/') + QUuid::createUuid().toString(QUuid::Id128).left(16);
+    } while (QFileInfo::exists(folder));
+    QDir().mkpath(folder);
+    return folder + QLatin1Char('/') + name + vaultSuffix;
 }
 
 void VaultController::createWebDavVault(const QString& name, const QString& password, const QString& repeated,
@@ -608,11 +623,11 @@ void VaultController::createCloudVault(const std::optional<CloudPlace>& target, 
              place, serverPassword, fresh]() mutable {
                 if (!self || attempt != self->unlockAttempt) {
                     newKey.wipe();
-                    QFile::remove(workingCopy);
+                    removeWorkingCopy(workingCopy);
                     return;
                 }
                 const auto failed = [self, workingCopy, before, place](const QString& problem) {
-                    QFile::remove(workingCopy);
+                    removeWorkingCopy(workingCopy);
                     QFile::remove(cloudBasePath(place));
                     forgetCloudPlace(workingCopy);
                     self->setState(before == State::Unlocked ? State::Unlocked

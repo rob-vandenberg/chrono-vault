@@ -27,9 +27,10 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_vaults.cpp 1.1.135
+// vault_controller_vaults.cpp 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Move keeps a cloud vault's own name; its bookkeeping in relinkVault; a working copy's folder goes with it (D-086)
 // v1.1.135: Waits for a sync still running from a lock, never cuts it off (D-085)
 // v0.8.128: Forget a closed or locked vault only with its own password (D-060)
 // v0.8.122: Delete a vault (D-083)
@@ -309,15 +310,17 @@ void VaultController::moveVaultToWebDav(const QString& vaultFile)
 }
 
 void VaultController::moveVaultToCloud(const QString& vaultFile, const std::optional<CloudPlace>& target,
-                                       const QString& secret, const QStringList& files, const QString& notConnected)
+                                       const QString& secret, const QStringList& files, const QString& notConnected,
+                                       const QString& newFileName)
 {
-    if (afterLeavingSync(vaultFile, [this, vaultFile, target, secret, files, notConnected]() {
-            moveVaultToCloud(vaultFile, target, secret, files, notConnected);
+    if (afterLeavingSync(vaultFile, [this, vaultFile, target, secret, files, notConnected, newFileName]() {
+            moveVaultToCloud(vaultFile, target, secret, files, notConnected, newFileName);
         })) {
         return; // after the sync from its lock
     }
     QString problem = moveProblem(vaultFile);
-    const QString fileName = QFileInfo(vaultFile).completeBaseName() + vaultSuffix;
+    // The vault keeps its own name, never its working copy's ("rob 2"), unless renamed (D-086).
+    const QString fileName = newFileName.isEmpty() ? fileNameOf(vaultFile) + vaultSuffix : newFileName;
     if (problem.isEmpty() && !target) {
         problem = notConnected;
     }
@@ -428,7 +431,7 @@ void VaultController::moveVaultToCloud(const QString& vaultFile, const std::opti
                                     return;
                                 }
                                 if (!written) {
-                                    QFile::remove(workingCopy);
+                                    self->removeWorkingCopy(workingCopy);
                                     QFile::remove(base);
                                     fail(tr("This device cannot write the vault's working copy, or the disk is "
                                             "full. The vault stays where it was."),
@@ -450,36 +453,9 @@ void VaultController::moveVaultToCloud(const QString& vaultFile, const std::opti
 
 void VaultController::finishMove(const QString& vaultFile, const QString& newPath)
 {
-    // The list names the new place first: whatever happens after, the vault
-    // is found there (OR-15).
-    const qsizetype index = vaultList.indexOf(vaultFile);
-    if (index >= 0) {
-        vaultList[index] = newPath;
-        if (VaultsFile().value(QStringLiteral("vaults/primary")).toString() == vaultFile) {
-            VaultsFile().setValue(QStringLiteral("vaults/primary"), newPath);
-        }
-    } else {
-        vaultList.append(newPath);
-    }
-    VaultsFile().setValue(QStringLiteral("vaults/list"), vaultList);
-    foundList.removeAll(vaultFile);
-    if (!foundList.contains(newPath)) {
-        foundList.append(newPath);
-    }
-    carryVaultSettings(vaultFile, newPath);
-    if (returnTo == vaultFile) {
-        returnTo = newPath;
-        emit returnChanged();
-    }
-    if (lastUsed == vaultFile) {
-        lastUsed = newPath;
-        VaultsFile().setValue(QStringLiteral("vault/lastPath"), newPath);
-    }
-    if (path == vaultFile) {
-        setPath(newPath);
-        if (currentState != State::NoVault) {
-            setState(State::Locked);
-        }
+    relinkVault(vaultFile, newPath, false);
+    if (path == newPath && currentState != State::NoVault) {
+        setState(State::Locked);
     }
     moveRunning = false;
     movingVault.clear();
@@ -499,7 +475,7 @@ void VaultController::finishMove(const QString& vaultFile, const QString& newPat
         return;
     }
     forgetCloudPlace(vaultFile);
-    QFile::remove(vaultFile);
+    removeWorkingCopy(vaultFile);
     QFile::remove(cloudBasePath(*place));
     QPointer<VaultController> self(this);
     withCloudSecret(*place, [self, place = *place](std::optional<QString> password) {
@@ -575,7 +551,7 @@ void VaultController::forgetVault(const QString& vaultFile)
             stopWebDav();
         }
         forgetCloudPlace(vaultFile);
-        QFile::remove(vaultFile);
+        removeWorkingCopy(vaultFile);
         QFile::remove(cloudBasePath(*place));
         webDavPasswords.remove(place->id);
         if (const std::shared_ptr<SecretStore> store = secrets) {
@@ -701,6 +677,9 @@ void VaultController::deleteFilesOf(const QString& vaultFile, const QStringList&
                 failed = one;
                 break;
             }
+        }
+        if (failed.isEmpty()) {
+            removeWorkingCopy(vaultFile); // a working copy's own folder, once empty (D-086)
         }
         QMetaObject::invokeMethod(
             qApp,

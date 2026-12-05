@@ -130,6 +130,13 @@ target_link_libraries(test_vault_row_accounts PRIVATE chrono_vault_ui chrono_vau
 chrono_vault_strict_warnings(test_vault_row_accounts)
 chrono_vault_add_test(test_vault_row_accounts)
 
+# Another primary and kept credentials in the rows, apart so each stays under 20 seconds (OR-11).
+qt_add_executable(test_vault_row_credentials test_vault_rows.cpp intuitive_fixture.h)
+target_compile_definitions(test_vault_row_credentials PRIVATE CHRONO_VAULT_ROW_CREDENTIALS)
+target_link_libraries(test_vault_row_credentials PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_vault_row_credentials)
+chrono_vault_add_test(test_vault_row_credentials)
+
 qt_add_executable(test_audit_windows test_audit_windows.cpp intuitive_fixture.h)
 target_link_libraries(test_audit_windows PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_audit_windows)
@@ -338,3 +345,10 @@ target_include_directories(test_vault_menu PRIVATE "${PROJECT_SOURCE_DIR}/tests"
 target_link_libraries(test_vault_menu PRIVATE chrono_vault_ui Qt6::Gui Qt6::Network Qt6::Test)
 chrono_vault_strict_warnings(test_vault_menu)
 chrono_vault_add_test(test_vault_menu)
+
+# Not found, Find vault…, Move synced first, the working copies' folders (D-086).
+qt_add_executable(test_find_vault test_find_vault.cpp ../webdav_test_server.cpp ../webdav_test_server.h)
+target_include_directories(test_find_vault PRIVATE "${PROJECT_SOURCE_DIR}/tests")
+target_link_libraries(test_find_vault PRIVATE chrono_vault_ui Qt6::Gui Qt6::Network Qt6::Test)
+chrono_vault_strict_warnings(test_find_vault)
+chrono_vault_add_test(test_find_vault)

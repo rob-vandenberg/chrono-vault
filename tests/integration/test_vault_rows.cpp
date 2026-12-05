@@ -22,9 +22,10 @@
 #include <QQmlComponent>
 
 // --- Version ------------------------------------------------------------
-// test_vault_rows.cpp 0.8.127
+// test_vault_rows.cpp 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Another primary and kept credentials apart, as test_vault_row_credentials (OR-11)
 // v0.8.127: Make primary asks the master password, the current primary's (D-074)
 // v0.8.120: The unlock question 440 wide; opened and locked in its row in the second binary (D-082, OR-11)
 // v0.8.118: A double click on a row opens the vault
@@ -239,144 +240,8 @@ private slots:
         QVERIFY(!opened(first));
         QMetaObject::invokeMethod(settings(), "close");
     }
-#else
-    // Open a vault: your vaults on top, the storage locations below; the crown in
-    // the start-up page's list (D-077).
-    void open_a_vault_lists_the_known_vaults()
-    {
-        const QString first = controller->vaultPath();
-        const QString second = folder.filePath(QStringLiteral("listed.chronovault"));
-        controller->createVault(QUrl::fromLocalFile(second), QStringLiteral("two"), QStringLiteral("two"), QUrl(), true);
-        QTRY_VERIFY(controller->vaultPath() == second && controller->state() == State::Unlocked && controller->isIdle());
-        controller->switchToVault(first);
-        QTRY_VERIFY(controller->vaultPath() == first && controller->state() == State::Unlocked);
-        auto* storage = window->findChild<QQuickWindow*>(QStringLiteral("storageWindow"));
-        QVERIFY(storage);
-        const auto opens = [&]() {
-            QVERIFY(QMetaObject::invokeMethod(window, "openVault"));
-            QTRY_VERIFY(storage->isVisible());
-        };
-        opens();
-        QCOMPARE(storage->title(), QStringLiteral("Open a vault"));
-        QQuickItem* list = seen(storage->contentItem(), QStringLiteral("knownVaults"));
-        QVERIFY(list && list->isVisible());
-        QCOMPARE(list->property("count").toInt(), controller->vaults().size() - 1); // not the open one
-        QVERIFY(seen(storage->contentItem(), QStringLiteral("openDeviceTile")));
-        QQuickItem* ok = seen(storage->contentItem(), QStringLiteral("openChosenButton"));
-        QVERIFY(ok && !ok->isEnabled());
-        // Taller: the room goes to the list, the tiles keep theirs.
-        storage->grabWindow();
-        const qreal listHigh = list->height();
-        const qreal tileHigh = seen(storage->contentItem(), QStringLiteral("openDeviceTile"))->height();
-        storage->setHeight(storage->height() + 200);
-        QTRY_VERIFY(list->height() > listHigh + 150);
-        QCOMPARE(seen(storage->contentItem(), QStringLiteral("openDeviceTile"))->height(), tileHigh);
-        // A Closed one: a double click opens it at once.
-        QQuickItem* row = nullptr;
-        QTRY_VERIFY((row = seen(storage->contentItem(), QStringLiteral("knownVault_listed"))));
-        storage->grabWindow();
-        QTest::mouseDClick(storage, Qt::LeftButton, {}, row->mapToScene(QPointF(row->width() / 2, row->height() / 2)).toPoint());
-        QTRY_VERIFY(controller->vaultPath() == second && controller->state() == State::Unlocked);
-        QTRY_VERIFY(!storage->isVisible());
-
-        // A Locked one: chosen with Enter, asked in the standard dialog.
-        controller->switchToVault(first);
-        QTRY_VERIFY(controller->vaultPath() == first && controller->state() == State::Unlocked);
-        controller->lockVault(second);
-        QTRY_COMPARE(controller->vaultStateOf(second), 0);
-        opens();
-        storage->setProperty("selected", second);
-        QVERIFY(ok->isEnabled());
-        storage->requestActivate();
-        QTRY_COMPARE(QGuiApplication::focusWindow(), storage);
-        list->forceActiveFocus();
-        QTRY_VERIFY(list->hasActiveFocus());
-        QTest::keyClick(storage, Qt::Key_Return);
-        auto* ask = window->findChild<QQuickWindow*>(QStringLiteral("openKnownAsk"));
-        QTRY_VERIFY(ask && ask->isVisible());
-        QCOMPARE(controller->vaultPath(), first); // open until the other one opens
-        ask->findChild<QObject*>(QStringLiteral("askField"))->setProperty("text", QStringLiteral("two"));
-        QMetaObject::invokeMethod(ask, "go");
-        QTRY_VERIFY(controller->vaultPath() == second && controller->state() == State::Unlocked);
-        QTRY_VERIFY(!ask->isVisible());
-
-        // Not found: listed, struck through, not chosen.
-        QVERIFY(QFile::rename(first, first + QStringLiteral(".away")));
-        controller->checkVaults();
-        QTRY_VERIFY(controller->foundVaults().indexOf(first) < 0);
-        opens();
-        storage->setProperty("selected", first);
-        QVERIFY(!ok->isEnabled());
-        storage->close();
-        QTRY_VERIFY(!storage->isVisible());
-        QVERIFY(QFile::rename(first + QStringLiteral(".away"), first));
-        controller->checkVaults();
-        QTRY_VERIFY(controller->foundVaults().indexOf(first) >= 0);
-
-        // The start-up page: the crown at the primary; its own "Open another
-        // vault…" opens the window without the list.
-        controller->lock();
-        QTRY_VERIFY(controller->state() == State::Locked && controller->vaultPath() == first);
-        QQuickItem* box = part("unlockVaultBox");
-        QVERIFY(box);
-        QTRY_VERIFY(seen(box, QStringLiteral("boxCrown")) && seen(box, QStringLiteral("boxCrown"))->isVisible());
-        const int other = box->property("count").toInt() - 1;
-        QVERIFY(QMetaObject::invokeMethod(box, "activated", Q_ARG(int, other)));
-        QTRY_VERIFY(storage->isVisible());
-        QVERIFY(!list->isVisible());
-        QVERIFY(!ok->isVisible()); // no list: no OK, only Cancel
-        storage->close();
-        QTRY_VERIFY(!storage->isVisible());
-        // Creating: the same look, its own title (0.7.109).
-        QVERIFY(QMetaObject::invokeMethod(window, "newVault"));
-        QTRY_VERIFY(storage->isVisible());
-        QCOMPARE(storage->title(), QStringLiteral("Create a vault"));
-        QVERIFY(seen(storage->contentItem(), QStringLiteral("deviceTile"))->isVisible());
-        QVERIFY(!ok->isVisible());
-        storage->close();
-        QTRY_VERIFY(!storage->isVisible());
-    }
-
-    // A menu is as wide as its longest entry, 120 at least, and closes when
-    // another window takes the keyboard; a choice box's list too (D-072).
-    void a_menu_fits_its_entries_and_closes_with_its_window()
-    {
-        QQmlComponent made(engine.get());
-        made.setData("import QtQuick\nimport QtQuick.Controls\n"
-                     "Item { id: all; property Menu small: Menu { MenuItem { text: 'Copy' } MenuSeparator {} }\n"
-                     "property Menu large: Menu { MenuItem { text: 'Copy' } MenuItem { objectName: 'long'; text: 'An entry that is a good deal longer' } }\n"
-                     "ComboBox { objectName: 'box'; y: 200; model: ['One', 'Two'] } }", QUrl());
-        std::unique_ptr<QObject> all(made.create());
-        QVERIFY2(all, qPrintable(made.errorString()));
-        auto* item = qobject_cast<QQuickItem*>(all.get());
-        item->setParentItem(window->contentItem());
-        QObject* small = item->property("small").value<QObject*>();
-        QObject* large = item->property("large").value<QObject*>();
-        QMetaObject::invokeMethod(small, "popup", Q_ARG(QQuickItem*, item));
-        QTRY_VERIFY(small->property("opened").toBool());
-        QCOMPARE(small->property("width").toDouble(), 120.0);
-        QMetaObject::invokeMethod(small, "close");
-        QMetaObject::invokeMethod(large, "popup", Q_ARG(QQuickItem*, item));
-        QTRY_VERIFY(large->property("opened").toBool());
-        QQuickItem* entryOf = nullptr;
-        QMetaObject::invokeMethod(large, "itemAt", Q_RETURN_ARG(QQuickItem*, entryOf), Q_ARG(int, 1));
-        QVERIFY(entryOf && entryOf->implicitWidth() > 120);
-        QVERIFY(qAbs(large->property("width").toDouble() - entryOf->implicitWidth()) <= 4);
-        // Another window has the keyboard.
-        QWindow other;
-        other.show();
-        other.requestActivate();
-        QTRY_COMPARE(QGuiApplication::focusWindow(), &other);
-        QTRY_VERIFY(!large->property("visible").toBool());
-        window->requestActivate();
-        QTRY_COMPARE(QGuiApplication::focusWindow(), window);
-        QObject* list = seen(item, QStringLiteral("box"))->property("popup").value<QObject*>();
-        QMetaObject::invokeMethod(list, "open");
-        QTRY_VERIFY(list->property("opened").toBool());
-        other.requestActivate();
-        QTRY_VERIFY(!list->property("visible").toBool());
-    }
-
+#elif defined(CHRONO_VAULT_ROW_CREDENTIALS)
+    // Built as test_vault_row_credentials, so test_vault_rows stays under 20 seconds (OR-11).
     // Another vault the primary: only the crown moves; "Remember my credentials"
     // keeps a typed password in the primary; Open, Closed and Locked (D-074).
     void another_primary_and_remembered_credentials()
@@ -553,6 +418,144 @@ private slots:
         QTRY_VERIFY(settings()->findChild<QQuickWindow*>(QStringLiteral("unlockFirstWindow"))->isVisible());
         QMetaObject::invokeMethod(settings()->findChild<QObject*>(QStringLiteral("unlockFirstWindow")), "reject");
         QMetaObject::invokeMethod(settings(), "close");
+    }
+
+#else
+    // Open a vault: your vaults on top, the storage locations below; the crown in
+    // the start-up page's list (D-077).
+    void open_a_vault_lists_the_known_vaults()
+    {
+        const QString first = controller->vaultPath();
+        const QString second = folder.filePath(QStringLiteral("listed.chronovault"));
+        controller->createVault(QUrl::fromLocalFile(second), QStringLiteral("two"), QStringLiteral("two"), QUrl(), true);
+        QTRY_VERIFY(controller->vaultPath() == second && controller->state() == State::Unlocked && controller->isIdle());
+        controller->switchToVault(first);
+        QTRY_VERIFY(controller->vaultPath() == first && controller->state() == State::Unlocked);
+        auto* storage = window->findChild<QQuickWindow*>(QStringLiteral("storageWindow"));
+        QVERIFY(storage);
+        const auto opens = [&]() {
+            QVERIFY(QMetaObject::invokeMethod(window, "openVault"));
+            QTRY_VERIFY(storage->isVisible());
+        };
+        opens();
+        QCOMPARE(storage->title(), QStringLiteral("Open a vault"));
+        QQuickItem* list = seen(storage->contentItem(), QStringLiteral("knownVaults"));
+        QVERIFY(list && list->isVisible());
+        QCOMPARE(list->property("count").toInt(), controller->vaults().size() - 1); // not the open one
+        QVERIFY(seen(storage->contentItem(), QStringLiteral("openDeviceTile")));
+        QQuickItem* ok = seen(storage->contentItem(), QStringLiteral("openChosenButton"));
+        QVERIFY(ok && !ok->isEnabled());
+        // Taller: the room goes to the list, the tiles keep theirs.
+        storage->grabWindow();
+        const qreal listHigh = list->height();
+        const qreal tileHigh = seen(storage->contentItem(), QStringLiteral("openDeviceTile"))->height();
+        storage->setHeight(storage->height() + 200);
+        QTRY_VERIFY(list->height() > listHigh + 150);
+        QCOMPARE(seen(storage->contentItem(), QStringLiteral("openDeviceTile"))->height(), tileHigh);
+        // A Closed one: a double click opens it at once.
+        QQuickItem* row = nullptr;
+        QTRY_VERIFY((row = seen(storage->contentItem(), QStringLiteral("knownVault_listed"))));
+        storage->grabWindow();
+        QTest::mouseDClick(storage, Qt::LeftButton, {}, row->mapToScene(QPointF(row->width() / 2, row->height() / 2)).toPoint());
+        QTRY_VERIFY(controller->vaultPath() == second && controller->state() == State::Unlocked);
+        QTRY_VERIFY(!storage->isVisible());
+
+        // A Locked one: chosen with Enter, asked in the standard dialog.
+        controller->switchToVault(first);
+        QTRY_VERIFY(controller->vaultPath() == first && controller->state() == State::Unlocked);
+        controller->lockVault(second);
+        QTRY_COMPARE(controller->vaultStateOf(second), 0);
+        opens();
+        storage->setProperty("selected", second);
+        QVERIFY(ok->isEnabled());
+        storage->requestActivate();
+        QTRY_COMPARE(QGuiApplication::focusWindow(), storage);
+        list->forceActiveFocus();
+        QTRY_VERIFY(list->hasActiveFocus());
+        QTest::keyClick(storage, Qt::Key_Return);
+        auto* ask = window->findChild<QQuickWindow*>(QStringLiteral("openKnownAsk"));
+        QTRY_VERIFY(ask && ask->isVisible());
+        QCOMPARE(controller->vaultPath(), first); // open until the other one opens
+        ask->findChild<QObject*>(QStringLiteral("askField"))->setProperty("text", QStringLiteral("two"));
+        QMetaObject::invokeMethod(ask, "go");
+        QTRY_VERIFY(controller->vaultPath() == second && controller->state() == State::Unlocked);
+        QTRY_VERIFY(!ask->isVisible());
+
+        // Not found: listed, struck through, not chosen.
+        QVERIFY(QFile::rename(first, first + QStringLiteral(".away")));
+        controller->checkVaults();
+        QTRY_VERIFY(controller->foundVaults().indexOf(first) < 0);
+        opens();
+        storage->setProperty("selected", first);
+        QVERIFY(!ok->isEnabled());
+        storage->close();
+        QTRY_VERIFY(!storage->isVisible());
+        QVERIFY(QFile::rename(first + QStringLiteral(".away"), first));
+        controller->checkVaults();
+        QTRY_VERIFY(controller->foundVaults().indexOf(first) >= 0);
+
+        // The start-up page: the crown at the primary; its own "Open another
+        // vault…" opens the window without the list.
+        controller->lock();
+        QTRY_VERIFY(controller->state() == State::Locked && controller->vaultPath() == first);
+        QQuickItem* box = part("unlockVaultBox");
+        QVERIFY(box);
+        QTRY_VERIFY(seen(box, QStringLiteral("boxCrown")) && seen(box, QStringLiteral("boxCrown"))->isVisible());
+        const int other = box->property("count").toInt() - 1;
+        QVERIFY(QMetaObject::invokeMethod(box, "activated", Q_ARG(int, other)));
+        QTRY_VERIFY(storage->isVisible());
+        QVERIFY(!list->isVisible());
+        QVERIFY(!ok->isVisible()); // no list: no OK, only Cancel
+        storage->close();
+        QTRY_VERIFY(!storage->isVisible());
+        // Creating: the same look, its own title (0.7.109).
+        QVERIFY(QMetaObject::invokeMethod(window, "newVault"));
+        QTRY_VERIFY(storage->isVisible());
+        QCOMPARE(storage->title(), QStringLiteral("Create a vault"));
+        QVERIFY(seen(storage->contentItem(), QStringLiteral("deviceTile"))->isVisible());
+        QVERIFY(!ok->isVisible());
+        storage->close();
+        QTRY_VERIFY(!storage->isVisible());
+    }
+
+    // A menu is as wide as its longest entry, 120 at least, and closes when
+    // another window takes the keyboard; a choice box's list too (D-072).
+    void a_menu_fits_its_entries_and_closes_with_its_window()
+    {
+        QQmlComponent made(engine.get());
+        made.setData("import QtQuick\nimport QtQuick.Controls\n"
+                     "Item { id: all; property Menu small: Menu { MenuItem { text: 'Copy' } MenuSeparator {} }\n"
+                     "property Menu large: Menu { MenuItem { text: 'Copy' } MenuItem { objectName: 'long'; text: 'An entry that is a good deal longer' } }\n"
+                     "ComboBox { objectName: 'box'; y: 200; model: ['One', 'Two'] } }", QUrl());
+        std::unique_ptr<QObject> all(made.create());
+        QVERIFY2(all, qPrintable(made.errorString()));
+        auto* item = qobject_cast<QQuickItem*>(all.get());
+        item->setParentItem(window->contentItem());
+        QObject* small = item->property("small").value<QObject*>();
+        QObject* large = item->property("large").value<QObject*>();
+        QMetaObject::invokeMethod(small, "popup", Q_ARG(QQuickItem*, item));
+        QTRY_VERIFY(small->property("opened").toBool());
+        QCOMPARE(small->property("width").toDouble(), 120.0);
+        QMetaObject::invokeMethod(small, "close");
+        QMetaObject::invokeMethod(large, "popup", Q_ARG(QQuickItem*, item));
+        QTRY_VERIFY(large->property("opened").toBool());
+        QQuickItem* entryOf = nullptr;
+        QMetaObject::invokeMethod(large, "itemAt", Q_RETURN_ARG(QQuickItem*, entryOf), Q_ARG(int, 1));
+        QVERIFY(entryOf && entryOf->implicitWidth() > 120);
+        QVERIFY(qAbs(large->property("width").toDouble() - entryOf->implicitWidth()) <= 4);
+        // Another window has the keyboard.
+        QWindow other;
+        other.show();
+        other.requestActivate();
+        QTRY_COMPARE(QGuiApplication::focusWindow(), &other);
+        QTRY_VERIFY(!large->property("visible").toBool());
+        window->requestActivate();
+        QTRY_COMPARE(QGuiApplication::focusWindow(), window);
+        QObject* list = seen(item, QStringLiteral("box"))->property("popup").value<QObject*>();
+        QMetaObject::invokeMethod(list, "open");
+        QTRY_VERIFY(list->property("opened").toBool());
+        other.requestActivate();
+        QTRY_VERIFY(!list->property("visible").toBool());
     }
 
 #endif

@@ -21,9 +21,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// GoogleDriveWindow.qml 1.0.134
+// GoogleDriveWindow.qml 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: Once signed in only the file dialog is on screen; a failure shown in its error line (D-082)
 // v0.8.120: Signed in: the file dialog opens by itself, a choice goes on at once, its Cancel ends it all; no Vault field (D-082)
@@ -39,7 +40,7 @@ DialogWindow {
     objectName: "googleDriveWindow"
     memoryName: "googleDrive"
 
-    // "new", "open" or "move".
+    // "new", "open", "move" or "find" (D-086).
     property string mode: "new"
     // The vault to move, with "move".
     property string moveVault: ""
@@ -65,9 +66,12 @@ DialogWindow {
 
     // A new vault's name, once a folder is chosen: the master password comes next.
     signal newVaultNamed(string name)
+    // Find vault…: the vault picked where it is now (D-086).
+    signal findChosen(string name)
 
     title: mode === "new" ? qsTr("New vault on Google Drive")
          : mode === "open" ? qsTr("Open a vault on Google Drive")
+         : mode === "find" ? qsTr("Find the vault on Google Drive")
          : qsTr("Move the vault to Google Drive")
     standardButtons: Dialog.Cancel
 
@@ -111,6 +115,10 @@ DialogWindow {
             fileDialog.accept()
             accept()
             newVaultNamed(chosenFile)
+        } else if (mode === "find") {
+            // Its password next, in Settings (D-086).
+            waitingFor = "act"
+            findChosen(chosenFile)
         } else if (mode === "open") {
             waitingFor = "act"
             VaultController.openGoogleDriveVault(chosenFile)
@@ -136,7 +144,7 @@ DialogWindow {
     }
 
     function browse() {
-        fileDialog.browseFrom(mode === "open" ? "open" : mode === "new" ? "save" : "folder", driveRoot, folderShown,
+        fileDialog.browseFrom(mode === "open" || mode === "find" ? "open" : mode === "new" ? "save" : "folder", driveRoot, folderShown,
                               entries, vaultFiles)
     }
 
@@ -187,6 +195,13 @@ DialogWindow {
             }
         }
         // A move answers on its own (D-060).
+        function onFindDone(ok, problem, file) {
+            if (driveWindow.mode !== "find" || driveWindow.waitingFor !== "act")
+                return
+            driveWindow.waitingFor = ""
+            if (!ok)
+                driveWindow.problem = problem
+        }
         function onMoveDone(ok, problem) {
             if (driveWindow.mode !== "move" || driveWindow.waitingFor !== "act")
                 return

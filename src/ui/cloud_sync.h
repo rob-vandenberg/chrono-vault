@@ -33,9 +33,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// cloud_sync.h 0.8.117
+// cloud_sync.h 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: A vault synced before and gone from the server: Gone, never put back (D-086)
 // v0.8.117: accountFound; removeLeftover (D-080 point 20)
 // v0.8.115: syncOutcomeText names Google Drive (D-080)
 // v0.8.114: Initial release: the WebDAV sync of D-057, for any cloud storage (D-080)
@@ -57,6 +58,7 @@ enum class SyncOutcome {
     Server,
     LocalTrouble,  // the working copy cannot be read or written
     Interrupted,   // only from a test that stops a sync on purpose
+    Gone,          // synced before, and no longer on the server: nothing goes up (D-086)
 };
 
 // The steps of a sync, for tests that stop it at each to prove nothing is

@@ -22,9 +22,10 @@ import QtQuick.Controls.impl
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// StorageWindow.qml 1.0.134
+// StorageWindow.qml 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.120: Create a vault and Move a vault exactly as large as their tiles; only Open a vault remembers its size (D-082)
 // v0.8.117: A cloud vault's line shows its account; the line was empty (arg takes one value in QML) (D-080 point 20)
@@ -65,7 +66,8 @@ DialogWindow {
     // Only Open a vault, whose list grows, keeps the size the person gave it;
     // Create and Move are exactly as large as their tiles (the owner, D-079).
     fitsContent: !opening
-    title: opening ? qsTr("Open a vault") : mode === "move" ? qsTr("Move a vault") : qsTr("Create a vault")
+    title: opening ? qsTr("Open a vault") : mode === "move" ? qsTr("Move a vault")
+         : mode === "find" ? qsTr("Find a vault") : qsTr("Create a vault")
     standardButtons: Dialog.Cancel
     rightButtons: Button {
         objectName: "openChosenButton"

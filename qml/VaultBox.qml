@@ -21,9 +21,10 @@ import QtQuick.Controls.impl
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// VaultBox.qml 1.0.134
+// VaultBox.qml 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.120: large false: a field as in every dialog (D-082)
 // v0.8.115: The places picture and name of any storage (D-080)
@@ -144,8 +145,8 @@ ComboBox {
         width: vaultBox.width - 2
         height: isOther ? 48 * Appearance.factor : 60 * Appearance.factor
         font: vaultBox.font
-        highlighted: vaultBox.highlightedIndex === index && !missing
-        enabled: !missing
+        // A vault not found can be chosen: what now is asked (D-086).
+        highlighted: vaultBox.highlightedIndex === index
         background: Rectangle {
             color: vaultRow.highlighted ? vaultBox.palette.highlight : "transparent"
             opacity: vaultRow.highlighted ? 0.5 : 1
@@ -214,7 +215,7 @@ ComboBox {
             }
             Padlock {
                 objectName: "listPadlock"
-                visible: vaultBox.withPadlocks && !vaultRow.isOther && !vaultRow.missing
+                visible: vaultBox.withPadlocks && !vaultRow.isOther
                 vaultFile: vaultRow.modelData
                 paper: vaultBox.palette.button
                 ink: vaultBox.palette.buttonText

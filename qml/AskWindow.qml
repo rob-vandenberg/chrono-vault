@@ -21,9 +21,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// AskWindow.qml 0.8.131
+// AskWindow.qml 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Find vault… and a vault not found (D-086)
 // v0.8.131: Forget, Disconnect and Delete: the action red at the left, Cancel the default, Enter cancels (the owner, D-060)
 // v0.8.130: The password after the warning: no proof handed on (D-060)
 // v0.8.129: Forget, Disconnect and Delete: their words; the proof handed on to the warning that follows (D-060)
@@ -93,6 +94,12 @@ DialogWindow {
             return [qsTr("Forget the vault"), m ? qsTr("Enter the Master Password to forget the vault") : qsTr("Enter the password to forget the vault"), qsTr("Forget")]
         case "disconnect":
             return [qsTr("Disconnect the vault"), m ? qsTr("Enter the Master Password to disconnect the vault") : qsTr("Enter the password to disconnect the vault"), qsTr("Disconnect")]
+        case "move":
+            return [qsTr("Move the vault"), m ? qsTr("Enter the Master Password to move the vault") : qsTr("Enter the password to move the vault"), qsTr("Move")]
+        case "rename":
+            return [qsTr("Rename the vault"), m ? qsTr("Enter the Master Password to rename the vault") : qsTr("Enter the password to rename the vault"), qsTr("Rename")]
+        case "find":
+            return [qsTr("Find vault"), qsTr("Enter the password of the vault you found"), qsTr("Find")]
         case "delete":
             return [qsTr("Delete the vault"), qsTr("Enter the password of the vault you are about to delete."), qsTr("Delete")]
         case "webdav":

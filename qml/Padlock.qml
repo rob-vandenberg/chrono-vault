@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Controls.impl
 
 // --- Version ------------------------------------------------------------
-// Padlock.qml 0.7.113
+// Padlock.qml 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: A vault not found: an amber broken chain, "Not found" (the owner, D-086)
 // v0.7.113: The padlock pictures renamed padlock-locked, -closed, -open
 // v0.6.105: Another primary vault; Remember my credentials; Open, Closed, Locked (D-074)
 // v0.6.103: Initial release (D-073)
@@ -35,14 +36,19 @@ ColorImage {
     readonly property int vaultState: VaultController.keptRevision >= 0 && VaultController.vaults.length >= 0
                                       && (VaultController.vaultPath !== vaultFile || VaultController.state >= 0)
                                       ? VaultController.vaultStateOf(vaultFile) : 0
-    readonly property bool open: vaultState === 2
+    readonly property bool open: vaultState === 2 && !missing
+    // Not found: no padlock but an amber broken chain (the owner, D-086).
+    readonly property bool missing: VaultController.vaults.length >= 0
+                                    && VaultController.foundVaults.indexOf(vaultFile) < 0
     property color paper: "black" // what it is drawn on
     property color ink: "white"
     readonly property real wide: (open ? 22.5 : 18) * Appearance.factor
-    source: open ? "qrc:/icons/padlock-open.svg" : vaultState === 1 ? "qrc:/icons/padlock-closed.svg" : "qrc:/icons/padlock-locked.svg"
-    color: open ? (paper.hslLightness < 0.5 ? "#66bb6a" : "#2e7d32") : Qt.tint(paper, Qt.alpha(ink, 0.6))
+    source: missing ? "qrc:/icons/vault-not-found.svg" : open ? "qrc:/icons/padlock-open.svg"
+            : vaultState === 1 ? "qrc:/icons/padlock-closed.svg" : "qrc:/icons/padlock-locked.svg"
+    color: missing ? (paper.hslLightness < 0.5 ? "#fbbf24" : "#d97706")
+           : open ? (paper.hslLightness < 0.5 ? "#66bb6a" : "#2e7d32") : Qt.tint(paper, Qt.alpha(ink, 0.6))
     sourceSize: Qt.size(Math.round(wide), Math.round(18 * Appearance.factor))
     HoverHandler { id: overPadlock }
     ToolTip.visible: overPadlock.hovered
-    ToolTip.text: open ? qsTr("Open") : vaultState === 1 ? qsTr("Closed") : qsTr("Locked")
+    ToolTip.text: missing ? qsTr("Not found") : open ? qsTr("Open") : vaultState === 1 ? qsTr("Closed") : qsTr("Locked")
 }

@@ -52,9 +52,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 1.1.135
+// vault_controller.h 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Not found, Find vault…, Rename of the file, Move synced first, a folder per working copy (D-086)
 // v1.1.135: A vault gets its own code; Lock and Close first try to sync what is not on the server yet (D-085)
 // v1.0.134: vaultNameOf with the name on this computer, fileNameOf, renameVault, vaultNamesRevision (D-084)
 // v0.8.128: typedProofOf, ownerOf, forgetQuickKeysButPrimary (D-043, D-060, D-076)
@@ -473,15 +474,30 @@ public:
                                  const QUrl& keyfile = QUrl(), bool savePassword = false);
     // Whether a new vault's password can be saved in the primary vault now.
     [[nodiscard]] Q_INVOKABLE bool canSaveInPrimary() const;
-    // The name a vault is shown with (D-084): the name the person gave it on
-    // this computer, else its file's name (a cloud vault's on the server).
-    // QML passes vaultNamesRevision, so its binding follows a rename.
+    // The name a vault is shown with: its file's name, a cloud vault's on the
+    // server (D-084, D-086). QML passes vaultNamesRevision, so its binding
+    // follows a rename.
     [[nodiscard]] Q_INVOKABLE QString vaultNameOf(const QString& vaultFile, int namesRevision = 0) const;
-    // The name of the vault's own file, never the person's (D-084).
+    // The name of the vault's own file (D-084).
     [[nodiscard]] Q_INVOKABLE QString fileNameOf(const QString& vaultFile) const;
-    // Gives the vault a name on this computer only; empty or its file's name
-    // takes the own name away (D-084).
+    // Renames the vault's file, here or on the server, with its working copy;
+    // a locked vault whose password was just proven, synced first. moveDone
+    // answers (D-086).
     Q_INVOKABLE void renameVault(const QString& vaultFile, const QString& name);
+    // Move…: the locked vault whose password was just proven is synced
+    // first; moveReady, or moveDone with the reason (D-086).
+    Q_INVOKABLE void prepareMove(const QString& vaultFile);
+    // Not found (D-086): its file is not there, or the server said the vault
+    // is no longer there.
+    [[nodiscard]] Q_INVOKABLE bool isNotFound(const QString& vaultFile) const;
+    // Retry: looked for again; opened when found, else vaultNotFound again.
+    Q_INVOKABLE void retryNotFound(const QString& vaultFile);
+    // Find vault…: the vault where it is now, here or on the server shown in
+    // the WebDAV or Google Drive window, opened with its password; taken only
+    // when it carries the same code (D-085). findDone answers.
+    Q_INVOKABLE void findVault(const QString& vaultFile, const QUrl& file, const QString& password);
+    Q_INVOKABLE void findWebDavVault(const QString& vaultFile, const QString& fileName, const QString& password);
+    Q_INVOKABLE void findGoogleDriveVault(const QString& vaultFile, const QString& fileName, const QString& password);
     // Whether switching to this vault opens it without asking its password.
     [[nodiscard]] Q_INVOKABLE bool opensAtOnce(const QString& vaultFile) const;
     // Shows another of the person's vaults: the primary opened with the key
@@ -871,6 +887,13 @@ signals:
     void webDavDone(bool ok, const QString& problem);
     // The answer to moveVaultTo and moveVaultToWebDav (D-060).
     void moveDone(bool ok, const QString& problem);
+    // prepareMove synced the vault: where to comes next (D-086).
+    void moveReady(const QString& vaultFile);
+    // A vault was asked for that is not found: Forget, Find vault…, Retry or
+    // Cancel (D-086).
+    void vaultNotFound(const QString& vaultFile);
+    // The answer to the find calls; vaultFile is where the vault is now.
+    void findDone(bool ok, const QString& problem, const QString& vaultFile);
     // The answer to deleteVault (D-083).
     void deleteDone(bool ok, const QString& problem);
     // A new WebDAV vault that could not be made or put on the server; nothing was kept.
@@ -1018,8 +1041,9 @@ private:
                           bool savePassword);
     void openCloudVault(const CloudPlace& target, const QString& secret, const QString& fileName,
                         std::function<void(const QString&, CloudStorage::Done)> read, std::function<bool()> stillAsked);
+    // newFileName: a rename's; else the vault keeps its own name (D-086).
     void moveVaultToCloud(const QString& vaultFile, const std::optional<CloudPlace>& target, const QString& secret,
-                          const QStringList& files, const QString& notConnected);
+                          const QStringList& files, const QString& notConnected, const QString& newFileName = {});
     // A folder's entries for the file dialog, folders first; its vaults into files.
     [[nodiscard]] QVariantList shownEntries(const QList<CloudEntry>& entries, QStringList& files) const;
     [[nodiscard]] static QString cloudProblem(const QString& kind, const CloudReply& answer);
@@ -1073,6 +1097,23 @@ private:
     // The copy is in place and checked: the original goes, and the list, the
     // vault's settings and the vault shown follow the new place.
     void finishMove(const QString& vaultFile, const QString& newPath);
+    // Everything this computer keeps of a vault follows it to its new place;
+    // withCloudPlace: its record on a server too (D-086).
+    void relinkVault(const QString& from, const QString& to, bool withCloudPlace);
+    void moveWorkingCopiesIntoFolders();
+    static void removeWorkingCopy(const QString& workingCopy);
+    [[nodiscard]] bool isGone(const QString& vaultFile) const;
+    void markGone(const QString& vaultFile);
+    void clearGone(const QString& vaultFile);
+    void rememberVaultCode();
+    // A vault on a server synced with the key just proven; then gets "" or why not.
+    void syncFirst(const QString& vaultFile, std::function<void(const QString&)> then);
+    void syncFirstWith(const QString& vaultFile, const VaultKey& key, std::function<void(const QString&)> then);
+    void checkFound(const QString& vaultFile, const QString& candidateFile, const QByteArray& candidateData,
+                    const std::optional<CloudPlace>& target, const QString& secret, const QString& password,
+                    const QByteArray& tag = {});
+    void takeFound(const QString& vaultFile, const QString& candidateFile, const QByteArray& candidateData,
+                   const std::optional<CloudPlace>& target, const QString& secret, const QByteArray& tag);
     void moveFailed(const QString& problem);
     [[nodiscard]] bool moveGoesOn(MoveStep step) const { return !moveStepCheck || moveStepCheck(step); }
     // A vault's own settings (keyfile, PIN, waits, fingerprint) carried to
@@ -1278,6 +1319,7 @@ private:
     void vaultsChecked(const QStringList& checked, QStringList found);
     QStringList foundList;
     QString missingLast;
+    QString retryingVault; // Retry asked: opened once found, else asked about again
     bool checkingVaults = false;
     bool keptChangesGivenUp = false;
     qint64 missingSinceMs = 0;

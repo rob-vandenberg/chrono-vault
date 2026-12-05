@@ -27,7 +27,7 @@
 <context>
     <name>AskWindow</name>
     <message>
-        <location filename="../qml/AskWindow.qml" line="+101"/>
+        <location filename="../qml/AskWindow.qml" line="+108"/>
         <source>Enter the Master Password to unlock</source>
         <translation type="unfinished"></translation>
     </message>
@@ -67,7 +67,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-205"/>
+        <location line="-211"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
@@ -226,6 +226,61 @@
     <message>
         <location line="+0"/>
         <source>Disconnect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Move the vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Enter the Master Password to move the vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Enter the password to move the vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Move</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Rename the vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Enter the Master Password to rename the vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Enter the password to rename the vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Find vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Enter the password of the vault you found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -555,7 +610,7 @@
 <context>
     <name>DeleteVaultWindow</name>
     <message>
-        <location filename="../qml/DeleteVaultWindow.qml" line="+40"/>
+        <location filename="../qml/DeleteVaultWindow.qml" line="+41"/>
         <source>Delete the vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -722,7 +777,7 @@
 <context>
     <name>Field</name>
     <message>
-        <location filename="../src/core/vault_contents.cpp" line="+572"/>
+        <location filename="../src/core/vault_contents.cpp" line="+573"/>
         <source>User name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -952,7 +1007,7 @@
 <context>
     <name>GoogleDriveWindow</name>
     <message>
-        <location filename="../qml/GoogleDriveWindow.qml" line="+68"/>
+        <location filename="../qml/GoogleDriveWindow.qml" line="+72"/>
         <source>New vault on Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -963,11 +1018,16 @@
     </message>
     <message>
         <location line="+1"/>
+        <source>Find the vault on Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Move the vault to Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+87"/>
+        <location line="+91"/>
         <source>Waiting for Google…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -977,7 +1037,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+71"/>
         <source>“%1” moves to the Google Drive folder you choose. Where it is now, it is deleted once its copy there is checked.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1654,7 +1714,7 @@
 <context>
     <name>ImportWindow</name>
     <message>
-        <location filename="../qml/ImportWindow.qml" line="+67"/>
+        <location filename="../qml/ImportWindow.qml" line="+68"/>
         <location line="+66"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
@@ -2130,7 +2190,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="+92"/>
+        <location filename="../qml/Main.qml" line="+93"/>
         <source>Chrono Vault %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2332,7 +2392,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+640"/>
+        <location line="+515"/>
+        <source>Vault not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Forget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Find vault…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Retry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>The vault “%1” is not found. It may have been moved, renamed or deleted, or the drive or storage it is on cannot be reached now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+146"/>
         <source>Sign in to Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2347,7 +2437,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-915"/>
+        <location line="-976"/>
         <source>Lock vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2423,7 +2513,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+102"/>
+        <location line="+163"/>
         <source>Trust this certificate?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2514,7 +2604,7 @@
 <context>
     <name>Padlock</name>
     <message>
-        <location filename="../qml/Padlock.qml" line="+47"/>
+        <location filename="../qml/Padlock.qml" line="+53"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2526,6 +2616,11 @@
     <message>
         <location line="+0"/>
         <source>Closed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Not found</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2614,7 +2709,7 @@
 <context>
     <name>SettingsWindow</name>
     <message>
-        <location filename="../qml/SettingsWindow.qml" line="+385"/>
+        <location filename="../qml/SettingsWindow.qml" line="+401"/>
         <location line="+373"/>
         <source>%1%</source>
         <translation type="unfinished"></translation>
@@ -2673,12 +2768,12 @@
     </message>
     <message>
         <location line="-150"/>
-        <location line="+1283"/>
+        <location line="+1476"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1284"/>
+        <location line="-1477"/>
         <location line="+450"/>
         <source>Vaults</source>
         <translation type="unfinished"></translation>
@@ -2788,7 +2883,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+53"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2824,17 +2919,22 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+147"/>
+        <location line="+163"/>
         <source>Make primary vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-126"/>
+        <location line="-140"/>
         <source>Rename…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+12"/>
+        <source>Find vault…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
         <source>Import…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2889,7 +2989,38 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="+92"/>
+        <location line="+203"/>
+        <source>Rename the vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-168"/>
+        <source>Synchronizing “%1”…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Renaming “%1”…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Where is the vault now?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Find vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Looking at the vault…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>Delete the vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2916,6 +3047,16 @@
     <message>
         <location line="+1"/>
         <source>The vault must be locked before it can be disconnected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The vault must be locked before it can be moved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The vault must be locked before it can be renamed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2965,7 +3106,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1019"/>
+        <location line="-1212"/>
         <source>Day</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3051,7 +3192,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+961"/>
+        <location line="+1154"/>
         <source>Cancel, close a window</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3066,7 +3207,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-613"/>
+        <location line="-807"/>
         <source>Not found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3091,39 +3232,41 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+32"/>
         <source>Forget…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+259"/>
+        <location line="+288"/>
         <source>Where should the vault be moved to?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
+        <location line="+113"/>
         <source>Chrono Vault vaults (*.chronovault)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-96"/>
+        <location line="+202"/>
         <source>Move the vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-165"/>
         <source>Moving “%1”…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location line="+163"/>
         <location line="+35"/>
-        <location line="+31"/>
         <source>Forget the vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-30"/>
-        <location line="+84"/>
+        <location line="-34"/>
+        <location line="+88"/>
         <source>Disconnect from %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3168,14 +3311,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1527"/>
-        <location line="+1540"/>
+        <location line="-1720"/>
+        <location line="+1733"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1540"/>
-        <location line="+1553"/>
+        <location line="-1733"/>
+        <location line="+1746"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3183,7 +3326,7 @@
 <context>
     <name>StorageWindow</name>
     <message>
-        <location filename="../qml/StorageWindow.qml" line="+67"/>
+        <location filename="../qml/StorageWindow.qml" line="+69"/>
         <source>Open a vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3193,8 +3336,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Create a vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Find a vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3593,7 +3741,7 @@
 <context>
     <name>UnlockPage</name>
     <message>
-        <location filename="../qml/UnlockPage.qml" line="+298"/>
+        <location filename="../qml/UnlockPage.qml" line="+299"/>
         <source>Try again in %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3790,7 +3938,7 @@
 <context>
     <name>VaultBox</name>
     <message>
-        <location filename="../qml/VaultBox.qml" line="+62"/>
+        <location filename="../qml/VaultBox.qml" line="+64"/>
         <source>this computer</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3818,7 +3966,7 @@
 <context>
     <name>VaultController</name>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+269"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+272"/>
         <source>Field</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3828,7 +3976,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+331"/>
         <source>The vault file is no longer where it was.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3868,7 +4016,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-254"/>
+        <location line="-277"/>
         <source>Your change could not be saved: the folder cannot be written to, or the disk is full. The vault on disk is unchanged.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3969,7 +4117,7 @@
 <context>
     <name>VaultPage</name>
     <message>
-        <location filename="../qml/VaultPage.qml" line="+747"/>
+        <location filename="../qml/VaultPage.qml" line="+748"/>
         <source>Local file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4358,6 +4506,11 @@
     </message>
     <message>
         <location line="+2"/>
+        <source>the vault is no longer on Google Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>Google Drive is full, or the vault is too large for it</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4379,6 +4532,11 @@
     <message>
         <location line="+2"/>
         <source>the folder is not found on the server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>the vault is no longer on the server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4425,7 +4583,7 @@
 <context>
     <name>WebDavWindow</name>
     <message>
-        <location filename="../qml/WebDavWindow.qml" line="+84"/>
+        <location filename="../qml/WebDavWindow.qml" line="+88"/>
         <source>New vault on a WebDAV server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4436,11 +4594,16 @@
     </message>
     <message>
         <location line="+1"/>
+        <source>Find the vault on a WebDAV server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Move the vault to a WebDAV server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+152"/>
+        <location line="+163"/>
         <source>Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4490,7 +4653,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-118"/>
+        <location line="-125"/>
         <source>Browse…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4505,7 +4668,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+69"/>
         <source>“%1” moves to the WebDAV folder you choose. Where it is now, it is deleted once its copy there is checked.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4523,7 +4686,7 @@
 <context>
     <name>WelcomePage</name>
     <message>
-        <location filename="../qml/WelcomePage.qml" line="+82"/>
+        <location filename="../qml/WelcomePage.qml" line="+83"/>
         <source>Welcome to Chrono Vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4875,32 +5038,32 @@
 <context>
     <name>chrono_vault::VaultController</name>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+452"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+475"/>
         <source>Choose where to keep the new vault.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+2779"/>
-        <location filename="../src/ui/vault_controller_webdav.cpp" line="+545"/>
+        <location line="+2842"/>
+        <location filename="../src/ui/vault_controller_webdav.cpp" line="+577"/>
         <source>Choose a master password.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2775"/>
-        <location line="+2780"/>
+        <location line="-2838"/>
+        <location line="+2843"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+4"/>
         <source>The two passwords are not the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2683"/>
-        <location line="+2647"/>
+        <location line="-2743"/>
+        <location line="+2707"/>
         <source>A file with that name already exists. Choose another name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2736"/>
+        <location line="-2799"/>
         <source>Creating the vault…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4911,21 +5074,21 @@
     </message>
     <message>
         <location line="+37"/>
-        <location line="+130"/>
-        <location line="+2202"/>
+        <location line="+133"/>
+        <location line="+2262"/>
         <location line="+467"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="+338"/>
-        <location filename="../src/ui/vault_controller_vaults.cpp" line="+99"/>
+        <location filename="../src/ui/vault_controller_vaults.cpp" line="+101"/>
         <location line="+12"/>
         <location line="+40"/>
-        <location line="+398"/>
+        <location line="+384"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+4"/>
-        <location line="+121"/>
+        <location line="+125"/>
         <source>Wait until your last change is saved, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2744"/>
+        <location line="-2805"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="-65"/>
         <source>The keyfile could not be read. The vault was not created.</source>
         <translation type="unfinished"></translation>
@@ -4936,18 +5099,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location line="+2615"/>
+        <location line="+26"/>
+        <location line="+2675"/>
         <source>%1 vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1427"/>
+        <location line="-1409"/>
         <source>%1 can no longer open this vault, so it was turned off. Unlock with the master password, then turn it on again in Settings &gt; Security.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+833"/>
+        <location line="+834"/>
         <source>The vault was changed elsewhere and now has another master password. Unlock it with that one.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4957,12 +5120,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+189"/>
+        <location line="+165"/>
         <source>Your new vault is ready.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2046"/>
+        <location line="-2101"/>
         <location line="+91"/>
         <location filename="../src/ui/vault_controller_pin.cpp" line="+340"/>
         <source>Unlocking…</source>
@@ -4981,12 +5144,12 @@
     </message>
     <message>
         <location line="+21"/>
-        <location line="+2172"/>
+        <location line="+2232"/>
         <source>The vault opened, but what it holds is damaged. It was not changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2106"/>
+        <location line="-2166"/>
         <source>The master password of this vault was changed on another computer. Type it, then turn %1 on again in Settings &gt; Security.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4996,7 +5159,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+302"/>
         <source>Untitled note</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5146,7 +5309,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller_retry.cpp" line="+84"/>
+        <location filename="../src/ui/vault_controller_retry.cpp" line="+85"/>
         <source>The file could not be read.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5167,7 +5330,7 @@
     </message>
     <message>
         <location line="+68"/>
-        <location filename="../src/ui/vault_controller_webdav.cpp" line="-465"/>
+        <location filename="../src/ui/vault_controller_webdav.cpp" line="-498"/>
         <source>Not synchronized: the server&apos;s password is needed. The conflict stays.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5360,12 +5523,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+76"/>
         <source>The vault was changed elsewhere and was read again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+331"/>
+        <location line="+312"/>
         <source>Opening “%1”…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5410,7 +5573,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2389"/>
+        <location line="-2449"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="+63"/>
         <source>The master password of this vault was changed on another computer. Type it.</source>
         <translation type="unfinished"></translation>
@@ -5431,7 +5594,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+2431"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+2491"/>
         <source>Changing the master password…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5527,7 +5690,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller_googledrive.cpp" line="+57"/>
+        <location filename="../src/ui/vault_controller_googledrive.cpp" line="+58"/>
         <source>Google Drive cannot be reached. Check the network.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5569,12 +5732,13 @@
     <message>
         <location line="+42"/>
         <location line="+17"/>
-        <location filename="../src/ui/vault_controller_webdav.cpp" line="+437"/>
+        <location filename="../src/ui/vault_controller_relink.cpp" line="+435"/>
+        <location filename="../src/ui/vault_controller_webdav.cpp" line="+466"/>
         <source>Sign in to Google Drive first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller_webdav.cpp" line="-435"/>
+        <location filename="../src/ui/vault_controller_webdav.cpp" line="-464"/>
         <source>The address does not answer as a WebDAV folder.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5594,7 +5758,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+158"/>
+        <location line="+180"/>
+        <location line="+6"/>
         <location line="+37"/>
         <source>Not synchronized: %1</source>
         <translation type="unfinished"></translation>
@@ -5631,7 +5796,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller_vaults.cpp" line="-494"/>
+        <location filename="../src/ui/vault_controller_vaults.cpp" line="-480"/>
         <source>The move was stopped. The vault stays where it was.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5649,12 +5814,12 @@
     </message>
     <message>
         <location line="+82"/>
-        <location line="+475"/>
+        <location line="+464"/>
         <source>Another vault is being moved. Wait until that is done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-472"/>
+        <location line="-461"/>
         <source>That vault cannot be found.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5685,7 +5850,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+16"/>
         <source>A file with that name is already there. Choose another name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5700,19 +5865,82 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+26"/>
-        <location filename="../src/ui/vault_controller_webdav.cpp" line="+44"/>
-        <location line="+122"/>
+        <location filename="../src/ui/vault_controller_relink.cpp" line="-184"/>
+        <source>The vault is no longer on the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Enter the vault&apos;s password first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <location line="+86"/>
+        <source>The server&apos;s password is not known on this device. Unlock the vault once so it is asked, then try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-61"/>
+        <source>The vault could not be synchronized first: %1. Nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+79"/>
+        <source>That vault is in your list already.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <location filename="../src/ui/vault_controller_vaults.cpp" line="+26"/>
+        <location filename="../src/ui/vault_controller_webdav.cpp" line="+45"/>
+        <location line="+126"/>
         <source>Connect to the WebDAV folder first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+73"/>
+        <source>This computer cannot keep the vault it found, or the disk is full.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>The vault opened, but what it holds is damaged. Nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Chrono Vault cannot check that this is the same vault: it was last opened before version 1.1.135. Forget it, then open the vault you found with Open vault….</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This is another vault. Nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>The changes made here could not be written into the vault found. Nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+51"/>
+        <source>This computer cannot move the vault&apos;s working copy. Nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>This computer cannot write the vault&apos;s working copy, or the disk is full. Nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-312"/>
+        <location filename="../src/ui/vault_controller_vaults.cpp" line="+53"/>
         <source>That storage is not in this version of Chrono Vault.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location filename="../src/ui/vault_controller_vaults.cpp" line="+48"/>
         <source>The copy on the server did not read back the same. The vault stays where it was.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5722,7 +5950,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+35"/>
         <source>The vault was moved, but its old file could not be deleted: %1. Delete it yourself.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5738,7 +5966,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+102"/>
         <source>The vault cannot be deleted now. Close the window and try again.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5763,7 +5991,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+37"/>
         <source>The vault was deleted on the server, but its copy on this computer could not be deleted: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5773,7 +6001,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller_webdav.cpp" line="-112"/>
+        <location filename="../src/ui/vault_controller_webdav.cpp" line="-116"/>
         <source>A vault with that name is already in that folder. Choose another name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5788,7 +6016,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+50"/>
         <source>The new vault could not be created: this computer cannot write its copy, or the disk is full.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5813,7 +6041,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller_vaults.cpp" line="-385"/>
+        <location filename="../src/ui/vault_controller_vaults.cpp" line="-367"/>
         <location line="+71"/>
         <source>A vault with the name “%1” is already in that folder.</source>
         <translation type="unfinished"></translation>
@@ -6045,6 +6273,7 @@
     </message>
     <message>
         <location line="-75"/>
+        <location filename="../src/ui/vault_controller_relink.cpp" line="+175"/>
         <source>The vault&apos;s keyfile could not be read.</source>
         <translation type="unfinished"></translation>
     </message>

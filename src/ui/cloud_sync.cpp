@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// cloud_sync.cpp 0.8.117
+// cloud_sync.cpp 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: A vault synced before and gone from the server: Gone, never put back (D-086)
 // v0.8.117: A place without its account asks the storage once at the start of a sync and keeps it (D-080 point 20)
 // v0.8.115: A version that came in at the same moment is merged in a new round (D-080)
 // v0.8.114: Initial release: WebDavSync of webdav_sync.cpp 0.5.78, for any cloud storage (D-080)
@@ -117,6 +118,8 @@ QString syncOutcomeText(SyncOutcome outcome, const QString& kind)
             return QCoreApplication::translate("WebDavSync", "the sign-in to Google Drive must be renewed");
         case SyncOutcome::NotFound:
             return QCoreApplication::translate("WebDavSync", "the vault's folder is not found on Google Drive");
+        case SyncOutcome::Gone:
+            return QCoreApplication::translate("WebDavSync", "the vault is no longer on Google Drive");
         case SyncOutcome::TooLarge:
             return QCoreApplication::translate("WebDavSync", "Google Drive is full, or the vault is too large for it");
         case SyncOutcome::Server:
@@ -134,6 +137,8 @@ QString syncOutcomeText(SyncOutcome outcome, const QString& kind)
         return QCoreApplication::translate("WebDavSync", "the user name or password is wrong");
     case SyncOutcome::NotFound:
         return QCoreApplication::translate("WebDavSync", "the folder is not found on the server");
+    case SyncOutcome::Gone:
+        return QCoreApplication::translate("WebDavSync", "the vault is no longer on the server");
     case SyncOutcome::Certificate:
         return QCoreApplication::translate("WebDavSync", "the server's certificate is not trusted");
     case SyncOutcome::OtherPassword:
@@ -257,8 +262,14 @@ void CloudSync::downloaded(const CloudReply& answer)
                   .arg(answer.status)
                   .arg(QString::fromLatin1(answer.tag), QString::fromLatin1(where.tag))
                   .arg(answer.body.size()));
+    if (answer.error == CloudError::NotFound && !where.syncedStamp.isEmpty()) {
+        // Synced before, and gone now: moved, renamed or deleted there. Never
+        // put back under its old name, which would split it in two (D-086).
+        finish(SyncOutcome::Gone);
+        return;
+    }
     if (answer.error == CloudError::NotFound) {
-        remoteMissing = true; // first upload, or removed there: this device's version goes up
+        remoteMissing = true; // its first upload
     } else if (!answer.ok()) {
         finishFrom(answer);
         return;

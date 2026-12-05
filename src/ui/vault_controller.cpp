@@ -55,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 1.1.135
+// vault_controller.cpp 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: A vault's name is its file's; Not found, Find vault… and Retry; the code kept per vault (D-086)
 // v1.1.135: A vault gets its own code when opened; Lock and Close first try to sync (D-085)
 // v1.0.134: A vault's shown name: its own on this computer, else its file's, a cloud vault's on the server; renameVault (D-084)
 // v1.0.133: A template's field keeps the name the person gave it (D-015 point 3)
@@ -478,6 +479,10 @@ VaultController::VaultController(QObject* parent) : QObject(parent)
         vaults.setValue(vaultListKey, vaultList);
     }
     lastUsed = last;
+    // A vault's name is its file's from 1.1.136: names given on this
+    // computer go (the owner, D-086).
+    vaults.remove(vaultNamesKey);
+    moveWorkingCopiesIntoFolders();
     // Only the primary's key lies behind the finger (the owner, D-043): a key
     // of another vault kept by an earlier version is removed.
     forgetQuickKeysButPrimary();
@@ -507,11 +512,18 @@ void VaultController::checkVaults()
     }
     checkingVaults = true;
     const QStringList all = vaultList;
+    // A vault the server said is gone is not found, its working copy here or not (D-086).
+    QStringList gone;
+    for (const QString& one : all) {
+        if (isGone(one)) {
+            gone.append(one);
+        }
+    }
     QPointer<VaultController> self(this);
-    (void)QtConcurrent::run([self, all]() {
+    (void)QtConcurrent::run([self, all, gone]() {
         QStringList found;
         for (const QString& one : all) {
-            if (QFileInfo::exists(one)) {
+            if (!gone.contains(one) && QFileInfo::exists(one)) {
                 found.append(one);
             }
         }
@@ -523,6 +535,18 @@ void VaultController::checkVaults()
 void VaultController::vaultsChecked(const QStringList& checked, QStringList found)
 {
     checkingVaults = false;
+    // Retry in the dialog of a vault not found (D-086): answered once this
+    // look is taken in, whichever way it ends below.
+    if (!retryingVault.isEmpty()) {
+        const QString asked = std::exchange(retryingVault, QString());
+        QTimer::singleShot(0, this, [this, asked, there = found.contains(asked)]() {
+            if (there) {
+                switchToVault(asked);
+            } else {
+                emit vaultNotFound(asked);
+            }
+        });
+    }
     // A vault made or opened while the look ran is there, though not looked at.
     for (const QString& one : std::as_const(foundList)) {
         if (!checked.contains(one) && !found.contains(one)) {
@@ -1379,6 +1403,11 @@ void VaultController::syncBeforeLeaving()
         },
         Qt::QueuedConnection);
     connect(leaving, &CloudSync::workingCopyChanged, this, &VaultController::syncChanged);
+    connect(leaving, &CloudSync::finished, this, [this, leaving](SyncOutcome outcome) {
+        if (outcome == SyncOutcome::Gone) {
+            markGone(leaving->workingCopy());
+        }
+    });
     leavingSyncs.append(leaving);
     if (unsent) {
         leaving->start();
@@ -2876,6 +2905,7 @@ QString VaultController::sizeText(qint64 bytes) const
 
 void VaultController::contentsChanged()
 {
+    rememberVaultCode(); // for Find vault… (D-086)
     // Another vault: its own Sort By and uses, kept on this computer (D-081).
     if (orderVault != path) {
         orderVault = path;
@@ -3082,8 +3112,7 @@ bool VaultController::canSaveInPrimary() const
 QString VaultController::vaultNameOf(const QString& vaultFile, int namesRevision) const
 {
     Q_UNUSED(namesRevision)
-    const QString own = VaultsFile().value(vaultNamesKey).toMap().value(vaultFile).toString();
-    return own.isEmpty() ? fileNameOf(vaultFile) : own;
+    return fileNameOf(vaultFile);
 }
 
 QString VaultController::fileNameOf(const QString& vaultFile) const
@@ -3101,31 +3130,6 @@ QString VaultController::fileNameOf(const QString& vaultFile) const
         }
     }
     return QFileInfo(vaultFile).completeBaseName();
-}
-
-void VaultController::renameVault(const QString& vaultFile, const QString& name)
-{
-    if (!vaultList.contains(vaultFile)) {
-        return;
-    }
-    const QString trimmed = name.trimmed();
-    VaultsFile settings;
-    QVariantMap names = settings.value(vaultNamesKey).toMap();
-    if (trimmed.isEmpty() || trimmed == fileNameOf(vaultFile)) {
-        names.remove(vaultFile);
-    } else {
-        names.insert(vaultFile, trimmed);
-    }
-    if (names.isEmpty()) {
-        settings.remove(vaultNamesKey);
-    } else {
-        settings.setValue(vaultNamesKey, names);
-    }
-    ++vaultNamesCount;
-    emit vaultNamesChanged();
-    if (vaultFile == path) {
-        emit vaultNameChanged();
-    }
 }
 
 void VaultController::rememberPrimary()
@@ -3204,6 +3208,11 @@ bool VaultController::opensAtOnce(const QString& vaultFile) const
 
 void VaultController::switchToVault(const QString& vaultFile)
 {
+    // A vault not found: the person chooses what now (D-086).
+    if (isNotFound(vaultFile)) {
+        emit vaultNotFound(vaultFile);
+        return;
+    }
     if (vaultFile.isEmpty() || currentState == State::Busy || (vaultFile == path && !opensAtOnce(vaultFile))) {
         return;
     }
@@ -4478,20 +4487,18 @@ void VaultController::forgetUnlockedVault()
 void VaultController::carryVaultSettings(const QString& from, const QString& to)
 {
     VaultsFile settings;
-    // The vault's own name goes with it, and is forgotten with it (D-084).
-    QVariantMap names = settings.value(vaultNamesKey).toMap();
-    if (names.contains(from)) {
-        const QVariant name = names.take(from);
+    // The vault's code goes with it, and is forgotten with it (D-086).
+    QVariantMap codes = settings.value(QStringLiteral("vaults/codes")).toMap();
+    if (codes.contains(from)) {
+        const QVariant code = codes.take(from);
         if (!to.isEmpty()) {
-            names.insert(to, name);
+            codes.insert(to, code);
         }
-        if (names.isEmpty()) {
-            settings.remove(vaultNamesKey);
+        if (codes.isEmpty()) {
+            settings.remove(QStringLiteral("vaults/codes"));
         } else {
-            settings.setValue(vaultNamesKey, names);
+            settings.setValue(QStringLiteral("vaults/codes"), codes);
         }
-        ++vaultNamesCount;
-        emit vaultNamesChanged();
     }
     QVariantMap keyfiles = settings.value(keyfilesKey).toMap();
     if (keyfiles.contains(from)) {

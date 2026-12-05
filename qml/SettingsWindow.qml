@@ -22,9 +22,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 1.0.134
+// SettingsWindow.qml 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Move… and Rename… on a locked vault, its password first; Rename… renames the file; Find vault… (D-086)
 // v1.0.134: Rename… in a vault's menu: a name on this computer only (D-084)
 // v0.8.131: Forget and Disconnect on a locked vault only, else refused as Delete; Continue next to Cancel (the owner, D-060)
 // v0.8.130: Forget and Disconnect on a closed or locked vault: first the warning, then the password dialog (the owner, D-060)
@@ -274,6 +275,21 @@ ApplicationWindow {
         refusalWindow.refusal = refusal
         refusalWindow.open()
         return true
+    }
+    // Find vault… (D-086): thenOpen when asked from opening it.
+    function findVault(vaultFile, thenOpen) {
+        problem = ""
+        findFlow.vaultFile = vaultFile
+        findFlow.thenOpen = thenOpen
+        findChoice.open()
+    }
+    // Forget… of a vault not found, from its dialog (D-086).
+    function askForget(vaultFile) {
+        if (refuses("forget", vaultFile, ""))
+            return
+        forgetWindow.vaultFile = vaultFile
+        forgetWindow.onWebDav = VaultController.vaultPlace(vaultFile).inCloud === true
+        forgetWindow.open()
     }
     function askDelete(vaultFile) {
         if (!refuses("delete", vaultFile, ""))
@@ -1158,7 +1174,6 @@ ApplicationWindow {
                                                 vaultFile: vaultRow.modelData
                                                 paper: settingsWindow.palette.window
                                                 ink: settingsWindow.palette.windowText
-                                                visible: vaultRow.found
                                                 Layout.preferredWidth: Math.round(wide)
                                                 Layout.preferredHeight: Math.round(18 * Appearance.factor)
                                             }
@@ -1269,16 +1284,32 @@ ApplicationWindow {
                                                 text: qsTr("Move…")
                                                 visible: vaultRow.canMove
                                                 height: visible ? implicitHeight : 0
+                                                // Locked only; its password, then it is synced first (the owner, D-086).
                                                 onTriggered: {
-                                                    moveChoice.vaultFile = vaultRow.modelData
-                                                    moveChoice.open()
+                                                    if (settingsWindow.refuses("move", vaultRow.modelData, ""))
+                                                        return
+                                                    moveAsk.askVault(vaultRow.modelData)
                                                 }
                                             }
-                                            // A name on this computer only (the owner, D-084).
+                                            // The file itself, here or on the server (the owner, D-086).
                                             MenuItem {
                                                 objectName: "renameVault_" + vaultRow.name
                                                 text: qsTr("Rename…")
-                                                onTriggered: renameWindow.ask(vaultRow.modelData)
+                                                visible: vaultRow.found
+                                                height: visible ? implicitHeight : 0
+                                                onTriggered: {
+                                                    if (settingsWindow.refuses("rename", vaultRow.modelData, ""))
+                                                        return
+                                                    renameWindow.ask(vaultRow.modelData)
+                                                }
+                                            }
+                                            // Not found: where it is now (the owner, D-086).
+                                            MenuItem {
+                                                objectName: "findVault_" + vaultRow.name
+                                                text: qsTr("Find vault…")
+                                                visible: !vaultRow.found
+                                                height: visible ? implicitHeight : 0
+                                                onTriggered: settingsWindow.findVault(vaultRow.modelData, false)
                                             }
                                             MenuItem {
                                                 objectName: "forgetVault_" + vaultRow.name
@@ -1512,7 +1543,36 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 onAccepted: renameWindow.accept()
                             }
-                            onAccepted: VaultController.renameVault(vaultFile, vaultNameField.text)
+                            // Then its password; it is synced first and renamed (the owner, D-086).
+                            onAccepted: {
+                                renameAsk.newName = vaultNameField.text
+                                renameAsk.askVault(vaultFile)
+                            }
+                        }
+                        AskWindow {
+                            id: renameAsk
+                            objectName: "renameAskWindow"
+                            transientParent: settingsWindow
+                            typedOnly: true
+                            action: "rename"
+                            property string newName: ""
+                            onRight: function(file) {
+                                accept()
+                                moveStatus.start(file, "rename")
+                                VaultController.renameVault(file, newName)
+                            }
+                        }
+                        AskWindow {
+                            id: moveAsk
+                            objectName: "moveAskWindow"
+                            transientParent: settingsWindow
+                            typedOnly: true
+                            action: "move"
+                            onRight: function(file) {
+                                accept()
+                                moveStatus.start(file, "sync")
+                                VaultController.prepareMove(file)
+                            }
                         }
                         // Move…: where to, then the file here or the WebDAV folder (D-060).
                         StorageWindow {
@@ -1546,10 +1606,7 @@ ApplicationWindow {
                             defaultSuffix: "chronovault"
                             nameFilters: [qsTr("Chrono Vault vaults (*.chronovault)")]
                             onAccepted: {
-                                moveStatus.problem = ""
-                                moveStatus.busy = true
-                                moveStatus.vaultFile = movePicker.vaultFile
-                                moveStatus.open()
+                                moveStatus.start(movePicker.vaultFile, "move")
                                 VaultController.moveVaultTo(movePicker.vaultFile, selectedFile)
                             }
                         }
@@ -1562,10 +1619,27 @@ ApplicationWindow {
                             property string vaultFile: ""
                             property bool busy: false
                             property string problem: ""
-                            title: qsTr("Move the vault")
+                            // "sync" before Move's where to, "move", or "rename" (D-086).
+                            property string step: "move"
+                            title: step === "rename" ? qsTr("Rename the vault") : qsTr("Move the vault")
                             standardButtons: Dialog.Close
+                            function start(file, what) {
+                                vaultFile = file
+                                step = what
+                                problem = ""
+                                busy = true
+                                open()
+                            }
                             Connections {
                                 target: VaultController
+                                function onMoveReady(file) {
+                                    if (!moveStatus.busy || moveStatus.step !== "sync")
+                                        return
+                                    moveStatus.busy = false
+                                    moveStatus.accept()
+                                    moveChoice.vaultFile = file
+                                    moveChoice.open()
+                                }
                                 function onMoveDone(ok, problem) {
                                     if (!moveStatus.busy)
                                         return
@@ -1581,7 +1655,10 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 Label {
                                     visible: moveStatus.busy
-                                    text: qsTr("Moving “%1”…").arg(VaultController.vaultNameOf(moveStatus.vaultFile, VaultController.vaultNamesRevision))
+                                    readonly property string name: VaultController.vaultNameOf(moveStatus.vaultFile, VaultController.vaultNamesRevision)
+                                    text: moveStatus.step === "sync" ? qsTr("Synchronizing “%1”…").arg(name)
+                                          : moveStatus.step === "rename" ? qsTr("Renaming “%1”…").arg(name)
+                                          : qsTr("Moving “%1”…").arg(name)
                                     wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                 }
@@ -1605,6 +1682,134 @@ ApplicationWindow {
                             objectName: "moveToGoogleDriveWindow"
                             transientParent: settingsWindow
                         }
+                        // Find vault…: where it is now, then its password; taken only
+                        // when it is the same vault (the owner, D-086).
+                        QtObject {
+                            id: findFlow
+                            property string vaultFile: ""
+                            property bool thenOpen: false
+                            property string storage: ""
+                            property var candidate: ""
+                        }
+                        StorageWindow {
+                            id: findChoice
+                            objectName: "findStorageWindow"
+                            transientParent: settingsWindow
+                            mode: "find"
+                            onChosen: function(storage) {
+                                findFlow.storage = storage
+                                if (storage === "device") {
+                                    findPicker.open()
+                                } else if (storage === "googledrive") {
+                                    findOnDriveWindow.mode = "find"
+                                    findOnDriveWindow.moveVault = findFlow.vaultFile
+                                    findOnDriveWindow.open()
+                                } else {
+                                    findOnWebDavWindow.mode = "find"
+                                    findOnWebDavWindow.moveVault = findFlow.vaultFile
+                                    findOnWebDavWindow.open()
+                                }
+                            }
+                        }
+                        FilePicker {
+                            id: findPicker
+                            memoryName: "SettingsWindow.findPicker"
+                            parentWindow: settingsWindow
+                            title: qsTr("Where is the vault now?")
+                            fileMode: FileDialog.OpenFile
+                            nameFilters: [qsTr("Chrono Vault vaults (*.chronovault)")]
+                            onAccepted: {
+                                findFlow.candidate = selectedFile
+                                findAsk.ask("", "")
+                            }
+                        }
+                        WebDavWindow {
+                            id: findOnWebDavWindow
+                            objectName: "findOnWebDavWindow"
+                            transientParent: settingsWindow
+                            onFindChosen: function(name) {
+                                findFlow.candidate = name
+                                findAsk.ask("", "")
+                            }
+                        }
+                        GoogleDriveWindow {
+                            id: findOnDriveWindow
+                            objectName: "findOnGoogleDriveWindow"
+                            transientParent: settingsWindow
+                            onFindChosen: function(name) {
+                                findFlow.candidate = name
+                                findAsk.ask("", "")
+                            }
+                        }
+                        AskWindow {
+                            id: findAsk
+                            objectName: "findAskWindow"
+                            transientParent: settingsWindow
+                            typedOnly: true
+                            action: "find"
+                            onRejected: {
+                                findOnWebDavWindow.waitingFor = ""
+                                findOnDriveWindow.waitingFor = ""
+                            }
+                            onEntered: function(text) {
+                                accept()
+                                findStatus.problem = ""
+                                findStatus.busy = true
+                                if (findFlow.storage === "device") {
+                                    findStatus.open()
+                                    VaultController.findVault(findFlow.vaultFile, findFlow.candidate, text)
+                                } else if (findFlow.storage === "googledrive") {
+                                    VaultController.findGoogleDriveVault(findFlow.vaultFile, findFlow.candidate, text)
+                                } else {
+                                    VaultController.findWebDavVault(findFlow.vaultFile, findFlow.candidate, text)
+                                }
+                            }
+                        }
+                        DialogWindow {
+                            id: findStatus
+                            fitsContent: true
+                            objectName: "findStatusWindow"
+                            memoryName: "findVault"
+                            transientParent: settingsWindow
+                            property bool busy: false
+                            property string problem: ""
+                            title: qsTr("Find vault")
+                            standardButtons: Dialog.Close
+                            Connections {
+                                target: VaultController
+                                function onFindDone(ok, problem, file) {
+                                    if (!findStatus.busy)
+                                        return
+                                    findStatus.busy = false
+                                    if (ok) {
+                                        findStatus.close()
+                                        findOnWebDavWindow.close()
+                                        findOnDriveWindow.close()
+                                        if (findFlow.thenOpen)
+                                            VaultController.switchToVault(file)
+                                    } else if (findFlow.storage === "device") {
+                                        findStatus.problem = problem
+                                    }
+                                }
+                            }
+                            ExactColumn {
+                                gap: 8 * Appearance.factor
+                                Layout.fillWidth: true
+                                Label {
+                                    visible: findStatus.busy
+                                    text: qsTr("Looking at the vault…")
+                                    Layout.fillWidth: true
+                                }
+                                Label {
+                                    objectName: "findProblem"
+                                    visible: findStatus.problem !== ""
+                                    text: findStatus.problem
+                                    color: "#e53e3e"
+                                    wrapMode: Text.Wrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+                        }
                         // Forget…, Disconnect… and Delete…: first why it cannot be done
                         // now, in the owner's order; only a locked vault goes on (D-060, D-083).
                         DialogWindow {
@@ -1618,6 +1823,8 @@ ApplicationWindow {
                             property int refusal: 0
                             title: action === "forget" ? qsTr("Forget the vault")
                                    : action === "disconnect" ? qsTr("Disconnect from %1").arg(storageName)
+                                   : action === "move" ? qsTr("Move the vault")
+                                   : action === "rename" ? qsTr("Rename the vault")
                                    : qsTr("Delete the vault")
                             standardButtons: Dialog.Close
                             Label {
@@ -1631,6 +1838,8 @@ ApplicationWindow {
                                                                      : qsTr("The vault “%1” is currently closed.").arg(name))
                                         + " " + (refusalWindow.action === "forget" ? qsTr("The vault must be locked before it can be forgotten.")
                                                  : refusalWindow.action === "disconnect" ? qsTr("The vault must be locked before it can be disconnected.")
+                                                 : refusalWindow.action === "move" ? qsTr("The vault must be locked before it can be moved.")
+                                                 : refusalWindow.action === "rename" ? qsTr("The vault must be locked before it can be renamed.")
                                                  : qsTr("The vault must be locked before it can be deleted."))
                                 wrapMode: Text.Wrap
                             }

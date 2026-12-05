@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// Main.qml 0.8.128
+// Main.qml 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: A vault not found asks: Forget, Find vault…, Retry, Cancel (the owner, D-086)
 // v0.8.128: The password dialog's action: webdav (D-073)
 // v0.8.120: The questions in the one width (D-082)
 // v0.8.119: The title is Chrono Vault and its version only (D-017); the top bar's two spaces alike (D-074); a copy or the website opened is a use (D-081)
@@ -1111,6 +1112,67 @@ ApplicationWindow {
                 text: qsTr("Try saving again")
                 onClicked: VaultController.retrySave()
                 Layout.rightMargin: 8 * Appearance.factor
+            }
+        }
+    }
+
+    // A vault asked for that is not found, from any list or at the start
+    // (the owner, D-086): Forget, Find vault…, Retry, Cancel.
+    DialogWindow {
+        id: notFoundWindow
+        objectName: "notFoundWindow"
+        fitsContent: true
+        memoryName: "vaultNotFound"
+        transientParent: mainWindow
+        property string vaultFile: ""
+        readonly property string name: VaultController.vaultNameOf(vaultFile, VaultController.vaultNamesRevision)
+        title: qsTr("Vault not found")
+        standardButtons: Dialog.NoButton
+        rightButtons: [
+            Button {
+                objectName: "notFoundForget"
+                text: qsTr("Forget")
+                visible: notFoundWindow.vaultFile !== VaultController.primaryVault
+                onClicked: {
+                    notFoundWindow.accept()
+                    settingsWindow.askForget(notFoundWindow.vaultFile)
+                }
+            },
+            Button {
+                objectName: "notFoundFind"
+                text: qsTr("Find vault…")
+                highlighted: true
+                onClicked: {
+                    notFoundWindow.accept()
+                    settingsWindow.findVault(notFoundWindow.vaultFile, true)
+                }
+            },
+            Button {
+                objectName: "notFoundRetry"
+                text: qsTr("Retry")
+                onClicked: {
+                    notFoundWindow.accept()
+                    VaultController.retryNotFound(notFoundWindow.vaultFile)
+                }
+            },
+            Button {
+                objectName: "notFoundCancel"
+                text: qsTr("Cancel")
+                onClicked: notFoundWindow.reject()
+            }
+        ]
+        Label {
+            objectName: "dialogText"
+            Layout.fillWidth: true
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            text: qsTr("The vault “%1” is not found. It may have been moved, renamed or deleted, or the drive or storage it is on cannot be reached now.").arg(notFoundWindow.name)
+        }
+        Connections {
+            target: VaultController
+            function onVaultNotFound(file) {
+                notFoundWindow.vaultFile = file
+                notFoundWindow.open()
             }
         }
     }

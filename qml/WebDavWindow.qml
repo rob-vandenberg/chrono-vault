@@ -21,9 +21,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// WebDavWindow.qml 1.0.134
+// WebDavWindow.qml 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: Labels at the left of the fields, 580 wide, wider when the person makes it so (D-082)
 // v0.8.120: Connected: the file dialog opens by itself, a choice goes on at once, its Cancel ends it all; no Vault field (D-082)
@@ -46,7 +47,7 @@ DialogWindow {
     objectName: "webDavWindow"
     memoryName: "webDav"
 
-    // "new", "open" or "move".
+    // "new", "open", "move" or "find" (D-086).
     property string mode: "new"
     // The vault to move, with "move".
     property string moveVault: ""
@@ -81,9 +82,12 @@ DialogWindow {
 
     // A new vault's name, once a folder is chosen: the master password comes next.
     signal newVaultNamed(string name)
+    // Find vault…: the vault picked where it is now (D-086).
+    signal findChosen(string name)
 
     title: mode === "new" ? qsTr("New vault on a WebDAV server")
          : mode === "open" ? qsTr("Open a vault on a WebDAV server")
+         : mode === "find" ? qsTr("Find the vault on a WebDAV server")
          : qsTr("Move the vault to a WebDAV server")
     standardButtons: Dialog.Cancel
 
@@ -124,6 +128,10 @@ DialogWindow {
             passwordField.clear()
             accept()
             newVaultNamed(chosenFile)
+        } else if (mode === "find") {
+            // Its password next, in Settings (D-086).
+            waitingFor = "act"
+            findChosen(chosenFile)
         } else if (mode === "open") {
             waitingFor = "act"
             VaultController.openWebDavVault(chosenFile)
@@ -134,7 +142,7 @@ DialogWindow {
     }
 
     function browse() {
-        fileDialog.browseFrom(mode === "open" ? "open" : mode === "new" ? "save" : "folder", serverRoot, folderShown,
+        fileDialog.browseFrom(mode === "open" || mode === "find" ? "open" : mode === "new" ? "save" : "folder", serverRoot, folderShown,
                         entries, vaultFiles)
     }
 
@@ -195,6 +203,13 @@ DialogWindow {
             }
         }
         // A move answers on its own (D-060).
+        function onFindDone(ok, problem, file) {
+            if (webDavWindow.mode !== "find" || webDavWindow.waitingFor !== "act")
+                return
+            webDavWindow.waitingFor = ""
+            if (!ok)
+                webDavWindow.problem = problem
+        }
         function onMoveDone(ok, problem) {
             if (webDavWindow.mode !== "move" || webDavWindow.waitingFor !== "act")
                 return

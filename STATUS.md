@@ -2,6 +2,12 @@
 
 ## Now
 
+**Version 1.1.136**: a vault Not found shows an amber broken chain; opening it asks Forget, Find vault…, Retry or
+Cancel; Find vault… takes the vault where it is now when it carries the same code. A vault gone from its server is no
+longer uploaded again under its old name. Move… and Rename… only on a locked vault, synced first; Rename… renames the
+file, here or on the server, with its working copy; Move keeps the vault's own name; every working copy has a folder of
+its own, so "rob 2" becomes "rob" (D-086). Next: 1.1.137, the vaults' order by drag (D-087).
+
 **Version 1.1.135**: every vault has a code of its own inside it (contents format 12): a new vault from the start, an
 older one the first time it is opened, a vault on a server only when the server is reached; a working copy never makes
 one. Lock and Close first try to sync a vault on a server when something here is not there yet; they lock or close at

@@ -156,6 +156,8 @@ qt_add_qml_module(chrono_vault_ui
         ../src/ui/vault_controller_webdav.cpp
         ../src/ui/vault_controller_googledrive.cpp
         ../src/ui/vault_controller_vaults.cpp
+    ../src/ui/vault_controller_relink.cpp
+        ../src/ui/vault_controller_relink.cpp
         ../src/ui/vault_controller_conflicts.cpp
         ../src/ui/vault_controller_import.cpp
         ../src/ui/vault_controller_retry.cpp
@@ -193,6 +195,7 @@ qt_add_resources(chrono_vault_ui chrono_vault_icons
         "${PROJECT_SOURCE_DIR}/art/padlock-open.svg"
         "${PROJECT_SOURCE_DIR}/art/padlock-closed.svg"
         "${PROJECT_SOURCE_DIR}/art/padlock-locked.svg"
+        "${PROJECT_SOURCE_DIR}/art/vault-not-found.svg"
         "${PROJECT_SOURCE_DIR}/art/settings.svg"
         "${PROJECT_SOURCE_DIR}/art/home.svg"
         "${PROJECT_SOURCE_DIR}/art/edit.svg"

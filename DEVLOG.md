@@ -1122,3 +1122,19 @@ on the server for two minutes (seen in the sync log: LOCK 423 on every later syn
 unlock's sync, Forget, Disconnect, Delete and Move wait for it (`afterLeavingSync`). A read-only vault gets no code. Tests: test_vault_contents, test_vault_merge, test_vault_controller, the new
 test_webdav_code (every device ends with the server's code, a working copy never makes one; Lock and Close send the
 change, and lock when the server refuses); the related tests pass.
+
+## 5 December 2026: 1.1.136, Not found, Find vault…, Move and Rename
+
+`vault_controller_relink.cpp`: `relinkVault` (the bookkeeping Move had, shared now), the not-found state (`isGone`,
+`markGone`, `isNotFound`, `retryNotFound`), `syncFirst` with the key just proven, `prepareMove`, `renameVault` (the
+file, through Move within its folder or on its server), the find calls with `checkFound` and `takeFound`, and
+`moveWorkingCopiesIntoFolders` at the start. `CloudSync` ends with `Gone` when a vault synced before is missing on the
+server. QML: the broken chain (`art/vault-not-found.svg`, `Padlock.qml`), "Vault not found" in `Main.qml`, Find vault…,
+Move… and Rename… with the password first in `SettingsWindow.qml`, a find mode in the WebDAV and Google Drive windows.
+Two slips found by the tests and fixed: the Gone branch broke the sync's if/else, so every sync said "Not
+synchronized:"; Retry was never answered while a vault was open (an early return). Tests: the new test_find_vault,
+test_vault_menu (renamed on disk and on the server), test_delete_vault_windows (Rename… and the not-found dialog);
+test_vault_rows split in two (OR-11); the related tests pass. The reviewers found three more, fixed with tests: Find
+vault… dropped a working copy that did not open with the password given (it now refuses and changes nothing); a Find
+vault… on a server broken off midway is finished at the next start; a Rename that waited for a sync from a lock kept
+the old name; a working copy deleted by hand is made again from the vault found.

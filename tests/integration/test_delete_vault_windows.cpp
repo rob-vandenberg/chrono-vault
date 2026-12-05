@@ -18,9 +18,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_delete_vault_windows.cpp 1.0.134
+// test_delete_vault_windows.cpp 1.1.136
 
 // --- Version history ----------------------------------------------------
+// v1.1.136: Rename… renames the locked vault after its password; a vault not found asks what now (D-086)
 // v1.0.134: Rename… shows the new name at once (D-084)
 // v0.8.130: The warning first, then the password dialog (the owner, D-083)
 // v0.8.129: Two dialogs: the password dialog first, then the warning (the owner, D-083)
@@ -240,20 +241,30 @@ private slots:
     // The only vault, locked: deleted, the start page (the owner, Q10).
     // Rename… in every vault's menu: the dialog holds the name, selected; the
     // new name is shown at once (the owner, D-084).
-    void rename_shows_the_new_name_at_once()
+    // Rename… renames the file: refused on the open vault, then on the
+    // locked one its new name and its password (the owner, D-086).
+    void rename_renames_the_locked_vault_after_its_password()
     {
-        const QString first = QStringLiteral("rename_shows_the_new_name_at_once");
+        const QString first = QStringLiteral("rename_renames_the_locked_vault_after_its_password");
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
         settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
         QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_") + first));
-        QObject* item = entry(QStringLiteral("renameVault_"), first);
-        QVERIFY(item && item->property("height").toDouble() > 0);
+        QTRY_VERIFY(entry(QStringLiteral("renameVault_"), first));
+        QQuickWindow* refusal = dialog("refusalWindow");
+        QVERIFY(QMetaObject::invokeMethod(entry(QStringLiteral("renameVault_"), first), "triggered"));
+        QVERIFY(comesUp(refusal));
+        QCOMPARE(refusal->title(), QStringLiteral("Rename the vault"));
+        QVERIFY(seen(refusal->contentItem(), QStringLiteral("dialogText"))
+                    ->property("text").toString().endsWith(QStringLiteral("The vault must be locked before it can be renamed.")));
+        QVERIFY(QMetaObject::invokeMethod(refusal, "reject"));
+        QTRY_VERIFY(!refusal->isVisible());
+
+        controller->lock();
+        QTRY_COMPARE(controller->state(), State::Locked);
         QQuickWindow* renaming = dialog("renameVaultWindow");
-        QVERIFY(renaming);
-        QVERIFY(QMetaObject::invokeMethod(item, "triggered"));
+        QVERIFY(QMetaObject::invokeMethod(entry(QStringLiteral("renameVault_"), first), "triggered"));
         QVERIFY(comesUp(renaming));
-        QCOMPARE(renaming->title(), QStringLiteral("Rename vault"));
         QQuickItem* field = seen(renaming->contentItem(), QStringLiteral("vaultNameField"));
         QVERIFY(field);
         QCOMPARE(field->property("text").toString(), first);
@@ -261,10 +272,86 @@ private slots:
         field->setProperty("text", QStringLiteral("Home"));
         QTest::keyClick(renaming, Qt::Key_Return);
         QTRY_VERIFY(!renaming->isVisible());
+        QQuickWindow* asked = dialog("renameAskWindow");
+        QVERIFY(comesUp(asked));
+        asked->findChild<QObject*>(QStringLiteral("askField"))->setProperty("text", QStringLiteral("pass"));
+        QVERIFY(QMetaObject::invokeMethod(asked->findChild<QObject*>(QStringLiteral("askOk")), "clicked"));
         QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_Home")));
-        QCOMPARE(controller->vaultName(), QStringLiteral("Home"));
+        QCOMPARE(QFileInfo(controller->vaultPath()).fileName(), QStringLiteral("Home.chronovault"));
         QVERIFY(QFileInfo::exists(controller->vaultPath()));
-        QCOMPARE(QFileInfo(controller->vaultPath()).completeBaseName(), first);
+        QCOMPARE(controller->vaultName(), QStringLiteral("Home"));
+    }
+
+    // A vault not found, chosen to open: Forget, Find vault…, Retry and
+    // Cancel; Cancel changes nothing; no Forget for the primary; Settings
+    // offers Find vault… for it (the owner, D-086).
+    void a_vault_not_found_asks_what_now()
+    {
+        const QString primary = controller->vaultPath();
+        const QString gone = folder.filePath(QStringLiteral("Gone.chronovault"));
+        controller->createVault(QUrl::fromLocalFile(gone), QStringLiteral("two"), QStringLiteral("two"), QUrl(), true);
+        QTRY_VERIFY(controller->vaultPath() == gone && controller->state() == State::Unlocked);
+        controller->switchToVault(primary);
+        QTRY_VERIFY(controller->vaultPath() == primary && controller->state() == State::Unlocked);
+        QVERIFY(QFile::rename(gone, gone + QStringLiteral(".away")));
+
+        QQuickWindow* asked = window->findChild<QQuickWindow*>(QStringLiteral("notFoundWindow"));
+        QVERIFY(asked);
+        controller->switchToVault(gone);
+        QVERIFY(comesUp(asked));
+        QCOMPARE(asked->title(), QStringLiteral("Vault not found"));
+        for (const char* name : {"notFoundForget", "notFoundFind", "notFoundRetry", "notFoundCancel"}) {
+            QQuickItem* button = qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QString::fromLatin1(name)));
+            QVERIFY2(button && button->isVisible(), name);
+        }
+        QVERIFY(seen(asked->contentItem(), QStringLiteral("dialogText"))->property("text").toString().contains(QStringLiteral("“Gone”")));
+        click(qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("notFoundCancel"))));
+        QTRY_VERIFY(!asked->isVisible());
+        QVERIFY(controller->vaults().contains(gone));
+        QCOMPARE(controller->vaultPath(), primary);
+
+        // Retry: still not there, so asked again; there again, it opens.
+        controller->switchToVault(gone);
+        QVERIFY(comesUp(asked));
+        click(qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("notFoundRetry"))));
+        QTRY_VERIFY(!asked->isVisible());
+        QVERIFY(comesUp(asked));
+        QVERIFY(QFile::rename(gone + QStringLiteral(".away"), gone));
+        click(qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("notFoundRetry"))));
+        QTRY_VERIFY(controller->vaultPath() == gone);
+        QVERIFY(!asked->isVisible());
+
+        // Find vault… opens where to look, from the dialog and from Settings.
+        controller->switchToVault(primary);
+        QTRY_VERIFY(controller->vaultPath() == primary && controller->state() == State::Unlocked);
+        QVERIFY(QFile::rename(gone, gone + QStringLiteral(".away")));
+        controller->switchToVault(gone);
+        QVERIFY(comesUp(asked));
+        click(qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("notFoundFind"))));
+        QQuickWindow* where = settings()->findChild<QQuickWindow*>(QStringLiteral("findStorageWindow"));
+        QVERIFY(comesUp(where));
+        QCOMPARE(where->title(), QStringLiteral("Find a vault"));
+        QVERIFY(QMetaObject::invokeMethod(where, "reject"));
+        QTRY_VERIFY(!where->isVisible());
+        QMetaObject::invokeMethod(settings(), "showWindow");
+        QTRY_VERIFY(settings()->isExposed());
+        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        QTRY_VERIFY(entry(QStringLiteral("findVault_"), QStringLiteral("Gone")));
+        QVERIFY(QMetaObject::invokeMethod(entry(QStringLiteral("findVault_"), QStringLiteral("Gone")), "triggered"));
+        QVERIFY(comesUp(where));
+        QVERIFY(QMetaObject::invokeMethod(where, "reject"));
+
+        // The primary not found: no Forget.
+        controller->lock();
+        QTRY_COMPARE(controller->state(), State::Locked);
+        QVERIFY(QFile::rename(primary, primary + QStringLiteral(".away")));
+        controller->switchToVault(primary);
+        QVERIFY(comesUp(asked));
+        QVERIFY(!qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("notFoundForget")))->isVisible());
+        click(qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("notFoundCancel"))));
+        QTRY_VERIFY(!asked->isVisible());
+        QVERIFY(QFile::rename(primary + QStringLiteral(".away"), primary));
+        QVERIFY(QFile::rename(gone + QStringLiteral(".away"), gone));
     }
 
     void the_only_vault_leads_to_the_start_page()
