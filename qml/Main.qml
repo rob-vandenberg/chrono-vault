@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// Main.qml 1.1.136
+// Main.qml 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: Quit syncs first; a vault gone from the server while open asks at once (the owner, D-085, D-086)
 // v1.1.136: A vault not found asks: Forget, Find vault…, Retry, Cancel (the owner, D-086)
 // v0.8.128: The password dialog's action: webdav (D-073)
 // v0.8.120: The questions in the one width (D-082)
@@ -971,6 +972,7 @@ ApplicationWindow {
     property bool quitAnyway: false
     property bool closeWhenSaved: false
     property bool closeWhenSavedQuits: false
+    property bool closeWhenSyncedQuits: false
     // The quit dialog stands in the way of a Quit (not of a close to the tray).
     property bool quitDialogFromQuit: false
     onClosing: function(close) {
@@ -1023,6 +1025,13 @@ ApplicationWindow {
                 closeWhenSavedQuits = wasQuit
                 return
             }
+            // What is not on the server yet goes there first, "Syncing
+            // changes..." meanwhile; then the close goes on (the owner, D-085).
+            if (VaultController.syncBeforeQuit()) {
+                close.accepted = false
+                closeWhenSyncedQuits = wasQuit
+                return
+            }
         }
         // The close is accepted: the program ends (it never ends by itself when
         // its last window goes, D-019).
@@ -1032,6 +1041,12 @@ ApplicationWindow {
 
     Connections {
         target: VaultController
+        function onReadyToQuit() {
+            if (mainWindow.closeWhenSyncedQuits)
+                mainWindow.requestQuit()
+            else
+                mainWindow.close()
+        }
         function onUnsavedChangesChanged() {
             if (mainWindow.closeWhenSaved && !VaultController.unsavedChanges) {
                 mainWindow.closeWhenSaved = false
@@ -1125,14 +1140,23 @@ ApplicationWindow {
         memoryName: "vaultNotFound"
         transientParent: mainWindow
         property string vaultFile: ""
+        // The open vault gone from its server: Find vault…, Retry or Close (the owner, D-086).
+        property bool gone: false
         readonly property string name: VaultController.vaultNameOf(vaultFile, VaultController.vaultNamesRevision)
         title: qsTr("Vault not found")
+        function closeIt() {
+            vaultPage.closeEditor()
+            if (VaultController.isKept(vaultFile))
+                VaultController.closeOpenVault(vaultFile)
+            else
+                VaultController.lockVault(vaultFile)
+        }
         standardButtons: Dialog.NoButton
         rightButtons: [
             Button {
                 objectName: "notFoundForget"
                 text: qsTr("Forget")
-                visible: notFoundWindow.vaultFile !== VaultController.primaryVault
+                visible: !notFoundWindow.gone && notFoundWindow.vaultFile !== VaultController.primaryVault
                 onClicked: {
                     notFoundWindow.accept()
                     settingsWindow.askForget(notFoundWindow.vaultFile)
@@ -1144,6 +1168,8 @@ ApplicationWindow {
                 highlighted: true
                 onClicked: {
                     notFoundWindow.accept()
+                    if (notFoundWindow.gone)
+                        notFoundWindow.closeIt()
                     settingsWindow.findVault(notFoundWindow.vaultFile, true)
                 }
             },
@@ -1156,8 +1182,18 @@ ApplicationWindow {
                 }
             },
             Button {
+                objectName: "notFoundClose"
+                text: qsTr("Close")
+                visible: notFoundWindow.gone
+                onClicked: {
+                    notFoundWindow.accept()
+                    notFoundWindow.closeIt()
+                }
+            },
+            Button {
                 objectName: "notFoundCancel"
                 text: qsTr("Cancel")
+                visible: !notFoundWindow.gone
                 onClicked: notFoundWindow.reject()
             }
         ]
@@ -1166,12 +1202,20 @@ ApplicationWindow {
             Layout.fillWidth: true
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
-            text: qsTr("The vault “%1” is not found. It may have been moved, renamed or deleted, or the drive or storage it is on cannot be reached now.").arg(notFoundWindow.name)
+            text: notFoundWindow.gone
+                  ? qsTr("The vault “%1” is no longer on the server. It may have been moved, renamed or deleted on another device.").arg(notFoundWindow.name)
+                  : qsTr("The vault “%1” is not found. It may have been moved, renamed or deleted, or the drive or storage it is on cannot be reached now.").arg(notFoundWindow.name)
         }
         Connections {
             target: VaultController
             function onVaultNotFound(file) {
                 notFoundWindow.vaultFile = file
+                notFoundWindow.gone = false
+                notFoundWindow.open()
+            }
+            function onVaultGone(file) {
+                notFoundWindow.vaultFile = file
+                notFoundWindow.gone = true
                 notFoundWindow.open()
             }
         }

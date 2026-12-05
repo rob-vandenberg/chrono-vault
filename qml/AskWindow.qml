@@ -21,9 +21,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// AskWindow.qml 1.1.136
+// AskWindow.qml 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v0.8.131: Forget, Disconnect and Delete: the action red at the left, Cancel the default, Enter cancels (the owner, D-060)
 // v0.8.130: The password after the warning: no proof handed on (D-060)
@@ -99,7 +100,7 @@ DialogWindow {
         case "rename":
             return [qsTr("Rename the vault"), m ? qsTr("Enter the Master Password to rename the vault") : qsTr("Enter the password to rename the vault"), qsTr("Rename")]
         case "find":
-            return [qsTr("Find vault"), qsTr("Enter the password of the vault you found"), qsTr("Find")]
+            return [qsTr("Find vault"), qsTr("Enter the password of the vault"), qsTr("Find")]
         case "delete":
             return [qsTr("Delete the vault"), qsTr("Enter the password of the vault you are about to delete."), qsTr("Delete")]
         case "webdav":

@@ -33,9 +33,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_find_vault.cpp 1.1.136
+// test_find_vault.cpp 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: A vault whose code is not known is found by its password; the open vault gone asks; Retry asks the server
 // v1.1.136: Initial release: Not found, Find vault…, a vault gone from the server, Move synced first and keeping
 //           its name, the working copies in folders of their own (D-086)
 
@@ -223,8 +224,9 @@ private slots:
         QCOMPARE(asked.size(), 2);
     }
 
-    // A vault last opened before 1.1.135 has no code to check it by.
-    void a_vault_without_a_code_cannot_be_checked()
+    // A vault whose code is not known here is found by its password alone,
+    // and the vault found gets a code when it has none (the owner, D-086).
+    void a_vault_without_a_known_code_is_found_by_its_password()
     {
         QTemporaryDir folder;
         const QString primary = folder.filePath(QStringLiteral("Primary.chronovault"));
@@ -239,11 +241,14 @@ private slots:
         const QString moved = folder.filePath(QStringLiteral("Old moved.chronovault"));
         QVERIFY(QFile::rename(old, moved));
         QSignalSpy done(controller.get(), &VaultController::findDone);
+        controller->findVault(old, QUrl::fromLocalFile(moved), QStringLiteral("wrong"));
+        QVERIFY(!std::get<0>(foundAnswer(done)));
         controller->findVault(old, QUrl::fromLocalFile(moved), QStringLiteral("pass"));
         const auto [ok, problem, now] = foundAnswer(done);
-        QVERIFY(!ok);
-        QVERIFY2(problem.contains(QStringLiteral("1.1.135")), qPrintable(problem));
-        QVERIFY(controller->isNotFound(old));
+        QVERIFY2(ok, qPrintable(problem));
+        QCOMPARE(now, moved);
+        QCOMPARE(controller->vaults(), (QStringList{primary, moved}));
+        QVERIFY(!contentsFromJson(openVaultFile(moved, "pass").contents).contents.vaultId.isNull());
     }
 
     // A vault renamed on the server by another device: the sync says so and
@@ -266,8 +271,15 @@ private slots:
         // Renamed there by another device.
         server.setFile(QStringLiteral("Moved.chronovault"), server.fileData(vaultName));
         server.files.remove(vaultName);
-        QVERIFY(syncedNow(*controller) || true);
+        QSignalSpy gone(controller.get(), &VaultController::vaultGone);
+        controller->syncNow();
         QTRY_VERIFY_WITH_TIMEOUT(controller->syncProblem().contains(QStringLiteral("no longer")), 10000);
+        // Asked at once; Retry asks the server and, still gone, asks again.
+        QTRY_COMPARE_WITH_TIMEOUT(gone.size(), 1, 10000);
+        QCOMPARE(gone.constFirst().at(0).toString(), workingCopy);
+        controller->retryNotFound(workingCopy);
+        QTRY_COMPARE_WITH_TIMEOUT(gone.size(), 2, 10000);
+        QVERIFY(controller->isNotFound(workingCopy));
         QVERIFY(addHere(*controller, QStringLiteral("Here only")));
         QTest::qWait(300);
         QVERIFY(!server.files.contains(vaultName));
@@ -291,6 +303,18 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(titlesOfData(server.fileData(QStringLiteral("Moved.chronovault"))),
                                   (QStringList{QStringLiteral("Both"), QStringLiteral("Here only")}), 10000);
         QVERIFY(!server.files.contains(vaultName));
+
+        // Gone for a moment and back: Retry finds it there and syncs again.
+        const QByteArray kept = server.fileData(QStringLiteral("Moved.chronovault"));
+        server.files.remove(QStringLiteral("Moved.chronovault"));
+        QSignalSpy goneAgain(controller.get(), &VaultController::vaultGone);
+        controller->syncNow();
+        QTRY_COMPARE_WITH_TIMEOUT(goneAgain.size(), 1, 10000);
+        server.setFile(QStringLiteral("Moved.chronovault"), kept);
+        controller->retryNotFound(now);
+        QTRY_VERIFY_WITH_TIMEOUT(!controller->isNotFound(now), 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(controller->syncProblem().isEmpty(), 10000);
+        QCOMPARE(goneAgain.size(), 1);
 
         // Its working copy deleted by hand: found on the server all the same.
         controller->lock();

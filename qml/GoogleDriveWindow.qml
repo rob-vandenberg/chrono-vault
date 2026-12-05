@@ -21,9 +21,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// GoogleDriveWindow.qml 1.1.136
+// GoogleDriveWindow.qml 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: Once signed in only the file dialog is on screen; a failure shown in its error line (D-082)
@@ -71,7 +72,7 @@ DialogWindow {
 
     title: mode === "new" ? qsTr("New vault on Google Drive")
          : mode === "open" ? qsTr("Open a vault on Google Drive")
-         : mode === "find" ? qsTr("Find the vault on Google Drive")
+         : mode === "find" ? qsTr("Find a vault")
          : qsTr("Move the vault to Google Drive")
     standardButtons: Dialog.Cancel
 

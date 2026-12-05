@@ -24,9 +24,10 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_googledrive.cpp 1.1.135
+// vault_controller_googledrive.cpp 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.135: Waits for a sync still running from a lock, never cuts it off (D-085)
 // v0.8.128: Disconnect a closed or locked vault only with its own password (D-060)
 // v0.8.119: Disconnect deletes nothing on Google Drive either (D-060)
@@ -277,9 +278,6 @@ void VaultController::moveVaultToGoogleDrive(const QString& vaultFile)
 
 void VaultController::disconnectVault(const QString& vaultFile)
 {
-    if (afterLeavingSync(vaultFile, [this, vaultFile]() { disconnectVault(vaultFile); })) {
-        return; // after the sync from its lock
-    }
     // Disconnect deletes nothing, on any storage (D-060): the copy in the
     // remote place and this device's copy both stay, as two vaults. A closed
     // or locked vault only with its own password typed just now (the owner).

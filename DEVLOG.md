@@ -1146,3 +1146,15 @@ Settings > Vaults: a grip with a `DragHandler` on each row; the dragged row foll
 passes move a row's height; Esc (the window's own Esc shortcut while dragging) and letting go outside the list put it
 back. Tests: test_vault_menu (the order after a restart, the primary unchanged, positions out of range), and
 test_delete_vault_windows (a real drag with the mouse, Esc during a drag).
+
+## 5 December 2026: 1.1.138, the owner's decisions on the coder's own choices
+
+The owner went over every choice of 1.1.135 to 1.1.137 he had not asked for. Lock, Close and Quit no longer lock first
+and sync in the background with a copy of the key: `syncBeforeLeaving` says "Syncing changes...", syncs, and runs the
+Lock, Close or Quit once the sync has no further round (`leaveAfterSync`); the window's close waits for `readyToQuit`.
+The background sync and everything waiting for it (`afterLeavingSync`) are gone. Find vault… takes a vault whose code
+is not known by its password and writes a code into the vault found. The open vault gone from its server asks at once
+(`vaultGone`), and Retry asks the server (`tagOf`) before anything. Tests: test_webdav_code (Lock, Close, Quit),
+test_find_vault (unknown code, gone and Retry), test_delete_vault_windows (the dialog of the open vault, the texts).
+The reviewers found: a Lock with nothing unsent cut off a round already running (it now waits for it too); a waiting
+Quit was replaced by a later Lock; a cancelled Quit never synced again. All fixed, the first with a test.

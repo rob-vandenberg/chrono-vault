@@ -33,9 +33,11 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_webdav_sync.cpp 0.5.81
+// test_webdav_sync.cpp 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: Lock, Close and Quit sync first, then lock (D-085)
+// v1.1.135: The vault's own code on every device; test_webdav_code (D-085)
 // v0.5.81: Retry sync of a WebDAV vault (D-061)
 // v0.5.75: Disconnect deletes nothing; moving is tested in test_vault_menu (D-060)
 // v0.3.62: A failed first upload leaves nothing; the folder browser; leftovers; the same bytes (built apart)
@@ -382,9 +384,10 @@ private slots:
         QCOMPARE(codeOfData(server.fileData(vaultName)), code);
     }
 
-    // Lock and Close first send what is not on the server yet; when that
-    // fails, they lock and close all the same (D-085).
-    void lock_and_close_first_send_what_is_not_on_the_server()
+    // Lock, Close and Quit first sync what is not on the server yet, with
+    // "Syncing changes..."; the vault locks only when that is done, also when
+    // it failed: nothing writes to a locked vault (the owner, D-085).
+    void lock_close_and_quit_sync_first()
     {
         WebDavTestServer server;
         auto first = device();
@@ -392,46 +395,63 @@ private slots:
         first->createWebDavVault(QStringLiteral("Home"), QStringLiteral("pass"), QStringLiteral("pass"));
         QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
         QVERIFY(syncedNow(*first));
-        QVERIFY(syncedNow(*first));
 
         QVERIFY(addHere(*first, QStringLiteral("Before the lock")));
         first->lock();
-        QCOMPARE(first->state(), State::Locked);
-        QTRY_COMPARE_WITH_TIMEOUT(titlesOfData(server.fileData(vaultName)),
-                                  QStringList{QStringLiteral("Before the lock")}, 10000);
+        QCOMPARE(first->state(), State::Unlocked);
+        QCOMPARE(first->message(), QStringLiteral("Syncing changes..."));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Locked, 10000);
+        QCOMPARE(titlesOfData(server.fileData(vaultName)), QStringList{QStringLiteral("Before the lock")});
+        QVERIFY(first->message().isEmpty());
 
-        // Unlocked again at once: the sync from the lock is never cut off, so
-        // the vault is never left locked on the server.
         first->unlock(QStringLiteral("pass"));
         QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
         QVERIFY(syncedNow(*first));
-        QVERIFY(addHere(*first, QStringLiteral("Right after")));
+        // Nothing new: it locks at once.
         first->lock();
+        QCOMPARE(first->state(), State::Locked);
+
         first->unlock(QStringLiteral("pass"));
         QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
-        QTRY_VERIFY_WITH_TIMEOUT(titlesOfData(server.fileData(vaultName)).contains(QStringLiteral("Right after")), 10000);
-        QTRY_VERIFY_WITH_TIMEOUT(syncedNow(*first) && first->syncProblem().isEmpty(), 10000);
+        QVERIFY(syncedNow(*first));
         QVERIFY(addHere(*first, QStringLiteral("Before the close")));
         first->closeVault();
-        QCOMPARE(first->state(), State::NoVault);
-        const QStringList both{QStringLiteral("Before the close"), QStringLiteral("Before the lock"),
-                               QStringLiteral("Right after")};
-        QTRY_COMPARE_WITH_TIMEOUT(titlesOfData(server.fileData(vaultName)), both, 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::NoVault, 10000);
+        const QStringList both{QStringLiteral("Before the close"), QStringLiteral("Before the lock")};
+        QCOMPARE(titlesOfData(server.fileData(vaultName)), both);
 
-        // The server refuses: the vault locks at once all the same, and the
-        // change stays in the working copy for the next sync.
+        // Quit: synced first, once; then ready.
         first->chooseVault(QUrl::fromLocalFile(first->vaults().constLast()));
         QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Locked, 10000);
         first->unlock(QStringLiteral("pass"));
         QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
         QVERIFY(syncedNow(*first));
+        QVERIFY(addHere(*first, QStringLiteral("Before the quit")));
+        QSignalSpy ready(first.get(), &VaultController::readyToQuit);
+        QVERIFY(first->syncBeforeQuit());
+        QVERIFY(ready.wait(10000));
+        QVERIFY(titlesOfData(server.fileData(vaultName)).contains(QStringLiteral("Before the quit")));
+        QVERIFY(!first->syncBeforeQuit());
+
+        // A round running at a Lock is never cut off: it waits for it.
+        first->syncNow();
+        QVERIFY(first->syncForTests() && first->syncForTests()->running());
+        first->lock();
+        QCOMPARE(first->message(), QStringLiteral("Syncing changes..."));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Locked, 10000);
+        first->unlock(QStringLiteral("pass"));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
+        QVERIFY(syncedNow(*first));
+
+        // The server refuses: once the sync has failed, it locks all the same;
+        // the change stays in the working copy for the next sync.
         server.refuseWith = 503;
         QVERIFY(addHere(*first, QStringLiteral("Kept here")));
         const QString workingCopy = first->vaultPath();
+        const QByteArray before = server.fileData(vaultName);
         first->lock();
-        QCOMPARE(first->state(), State::Locked);
-        QTest::qWait(500);
-        QCOMPARE(titlesOfData(server.fileData(vaultName)), both);
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Locked, 10000);
+        QCOMPARE(server.fileData(vaultName), before);
         QFile kept(workingCopy);
         QVERIFY(kept.open(QIODevice::ReadOnly));
         QVERIFY(titlesOfData(kept.readAll()).contains(QStringLiteral("Kept here")));

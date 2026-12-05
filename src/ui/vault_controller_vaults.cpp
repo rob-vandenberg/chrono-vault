@@ -27,9 +27,10 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_vaults.cpp 1.1.136
+// vault_controller_vaults.cpp 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: Lock and Close of the open vault sync first (D-085)
 // v1.1.136: Move keeps a cloud vault's own name; its bookkeeping in relinkVault; a working copy's folder goes with it (D-086)
 // v1.1.135: Waits for a sync still running from a lock, never cuts it off (D-085)
 // v0.8.128: Forget a closed or locked vault only with its own password (D-060)
@@ -81,6 +82,9 @@ void VaultController::lockVault(const QString& vaultFile)
     }
     const QString primary = primaryVault();
     if (vaultFile == path && currentState == State::Unlocked) {
+        if (syncBeforeLeaving([this, vaultFile]() { lockVault(vaultFile); })) {
+            return;
+        }
         // An open vault that opens without a password is closed first, as a door.
         if (!isKept(vaultFile)) {
             leaveOpenVault();
@@ -112,6 +116,9 @@ void VaultController::closeOpenVault(const QString& vaultFile)
     if (dirty || savesRunning > 0) {
         emit vaultMenuProblem(tr("Wait until your last change is saved, then try again."));
         return;
+    }
+    if (syncBeforeLeaving([this, vaultFile]() { closeOpenVault(vaultFile); })) {
+        return; // "Syncing changes..." first (the owner, D-085)
     }
     if (path == primaryVault()) {
         rememberPrimary();
@@ -219,9 +226,6 @@ void VaultController::readForMove(const QString& vaultFile,
 
 void VaultController::moveVaultTo(const QString& vaultFile, const QUrl& file)
 {
-    if (afterLeavingSync(vaultFile, [this, vaultFile, file]() { moveVaultTo(vaultFile, file); })) {
-        return; // after the sync from its lock
-    }
     const QString target = file.isLocalFile() ? file.toLocalFile() : file.toString();
     QString problem = moveProblem(vaultFile);
     if (problem.isEmpty() && (target.isEmpty() || QFileInfo::exists(target))) {
@@ -313,11 +317,6 @@ void VaultController::moveVaultToCloud(const QString& vaultFile, const std::opti
                                        const QString& secret, const QStringList& files, const QString& notConnected,
                                        const QString& newFileName)
 {
-    if (afterLeavingSync(vaultFile, [this, vaultFile, target, secret, files, notConnected, newFileName]() {
-            moveVaultToCloud(vaultFile, target, secret, files, notConnected, newFileName);
-        })) {
-        return; // after the sync from its lock
-    }
     QString problem = moveProblem(vaultFile);
     // The vault keeps its own name, never its working copy's ("rob 2"), unless renamed (D-086).
     const QString fileName = newFileName.isEmpty() ? fileNameOf(vaultFile) + vaultSuffix : newFileName;
@@ -521,9 +520,6 @@ void VaultController::moveFailed(const QString& problem)
 
 void VaultController::forgetVault(const QString& vaultFile)
 {
-    if (afterLeavingSync(vaultFile, [this, vaultFile]() { forgetVault(vaultFile); })) {
-        return; // after the sync from its lock
-    }
     if (vaultFile.isEmpty() || vaultFile == primaryVault() || !vaultList.contains(vaultFile) ||
         (moveRunning && movingVault == vaultFile)) {
         return;
@@ -594,9 +590,6 @@ int VaultController::deleteRefusal(const QString& vaultFile) const
 
 void VaultController::deleteVault(const QString& vaultFile)
 {
-    if (afterLeavingSync(vaultFile, [this, vaultFile]() { deleteVault(vaultFile); })) {
-        return; // after the sync from its lock
-    }
     if (deleteRunning) {
         return;
     }

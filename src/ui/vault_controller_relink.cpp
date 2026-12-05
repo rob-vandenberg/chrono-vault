@@ -32,9 +32,10 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_relink.cpp 1.1.137
+// vault_controller_relink.cpp 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: A vault whose code is not known is found by its password and given a code; Retry asks the server (D-086)
 // v1.1.137: The vaults' order (D-087)
 // v1.1.136: Not found, Find vault…, Rename of the file, Move synced first, a folder per working copy (D-086)
 
@@ -249,10 +250,58 @@ void VaultController::retryNotFound(const QString& vaultFile)
     if (!vaultList.contains(vaultFile)) {
         return;
     }
-    // A vault on a server is looked for again by its next sync.
-    clearGone(vaultFile);
-    retryingVault = vaultFile;
-    checkVaults();
+    const auto place = cloudPlaceOf(vaultFile);
+    if (!place) {
+        retryingVault = vaultFile;
+        checkVaults();
+        return;
+    }
+    // A vault on a server: the server is asked first; while it is still
+    // gone, the same question comes again (the owner).
+    QPointer<VaultController> self(this);
+    const auto askAgain = [self, vaultFile]() {
+        if (!self) {
+            return;
+        }
+        if (vaultFile == self->path && self->currentState == State::Unlocked) {
+            emit self->vaultGone(vaultFile);
+        } else {
+            emit self->vaultNotFound(vaultFile);
+        }
+    };
+    withCloudSecret(*place, [self, vaultFile, place = *place, askAgain](std::optional<QString> secret) {
+        if (!self) {
+            return;
+        }
+        std::unique_ptr<CloudStorage> storage = secret ? makeCloudStorage(place, *secret) : nullptr;
+        if (!storage) {
+            askAgain();
+            return;
+        }
+        CloudStorage* client = storage.release();
+        client->setParent(self);
+        client->tagOf(place.fileName, [self, client, vaultFile, askAgain](const CloudReply& answer) {
+            client->deleteLater();
+            if (!self) {
+                return;
+            }
+            if (!answer.ok()) {
+                askAgain();
+                return;
+            }
+            self->clearGone(vaultFile);
+            if (!self->foundList.contains(vaultFile)) {
+                self->foundList.append(vaultFile);
+                emit self->vaultsFoundChanged();
+            }
+            if (vaultFile == self->path && self->currentState == State::Unlocked) {
+                self->syncTrouble.clear();
+                self->startWebDav();
+            } else {
+                self->switchToVault(vaultFile);
+            }
+        });
+    });
 }
 
 void VaultController::rememberVaultCode()
@@ -295,19 +344,6 @@ void VaultController::syncFirst(const QString& vaultFile, std::function<void(con
 void VaultController::syncFirstWith(const QString& vaultFile, const VaultKey& key, std::function<void(const QString&)> then)
 {
     QPointer<VaultController> self(this);
-    // After a sync still running from its lock (D-085).
-    VaultKey kept = key;
-    kept.key.detach();
-    if (afterLeavingSync(vaultFile, [self, vaultFile, kept, then]() mutable {
-            if (self) {
-                self->syncFirstWith(vaultFile, kept, then);
-            }
-            kept.wipe();
-        })) {
-        kept.wipe();
-        return;
-    }
-    kept.wipe();
     const auto place = cloudPlaceOf(vaultFile);
     if (!place) {
         then(QString());
@@ -529,11 +565,16 @@ void VaultController::checkFound(const QString& vaultFile, const QString& candid
             }
         }
         crypto::wipe(typed);
-        if (problem.isEmpty() && had.isNull()) {
-            problem = tr("Chrono Vault cannot check that this is the same vault: it was last opened before version "
-                         "1.1.135. Forget it, then open the vault you found with Open vault….");
-        } else if (problem.isEmpty() && found.contents.vaultId != had) {
+        // Its code not known here (last opened before 1.1.135): the vault
+        // found is taken by its password alone (the owner).
+        if (problem.isEmpty() && !had.isNull() && found.contents.vaultId != had) {
             problem = tr("This is another vault. Nothing was changed.");
+        }
+        // A vault found here without a code gets one now (the owner); one on
+        // a server gets it at its next sync (D-085).
+        bool giveCode = problem.isEmpty() && !candidateFile.isEmpty() && found.contents.vaultId.isNull();
+        if (giveCode) {
+            found.contents.vaultId = QUuid::createUuid();
         }
         // A vault on a server found on this computer: what its working copy
         // holds that is not there yet is merged into it first (OR-15). A
@@ -564,7 +605,16 @@ void VaultController::checkFound(const QString& vaultFile, const QString& candid
                                  "changed.");
                 }
                 crypto::wipe(json);
+                giveCode = false; // the merge carries it
             }
+        }
+        if (problem.isEmpty() && giveCode) {
+            QByteArray json = contentsToJson(found.contents);
+            if (saveVaultFile(candidateFile, json, found.key) != SaveStatus::Saved) {
+                problem = tr("The vault found cannot be written to, so it cannot be given its code. Nothing was "
+                             "changed.");
+            }
+            crypto::wipe(json);
         }
         mine.key.wipe();
         found.key.wipe();

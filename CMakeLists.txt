@@ -17,7 +17,7 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 1.1.137 LANGUAGES CXX)
+project(chrono-vault VERSION 1.1.138 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
 # CMakeLists.txt 1.0.134

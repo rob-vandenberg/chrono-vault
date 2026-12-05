@@ -25,15 +25,17 @@
 #include <QLocale>
 #include <QPointer>
 #include <QRegularExpression>
+#include <QTimer>
 #include <QUuid>
 #include <QtConcurrent/QtConcurrentRun>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_webdav.cpp 1.1.136
+// vault_controller_webdav.cpp 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: A working copy in a folder of its own, under the vault's name; a vault gone from the server is Not found (D-086)
 // v1.1.135: The unlock's sync waits for one still running from the lock (D-085)
 // v0.8.117: vaultPlace gives the account; a found account refreshes the rows (D-080 point 20)
@@ -200,21 +202,6 @@ void VaultController::keepCloudSecret(const CloudPlace& place, const QString& pa
 
 void VaultController::makeSyncer(const CloudPlace& place, const QString& secret)
 {
-    // Made once the sync from the lock or close of this vault has ended, so
-    // two never run side by side (D-085).
-    const QString forVault = path;
-    // Where it is kept is looked up again then: a Disconnect or Move that
-    // waited for the same sync may have changed it.
-    if (afterLeavingSync(forVault, [this, forVault]() {
-            if (!syncer && currentState == State::Unlocked && path == forVault) {
-                startWebDav();
-            }
-        })) {
-        webDavWaiting = true; // kept on a server all the same: Sync Now stays there
-        cloudKindNow = place.kind;
-        emit syncChanged();
-        return;
-    }
     std::unique_ptr<CloudStorage> storage = makeCloudStorage(place, secret);
     if (!storage) {
         return; // a storage this build does not have (D-080)
@@ -276,6 +263,11 @@ void VaultController::syncNow()
 
 void VaultController::syncFinished(SyncOutcome outcome, const QByteArray& certificate, const QString& conflictCopy)
 {
+    // A Lock, Close or Quit waiting for this sync goes on once no further
+    // round follows, whatever came of it (the owner, D-085).
+    if (pendingLeave) {
+        QTimer::singleShot(0, this, &VaultController::leaveAfterSync);
+    }
     askedCertificate.clear();
     if (outcome == SyncOutcome::Synced) {
         syncTrouble.clear();
@@ -290,6 +282,9 @@ void VaultController::syncFinished(SyncOutcome outcome, const QByteArray& certif
         syncTrouble = tr("Not synchronized: %1").arg(syncOutcomeText(outcome, cloudPlaceOf(gone) ? cloudPlaceOf(gone)->kind
                                                                                                     : QString()));
         emit syncChanged();
+        if (!pendingLeave) {
+            emit vaultGone(gone); // asked at once (the owner)
+        }
         return;
     }
     if (outcome != SyncOutcome::Synced && outcome != SyncOutcome::Interrupted) {

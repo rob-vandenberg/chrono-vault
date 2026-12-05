@@ -21,9 +21,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// WebDavWindow.qml 1.1.136
+// WebDavWindow.qml 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: Labels at the left of the fields, 580 wide, wider when the person makes it so (D-082)
@@ -87,7 +88,7 @@ DialogWindow {
 
     title: mode === "new" ? qsTr("New vault on a WebDAV server")
          : mode === "open" ? qsTr("Open a vault on a WebDAV server")
-         : mode === "find" ? qsTr("Find the vault on a WebDAV server")
+         : mode === "find" ? qsTr("Find a vault")
          : qsTr("Move the vault to a WebDAV server")
     standardButtons: Dialog.Cancel
 

@@ -55,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 1.1.136
+// vault_controller.cpp 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: A vault's name is its file's; Not found, Find vault… and Retry; the code kept per vault (D-086)
 // v1.1.135: A vault gets its own code when opened; Lock and Close first try to sync (D-085)
 // v1.0.134: A vault's shown name: its own on this computer, else its file's, a cloud vault's on the server; renameVault (D-084)
@@ -1333,6 +1334,9 @@ void VaultController::lock()
     if (currentState == State::Busy || (currentState != State::Unlocked && !primaryKey.isValid())) {
         return;
     }
+    if (syncBeforeLeaving([this]() { lock(); })) {
+        return;
+    }
     const QString open = currentState == State::Unlocked ? path : QString();
     sealSession();
     if (open.isEmpty()) {
@@ -1370,65 +1374,67 @@ void VaultController::giveVaultCode(bool serverReached)
     saveInBackground(QString());
 }
 
-void VaultController::syncBeforeLeaving()
+bool VaultController::syncBeforeLeaving(std::function<void()> leave)
 {
-    if (!syncer || currentState != State::Unlocked) {
-        return;
+    // Lock, Close and Quit: what is not on the server yet goes there first,
+    // with "Syncing changes..." in the status bar; the vault locks only when
+    // that is done, whether it worked or not. Nothing writes to a locked
+    // vault (the owner).
+    if (leavingSynced || !syncer || currentState != State::Unlocked) {
+        return false;
     }
-    // Only when something here is not on the server yet (the owner).
     const auto place = cloudPlaceOf(path);
-    const bool unsent = savesRunning > 0 || (place && vaultFileStamp(path) != place->syncedStamp);
-    // A sync running now finishes its round all the same: cut off between its
-    // lock on the server and the unlock, it would leave the vault locked there
-    // for two minutes, for every device.
+    const bool unsent = dirty || savesRunning > 0 || (place && vaultFileStamp(path) != place->syncedStamp);
+    // A round already running is never cut off: cut off midway it could leave
+    // the vault locked on the server for every device.
     if (!unsent && !syncer->running()) {
-        return;
+        return false;
     }
-    // The vault locks at once all the same; this sync holds its own copy of
-    // the key until it ends, and its steps run after the saves still queued.
-    // It always ends: every request to the server has a time limit.
-    syncTimer.stop();
-    syncSoonTimer.stop();
-    syncer->disconnect(this);
-    CloudSync* leaving = syncer.release();
-    leaving->setParent(this);
-    // Put away once no further round follows: a sync already running when
-    // the lock came does the lock's round after its own (CloudSync::start).
-    connect(
-        leaving, &CloudSync::finished, leaving,
-        [leaving]() {
-            if (!leaving->running()) {
-                leaving->deleteLater();
-            }
-        },
-        Qt::QueuedConnection);
-    connect(leaving, &CloudSync::workingCopyChanged, this, &VaultController::syncChanged);
-    connect(leaving, &CloudSync::finished, this, [this, leaving](SyncOutcome outcome) {
-        if (outcome == SyncOutcome::Gone) {
-            markGone(leaving->workingCopy());
+    const bool waiting = static_cast<bool>(pendingLeave);
+    // A Quit waiting is never replaced: it locks too.
+    if (!(waiting && quitWaiting)) {
+        pendingLeave = std::move(leave);
+    }
+    if (!waiting) {
+        say(tr("Syncing changes..."), false);
+        syncTimer.stop();
+        syncSoonTimer.stop();
+        if (unsent) {
+            syncer->start(); // after the saves still queued; one running does it once more
         }
-    });
-    leavingSyncs.append(leaving);
-    if (unsent) {
-        leaving->start();
     }
+    return true;
 }
 
-bool VaultController::afterLeavingSync(const QString& vaultFile, std::function<void()> then)
+bool VaultController::syncBeforeQuit()
 {
-    leavingSyncs.removeIf([](const QPointer<CloudSync>& leaving) { return leaving.isNull(); });
-    for (const QPointer<CloudSync>& leaving : std::as_const(leavingSyncs)) {
-        if (leaving->workingCopy() == vaultFile) {
-            connect(leaving.data(), &QObject::destroyed, this, std::move(then), Qt::QueuedConnection);
-            return true;
-        }
+    if (quitSyncDone) {
+        return false; // synced once for this Quit, worked or not
     }
-    return false;
+    const bool waits = syncBeforeLeaving([this]() {
+        quitWaiting = false;
+        quitSyncDone = true;
+        emit readyToQuit();
+    });
+    quitWaiting = quitWaiting || waits;
+    return waits;
+}
+
+void VaultController::leaveAfterSync()
+{
+    // Once the sync has no further round to do.
+    if (!pendingLeave || (syncer && syncer->running())) {
+        return;
+    }
+    const std::function<void()> leave = std::exchange(pendingLeave, {});
+    say(QString(), false);
+    leavingSynced = true;
+    leave();
+    leavingSynced = false;
 }
 
 void VaultController::lockEverything()
 {
-    syncBeforeLeaving();
     emit locking();
     keepUnsavedWhileLocked();
     forgetUnlockedVault();
@@ -1438,7 +1444,9 @@ void VaultController::lockEverything()
 
 void VaultController::closeVault()
 {
-    syncBeforeLeaving();
+    if (syncBeforeLeaving([this]() { closeVault(); })) {
+        return;
+    }
     forgetUnlockedVault();
     forgetPrimary();
     dropSession();
@@ -4176,6 +4184,7 @@ void VaultController::saveInBackground(const QString& itemId)
     const VaultContents snapshot = contents;
     const QString vaultFile = path;
     VaultKey saveKey = key;
+    quitSyncDone = false; // a new change: a later Quit syncs again
     ++savesRunning;
     setDirty(true);
     QPointer<VaultController> self(this);
@@ -4447,6 +4456,10 @@ void VaultController::takeBackUnsaved()
 
 void VaultController::forgetUnlockedVault()
 {
+    if (pendingLeave) {
+        // The vault was put away another way meanwhile: what waited goes on.
+        QTimer::singleShot(0, this, &VaultController::leaveAfterSync);
+    }
     cancelSwitch(); // a lock or another vault comes first (D-078)
     stopWebDav();
     setDirty(false);

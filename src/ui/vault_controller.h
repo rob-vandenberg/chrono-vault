@@ -52,9 +52,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 1.1.137
+// vault_controller.h 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: Lock, Close and Quit sync first; the open vault gone from the server asks at once (D-085, D-086)
 // v1.1.137: The vaults in any order, by dragging in Settings > Vaults (D-087)
 // v1.1.136: Not found, Find vault…, Rename of the file, Move synced first, a folder per working copy (D-086)
 // v1.1.135: A vault gets its own code; Lock and Close first try to sync what is not on the server yet (D-085)
@@ -526,6 +527,9 @@ public:
     Q_INVOKABLE void lock();
     // Back to the start, to create or choose another vault.
     Q_INVOKABLE void closeVault();
+    // Quit: true when a sync of what is not on the server yet runs first;
+    // readyToQuit follows once it is done (the owner, D-085).
+    Q_INVOKABLE bool syncBeforeQuit();
     // The person agreed to give up a change kept through a lock: it goes once
     // another vault is opened, created or switched to, not before (OR-15).
     Q_INVOKABLE void giveUpKeptChangesOnLeaving();
@@ -891,11 +895,15 @@ signals:
     void webDavDone(bool ok, const QString& problem);
     // The answer to moveVaultTo and moveVaultToWebDav (D-060).
     void moveDone(bool ok, const QString& problem);
+    // The sync before a Quit is done, worked or not.
+    void readyToQuit();
     // prepareMove synced the vault: where to comes next (D-086).
     void moveReady(const QString& vaultFile);
     // A vault was asked for that is not found: Forget, Find vault…, Retry or
     // Cancel (D-086).
     void vaultNotFound(const QString& vaultFile);
+    // The open vault is no longer on its server: Find vault…, Retry or Close (D-086).
+    void vaultGone(const QString& vaultFile);
     // The answer to the find calls; vaultFile is where the vault is now.
     void findDone(bool ok, const QString& problem, const QString& vaultFile);
     // The answer to deleteVault (D-083).
@@ -957,12 +965,11 @@ private:
     // A vault without its own code gets one, once it is open here; one kept on
     // a server only when this sync reached the server (D-085).
     void giveVaultCode(bool serverReached);
-    // Lock and Close: what is not on the server yet is sent, by a sync that
-    // goes on after the vault locks and is put away when it ends (D-085).
-    void syncBeforeLeaving();
-    // While a sync from a lock or close still runs for that vault, `then`
-    // waits until it ends and true is given; it is never cut off midway.
-    bool afterLeavingSync(const QString& vaultFile, std::function<void()> then);
+    // Lock, Close and Quit: when something is not on the server yet, it is
+    // synced first with "Syncing changes..."; leave runs once that is done,
+    // worked or not, and true is given (the owner, D-085).
+    bool syncBeforeLeaving(std::function<void()> leave);
+    void leaveAfterSync();
     void leaveOpenVault();
     void goBackThroughPrimary(const QByteArray& secret);
     void dropSavedPassword(const QString& vaultFile);
@@ -1329,7 +1336,10 @@ private:
     qint64 missingSinceMs = 0;
     QTimer vaultRetry;
     std::unique_ptr<CloudSync> syncer;
-    QList<QPointer<CloudSync>> leavingSyncs; // started at a lock or close, each put away when it ends
+    std::function<void()> pendingLeave; // a Lock, Close or Quit waiting for its sync
+    bool leavingSynced = false;          // that sync is done: leave now
+    bool quitSyncDone = false;           // the sync before a Quit has been done
+    bool quitWaiting = false;            // a Quit waits for its sync
     QString cloudKindNow; // the storage of the vault shown, "" for this device
     std::shared_ptr<SecretStore> secrets; // shared with the threads that ask it
     std::function<bool(SyncStep)> syncStepCheck;

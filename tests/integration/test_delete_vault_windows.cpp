@@ -18,9 +18,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_delete_vault_windows.cpp 1.1.137
+// test_delete_vault_windows.cpp 1.1.138
 
 // --- Version history ----------------------------------------------------
+// v1.1.138: The open vault gone from its server asks at once; Find vault…'s texts (D-086)
 // v1.1.137: A vault dragged by its grip in Settings > Vaults; Esc puts it back (D-087)
 // v1.1.136: Rename… renames the locked vault after its password; a vault not found asks what now (D-086)
 // v1.0.134: Rename… shows the new name at once (D-084)
@@ -342,9 +343,35 @@ private slots:
         QVERIFY(comesUp(where));
         QVERIFY(QMetaObject::invokeMethod(where, "reject"));
 
+        // Find vault…'s password: "Enter the password of the vault" (the owner).
+        QQuickWindow* findAsk = settings()->findChild<QQuickWindow*>(QStringLiteral("findAskWindow"));
+        QVERIFY(findAsk);
+        QVERIFY(QMetaObject::invokeMethod(findAsk, "ask", Q_ARG(QVariant, QString()), Q_ARG(QVariant, QString())));
+        QVERIFY(comesUp(findAsk));
+        QCOMPARE(findAsk->title(), QStringLiteral("Find vault"));
+        QCOMPARE(seen(findAsk->contentItem(), QStringLiteral("askHeading"))->property("text").toString(),
+                 QStringLiteral("Enter the password of the vault"));
+        QVERIFY(QMetaObject::invokeMethod(findAsk, "reject"));
+        QTRY_VERIFY(!findAsk->isVisible());
+
+        // The open vault gone from its server: asked at once, with Find vault…,
+        // Retry and Close; Close puts the vault away (the owner, D-086).
+        QVERIFY(QMetaObject::invokeMethod(controller, "vaultGone", Q_ARG(QString, primary)));
+        QVERIFY(comesUp(asked));
+        QVERIFY(seen(asked->contentItem(), QStringLiteral("dialogText"))->property("text").toString()
+                    .contains(QStringLiteral("is no longer on the server. It may have been moved, renamed or deleted on another device.")));
+        for (const char* name : {"notFoundFind", "notFoundRetry", "notFoundClose"}) {
+            QQuickItem* button = qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QString::fromLatin1(name)));
+            QVERIFY2(button && button->isVisible(), name);
+        }
+        for (const char* name : {"notFoundForget", "notFoundCancel"}) {
+            QVERIFY2(!qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QString::fromLatin1(name)))->isVisible(), name);
+        }
+        click(qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("notFoundClose"))));
+        QTRY_VERIFY(!asked->isVisible());
+        QTRY_VERIFY(controller->state() != State::Unlocked);
+
         // The primary not found: no Forget.
-        controller->lock();
-        QTRY_COMPARE(controller->state(), State::Locked);
         QVERIFY(QFile::rename(primary, primary + QStringLiteral(".away")));
         controller->switchToVault(primary);
         QVERIFY(comesUp(asked));
