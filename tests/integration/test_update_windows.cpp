@@ -45,7 +45,7 @@ namespace {
 
 QByteArray releaseWith(const QString& tag)
 {
-    return QString::fromUtf8(R"([{"tag_name":"%1","html_url":"https://github.com/rob-vandenberg/chrono-vault/releases/tag/%1","assets":[{"name":"chrono-vault_%1_amd64.deb","browser_download_url":"https://github.com/x/chrono-vault_%1_amd64.deb","size":10,"digest":"sha256:%2"}]}])")
+    return QString::fromUtf8(R"([{"tag_name":"%1","html_url":"https://github.com/rob-vandenberg/chrono-vault/releases/tag/%1","assets":[{"name":"chrono-vault-%1-amd64.deb","browser_download_url":"https://github.com/x/chrono-vault-%1-amd64.deb","size":10,"digest":"sha256:%2"}]}])")
         .arg(tag, QString(64, QLatin1Char('c')))
         .toUtf8();
 }
@@ -163,7 +163,7 @@ void TestUpdateWindows::downloaded_then_installed_asks_restart_or_close()
 
     // Downloaded: the popup closes as Update downloaded opens, with its folder.
     QTemporaryDir folder;
-    const QString file = folder.filePath(QStringLiteral("chrono-vault_98.0.0_amd64.deb"));
+    const QString file = folder.filePath(QStringLiteral("chrono-vault-98.0.0-amd64.deb"));
     loaded.updater->downloadedForTests(file);
     QTRY_VERIFY(downloaded->property("visible").toBool());
     QVERIFY(!popup->property("visible").toBool());

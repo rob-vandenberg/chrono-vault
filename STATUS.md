@@ -2,6 +2,10 @@
 
 ## Now
 
+**Version 1.1.139**: the Linux packages are named with hyphens (`chrono-vault-1.1.139-amd64.deb`,
+`chrono-vault-1.1.139-x86_64.rpm`), and the update check looks for those names (D-021). An install of 1.1.138 or
+older no longer finds an update and is updated by hand once (the owner).
+
 **Version 1.1.138**: the owner's decisions on the coder's own choices of 1.1.135 to 1.1.137. Lock, Close and Quit show
 "Syncing changes..." and lock only once the sync is done; a vault whose code is not known is found by its password;
 the open vault gone from its server asks at once (Find vault…, Retry, Close); Retry asks the server first; the texts

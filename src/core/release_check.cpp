@@ -66,8 +66,8 @@ QString versionText(const Version& version)
 QString installerEnding(InstallKind kind)
 {
     switch (kind) {
-    case InstallKind::Deb: return QStringLiteral("_amd64.deb");
-    case InstallKind::Rpm: return QStringLiteral("_x86_64.rpm");
+    case InstallKind::Deb: return QStringLiteral("-amd64.deb");
+    case InstallKind::Rpm: return QStringLiteral("-x86_64.rpm");
     case InstallKind::Windows: return QStringLiteral("-setup.exe");
     case InstallKind::None: break;
     }

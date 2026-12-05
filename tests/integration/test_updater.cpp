@@ -111,7 +111,7 @@ void TestUpdater::a_newer_version_for_this_system_is_offered_and_can_be_skipped(
 {
     Updater updater;
     updater.setInstallKindForTests(InstallKind::Deb);
-    updater.answerForTests(releaseWith(QStringLiteral("99.0.0"), QStringLiteral("chrono-vault_99.0.0_amd64.deb")));
+    updater.answerForTests(releaseWith(QStringLiteral("99.0.0"), QStringLiteral("chrono-vault-99.0.0-amd64.deb")));
     QCOMPARE(updater.state(), State::Available);
     QCOMPARE(updater.newVersion(), QStringLiteral("99.0.0"));
 
@@ -124,11 +124,11 @@ void TestUpdater::nothing_newer_says_this_is_the_newest()
 {
     Updater updater;
     updater.setInstallKindForTests(InstallKind::Rpm);
-    updater.answerForTests(releaseWith(programVersion(), QStringLiteral("chrono-vault_x_x86_64.rpm")));
+    updater.answerForTests(releaseWith(programVersion(), QStringLiteral("chrono-vault-x-x86_64.rpm")));
     QCOMPARE(updater.state(), State::Current);
     QVERIFY(updater.message().contains(programVersion()));
     // A newer release carrying only another system's file is no update here.
-    updater.answerForTests(releaseWith(QStringLiteral("99.0.0"), QStringLiteral("chrono-vault_99.0.0_amd64.deb")));
+    updater.answerForTests(releaseWith(QStringLiteral("99.0.0"), QStringLiteral("chrono-vault-99.0.0-amd64.deb")));
     QCOMPARE(updater.state(), State::Current);
 }
 
@@ -150,7 +150,7 @@ void TestUpdater::a_broken_off_download_can_be_tried_again()
     updater.setInstallKindForTests(InstallKind::Deb);
     // A file address on this computer where nothing answers: the download
     // breaks off at once, as when the connection drops.
-    updater.answerForTests(QString::fromUtf8(R"([{"tag_name":"99.0.0","html_url":"https://github.com/x","assets":[{"name":"chrono-vault_99.0.0_amd64.deb","browser_download_url":"https://127.0.0.1:9/chrono-vault_99.0.0_amd64.deb","size":10,"digest":"sha256:%1"}]}])")
+    updater.answerForTests(QString::fromUtf8(R"([{"tag_name":"99.0.0","html_url":"https://github.com/x","assets":[{"name":"chrono-vault-99.0.0-amd64.deb","browser_download_url":"https://127.0.0.1:9/chrono-vault-99.0.0-amd64.deb","size":10,"digest":"sha256:%1"}]}])")
                                .arg(QString(64, QLatin1Char('c')))
                                .toUtf8());
     QCOMPARE(updater.state(), State::Available);

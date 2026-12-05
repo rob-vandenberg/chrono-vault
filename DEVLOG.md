@@ -1158,3 +1158,11 @@ is not known by its password and writes a code into the vault found. The open va
 test_find_vault (unknown code, gone and Retry), test_delete_vault_windows (the dialog of the open vault, the texts).
 The reviewers found: a Lock with nothing unsent cut off a round already running (it now waits for it too); a waiting
 Quit was replaced by a later Lock; a cancelled Quit never synced again. All fixed, the first with a test.
+
+## 6 December 2026: 1.1.139, package names with hyphens
+
+The owner: the only underscore in a package's name is the one in x86_64. build.sh 1.4.0 and release.sh 1.1.0 copied
+from the masters; the Windows setup already had hyphens. The update check (`installerEnding`) looks for `-amd64.deb`
+and `-x86_64.rpm`; installs of 1.1.138 and older are updated by hand once (the owner). Test: test_release_check (the
+new names, and an underscore name no longer offered). The reviewers found test_updater and test_update_windows still
+on the old names; moved to the new ones, both pass.
