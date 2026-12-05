@@ -25,9 +25,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// vault_merge.cpp 0.5.81
+// vault_merge.cpp 1.1.135
 
 // --- Version history ----------------------------------------------------
+// v1.1.135: The vault's own code: the other side's, else this one's (D-085)
 // v0.5.81: Which side deleted an item; an item brought back on one side is taken (D-061)
 // v0.5.78: Every two-sided difference kept for the person to settle, this device's value standing (D-061)
 // v0.2.56: The changes to built-in categories merged as the person's own categories (D-056)
@@ -601,6 +602,9 @@ MergeResult mergeContents(const VaultContents* base, const VaultContents& mine, 
                                        theirs.hiddenCategories);
     result.customIcons =
         mergeSet(base != nullptr ? &base->customIcons : nullptr, mine.customIcons, theirs.customIcons);
+    // The code the other side has, the server's on a sync, is the vault's;
+    // this side's only while the other has none yet (D-085).
+    result.vaultId = theirs.vaultId.isNull() ? mine.vaultId : theirs.vaultId;
     return merged;
 }
 

@@ -16,6 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "vault_controller.h"
+#include "vault_contents.h"
+#include "vault_file.h"
 
 #include <QClipboard>
 #include <QDir>
@@ -88,6 +90,7 @@ private slots:
     void the_last_vault_is_offered_again_locked();
     void a_change_that_could_not_be_saved_survives_a_lock();
     void a_save_that_succeeds_after_the_lock_leaves_nothing_kept();
+    void a_vault_gets_its_own_code_once();
 
 private:
     VaultController* makeController();
@@ -332,6 +335,52 @@ void TestVaultController::a_save_that_succeeds_after_the_lock_leaves_nothing_kep
     QVERIFY(controller->hasKeptChanges());
     QTRY_VERIFY(controller->isIdle());
     QVERIFY(!controller->hasKeptChanges());
+}
+
+// A vault without a code, made by an older version, gets one when it is
+// opened, and keeps that one; a new vault has one at once (D-085).
+void TestVaultController::a_vault_gets_its_own_code_once()
+{
+    const auto codeOnDisk = [this]() {
+        const OpenResult opened = openVaultFile(vaultPath, "master");
+        return contentsFromJson(opened.contents).contents.vaultId;
+    };
+    {
+        std::unique_ptr<VaultController> controller(makeController());
+        createVault(*controller);
+        QTRY_VERIFY(controller->isIdle());
+        QVERIFY(!codeOnDisk().isNull());
+    }
+    // As an older version left it: without a code.
+    const OpenResult made = openVaultFile(vaultPath, "master");
+    QCOMPARE(made.status, OpenStatus::Opened);
+    QCOMPARE(saveVaultFile(vaultPath, contentsToJson({}), made.key), SaveStatus::Saved);
+    QVERIFY(codeOnDisk().isNull());
+
+    std::unique_ptr<VaultController> controller(makeController());
+    controller->chooseVault(QUrl::fromLocalFile(vaultPath));
+    QTRY_COMPARE(controller->state(), State::Locked);
+    controller->unlock(QStringLiteral("master"));
+    QTRY_COMPARE(controller->state(), State::Unlocked);
+    QTRY_VERIFY(controller->isIdle());
+    const QUuid given = codeOnDisk();
+    QVERIFY(!given.isNull());
+    controller->lock();
+    controller->unlock(QStringLiteral("master"));
+    QTRY_COMPARE(controller->state(), State::Unlocked);
+    QTRY_VERIFY(controller->isIdle());
+    QCOMPARE(codeOnDisk(), given);
+
+    // A vault that cannot be written to is only read: no code, no failed save.
+    controller->lock();
+    QCOMPARE(saveVaultFile(vaultPath, contentsToJson({}), made.key), SaveStatus::Saved);
+    QVERIFY(QFile::setPermissions(vaultPath, QFile::ReadOwner));
+    controller->unlock(QStringLiteral("master"));
+    QTRY_COMPARE(controller->state(), State::Unlocked);
+    QTRY_VERIFY(controller->isIdle());
+    QVERIFY(!controller->saveFailed());
+    QVERIFY(codeOnDisk().isNull());
+    QVERIFY(QFile::setPermissions(vaultPath, QFile::ReadOwner | QFile::WriteOwner));
 }
 
 QTEST_MAIN(TestVaultController)

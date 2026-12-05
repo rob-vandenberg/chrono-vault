@@ -47,6 +47,10 @@ The menus and settings of the reference program that Chrono Vault does not have 
 14. ~~A keyboard shortcut editor that looks and works as Chrono Viewer's.~~ Done in 0.0.35 (D-045).
 15. An "Attachments" box always below Tags in the editor, as the reference program's: "Drag and drop or click here / to
     attach files"; a click opens the file chooser, dropped files are added (the owner, 23 November 2026).
+18. Move, Rename and Find vault… (the owner, 5 December 2026): a vault's own code and a sync at Lock and Close
+    (D-085): **done in 1.1.135**; the state Not found, Find vault…, Move and Rename on a locked vault only, synced
+    first, Rename of the file and its working copy (D-086): to come in 1.1.136; the vaults' order by drag (D-087): to
+    come in 1.1.137.
 16. The vault menu in Settings > Vaults (D-060, the owner, 24 November 2026): Lock, Move…, Forget…, Disconnect…
     (**done in 0.5.75**); the Sync conflicts dialog after Chrono Mail's, for syncs and imports (**done in 0.5.76**);
     Import… from another vault or an export, and Export… of any vault (**done in 0.5.77**). "Merge with…" became Import….

@@ -27,9 +27,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// vault_contents.h 1.0.133
+// vault_contents.h 1.1.135
 
 // --- Version history ----------------------------------------------------
+// v1.1.135: The vault's own code, the same on every device that has it (D-085)
 // v1.0.133: A template's field may carry a name of its own; fieldName gives the name shown (D-015 point 3)
 // v0.5.81: MergeNote::source, and what its subject and property say of a field never there and of a deletion (D-061)
 // v0.6.86: The contents format 10: an item left out of the audit (D-065)
@@ -230,6 +231,10 @@ struct VaultContents
     QList<DeletedItem> deletedItems; // format 7 (D-054)
     QList<Category> builtInCategoryChanges; // format 8: the built-in ones as the person changed them (D-056)
     QList<MergeNote> vaultNotes; // format 9: the person's own categories and templates that differ (D-061)
+    // Format 12: the vault's own code, given once and never changed; the same
+    // vault is known by it wherever it is moved or renamed (D-085). Null in a
+    // vault that has none yet.
+    QUuid vaultId;
 
     friend bool operator==(const VaultContents&, const VaultContents&) = default;
 };

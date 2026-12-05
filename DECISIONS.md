@@ -93,3 +93,4 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-082](decisions/D-082.md) | One design for every dialog, as the owner's mockups: 16 all round, 8 inside a group, buttons alike only inside a group, buttons and fields 28 high; fixed or resizable by its content; Google Drive shows only its file dialog once signed in |
 | [D-083](decisions/D-083.md) | Delete a vault: every vault's menu; the primary, open or closed say why not; a locked vault: the warning with Continue, then its own password with Delete red at the left; on its server first, then everything of it on this computer |
 | [D-084](decisions/D-084.md) | A vault's name: its file's, a cloud vault's on the server; Rename… keeps a name on this computer only |
+| [D-085](decisions/D-085.md) | Every vault has its own code (UUID) inside it; a working copy never makes one; Lock and Close first try to sync |

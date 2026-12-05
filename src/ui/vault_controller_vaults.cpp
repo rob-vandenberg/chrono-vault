@@ -27,9 +27,10 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_vaults.cpp 0.8.128
+// vault_controller_vaults.cpp 1.1.135
 
 // --- Version history ----------------------------------------------------
+// v1.1.135: Waits for a sync still running from a lock, never cuts it off (D-085)
 // v0.8.128: Forget a closed or locked vault only with its own password (D-060)
 // v0.8.122: Delete a vault (D-083)
 // v0.8.115: Move to any cloud storage, Google Drive too (D-080)
@@ -217,6 +218,9 @@ void VaultController::readForMove(const QString& vaultFile,
 
 void VaultController::moveVaultTo(const QString& vaultFile, const QUrl& file)
 {
+    if (afterLeavingSync(vaultFile, [this, vaultFile, file]() { moveVaultTo(vaultFile, file); })) {
+        return; // after the sync from its lock
+    }
     const QString target = file.isLocalFile() ? file.toLocalFile() : file.toString();
     QString problem = moveProblem(vaultFile);
     if (problem.isEmpty() && (target.isEmpty() || QFileInfo::exists(target))) {
@@ -307,6 +311,11 @@ void VaultController::moveVaultToWebDav(const QString& vaultFile)
 void VaultController::moveVaultToCloud(const QString& vaultFile, const std::optional<CloudPlace>& target,
                                        const QString& secret, const QStringList& files, const QString& notConnected)
 {
+    if (afterLeavingSync(vaultFile, [this, vaultFile, target, secret, files, notConnected]() {
+            moveVaultToCloud(vaultFile, target, secret, files, notConnected);
+        })) {
+        return; // after the sync from its lock
+    }
     QString problem = moveProblem(vaultFile);
     const QString fileName = QFileInfo(vaultFile).completeBaseName() + vaultSuffix;
     if (problem.isEmpty() && !target) {
@@ -536,6 +545,9 @@ void VaultController::moveFailed(const QString& problem)
 
 void VaultController::forgetVault(const QString& vaultFile)
 {
+    if (afterLeavingSync(vaultFile, [this, vaultFile]() { forgetVault(vaultFile); })) {
+        return; // after the sync from its lock
+    }
     if (vaultFile.isEmpty() || vaultFile == primaryVault() || !vaultList.contains(vaultFile) ||
         (moveRunning && movingVault == vaultFile)) {
         return;
@@ -606,6 +618,9 @@ int VaultController::deleteRefusal(const QString& vaultFile) const
 
 void VaultController::deleteVault(const QString& vaultFile)
 {
+    if (afterLeavingSync(vaultFile, [this, vaultFile]() { deleteVault(vaultFile); })) {
+        return; // after the sync from its lock
+    }
     if (deleteRunning) {
         return;
     }

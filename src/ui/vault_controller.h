@@ -52,9 +52,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 1.0.134
+// vault_controller.h 1.1.135
 
 // --- Version history ----------------------------------------------------
+// v1.1.135: A vault gets its own code; Lock and Close first try to sync what is not on the server yet (D-085)
 // v1.0.134: vaultNameOf with the name on this computer, fileNameOf, renameVault, vaultNamesRevision (D-084)
 // v0.8.128: typedProofOf, ownerOf, forgetQuickKeysButPrimary (D-043, D-060, D-076)
 // v0.8.122: Delete a vault: deleteRefusal, deleteVault, deleteDone (D-083)
@@ -893,6 +894,7 @@ private:
         QString path;
         VaultKey key;
         QByteArray keyfile;
+        QUuid vaultId; // given at its making, written in it from the start (D-085)
     };
     void setState(State state);
     void say(const QString& text, bool isTrouble);
@@ -925,6 +927,15 @@ private:
     void rememberPrimary();
     void forgetPrimary();
     void lockEverything();
+    // A vault without its own code gets one, once it is open here; one kept on
+    // a server only when this sync reached the server (D-085).
+    void giveVaultCode(bool serverReached);
+    // Lock and Close: what is not on the server yet is sent, by a sync that
+    // goes on after the vault locks and is put away when it ends (D-085).
+    void syncBeforeLeaving();
+    // While a sync from a lock or close still runs for that vault, `then`
+    // waits until it ends and true is given; it is never cut off midway.
+    bool afterLeavingSync(const QString& vaultFile, std::function<void()> then);
     void leaveOpenVault();
     void goBackThroughPrimary(const QByteArray& secret);
     void dropSavedPassword(const QString& vaultFile);
@@ -934,7 +945,7 @@ private:
     // primary, shown (D-030); a WebDAV vault only after its first upload (D-057).
     void finishCreating(const QString& newPath, VaultKey newKey, const QByteArray& fingerprint,
                         const QByteArray& written, const QString& keyfileFile, State before,
-                        const QString& savedPassword);
+                        const QString& savedPassword, const QUuid& vaultId);
     void connectQuickUnlock();
     // The lock as a screen lock (D-076): what is open put away under the vault
     // logged in with, taken back with its key or its PIN's.
@@ -1272,6 +1283,7 @@ private:
     qint64 missingSinceMs = 0;
     QTimer vaultRetry;
     std::unique_ptr<CloudSync> syncer;
+    QList<QPointer<CloudSync>> leavingSyncs; // started at a lock or close, each put away when it ends
     QString cloudKindNow; // the storage of the vault shown, "" for this device
     std::shared_ptr<SecretStore> secrets; // shared with the threads that ask it
     std::function<bool(SyncStep)> syncStepCheck;
@@ -1280,7 +1292,7 @@ private:
     QString syncTrouble;
     QByteArray askedCertificate;
     bool passwordNeeded = false;
-    bool webDavWaiting = false;           // the shown vault's sync waits for its password
+    bool webDavWaiting = false;           // the shown vault's sync waits for its password, or for the lock's sync
     QHash<QString, QString> webDavPasswords; // every storage's secret by place id, in memory while the program runs
     std::unique_ptr<WebDavClient> connection; // the folder shown in the WebDAV window
     std::unique_ptr<WebDavClient> browsing;   // a folder being listed, shown once its list came

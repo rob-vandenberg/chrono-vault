@@ -2,6 +2,12 @@
 
 ## Now
 
+**Version 1.1.135**: every vault has a code of its own inside it (contents format 12): a new vault from the start, an
+older one the first time it is opened, a vault on a server only when the server is reached; a working copy never makes
+one. Lock and Close first try to sync a vault on a server when something here is not there yet; they lock or close at
+once all the same (D-085). Next: 1.1.136, the state Not found, Find vault…, Move and Rename (D-086); then 1.1.137, the
+vaults' order by drag (D-087).
+
 **Version 1.0.134**: a vault is shown by its own file's name, a WebDAV or Google Drive vault by its name on the server
 (no longer "rob 2" after its working copy); Rename… in a vault's menu in Settings > Vaults gives it a name on this
 computer only (D-084).

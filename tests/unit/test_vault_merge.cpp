@@ -484,6 +484,26 @@ private slots:
         QCOMPARE(merged.contents.vaultNotes[1].property, QStringLiteral("template"));
         QCOMPARE(templateFromJson(merged.contents.vaultNotes[1].otherData)->name, QStringLiteral("Vehicle"));
     }
+
+    // The vault's code: the other side's, the server's on a sync; this
+    // side's only while the other has none (D-085).
+    void the_vaults_code_on_the_other_side_is_kept()
+    {
+        VaultContents mine;
+        VaultContents theirs;
+        mine.vaultId = QUuid::createUuid();
+        QCOMPARE(mergeContents(nullptr, mine, theirs, QDateTime::currentDateTimeUtc(), QStringLiteral("here"))
+                     .contents.vaultId,
+                 mine.vaultId);
+        theirs.vaultId = QUuid::createUuid();
+        QCOMPARE(mergeContents(nullptr, mine, theirs, QDateTime::currentDateTimeUtc(), QStringLiteral("here"))
+                     .contents.vaultId,
+                 theirs.vaultId);
+        mine.vaultId = QUuid();
+        QCOMPARE(mergeContents(&mine, mine, theirs, QDateTime::currentDateTimeUtc(), QStringLiteral("here"))
+                     .contents.vaultId,
+                 theirs.vaultId);
+    }
 };
 
 QTEST_GUILESS_MAIN(TestVaultMerge)

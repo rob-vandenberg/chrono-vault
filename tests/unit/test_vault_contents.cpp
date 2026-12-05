@@ -68,6 +68,7 @@ private slots:
     void an_empty_vault_comes_back_empty();
     void a_newer_format_is_refused();
     void a_template_field_keeps_a_name_of_its_own();
+    void the_vaults_code_is_kept_and_checked();
     void the_vaults_own_icons_are_kept();
     void the_reference_programs_other_field_types_are_stored_by_its_words();
     void the_old_formats_1_and_2_are_still_read();
@@ -179,11 +180,28 @@ void TestVaultContents::an_empty_vault_comes_back_empty()
 
 void TestVaultContents::a_newer_format_is_refused()
 {
-    QCOMPARE(contentsFromJson(R"({"format":12,"items":[]})").status, ContentsStatus::NewerFormat);
+    QCOMPARE(contentsFromJson(R"({"format":13,"items":[]})").status, ContentsStatus::NewerFormat);
     // A note's keys of format 9 (D-061) in a vault of an older format: damaged.
     QCOMPARE(contentsFromJson(R"({"format":9,"items":[],"vaultNotes":[{"kind":"both","when":"","subject":"own"}]})").status,
              ContentsStatus::Read);
     QCOMPARE(contentsFromJson(R"({"format":8,"items":[],"vaultNotes":[]})").status, ContentsStatus::Damaged);
+}
+
+// The vault's own code comes back as written; one that is not a code, or in
+// a format before 12, is damage (D-085).
+void TestVaultContents::the_vaults_code_is_kept_and_checked()
+{
+    VaultContents contents;
+    QVERIFY(contentsFromJson(contentsToJson(contents)).contents.vaultId.isNull());
+    QVERIFY(!contentsToJson(contents).contains("vaultId"));
+    contents.vaultId = QUuid::createUuid();
+    const ContentsResult read = contentsFromJson(contentsToJson(contents));
+    QCOMPARE(read.status, ContentsStatus::Read);
+    QCOMPARE(read.contents.vaultId, contents.vaultId);
+    QCOMPARE(contentsFromJson(R"({"format":12,"items":[],"vaultId":"not a code"})").status, ContentsStatus::Damaged);
+    QCOMPARE(contentsFromJson(R"({"format":12,"items":[],"vaultId":5})").status, ContentsStatus::Damaged);
+    QCOMPARE(contentsFromJson(R"({"format":11,"items":[],"vaultId":"0f8fad5b-d9cb-469f-a165-70867728950e"})").status,
+             ContentsStatus::Damaged);
 }
 
 // A template's field renamed keeps its role and its new name; without a
@@ -200,7 +218,7 @@ void TestVaultContents::a_template_field_keeps_a_name_of_its_own()
     item.fields[0].label = QStringLiteral("Home Assistant 2FA");
     contents.items = {item};
     const QByteArray json = contentsToJson(contents);
-    QVERIFY(json.contains(R"("format":11)"));
+    QVERIFY(json.contains(R"("format":12)"));
     const ContentsResult result = contentsFromJson(json);
     QCOMPARE(result.status, ContentsStatus::Read);
     const QList<Field>& fields = result.contents.items.constFirst().fields;
@@ -236,7 +254,7 @@ void TestVaultContents::the_vaults_own_icons_are_kept()
     second.id = QUuid::createUuid();
     older.items = {first, second};
     QByteArray json = contentsToJson(older);
-    json.replace("\"format\":11", "\"format\":4");
+    json.replace("\"format\":12", "\"format\":4");
     const ContentsResult read = contentsFromJson(json);
     QCOMPARE(read.status, ContentsStatus::Read);
     QCOMPARE(read.contents.customIcons, QList<QByteArray>{first.icon});

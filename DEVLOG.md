@@ -1109,3 +1109,16 @@ Vaults (`qml/SettingsWindow.qml`). A move carries the name, Forget, Disconnect a
 (`carryVaultSettings`). Tests: test_vault_menu (renamed, after a restart, emptied, moved, forgotten; a WebDAV vault by
 its server name), test_delete_vault_windows (Rename… in Settings); the related tests pass.
 
+## 5 December 2026: 1.1.135, a vault's own code and a sync at Lock and Close
+
+The first of three versions for Move, Rename and Find vault…. `VaultContents::vaultId` (contents format 12): written
+into a new vault before it is shown (`createVault`, `createWebDavVault`), given to an older vault when it is opened
+(`VaultController::giveVaultCode`: a local vault at the unlock, a cloud vault after a sync that reached the server);
+the merge keeps the other side's code (`mergeContents`). A first try gave the code after the first sync of a new vault
+too: its extra save got in the way of whatever the person did next (two WebDAV tests failed and took 30 seconds), so a
+new vault has it from the start. Lock and Close: `syncBeforeLeaving` hands the running sync over to finish what is not
+on the server yet, with its own copy of the key until it ends. Cutting it off at the next unlock left the vault locked
+on the server for two minutes (seen in the sync log: LOCK 423 on every later sync), so it is never cut off: the
+unlock's sync, Forget, Disconnect, Delete and Move wait for it (`afterLeavingSync`). A read-only vault gets no code. Tests: test_vault_contents, test_vault_merge, test_vault_controller, the new
+test_webdav_code (every device ends with the server's code, a working copy never makes one; Lock and Close send the
+change, and lock when the server refuses); the related tests pass.

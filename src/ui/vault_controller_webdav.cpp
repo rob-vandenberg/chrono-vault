@@ -30,9 +30,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_webdav.cpp 0.8.117
+// vault_controller_webdav.cpp 1.1.135
 
 // --- Version history ----------------------------------------------------
+// v1.1.135: The unlock's sync waits for one still running from the lock (D-085)
 // v0.8.117: vaultPlace gives the account; a found account refreshes the rows (D-080 point 20)
 // v0.8.115: Create and open shared by every storage; a Google sign-in renewed in the browser (D-080)
 // v0.8.114: The sync of a vault in any cloud storage, CloudSync; vaultPlace names the storage (D-080)
@@ -197,6 +198,21 @@ void VaultController::keepCloudSecret(const CloudPlace& place, const QString& pa
 
 void VaultController::makeSyncer(const CloudPlace& place, const QString& secret)
 {
+    // Made once the sync from the lock or close of this vault has ended, so
+    // two never run side by side (D-085).
+    const QString forVault = path;
+    // Where it is kept is looked up again then: a Disconnect or Move that
+    // waited for the same sync may have changed it.
+    if (afterLeavingSync(forVault, [this, forVault]() {
+            if (!syncer && currentState == State::Unlocked && path == forVault) {
+                startWebDav();
+            }
+        })) {
+        webDavWaiting = true; // kept on a server all the same: Sync Now stays there
+        cloudKindNow = place.kind;
+        emit syncChanged();
+        return;
+    }
     std::unique_ptr<CloudStorage> storage = makeCloudStorage(place, secret);
     if (!storage) {
         return; // a storage this build does not have (D-080)
@@ -261,6 +277,7 @@ void VaultController::syncFinished(SyncOutcome outcome, const QByteArray& certif
     askedCertificate.clear();
     if (outcome == SyncOutcome::Synced) {
         syncTrouble.clear();
+        giveVaultCode(true); // the server was reached (D-085)
     } else if (outcome != SyncOutcome::Interrupted) {
         syncTrouble = tr("Not synchronized: %1").arg(syncOutcomeText(outcome, cloudKindNow));
     }
@@ -566,8 +583,12 @@ void VaultController::createCloudVault(const std::optional<CloudPlace>& target, 
     const crypto::KdfParameters parameters = kdfParameters;
     const quint64 attempt = ++unlockAttempt;
     QPointer<VaultController> self(this);
+    // The vault's own code from the start: it goes to the server in its first
+    // upload, before the vault is shown (D-085).
+    VaultContents fresh;
+    fresh.vaultId = QUuid::createUuid();
     (void)QtConcurrent::run(&unlockPool, [self, workingCopy, passwordBytes, parameters, attempt, keyfileFile, before,
-                                          savedPassword, place, serverPassword]() mutable {
+                                          savedPassword, place, serverPassword, fresh]() mutable {
         std::optional<QByteArray> fingerprint = QByteArray();
         if (!keyfileFile.isEmpty()) {
             fingerprint = keyfileFingerprint(keyfileFile);
@@ -577,14 +598,14 @@ void VaultController::createCloudVault(const std::optional<CloudPlace>& target, 
         QByteArray written;
         if (fingerprint) {
             newKey = makeVaultKey(passwordBytes, parameters, *fingerprint);
-            status = newKey.isValid() ? saveVaultFile(workingCopy, contentsToJson({}), newKey, {}, &written)
+            status = newKey.isValid() ? saveVaultFile(workingCopy, contentsToJson(fresh), newKey, {}, &written)
                                       : SaveStatus::CannotWrite;
         }
         crypto::wipe(passwordBytes);
         QMetaObject::invokeMethod(
             qApp,
             [self, workingCopy, newKey, status, attempt, keyfileFile, before, savedPassword, fingerprint, written,
-             place, serverPassword]() mutable {
+             place, serverPassword, fresh]() mutable {
                 if (!self || attempt != self->unlockAttempt) {
                     newKey.wipe();
                     QFile::remove(workingCopy);
@@ -621,7 +642,7 @@ void VaultController::createCloudVault(const std::optional<CloudPlace>& target, 
                 QObject::connect(
                     first, &CloudSync::finished, self,
                     [self, first, workingCopy, newKey, fingerprint, written, keyfileFile, before, savedPassword, place,
-                     serverPassword, failed](SyncOutcome outcome, const QByteArray&, const QString&) mutable {
+                     serverPassword, failed, fresh](SyncOutcome outcome, const QByteArray&, const QString&) mutable {
                         first->deleteLater();
                         if (outcome != SyncOutcome::Synced) {
                             newKey.wipe();
@@ -633,7 +654,7 @@ void VaultController::createCloudVault(const std::optional<CloudPlace>& target, 
                         }
                         self->keepCloudSecret(place, serverPassword);
                         self->finishCreating(workingCopy, newKey, *fingerprint, written, keyfileFile, before,
-                                             savedPassword);
+                                             savedPassword, fresh.vaultId);
                     });
                 if (self->syncStepCheck) {
                     first->setStepCheckForTests(self->syncStepCheck);

@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_contents.cpp 1.0.133
+// vault_contents.cpp 1.1.135
 
 // --- Version history ----------------------------------------------------
+// v1.1.135: The contents format 12: the vault's own code (D-085)
 // v1.0.133: The contents format 11: a template's field may carry a name of its own (D-015 point 3)
 // v0.5.81: Where an import's value came from (D-061)
 // v0.6.86: The contents format 10: an item left out of the audit (D-065)
@@ -58,9 +59,9 @@ namespace {
 // format 7 merging (D-054); format 8 a category's icon and the changes to
 // built-in categories (D-056); format 9 what merges leave (D-061); format 10 an
 // item left out of the audit (D-065); format 11 a built-in field's own name
-// (D-015 point 3).
+// (D-015 point 3); format 12 the vault's own code (D-085).
 // Older formats are read.
-constexpr int contentsFormat = 11;
+constexpr int contentsFormat = 12;
 constexpr int oldestContentsFormat = 1;
 constexpr qsizetype largestIconBytes = 256 * 1024;
 constexpr qsizetype largestItemCount = 100000;
@@ -730,6 +731,9 @@ QByteArray contentsToJson(const VaultContents& contents)
     if (!contents.vaultNotes.isEmpty()) {
         root.insert(QStringLiteral("vaultNotes"), notesToJson(contents.vaultNotes));
     }
+    if (!contents.vaultId.isNull()) {
+        root.insert(QStringLiteral("vaultId"), contents.vaultId.toString(QUuid::WithoutBraces));
+    }
     return QJsonDocument(root).toJson(QJsonDocument::Compact);
 }
 
@@ -905,6 +909,16 @@ ContentsResult contentsFromJson(const QByteArray& json)
                 return result;
             }
             contents.vaultNotes.append(*note);
+        }
+    }
+    // Format 12 (D-085): the vault's own code; one that is not a code is damage.
+    if (root.contains(QStringLiteral("vaultId"))) {
+        const QJsonValue code = root.value(QStringLiteral("vaultId"));
+        contents.vaultId = code.isString() && code.toString().size() <= largestTextLength
+                               ? QUuid::fromString(code.toString())
+                               : QUuid();
+        if (format < 12 || contents.vaultId.isNull()) {
+            return result;
         }
     }
     if (format < 5) {

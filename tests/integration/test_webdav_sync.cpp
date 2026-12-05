@@ -112,6 +112,38 @@ private:
     server.setFile(vaultName, written.readAll());
 }
 
+// The vault's own code in a vault file's bytes; null when it has none (D-085).
+[[maybe_unused]] QUuid codeOfData(const QByteArray& data)
+{
+    QTemporaryDir folder;
+    const QString file = folder.filePath(QStringLiteral("read.chronovault"));
+    if (saveVaultData(file, data) != SaveStatus::Saved) {
+        return {};
+    }
+    return contentsFromJson(openVaultFile(file, "pass").contents).contents.vaultId;
+}
+
+[[maybe_unused]] QUuid codeOfFile(const QString& file)
+{
+    return contentsFromJson(openVaultFile(file, "pass").contents).contents.vaultId;
+}
+
+// The vault on the server as an older version left it: without a code.
+[[maybe_unused]] void dropCodeOnServer(WebDavTestServer& server)
+{
+    QTemporaryDir folder;
+    const QString file = folder.filePath(QStringLiteral("other.chronovault"));
+    QCOMPARE(saveVaultData(file, server.fileData(vaultName)), SaveStatus::Saved);
+    const OpenResult opened = openVaultFile(file, "pass");
+    QCOMPARE(opened.status, OpenStatus::Opened);
+    ContentsResult read = contentsFromJson(opened.contents);
+    read.contents.vaultId = QUuid();
+    QCOMPARE(saveVaultFile(file, contentsToJson(read.contents), opened.key), SaveStatus::Saved);
+    QFile written(file);
+    QVERIFY(written.open(QIODevice::ReadOnly));
+    server.setFile(vaultName, written.readAll());
+}
+
 [[maybe_unused]] QStringList shownTitles(VaultController& controller)
 {
     QStringList titles;
@@ -299,6 +331,110 @@ private slots:
         QCOMPARE(server.fileData(vaultName), before);
         QVERIFY(!first->message().contains(QStringLiteral("changed elsewhere")));
         QVERIFY(first->syncProblem().isEmpty());
+    }
+#elif defined(CHRONO_VAULT_WEBDAV_CODE)
+    // Built as test_webdav_code, so each test stays under 20 seconds (OR-11).
+    // Every device ends with the code of the vault on the server; a working
+    // copy never makes one of its own, not even when the server cannot be
+    // reached (D-085).
+    void every_device_has_the_code_of_the_vault_on_the_server()
+    {
+        WebDavTestServer server;
+        auto first = device();
+        QVERIFY(connected(*first, server));
+        first->createWebDavVault(QStringLiteral("Home"), QStringLiteral("pass"), QStringLiteral("pass"));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
+        QVERIFY(syncedNow(*first));
+        QVERIFY(syncedNow(*first));
+        const QUuid firstCode = codeOfData(server.fileData(vaultName));
+        QVERIFY(!firstCode.isNull());
+        QCOMPARE(codeOfFile(first->vaultPath()), firstCode);
+
+        // As an older version left it; the second device cannot reach it.
+        dropCodeOnServer(server);
+        auto second = device();
+        QVERIFY(connected(*second, server));
+        QSignalSpy done(second.get(), &VaultController::webDavDone);
+        second->openWebDavVault(vaultName);
+        QVERIFY(done.wait(10000));
+        QTRY_VERIFY_WITH_TIMEOUT(second->state() == State::Locked, 10000);
+        server.refuseWith = 503;
+        second->unlock(QStringLiteral("pass"));
+        QTRY_VERIFY_WITH_TIMEOUT(second->state() == State::Unlocked, 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(second->syncForTests() && !second->syncForTests()->running(), 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(second->isIdle(), 10000);
+        QVERIFY(codeOfFile(second->vaultPath()).isNull());
+
+        // Reached: the vault gets a code, the same on the server and here.
+        server.refuseWith = 0;
+        QVERIFY(syncedNow(*second));
+        QTRY_VERIFY_WITH_TIMEOUT(second->isIdle(), 10000);
+        QVERIFY(syncedNow(*second));
+        const QUuid code = codeOfData(server.fileData(vaultName));
+        QVERIFY(!code.isNull());
+        QCOMPARE(codeOfFile(second->vaultPath()), code);
+
+        // The first device takes the server's code over its own.
+        QVERIFY(syncedNow(*first));
+        QTRY_VERIFY_WITH_TIMEOUT(first->isIdle(), 10000);
+        QTRY_COMPARE_WITH_TIMEOUT(codeOfFile(first->vaultPath()), code, 10000);
+        QVERIFY(syncedNow(*first));
+        QCOMPARE(codeOfData(server.fileData(vaultName)), code);
+    }
+
+    // Lock and Close first send what is not on the server yet; when that
+    // fails, they lock and close all the same (D-085).
+    void lock_and_close_first_send_what_is_not_on_the_server()
+    {
+        WebDavTestServer server;
+        auto first = device();
+        QVERIFY(connected(*first, server));
+        first->createWebDavVault(QStringLiteral("Home"), QStringLiteral("pass"), QStringLiteral("pass"));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
+        QVERIFY(syncedNow(*first));
+        QVERIFY(syncedNow(*first));
+
+        QVERIFY(addHere(*first, QStringLiteral("Before the lock")));
+        first->lock();
+        QCOMPARE(first->state(), State::Locked);
+        QTRY_COMPARE_WITH_TIMEOUT(titlesOfData(server.fileData(vaultName)),
+                                  QStringList{QStringLiteral("Before the lock")}, 10000);
+
+        // Unlocked again at once: the sync from the lock is never cut off, so
+        // the vault is never left locked on the server.
+        first->unlock(QStringLiteral("pass"));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
+        QVERIFY(syncedNow(*first));
+        QVERIFY(addHere(*first, QStringLiteral("Right after")));
+        first->lock();
+        first->unlock(QStringLiteral("pass"));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(titlesOfData(server.fileData(vaultName)).contains(QStringLiteral("Right after")), 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(syncedNow(*first) && first->syncProblem().isEmpty(), 10000);
+        QVERIFY(addHere(*first, QStringLiteral("Before the close")));
+        first->closeVault();
+        QCOMPARE(first->state(), State::NoVault);
+        const QStringList both{QStringLiteral("Before the close"), QStringLiteral("Before the lock"),
+                               QStringLiteral("Right after")};
+        QTRY_COMPARE_WITH_TIMEOUT(titlesOfData(server.fileData(vaultName)), both, 10000);
+
+        // The server refuses: the vault locks at once all the same, and the
+        // change stays in the working copy for the next sync.
+        first->chooseVault(QUrl::fromLocalFile(first->vaults().constLast()));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Locked, 10000);
+        first->unlock(QStringLiteral("pass"));
+        QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
+        QVERIFY(syncedNow(*first));
+        server.refuseWith = 503;
+        QVERIFY(addHere(*first, QStringLiteral("Kept here")));
+        const QString workingCopy = first->vaultPath();
+        first->lock();
+        QCOMPARE(first->state(), State::Locked);
+        QTest::qWait(500);
+        QCOMPARE(titlesOfData(server.fileData(vaultName)), both);
+        QFile kept(workingCopy);
+        QVERIFY(kept.open(QIODevice::ReadOnly));
+        QVERIFY(titlesOfData(kept.readAll()).contains(QStringLiteral("Kept here")));
     }
 #else
     // Retry sync of a WebDAV vault synchronizes it, and says how that went (D-061).

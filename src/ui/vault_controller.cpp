@@ -55,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 1.0.134
+// vault_controller.cpp 1.1.135
 
 // --- Version history ----------------------------------------------------
+// v1.1.135: A vault gets its own code when opened; Lock and Close first try to sync (D-085)
 // v1.0.134: A vault's shown name: its own on this computer, else its file's, a cloud vault's on the server; renameVault (D-084)
 // v1.0.133: A template's field keeps the name the person gave it (D-015 point 3)
 // v0.8.128: Only the primary's key behind the finger, turned on with the primary open or the master password; Make primary turns it off (D-043)
@@ -825,8 +826,10 @@ void VaultController::createVault(const QUrl& file, const QString& password, con
     const quint64 attempt = ++unlockAttempt;
     QPointer<VaultController> self(this);
     const QString savedPassword = saveInPrimary ? password : QString();
+    VaultContents fresh;
+    fresh.vaultId = QUuid::createUuid(); // its own code from the start (D-085)
     (void)QtConcurrent::run(&unlockPool, [self, newPath, passwordBytes, parameters, attempt, keyfileFile, before,
-                                          savedPassword]() mutable {
+                                          savedPassword, fresh]() mutable {
         std::optional<QByteArray> fingerprint = QByteArray();
         if (!keyfileFile.isEmpty()) {
             fingerprint = keyfileFingerprint(keyfileFile);
@@ -836,14 +839,14 @@ void VaultController::createVault(const QUrl& file, const QString& password, con
         QByteArray written;
         if (fingerprint) {
             newKey = makeVaultKey(passwordBytes, parameters, *fingerprint);
-            status = newKey.isValid() ? saveVaultFile(newPath, contentsToJson({}), newKey, {}, &written)
+            status = newKey.isValid() ? saveVaultFile(newPath, contentsToJson(fresh), newKey, {}, &written)
                                       : SaveStatus::CannotWrite;
         }
         crypto::wipe(passwordBytes);
         QMetaObject::invokeMethod(
             qApp,
             [self, newPath, newKey, status, attempt, keyfileFile, before, savedPassword, fingerprint,
-             written]() mutable {
+             written, fresh]() mutable {
                 if (!self || attempt != self->unlockAttempt) {
                     newKey.wipe();
                     return;
@@ -865,7 +868,8 @@ void VaultController::createVault(const QUrl& file, const QString& password, con
                               true);
                     return;
                 }
-                self->finishCreating(newPath, newKey, *fingerprint, written, keyfileFile, before, savedPassword);
+                self->finishCreating(newPath, newKey, *fingerprint, written, keyfileFile, before, savedPassword,
+                                     fresh.vaultId);
             },
             Qt::QueuedConnection);
     });
@@ -873,7 +877,7 @@ void VaultController::createVault(const QUrl& file, const QString& password, con
 
 void VaultController::finishCreating(const QString& newPath, VaultKey newKey, const QByteArray& fingerprint,
                                      const QByteArray& written, const QString& keyfileFile, State before,
-                                     const QString& savedPassword)
+                                     const QString& savedPassword, const QUuid& vaultId)
 {
     addVault(newPath);
     rememberKeyfile(newPath, keyfileFile);
@@ -891,7 +895,7 @@ void VaultController::finishCreating(const QString& newPath, VaultKey newKey, co
         giveFieldsIds(saved);
         contents.items.append(saved);
         contentsChanged();
-        createdVault = CreatedVault{newPath, newKey, fingerprint};
+        createdVault = CreatedVault{newPath, newKey, fingerprint, vaultId};
         setState(State::Unlocked);
         saveInBackground(QString());
         rememberPrimary();
@@ -900,7 +904,7 @@ void VaultController::finishCreating(const QString& newPath, VaultKey newKey, co
     if (before == State::Unlocked && path == primaryVault()) {
         rememberPrimary();
     }
-    showCreated(CreatedVault{newPath, newKey, fingerprint});
+    showCreated(CreatedVault{newPath, newKey, fingerprint, vaultId});
 }
 
 bool VaultController::canCreateAt(const QUrl& file)
@@ -1256,6 +1260,7 @@ void VaultController::unlocked(const VaultKey& newKey, const VaultContents& read
     takeBackUnsaved();
     contentsChanged();
     setState(State::Unlocked);
+    giveVaultCode(false);
     fetchWebsiteIcons(); // now that it counts as unlocked (D-036)
     startWebDav();       // every unlock syncs a vault kept on a server (D-057)
     if (path == primaryVault()) {
@@ -1322,8 +1327,79 @@ void VaultController::lock()
     setState(State::Locked);
 }
 
+void VaultController::giveVaultCode(bool serverReached)
+{
+    if (currentState != State::Unlocked || !contents.vaultId.isNull()) {
+        return;
+    }
+    // A working copy never makes a code of its own: the vault on the server
+    // gets one, through the sync that follows this save (the owner).
+    if (cloudPlaceOf(path) && !serverReached) {
+        return;
+    }
+    // A vault where nothing can be written (a read-only share or stick) is
+    // only read, as before: it keeps having no code rather than a failed save.
+    if (!QFileInfo(path).isWritable() || !QFileInfo(QFileInfo(path).absolutePath()).isWritable()) {
+        return;
+    }
+    contents.vaultId = QUuid::createUuid();
+    saveInBackground(QString());
+}
+
+void VaultController::syncBeforeLeaving()
+{
+    if (!syncer || currentState != State::Unlocked) {
+        return;
+    }
+    // Only when something here is not on the server yet (the owner).
+    const auto place = cloudPlaceOf(path);
+    const bool unsent = savesRunning > 0 || (place && vaultFileStamp(path) != place->syncedStamp);
+    // A sync running now finishes its round all the same: cut off between its
+    // lock on the server and the unlock, it would leave the vault locked there
+    // for two minutes, for every device.
+    if (!unsent && !syncer->running()) {
+        return;
+    }
+    // The vault locks at once all the same; this sync holds its own copy of
+    // the key until it ends, and its steps run after the saves still queued.
+    // It always ends: every request to the server has a time limit.
+    syncTimer.stop();
+    syncSoonTimer.stop();
+    syncer->disconnect(this);
+    CloudSync* leaving = syncer.release();
+    leaving->setParent(this);
+    // Put away once no further round follows: a sync already running when
+    // the lock came does the lock's round after its own (CloudSync::start).
+    connect(
+        leaving, &CloudSync::finished, leaving,
+        [leaving]() {
+            if (!leaving->running()) {
+                leaving->deleteLater();
+            }
+        },
+        Qt::QueuedConnection);
+    connect(leaving, &CloudSync::workingCopyChanged, this, &VaultController::syncChanged);
+    leavingSyncs.append(leaving);
+    if (unsent) {
+        leaving->start();
+    }
+}
+
+bool VaultController::afterLeavingSync(const QString& vaultFile, std::function<void()> then)
+{
+    leavingSyncs.removeIf([](const QPointer<CloudSync>& leaving) { return leaving.isNull(); });
+    for (const QPointer<CloudSync>& leaving : std::as_const(leavingSyncs)) {
+        if (leaving->workingCopy() == vaultFile) {
+            connect(leaving.data(), &QObject::destroyed, this, std::move(then), Qt::QueuedConnection);
+            return true;
+        }
+    }
+    return false;
+}
+
 void VaultController::lockEverything()
 {
+    syncBeforeLeaving();
     emit locking();
     keepUnsavedWhileLocked();
     forgetUnlockedVault();
@@ -1333,6 +1409,7 @@ void VaultController::lockEverything()
 
 void VaultController::closeVault()
 {
+    syncBeforeLeaving();
     forgetUnlockedVault();
     forgetPrimary();
     dropSession();
@@ -3104,6 +3181,8 @@ void VaultController::showCreated(CreatedVault created)
     keyfileSecret = created.keyfile;
     key = created.key;
     contents = {};
+    contents.vaultId = created.vaultId;
+    base = contents;
     contentsChanged();
     say(tr("Your new vault is ready."), false);
     setState(State::Unlocked);

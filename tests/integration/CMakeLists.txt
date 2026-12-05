@@ -289,6 +289,14 @@ target_link_libraries(test_webdav_create PRIVATE chrono_vault_ui Qt6::Gui Qt6::N
 chrono_vault_strict_warnings(test_webdav_create)
 chrono_vault_add_test(test_webdav_create)
 
+# And its tests of the vault's own code and the sync at Lock and Close, apart (OR-11).
+qt_add_executable(test_webdav_code test_webdav_sync.cpp ../webdav_test_server.cpp ../webdav_test_server.h)
+target_compile_definitions(test_webdav_code PRIVATE CHRONO_VAULT_WEBDAV_CODE)
+target_include_directories(test_webdav_code PRIVATE "${PROJECT_SOURCE_DIR}/tests")
+target_link_libraries(test_webdav_code PRIVATE chrono_vault_ui Qt6::Gui Qt6::Network Qt6::Test)
+chrono_vault_strict_warnings(test_webdav_code)
+chrono_vault_add_test(test_webdav_code)
+
 qt_add_executable(test_webdav_windows test_webdav_windows.cpp ../webdav_test_server.cpp ../webdav_test_server.h
     ../google_drive_test_server.cpp ../google_drive_test_server.h)
 target_include_directories(test_webdav_windows PRIVATE "${PROJECT_SOURCE_DIR}/tests")
