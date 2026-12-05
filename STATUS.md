@@ -2,6 +2,11 @@
 
 ## Now
 
+**Version 1.0.133**: every field's name can be changed in Field Options, a template's field (One-time code, User name,
+Password, …) too; it keeps its role, and emptied it shows its template's name again. Contents format 11: a version
+before 1.0.133 refuses a vault saved by 1.0.133 as made by a newer version (D-015). Android (ROADMAP 17) is on hold
+(the owner, 5 December); its plan and changelist wait in `HANDOVER.md`.
+
 **Version 0.8.132**: fingerprint unlock on Linux always finds the key in the keyring: the keyring's search attributes
 (a map of text to text) are registered for D-Bus by the fingerprint code itself. Before, Qt could not send the search
 when nothing else in the program had registered that type first, as after a start at login on the laptop.

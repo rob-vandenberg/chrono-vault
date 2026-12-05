@@ -27,9 +27,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// vault_contents.h 0.5.81
+// vault_contents.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: A template's field may carry a name of its own; fieldName gives the name shown (D-015 point 3)
 // v0.5.81: MergeNote::source, and what its subject and property say of a field never there and of a deletion (D-061)
 // v0.6.86: The contents format 10: an item left out of the audit (D-065)
 // v0.5.78: The contents format 9: every difference a merge or an import meets kept for the person to settle (D-061)
@@ -88,7 +89,8 @@ struct FieldChange
 struct Field
 {
     QString role;  // a built-in field's role, such as "username"; empty for a custom field
-    QString label; // the name of a custom field, or a section's heading
+    QString label; // the name of a custom field or a section's heading; of a built-in field the name the person
+                   // gave it, empty while it keeps its template's name (D-015 point 3)
     FieldKind kind = FieldKind::Text;
     QString value;
     bool sensitive = false; // shown as dots (D-033); always so for a password
@@ -246,6 +248,9 @@ inline constexpr qsizetype largestAttachmentBytes = 5 * 1024 * 1024;
 inline constexpr qsizetype largestAttachmentsTotal = 150 * 1024 * 1024;
 
 [[nodiscard]] QString roleName(const QString& role);
+// The name a field is shown with: its own, or its role's in the person's
+// language while it has none (D-015 point 3).
+[[nodiscard]] QString fieldName(const Field& field);
 
 // A kind's name as the vault file and the windows use it ("text", "url",
 // "ccExpiry" …), and back; nothing for a name that is no kind.

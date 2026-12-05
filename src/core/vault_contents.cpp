@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_contents.cpp 0.5.81
+// vault_contents.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: The contents format 11: a template's field may carry a name of its own (D-015 point 3)
 // v0.5.81: Where an import's value came from (D-061)
 // v0.6.86: The contents format 10: an item left out of the audit (D-065)
 // v0.5.78: The contents format 9: every difference kept for the person to settle, a note's device, the vault's own notes (D-061)
@@ -56,9 +57,10 @@ namespace {
 // icons (D-050); format 6 the reference program's other field types (D-051);
 // format 7 merging (D-054); format 8 a category's icon and the changes to
 // built-in categories (D-056); format 9 what merges leave (D-061); format 10 an
-// item left out of the audit (D-065).
+// item left out of the audit (D-065); format 11 a built-in field's own name
+// (D-015 point 3).
 // Older formats are read.
-constexpr int contentsFormat = 10;
+constexpr int contentsFormat = 11;
 constexpr int oldestContentsFormat = 1;
 constexpr qsizetype largestIconBytes = 256 * 1024;
 constexpr qsizetype largestItemCount = 100000;
@@ -148,6 +150,9 @@ QJsonArray fieldsToJson(const QList<Field>& fields)
             object.insert(QStringLiteral("label"), field.label);
         } else {
             object.insert(QStringLiteral("role"), field.role);
+            if (!field.label.isEmpty()) {
+                object.insert(QStringLiteral("label"), field.label);
+            }
         }
         if (field.sensitive) {
             object.insert(QStringLiteral("sensitive"), true);
@@ -197,7 +202,8 @@ std::optional<QList<Field>> fieldsFromJson(const QJsonValue& value)
         const auto kind = kindFromName(text(object, "kind"));
         const bool hasRole = isString(object, "role");
         const bool hasLabel = isString(object, "label");
-        if (!kind || !isString(object, "value") || hasRole == hasLabel) {
+        // A built-in field may carry a name of its own (format 11).
+        if (!kind || !isString(object, "value") || (!hasRole && !hasLabel)) {
             return std::nullopt;
         }
         Field field;
@@ -208,7 +214,8 @@ std::optional<QList<Field>> fieldsFromJson(const QJsonValue& value)
             if (field.role.isEmpty()) {
                 return std::nullopt;
             }
-        } else {
+        }
+        if (hasLabel) {
             field.label = text(object, "label");
         }
         // Format 4 (D-033); each optional, each of its own type or refused.
@@ -598,6 +605,11 @@ QString roleName(const QString& role)
     };
     const auto found = names.constFind(role);
     return found == names.constEnd() ? role : QCoreApplication::translate("Field", found.value());
+}
+
+QString fieldName(const Field& field)
+{
+    return field.label.isEmpty() && !field.isCustom() ? roleName(field.role) : field.label;
 }
 
 void giveFieldsIds(Item& item)

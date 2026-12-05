@@ -29,9 +29,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_conflicts.cpp 0.5.81
+// vault_controller_conflicts.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: A template's field shown by its own name (D-015 point 3)
 // v0.5.81: Every field of the item; which side deleted it; a split keeps both values; Keep here only, and what Retry sync can read (D-061)
 // v0.5.78: Every kind of difference as a row; the sides "Vault" and "Import", or "This device" and "Other device"; the person's own categories and templates (D-061)
 // v0.5.77: A conflict from an import: kind "imported" (D-060)
@@ -55,7 +56,7 @@ const QString vaultPrefix = QStringLiteral("vault:");
 
 QString nameOfField(const Field& field)
 {
-    return field.isCustom() ? field.label : roleName(field.role);
+    return fieldName(field);
 }
 
 const Field* fieldOf(const Item& item, qint64 uid)
@@ -192,8 +193,11 @@ QVariantMap VaultController::conflictRow(const Item& item, const MergeNote& note
             other = deleted;
         } else if (property == QLatin1String("label")) {
             label = tr("Name of “%1”").arg(name);
-            standing = field != nullptr ? field->label : QString();
-            other = note.otherValue;
+            // A template's field without a name of its own shows its
+            // template's name (D-015 point 3).
+            standing = field != nullptr ? chrono_vault::fieldName(*field) : QString();
+            other = note.otherValue.isEmpty() && field != nullptr && !field->isCustom() ? roleName(field->role)
+                                                                                         : note.otherValue;
             hidden = false;
         } else if (property == QLatin1String("hidden")) {
             label = tr("“%1” shown as dots").arg(name);

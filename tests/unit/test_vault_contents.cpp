@@ -22,9 +22,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_vault_contents.cpp 0.5.78
+// test_vault_contents.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: A template's field keeps a name of its own; the contents format 11
 // v0.5.78: The contents format 9 (D-061)
 // v0.2.56: Format 8: a category's icon, the changes to built-in categories (D-056)
 // v0.2.45: Format 7 (D-054)
@@ -66,6 +67,7 @@ private slots:
     void contents_come_back_exactly_as_they_were_written();
     void an_empty_vault_comes_back_empty();
     void a_newer_format_is_refused();
+    void a_template_field_keeps_a_name_of_its_own();
     void the_vaults_own_icons_are_kept();
     void the_reference_programs_other_field_types_are_stored_by_its_words();
     void the_old_formats_1_and_2_are_still_read();
@@ -177,11 +179,40 @@ void TestVaultContents::an_empty_vault_comes_back_empty()
 
 void TestVaultContents::a_newer_format_is_refused()
 {
-    QCOMPARE(contentsFromJson(R"({"format":11,"items":[]})").status, ContentsStatus::NewerFormat);
+    QCOMPARE(contentsFromJson(R"({"format":12,"items":[]})").status, ContentsStatus::NewerFormat);
     // A note's keys of format 9 (D-061) in a vault of an older format: damaged.
     QCOMPARE(contentsFromJson(R"({"format":9,"items":[],"vaultNotes":[{"kind":"both","when":"","subject":"own"}]})").status,
              ContentsStatus::Read);
     QCOMPARE(contentsFromJson(R"({"format":8,"items":[],"vaultNotes":[]})").status, ContentsStatus::Damaged);
+}
+
+// A template's field renamed keeps its role and its new name; without a
+// name of its own it shows its template's name (D-015 point 3).
+void TestVaultContents::a_template_field_keeps_a_name_of_its_own()
+{
+    VaultContents contents;
+    Item item;
+    item.id = QUuid::createUuid();
+    item.templateId = QStringLiteral("login");
+    item.categoryId = QStringLiteral("login");
+    item.fields = {makeField(QStringLiteral("totp"), QString(), FieldKind::OneTimeCode, QStringLiteral("SECRET")),
+                   makeField(QStringLiteral("username"), QString(), FieldKind::Username, QStringLiteral("rob"))};
+    item.fields[0].label = QStringLiteral("Home Assistant 2FA");
+    contents.items = {item};
+    const QByteArray json = contentsToJson(contents);
+    QVERIFY(json.contains(R"("format":11)"));
+    const ContentsResult result = contentsFromJson(json);
+    QCOMPARE(result.status, ContentsStatus::Read);
+    const QList<Field>& fields = result.contents.items.constFirst().fields;
+    QCOMPARE(fields.at(0).role, QStringLiteral("totp"));
+    QCOMPARE(fields.at(0).label, QStringLiteral("Home Assistant 2FA"));
+    QCOMPARE(fieldName(fields.at(0)), QStringLiteral("Home Assistant 2FA"));
+    QCOMPARE(fields.at(1).role, QStringLiteral("username"));
+    QVERIFY(fields.at(1).label.isEmpty());
+    QCOMPARE(fieldName(fields.at(1)), roleName(QStringLiteral("username")));
+    // A custom field is named by its label alone.
+    QCOMPARE(fieldName(makeField(QString(), QStringLiteral("Esther 2FA"), FieldKind::Text)),
+             QStringLiteral("Esther 2FA"));
 }
 
 // The vault's own icons are kept and read back; a damaged list fails the
@@ -205,7 +236,7 @@ void TestVaultContents::the_vaults_own_icons_are_kept()
     second.id = QUuid::createUuid();
     older.items = {first, second};
     QByteArray json = contentsToJson(older);
-    json.replace("\"format\":10", "\"format\":4");
+    json.replace("\"format\":11", "\"format\":4");
     const ContentsResult read = contentsFromJson(json);
     QCOMPARE(read.status, ContentsStatus::Read);
     QCOMPARE(read.contents.customIcons, QList<QByteArray>{first.icon});
@@ -259,8 +290,8 @@ void TestVaultContents::contents_of_the_wrong_shape_are_damaged_data()
         R"({"format":1,"items":[{"template":"login","title":"","created":"","modified":"","fields":[]}]})");
     QTest::newRow("unknown template before format 3") << QByteArray(
         R"({"format":1,"items":[{"id":"6f9619ff-8b86-d011-b42d-00c04fc964ff","template":"car","title":"","created":"","modified":"","fields":[]}]})");
-    QTest::newRow("field with role and label") << QByteArray(
-        R"({"format":1,"items":[{"id":"6f9619ff-8b86-d011-b42d-00c04fc964ff","template":"login","title":"","created":"","modified":"","fields":[{"role":"password","label":"x","kind":"password","value":""}]}]})");
+    QTest::newRow("field with neither role nor label") << QByteArray(
+        R"({"format":1,"items":[{"id":"6f9619ff-8b86-d011-b42d-00c04fc964ff","template":"login","title":"","created":"","modified":"","fields":[{"kind":"password","value":""}]}]})");
     QTest::newRow("field of unknown kind") << QByteArray(
         R"({"format":1,"items":[{"id":"6f9619ff-8b86-d011-b42d-00c04fc964ff","template":"login","title":"","created":"","modified":"","fields":[{"role":"password","kind":"colour","value":""}]}]})");
     QTest::newRow("icon not base64") << QByteArray(

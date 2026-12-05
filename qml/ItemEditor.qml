@@ -21,9 +21,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// ItemEditor.qml 0.8.121
+// ItemEditor.qml 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Every field's name can be changed in Field Options, a template's field too (D-015 point 3)
 // v0.8.121: Field Options as its mockup: the switch at the start of its column; Delete Field in the new red (D-082)
 // v0.8.120: Field options and the questions in the one width (D-082)
 // v0.7.111: Question dialogs fit their text (D-079)
@@ -474,7 +475,7 @@ Item {
                                 }
                                 Label {
                                     visible: !fieldRow.isSection
-                                    text: fieldRow.model.role === "" ? fieldRow.model.label : fieldRow.model.name
+                                    text: fieldRow.model.name
                                     textFormat: Text.PlainText
                                     horizontalAlignment: Text.AlignRight
                                     opacity: 0.7
@@ -669,8 +670,9 @@ Item {
             fieldIndex = index
             fieldOptions.isNewField = isNewField
             isSection = field.kind === "section"
-            nameField.text = field.role === "" ? field.label : field.name
-            nameField.enabled = field.role === ""
+            // Every field's name can be changed, a template's too (D-015
+            // point 3).
+            nameField.text = field.name
             let chosen = 0
             for (let at = 0; at < editor.kinds.length; ++at) {
                 if (editor.kinds[at].kind === field.kind)
@@ -698,11 +700,20 @@ Item {
         onAccepted: {
             if (fieldIndex < 0 || fieldIndex >= fieldsModel.count)
                 return
-            if (fieldsModel.get(fieldIndex).role === "") {
+            const role = fieldsModel.get(fieldIndex).role
+            if (role === "") {
                 const name = nameField.text.trim() === "" ? (isSection ? qsTr("Section") : qsTr("Field"))
                                                            : nameField.text.trim()
                 fieldsModel.setProperty(fieldIndex, "label", name)
                 fieldsModel.setProperty(fieldIndex, "name", name)
+            } else {
+                // A template's field emptied or given its template's name
+                // again follows the language once more (D-015 point 3).
+                const templateName = VaultController.fieldName(role)
+                const typed = nameField.text.trim()
+                const own = typed === templateName ? "" : typed
+                fieldsModel.setProperty(fieldIndex, "label", own)
+                fieldsModel.setProperty(fieldIndex, "name", own === "" ? templateName : own)
             }
             if (!isSection) {
                 const kind = editor.kinds[typeBox.currentIndex].kind

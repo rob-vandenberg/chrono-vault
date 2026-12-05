@@ -23,9 +23,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// item_differences.cpp 0.5.81
+// item_differences.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: A template's field kept by its own name (D-015 point 3)
 // v0.5.81: Keeping both values of a field; a field only the other side has placed as there (D-061)
 // v0.5.78: Initial release (D-061)
 
@@ -301,7 +302,7 @@ bool keepBothValues(Item& item, const MergeNote& note, const QDateTime& now)
             continue;
         }
         // Its name kept as a name of its own: an item has one field a role.
-        Field second = makeField(QString(), original.isCustom() ? original.label : roleName(original.role),
+        Field second = makeField(QString(), fieldName(original),
                                  original.kind, note.otherValue);
         second.sensitive = original.sensitive;
         second.changed = now;

@@ -41,9 +41,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// test_item_pages.cpp 0.6.103
+// test_item_pages.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: A template's field renamed through Field Options
 // v0.6.103: One standard dialog for a master password, a PIN or a finger (D-073)
 // v0.5.78.3: The export's chooser over the open import window
 // v0.5.77: Import… asks first where from (D-060)
@@ -128,6 +129,7 @@ private slots:
     void cleanupTestCase();
     void an_item_shows_a_card_per_section_and_hidden_values_as_dots();
     void the_editor_changes_fields_through_field_options();
+    void a_template_field_is_renamed_through_field_options();
     void notes_arrow_keys_cards_and_the_switch();
     void the_import_window_offers_import_and_closes_at_a_lock();
     void the_export_window_asks_the_master_password_first();
@@ -228,6 +230,69 @@ void TestItemPages::an_item_shows_a_card_per_section_and_hidden_values_as_dots()
         warningText += warning.toString() + QLatin1Char('\n');
     }
     QVERIFY2(qmlWarnings.isEmpty(), qPrintable(warningText));
+}
+
+// A template only gives the first values: a template's field can be renamed
+// and keeps its role; emptied, it has its template's name again (D-015 point
+// 3).
+void TestItemPages::a_template_field_is_renamed_through_field_options()
+{
+    QTemporaryDir folder;
+    QVERIFY(folder.isValid());
+    QQmlApplicationEngine engine;
+    engine.loadFromModule("ChronoVault", "Main");
+    QObject* window = engine.rootObjects().constFirst();
+    showMainWindow(qobject_cast<QWindow*>(window), false, false);
+    auto* controller = engine.singletonInstance<VaultController*>("ChronoVault", "VaultController");
+    controller->setKdfParameters(crypto::KdfParameters{1024, 1, 1});
+    controller->createVault(QUrl::fromLocalFile(folder.filePath(QStringLiteral("rename.chronovault"))),
+                            QStringLiteral("a"), QStringLiteral("a"));
+    QTRY_COMPARE(controller->state(), State::Unlocked);
+
+    QObject* page = window->findChild<QObject*>(QStringLiteral("vaultPage"));
+    QObject* editor = window->findChild<QObject*>(QStringLiteral("itemEditor"));
+    QObject* options = window->findChild<QObject*>(QStringLiteral("fieldOptions"));
+    QVERIFY(page && editor && options);
+    QVERIFY(QMetaObject::invokeMethod(page, "newItem", Q_ARG(QVariant, QStringLiteral("login"))));
+    const QString id = editor->property("itemId").toString();
+    QVERIFY(QMetaObject::invokeMethod(editor, "store"));
+    QTRY_VERIFY(controller->isIdle());
+    const auto totpAt = [&]() {
+        const QVariantList fields = controller->item(id).value(QStringLiteral("fields")).toList();
+        for (qsizetype at = 0; at < fields.size(); ++at) {
+            if (fields.at(at).toMap().value(QStringLiteral("role")).toString() == QLatin1String("totp"))
+                return at;
+        }
+        return qsizetype(-1);
+    };
+    const qsizetype at = totpAt();
+    QVERIFY(at >= 0);
+    QObject* nameField = options->findChild<QObject*>(QStringLiteral("fieldNameField"));
+
+    // Renamed: the name box can be typed in, the new name is kept, the role too.
+    QVERIFY(QMetaObject::invokeMethod(options, "showFor", Q_ARG(QVariant, int(at)), Q_ARG(QVariant, false)));
+    QTRY_VERIFY(options->property("opened").toBool());
+    QVERIFY(nameField->property("enabled").toBool());
+    QCOMPARE(nameField->property("text").toString(), controller->fieldName(QStringLiteral("totp")));
+    nameField->setProperty("text", QStringLiteral("  Home Assistant 2FA "));
+    QVERIFY(QMetaObject::invokeMethod(options, "accept"));
+    QVERIFY(QMetaObject::invokeMethod(editor, "store"));
+    QTRY_VERIFY(controller->isIdle());
+    QVariantMap field = controller->item(id).value(QStringLiteral("fields")).toList().at(totpAt()).toMap();
+    QCOMPARE(field.value(QStringLiteral("name")).toString(), QStringLiteral("Home Assistant 2FA"));
+    QCOMPARE(field.value(QStringLiteral("kind")).toString(), QStringLiteral("totp"));
+
+    // Emptied: the template's name again, and no name of its own.
+    QVERIFY(QMetaObject::invokeMethod(options, "showFor", Q_ARG(QVariant, int(totpAt())), Q_ARG(QVariant, false)));
+    QTRY_VERIFY(options->property("opened").toBool());
+    QCOMPARE(nameField->property("text").toString(), QStringLiteral("Home Assistant 2FA"));
+    nameField->setProperty("text", QString());
+    QVERIFY(QMetaObject::invokeMethod(options, "accept"));
+    QVERIFY(QMetaObject::invokeMethod(editor, "store"));
+    QTRY_VERIFY(controller->isIdle());
+    field = controller->item(id).value(QStringLiteral("fields")).toList().at(totpAt()).toMap();
+    QCOMPARE(field.value(QStringLiteral("name")).toString(), controller->fieldName(QStringLiteral("totp")));
+    QVERIFY(field.value(QStringLiteral("label")).toString().isEmpty());
 }
 
 void TestItemPages::the_editor_changes_fields_through_field_options()

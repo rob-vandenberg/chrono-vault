@@ -55,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 0.8.128
+// vault_controller.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: A template's field keeps the name the person gave it (D-015 point 3)
 // v0.8.128: Only the primary's key behind the finger, turned on with the primary open or the master password; Make primary turns it off (D-043)
 // v0.8.127: Make primary only with the current primary's master password typed just now (D-074)
 // v0.8.126: The fingerprint is turned on only with the master password, the primary vault's, typed just now (D-043)
@@ -224,7 +225,7 @@ QVariantList fieldsToList(const QList<Field>& fields, bool withValues)
         QVariantMap map{
             {QStringLiteral("role"), field.role},
             {QStringLiteral("label"), field.label},
-            {QStringLiteral("name"), field.isCustom() ? field.label : roleName(field.role)},
+            {QStringLiteral("name"), fieldName(field)},
             {QStringLiteral("kind"), kindName(field.kind)},
             {QStringLiteral("sensitive"), field.isHidden()},
             {QStringLiteral("deleted"), field.deleted},
@@ -256,7 +257,12 @@ QList<Field> fieldsFromList(const QVariantList& list, bool withValues)
         const QVariantMap fieldMap = value.toMap();
         Field field;
         field.role = fieldMap.value(QStringLiteral("role")).toString();
-        field.label = field.role.isEmpty() ? fieldMap.value(QStringLiteral("label")).toString().trimmed() : QString();
+        // A built-in field keeps a name of its own unless it is its role's
+        // name, which then follows the language (D-015 point 3).
+        field.label = fieldMap.value(QStringLiteral("label")).toString().trimmed();
+        if (!field.role.isEmpty() && field.label == roleName(field.role)) {
+            field.label.clear();
+        }
         if (field.role.isEmpty() && field.label.isEmpty()) {
             field.label = QCoreApplication::translate("VaultController", "Field");
         }
@@ -1547,7 +1553,7 @@ QVariantList VaultController::mergeNotes(const QString& itemId) const
             if (note.fieldUid != 0) {
                 for (const Field& field : item.fields) {
                     if (field.uid == note.fieldUid) {
-                        label = field.isCustom() ? field.label : roleName(field.role);
+                        label = chrono_vault::fieldName(field);
                         hidden = field.isHidden();
                     }
                 }

@@ -27,7 +27,7 @@ Every changelist says how it keeps these. What they do not settle is asked, neve
 | `REQUIREMENTS.md` | What the program must do | First, always |
 | `HANDOVER.md` | The handover between chats: where the last chat stopped, the next work; private, not in git | First, with the requirements |
 | `AGENTS.md` | The technical rules (this file) | Loaded by itself |
-| `OWNER-RULES.md` | Every rule the owner set for this project, numbered (OR-nn); only the owner changes it; private, not in git | Loaded by itself |
+| `PROJECT-RULES.md` | The rules of this project alone, numbered (OR-nn), and its project data; only the owner changes it; private, not in git | Loaded by itself |
 | `STATUS.md` | Where we are now, the next task, open questions | Every session, after the requirements |
 | `TODO.md` | The short-term to-do list; private, not in git | Every session, after `STATUS.md` |
 | `DECISIONS.md` | The entry point to every design decision: `decisions/D-nnn.md` is one short file per decision | Every session, in full |
@@ -38,7 +38,7 @@ Every changelist says how it keeps these. What they do not settle is asked, neve
 | `scratchpad/` | Scripts and notes meant for later; private, not in git | When something must be kept for later |
 
 **A clone from GitHub has four of these documents missing**, because they are never pushed: the assistant's own
-file, `OWNER-RULES.md`, `TODO.md` and `HANDOVER.md` (OR-9). That is deliberate.
+file, `PROJECT-RULES.md`, `TODO.md` and `HANDOVER.md` (G-30). That is deliberate.
 
 ## 2. Naming
 
@@ -63,9 +63,10 @@ file, `OWNER-RULES.md`, `TODO.md` and `HANDOVER.md` (OR-9). That is deliberate.
    and the `.rpm`. The Windows setup is built on a Windows twin that holds a copy of the project folder with the same
    layout. Its name, address and paths live only in the project's private folder (G-1, G-17); scripts find their
    tools and never hold a path of a machine.
-8. **Four private scripts** (D-010, OR-9): `push-to-development.sh`, `gitpush.sh`, `build-release.sh` (`.deb` and
-   `.rpm` into `dist/`, and the GitHub release), and `build-release.bat` (the Windows setup, attached only to the
-   release with the same version).
+8. **The delivery scripts** (D-010, G-18), private: `commit.sh` (a commit and its version's tag), `push.sh` (GitHub
+   and the Windows twin), `build.sh` (the `.deb`, the `.rpm` and the Windows setup through `build.bat`, for testing)
+   and `release.sh` (the GitHub release; the twin adds the Windows setup through `release.bat`). Each runs the levels
+   below it that are missing. How far a finished job goes is the delivery level in `HANDOVER.md`.
 
 ## 4. Golden rules
 
@@ -96,13 +97,14 @@ protection against a lost master password or keyfile is part of the design.
 
 ## 6. Workflow with AI agents
 
-The owner's rules apply in full: the general rules (G-nn), the C++ rules (CPP-nn) and `OWNER-RULES.md` (OR-nn).
+The owner's rules apply in full: the hard and soft rules (G-nn), the C++ rules (CPP-nn) and `PROJECT-RULES.md` (OR-nn).
 
 1. The owner decides what is done; the coder decides how, within an approved changelist (G-15).
 2. **Scripts meant for later** go in `scratchpad/` (private, never in git).
 3. **Never** use `pkill -f`.
-4. Nothing is pushed to GitHub before the owner says the first version works (OR-10).
-5. **After every code generation, run `push-to-development.sh`**, so the Windows twin is never behind (D-010).
+4. Every finished job is committed with `./commit.sh`; then the one script of the delivery level in `HANDOVER.md`
+   runs (G-18, D-010).
+5. `build.sh` and `release.sh` run in the background with a 10-minute watch (G-34).
 6. Before asking the owner, check how the reference program does it (OR-16).
 
 ## 7. Before you finish a task

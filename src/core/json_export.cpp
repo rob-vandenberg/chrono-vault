@@ -26,9 +26,10 @@
 #include <QMimeDatabase>
 
 // --- Version ------------------------------------------------------------
-// json_export.cpp 0.0.22
+// json_export.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: A template's field exported with its own name (D-015 point 3)
 // v0.0.22: Initial release (D-037)
 
 namespace chrono_vault {
@@ -98,7 +99,7 @@ QByteArray writeReferenceExport(const VaultContents& contents)
             }
             QJsonObject object{
                 {QStringLiteral("type"), exportType(field)},
-                {QStringLiteral("label"), field.isCustom() ? field.label : roleName(field.role)},
+                {QStringLiteral("label"), fieldName(field)},
                 {QStringLiteral("value"), field.value},
                 {QStringLiteral("sensitive"), field.isHidden() ? 1 : 0},
                 {QStringLiteral("deleted"), field.deleted ? 1 : 0},

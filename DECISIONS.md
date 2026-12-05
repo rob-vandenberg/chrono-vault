@@ -18,12 +18,12 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-007](decisions/D-007.md) | A password is used by copy and paste, and the clipboard is cleared after a time |
 | [D-008](decisions/D-008.md) | Translations from the start, with Poedit; US English the primary language |
 | [D-009](decisions/D-009.md) | Linux and Windows (10 and newer) first; Android, macOS and iOS later, all five kept in mind |
-| [D-010](decisions/D-010.md) | Releases and the Windows twin: four private scripts, releases in `dist/`, the Windows setup attached to the release of the same version |
+| [D-010](decisions/D-010.md) | Releases and the Windows twin: delivery by the owner's delivery level with commit.sh, push.sh, build.sh and release.sh (since 1.0.133); releases in `dist/`, the Windows setup attached to the release of the same version |
 | [D-011](decisions/D-011.md) | One settings window: a sidebar of topics on the left, the topic's settings on the right, as in the owner's other programs |
 | [D-012](decisions/D-012.md) | The source layout: the vault core in plain C++ apart from the QML windows; Qt 6.8 or newer; strict warnings and a sanitizer build |
 | [D-013](decisions/D-013.md) | The encryption: OpenSSL 3, Argon2id for the key, AES-256-GCM for the vault |
 | [D-014](decisions/D-014.md) | The vault file: a sealed header and contents, refused whole when damaged, every save safe (autonomous mode) |
-| [D-015](decisions/D-015.md) | What a vault holds: items, templates, built-in and custom fields, JSON inside the seal; contents format 3 since 0.0.14 (autonomous mode) |
+| [D-015](decisions/D-015.md) | What a vault holds: items, templates, built-in and custom fields, JSON inside the seal; contents format 3 since 0.0.14 (autonomous mode); every field's name can be changed, contents format 11 (1.0.133) |
 | [D-016](decisions/D-016.md) | The windows of the first version: start, unlock, list and editor, saving at once, copying and auto-lock (autonomous mode) |
 | [D-017](decisions/D-017.md) | Chrono Vault's own look: Qt's Fusion style, the Noto fonts carried inside, the version in every title |
 | [D-018](decisions/D-018.md) | Item icons: picked by the person, stored in the vault as 64-pixel PNG, contents format 2 |

@@ -1083,3 +1083,18 @@ On the laptop, fingerprint unlock failed after a start at login: the journal sai
 `src/ui/quick_unlock_linux.cpp` now registers it, which also covers storing the key and turning fingerprint unlock off.
 New test `test_quick_unlock_linux`. The keyboard block at a start at login is a separate fault, still open: tests on
 the laptop showed no keyboard grab by Chrono Vault, no hang, and the keys delivered by X but unused by every program.
+
+## 5 December 2026: 1.0.133, every field's name can be changed, and the new workflow
+
+The owner could not rename a field that came from a template (One-time code): Field Options switched its name box off
+(`nameField.enabled = field.role === ""` in `qml/ItemEditor.qml`), from D-015 point 3, taken in autonomous mode. Now
+every field's name can be changed; a template's field keeps its role and carries the name as its label (contents format
+11, `src/core/vault_contents.cpp`); `fieldName()` gives the name shown everywhere (editor, conflicts, export, merge
+notes). Emptied or given its template's name, it follows the language again. Tests: test_vault_contents (the name kept
+with the role, format 11, a field with neither role nor label refused), test_item_pages (renamed and emptied through
+Field Options); test_json_export, test_item_differences, test_vault_merge, test_sync_conflicts pass.
+
+Version 1.0.133 marks the move to the new workflow (the owner): delivery by the owner's delivery level with
+`commit.sh`, `push.sh`, `build.sh` and `release.sh` (D-010); the project's rules now in its private `PROJECT-RULES.md`;
+`AGENTS.md` names the new scripts.
+
