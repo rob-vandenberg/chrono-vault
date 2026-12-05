@@ -55,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 1.0.133
+// vault_controller.cpp 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: A vault's shown name: its own on this computer, else its file's, a cloud vault's on the server; renameVault (D-084)
 // v1.0.133: A template's field keeps the name the person gave it (D-015 point 3)
 // v0.8.128: Only the primary's key behind the finger, turned on with the primary open or the master password; Make primary turns it off (D-043)
 // v0.8.127: Make primary only with the current primary's master password typed just now (D-074)
@@ -119,6 +120,8 @@ const QString vaultListKey = QStringLiteral("vaults/list");
 const QString primaryKeyName = QStringLiteral("vaults/primary");
 const QString notRememberedKey = QStringLiteral("vaults/notRemembered");
 const QString keyfilesKey = QStringLiteral("vaults/keyfiles");
+// The names the person gave vaults on this computer, by vault file (D-084).
+const QString vaultNamesKey = QStringLiteral("vaults/names");
 // Vaults moved (old place to new) whose password saved in the primary still
 // names the old place, until the primary is next unlocked (D-060).
 const QString movedVaultsKey = QStringLiteral("vaults/moved");
@@ -361,6 +364,7 @@ VaultController::VaultController(QObject* parent) : QObject(parent)
     savePool.setMaxThreadCount(1);
     unlockPool.setMaxThreadCount(1);
     filePool.setMaxThreadCount(1);
+    connect(this, &VaultController::vaultPathChanged, this, &VaultController::vaultNameChanged);
 
     // WebDAV (D-057): synced every 10 minutes and within 5 seconds of a save.
     secrets = makeSecretStore();
@@ -618,7 +622,7 @@ QString VaultController::version() const
 
 QString VaultController::vaultName() const
 {
-    return QFileInfo(path).completeBaseName();
+    return vaultNameOf(path);
 }
 
 void VaultController::setSearchText(const QString& text)
@@ -1093,7 +1097,7 @@ void VaultController::startUnlock(const QByteArray& password, bool savedPassword
                     self->setState(State::Locked);
                     self->say(tr("The password saved in “%1” for this vault no longer opens it. Type its master "
                                  "password.")
-                                  .arg(QFileInfo(self->primaryVault()).completeBaseName()),
+                                  .arg(self->vaultNameOf(self->primaryVault())),
                               true);
                     return;
                 }
@@ -2998,9 +3002,53 @@ bool VaultController::canSaveInPrimary() const
     return currentState == State::Unlocked && !path.isEmpty() && path == primaryVault();
 }
 
-QString VaultController::vaultNameOf(const QString& vaultFile) const
+QString VaultController::vaultNameOf(const QString& vaultFile, int namesRevision) const
 {
+    Q_UNUSED(namesRevision)
+    const QString own = VaultsFile().value(vaultNamesKey).toMap().value(vaultFile).toString();
+    return own.isEmpty() ? fileNameOf(vaultFile) : own;
+}
+
+QString VaultController::fileNameOf(const QString& vaultFile) const
+{
+    // A cloud vault by its file on the server, never by its working copy here,
+    // which may carry a number ("rob 2").
+    if (const auto place = cloudPlaceOf(vaultFile)) {
+        const QString suffix = QStringLiteral(".chronovault");
+        QString name = place->fileName;
+        if (name.endsWith(suffix, Qt::CaseInsensitive)) {
+            name.chop(suffix.size());
+        }
+        if (!name.isEmpty()) {
+            return name;
+        }
+    }
     return QFileInfo(vaultFile).completeBaseName();
+}
+
+void VaultController::renameVault(const QString& vaultFile, const QString& name)
+{
+    if (!vaultList.contains(vaultFile)) {
+        return;
+    }
+    const QString trimmed = name.trimmed();
+    VaultsFile settings;
+    QVariantMap names = settings.value(vaultNamesKey).toMap();
+    if (trimmed.isEmpty() || trimmed == fileNameOf(vaultFile)) {
+        names.remove(vaultFile);
+    } else {
+        names.insert(vaultFile, trimmed);
+    }
+    if (names.isEmpty()) {
+        settings.remove(vaultNamesKey);
+    } else {
+        settings.setValue(vaultNamesKey, names);
+    }
+    ++vaultNamesCount;
+    emit vaultNamesChanged();
+    if (vaultFile == path) {
+        emit vaultNameChanged();
+    }
 }
 
 void VaultController::rememberPrimary()
@@ -3137,11 +3185,11 @@ void VaultController::startSwitch(const QString& vaultFile, bool withPrimaryKey)
     switchingTo = vaultFile;
     const quint64 attempt = ++switchAttempt;
     emit switchingChanged();
-    say(tr("Opening “%1”…").arg(QFileInfo(vaultFile).completeBaseName()), false);
+    say(tr("Opening “%1”…").arg(vaultNameOf(vaultFile)), false);
     QPointer<VaultController> self(this);
     // What would go wrong is said with the vault's name: the one shown stays.
     const auto sayFailed = [self, vaultFile](const QString& reason) {
-        self->say(tr("“%1” could not be opened. %2").arg(QFileInfo(vaultFile).completeBaseName(), reason), true);
+        self->say(tr("“%1” could not be opened. %2").arg(self->vaultNameOf(vaultFile), reason), true);
         emit self->switchFailed(vaultFile);
     };
     // The new vault replaces the one shown in one step, never drawn between.
@@ -3235,8 +3283,8 @@ void VaultController::startSwitch(const QString& vaultFile, bool withPrimaryKey)
                     self->tellKept();
                     self->say(tr("The password saved in “%1” for “%2” no longer opens it. Open “%2” with its "
                                  "master password.")
-                                  .arg(QFileInfo(self->primaryVault()).completeBaseName(),
-                                       QFileInfo(vaultFile).completeBaseName()),
+                                  .arg(self->vaultNameOf(self->primaryVault()),
+                                       self->vaultNameOf(vaultFile)),
                               true);
                     emit self->switchFailed(vaultFile);
                     return;
@@ -3373,8 +3421,8 @@ void VaultController::dropSavedPassword(const QString& vaultFile)
                 if (!dropped) {
                     emit self->vaultMenuProblem(tr("The password of “%1” could not be removed from “%2”, so it is not "
                                                    "locked. Try again.")
-                                                    .arg(QFileInfo(vaultFile).completeBaseName(),
-                                                         QFileInfo(primary).completeBaseName()));
+                                                    .arg(self->vaultNameOf(vaultFile),
+                                                         self->vaultNameOf(primary)));
                     return;
                 }
                 self->savedPasswords.remove(vaultFile);
@@ -3487,12 +3535,12 @@ void VaultController::updateSavedPassword(const QString& vaultFile, const QStrin
                 self->savedPasswords.remove(vaultFile);
                 self->tellKept();
                 if (add) {
-                    self->say(tr("Your credentials could not be remembered in “%1”.").arg(QFileInfo(primary).completeBaseName()), true);
+                    self->say(tr("Your credentials could not be remembered in “%1”.").arg(self->vaultNameOf(primary)), true);
                     return;
                 }
                 self->say(tr("The master password was changed, but the copy saved in “%1” could not be changed. "
                              "Change it there by hand.")
-                              .arg(QFileInfo(primary).completeBaseName()),
+                              .arg(self->vaultNameOf(primary)),
                           true);
             },
             Qt::QueuedConnection);
@@ -4151,8 +4199,8 @@ void VaultController::saveInBackground(const QString& itemId)
                     if (self->currentState == State::Unlocked && self->path == vaultFile) {
                         self->readAgain(tr("“%1” was changed elsewhere. Your version was kept as “%2”; the vault now "
                                            "shows the other version.")
-                                            .arg(QFileInfo(vaultFile).completeBaseName(),
-                                                 QFileInfo(conflictPath).completeBaseName()),
+                                            .arg(self->vaultNameOf(vaultFile),
+                                                 self->vaultNameOf(conflictPath)),
                                         true);
                     }
                 }
@@ -4163,8 +4211,8 @@ void VaultController::saveInBackground(const QString& itemId)
                         created->key.wipe();
                         self->say(tr("The vault “%1” was created, but its password could not be saved in “%2”. "
                                      "Open it from the list of vaults with its own password.")
-                                      .arg(QFileInfo(created->path).completeBaseName(),
-                                           QFileInfo(self->primaryVault()).completeBaseName()),
+                                      .arg(self->vaultNameOf(created->path),
+                                           self->vaultNameOf(self->primaryVault())),
                                   true);
                     }
                 }
@@ -4351,6 +4399,21 @@ void VaultController::forgetUnlockedVault()
 void VaultController::carryVaultSettings(const QString& from, const QString& to)
 {
     VaultsFile settings;
+    // The vault's own name goes with it, and is forgotten with it (D-084).
+    QVariantMap names = settings.value(vaultNamesKey).toMap();
+    if (names.contains(from)) {
+        const QVariant name = names.take(from);
+        if (!to.isEmpty()) {
+            names.insert(to, name);
+        }
+        if (names.isEmpty()) {
+            settings.remove(vaultNamesKey);
+        } else {
+            settings.setValue(vaultNamesKey, names);
+        }
+        ++vaultNamesCount;
+        emit vaultNamesChanged();
+    }
     QVariantMap keyfiles = settings.value(keyfilesKey).toMap();
     if (keyfiles.contains(from)) {
         const QVariant keyfile = keyfiles.take(from);

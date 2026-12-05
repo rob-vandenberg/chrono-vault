@@ -21,9 +21,10 @@ import QtQuick.Controls.impl
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// VaultBox.qml 0.8.120
+// VaultBox.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.120: large false: a field as in every dialog (D-082)
 // v0.8.115: The places picture and name of any storage (D-080)
 // v0.7.108: The primary's crown in the list and the field (D-077)
@@ -80,7 +81,7 @@ ComboBox {
             Layout.preferredHeight: vaultBox.pictureSize
         }
         Label {
-            text: vaultBox.otherName !== "" ? vaultBox.otherName : VaultController.vaultNameOf(vaultBox.shown)
+            text: vaultBox.otherName !== "" ? vaultBox.otherName : VaultController.vaultNameOf(vaultBox.shown, VaultController.vaultNamesRevision)
             opacity: 1
             textFormat: Text.PlainText
             elide: Text.ElideRight
@@ -139,7 +140,7 @@ ComboBox {
         required property int index
         readonly property bool isOther: modelData === vaultBox.other
         readonly property bool missing: !isOther && VaultController.foundVaults.indexOf(modelData) < 0
-        objectName: isOther ? "openOrCreateAnother" : "unlockVault_" + VaultController.vaultNameOf(modelData)
+        objectName: isOther ? "openOrCreateAnother" : "unlockVault_" + VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
         width: vaultBox.width - 2
         height: isOther ? 48 * Appearance.factor : 60 * Appearance.factor
         font: vaultBox.font
@@ -182,7 +183,7 @@ ComboBox {
                     gap: 6 * Appearance.factor
                     Layout.fillWidth: true
                 Label {
-                    text: vaultRow.isOther ? qsTr("Open another vault…") : VaultController.vaultNameOf(vaultRow.modelData)
+                    text: vaultRow.isOther ? qsTr("Open another vault…") : VaultController.vaultNameOf(vaultRow.modelData, VaultController.vaultNamesRevision)
                     textFormat: Text.PlainText
                     font.pointSize: vaultBox.font.pointSize
                     font.strikeout: vaultRow.missing

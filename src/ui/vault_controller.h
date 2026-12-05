@@ -52,9 +52,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 0.8.128
+// vault_controller.h 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: vaultNameOf with the name on this computer, fileNameOf, renameVault, vaultNamesRevision (D-084)
 // v0.8.128: typedProofOf, ownerOf, forgetQuickKeysButPrimary (D-043, D-060, D-076)
 // v0.8.122: Delete a vault: deleteRefusal, deleteVault, deleteDone (D-083)
 // v0.8.119: Disconnect deletes nothing on any storage (D-060); Sort By per vault and each item's use (D-081)
@@ -128,7 +129,7 @@ class VaultController : public QObject
     Q_PROPERTY(State state READ state NOTIFY stateChanged)
     Q_PROPERTY(QString version READ version CONSTANT)
     Q_PROPERTY(QString vaultPath READ vaultPath NOTIFY vaultPathChanged)
-    Q_PROPERTY(QString vaultName READ vaultName NOTIFY vaultPathChanged)
+    Q_PROPERTY(QString vaultName READ vaultName NOTIFY vaultNameChanged)
     Q_PROPERTY(QString message READ message NOTIFY messageChanged)
     Q_PROPERTY(bool messageIsTrouble READ messageIsTrouble NOTIFY messageChanged)
     Q_PROPERTY(bool unsavedChanges READ unsavedChanges NOTIFY unsavedChangesChanged)
@@ -205,6 +206,9 @@ class VaultController : public QObject
     Q_PROPERTY(bool reminderDue READ reminderDue NOTIFY quickUnlockChanged)
     // A PIN per vault (D-076): being set, and able to open the vault shown.
     Q_PROPERTY(int pinRevision READ pinRevision NOTIFY pinChanged)
+    // Grows at every rename of a vault: a binding that passes it to vaultNameOf
+    // follows the new name (D-084).
+    Q_PROPERTY(int vaultNamesRevision READ vaultNamesRevision NOTIFY vaultNamesChanged)
     Q_PROPERTY(bool pinBusy READ pinBusy NOTIFY pinChanged)
     Q_PROPERTY(bool pinUnlockReady READ pinUnlockReady NOTIFY pinChanged)
     Q_PROPERTY(int pinShortest READ pinShortest CONSTANT)
@@ -398,6 +402,7 @@ public:
     Q_INVOKABLE void removePinFor(const QString& vaultFile);
     [[nodiscard]] Q_INVOKABLE bool hasPin(const QString& vaultFile) const;
     [[nodiscard]] int pinRevision() const { return pinCount; }
+    [[nodiscard]] int vaultNamesRevision() const { return vaultNamesCount; }
     Q_INVOKABLE void unlockWithPin(const QString& pin);
     [[nodiscard]] bool pinBusy() const { return settingPin; }
     [[nodiscard]] bool pinUnlockReady() const;
@@ -467,7 +472,15 @@ public:
                                  const QUrl& keyfile = QUrl(), bool savePassword = false);
     // Whether a new vault's password can be saved in the primary vault now.
     [[nodiscard]] Q_INVOKABLE bool canSaveInPrimary() const;
-    [[nodiscard]] Q_INVOKABLE QString vaultNameOf(const QString& vaultFile) const;
+    // The name a vault is shown with (D-084): the name the person gave it on
+    // this computer, else its file's name (a cloud vault's on the server).
+    // QML passes vaultNamesRevision, so its binding follows a rename.
+    [[nodiscard]] Q_INVOKABLE QString vaultNameOf(const QString& vaultFile, int namesRevision = 0) const;
+    // The name of the vault's own file, never the person's (D-084).
+    [[nodiscard]] Q_INVOKABLE QString fileNameOf(const QString& vaultFile) const;
+    // Gives the vault a name on this computer only; empty or its file's name
+    // takes the own name away (D-084).
+    Q_INVOKABLE void renameVault(const QString& vaultFile, const QString& name);
     // Whether switching to this vault opens it without asking its password.
     [[nodiscard]] Q_INVOKABLE bool opensAtOnce(const QString& vaultFile) const;
     // Shows another of the person's vaults: the primary opened with the key
@@ -797,6 +810,8 @@ signals:
     // The vault being switched to did not open; the one shown stays (D-078).
     void switchFailed(const QString& vaultFile);
     void vaultPathChanged();
+    // The open vault's name: another vault, or a rename (D-084).
+    void vaultNameChanged();
     void messageChanged();
     void searchTextChanged();
     void sortChanged();
@@ -833,6 +848,7 @@ signals:
     void auditChanged();
     void quickUnlockChanged();
     void pinChanged();
+    void vaultNamesChanged();
     void keepInTrayChanged();
     void startAtStartupChanged();
     void startMinimizedChanged();
@@ -1207,6 +1223,7 @@ private:
     QByteArray sessionByPin;               // and with its PIN's
     QByteArray returnSecret;               // the key of the vault that was open, taken back
     int pinCount = 0;
+    int vaultNamesCount = 0;
     bool settingPin = false;
     bool openingByPin = false;
     VaultKey primaryKey;                   // kept while unlocked (D-030)

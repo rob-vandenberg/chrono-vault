@@ -29,9 +29,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_retry.cpp 0.8.114
+// vault_controller_retry.cpp 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: A vault named by its shown name (D-084)
 // v0.8.114: A vault in any cloud storage, not only WebDAV (D-080)
 // v0.5.81: Initial release: Retry sync (D-061)
 
@@ -178,19 +179,19 @@ void VaultController::retryShared()
                 }
                 if (status != OpenStatus::Opened) {
                     emit self->retried(tr("“%1” could not be read. The conflict stays.")
-                                           .arg(QFileInfo(vaultFile).completeBaseName()),
+                                           .arg(self->vaultNameOf(vaultFile)),
                                        true);
                     return;
                 }
                 if (stamp == self->stamps->get(vaultFile)) {
                     emit self->retried(tr("Nothing changed in “%1” since: the conflict stays.")
-                                           .arg(QFileInfo(vaultFile).completeBaseName()),
+                                           .arg(self->vaultNameOf(vaultFile)),
                                        false);
                     return;
                 }
                 self->checkForChangeElsewhere();
                 emit self->retried(tr("“%1” was read again. A conflict still listed is the same there.")
-                                       .arg(QFileInfo(vaultFile).completeBaseName()),
+                                       .arg(self->vaultNameOf(vaultFile)),
                                    false);
             },
             Qt::QueuedConnection);
@@ -218,7 +219,7 @@ void VaultController::retryFrom(const QString& source, const QStringList& itemId
         (void)QtConcurrent::run(&filePool, [file, snapshot, answer]() { answer(readExportSource(file, snapshot)); });
         return;
     }
-    const QString name = QFileInfo(file).completeBaseName();
+    const QString name = vaultNameOf(file);
     std::optional<VaultKey> kept;
     if (password.isEmpty()) {
         // The key kept since the import, when it was not locked since.
@@ -249,7 +250,7 @@ void VaultController::retryFrom(const QString& source, const QStringList& itemId
 void VaultController::retryRead(const QString& source, const QStringList& itemIds, const SourceRead& read)
 {
     const QString file = fileOfSource(source);
-    const QString name = source.startsWith(exportPrefix) ? QFileInfo(file).fileName() : QFileInfo(file).completeBaseName();
+    const QString name = source.startsWith(exportPrefix) ? QFileInfo(file).fileName() : vaultNameOf(file);
     if (read.passwordNeeded) {
         sourceKeys.remove(file);
         emit retryPasswordNeeded(source, name, itemIds, read.why);

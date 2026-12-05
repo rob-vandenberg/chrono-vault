@@ -21,9 +21,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// ImportWindow.qml 0.8.128
+// ImportWindow.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.128: The password dialog's action: import (D-073)
 // v0.8.121: Fixed, 440 wide; the vault list under the words Another vault (D-082)
 // v0.8.120: Resized by the person, its own size kept (D-082)
@@ -209,7 +210,7 @@ DialogWindow {
                         if (importWindow.vaultFile !== "" && list.indexOf(importWindow.vaultFile) < 0)
                             list.push(importWindow.vaultFile)
                         for (let i = 0; i < list.length; ++i)
-                            names.push(VaultController.vaultNameOf(list[i]))
+                            names.push(VaultController.vaultNameOf(list[i], VaultController.vaultNamesRevision))
                         return names
                     }
                     currentIndex: {

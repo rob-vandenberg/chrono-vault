@@ -22,9 +22,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 0.8.131
+// SettingsWindow.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: Rename… in a vault's menu: a name on this computer only (D-084)
 // v0.8.131: Forget and Disconnect on a locked vault only, else refused as Delete; Continue next to Cancel (the owner, D-060)
 // v0.8.130: Forget and Disconnect on a closed or locked vault: first the warning, then the password dialog (the owner, D-060)
 // v0.8.129: Forget and Disconnect on a closed or locked vault: first the password dialog, then the warning (the owner, D-060)
@@ -1070,7 +1071,7 @@ ApplicationWindow {
                                 required property string modelData
                                 // Read again whenever the vaults or their syncs change.
                                 property var place: VaultController.vaultPlace(modelData)
-                                readonly property string name: VaultController.vaultNameOf(modelData)
+                                readonly property string name: VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
                                 readonly property bool found: VaultController.foundVaults.indexOf(modelData) >= 0
                                 readonly property bool primary: VaultController.primaryVault === modelData
                                 readonly property bool unlocked: VaultController.vaultPath === modelData
@@ -1273,6 +1274,12 @@ ApplicationWindow {
                                                     moveChoice.open()
                                                 }
                                             }
+                                            // A name on this computer only (the owner, D-084).
+                                            MenuItem {
+                                                objectName: "renameVault_" + vaultRow.name
+                                                text: qsTr("Rename…")
+                                                onTriggered: renameWindow.ask(vaultRow.modelData)
+                                            }
                                             MenuItem {
                                                 objectName: "forgetVault_" + vaultRow.name
                                                 text: qsTr("Forget…")
@@ -1410,8 +1417,8 @@ ApplicationWindow {
                             Label {
                                 Layout.fillWidth: true
                                 text: qsTr("Are you sure you want to make “%1” your primary vault? No passwords are moved: what is remembered in “%2” stays there.")
-                                      .arg(VaultController.vaultNameOf(primaryWindow.vaultFile))
-                                      .arg(VaultController.vaultNameOf(VaultController.primaryVault))
+                                      .arg(VaultController.vaultNameOf(primaryWindow.vaultFile, VaultController.vaultNamesRevision))
+                                      .arg(VaultController.vaultNameOf(VaultController.primaryVault, VaultController.vaultNamesRevision))
                                 wrapMode: Text.Wrap
                             }
                         }
@@ -1436,7 +1443,7 @@ ApplicationWindow {
                             transientParent: settingsWindow
                             typedOnly: true
                             action: "primary"
-                            newPrimaryName: VaultController.vaultNameOf(newPrimary)
+                            newPrimaryName: VaultController.vaultNameOf(newPrimary, VaultController.vaultNamesRevision)
                             property string newPrimary: ""
                             onRight: function(file) {
                                 VaultController.makePrimary(newPrimary)
@@ -1476,9 +1483,36 @@ ApplicationWindow {
                             Label {
                                 Layout.fillWidth: true
                                 text: qsTr("Are you sure you want to remove the PIN of “%1”? After a lock, its password is asked instead.")
-                                      .arg(VaultController.vaultNameOf(removePinWindow.vaultFile))
+                                      .arg(VaultController.vaultNameOf(removePinWindow.vaultFile, VaultController.vaultNamesRevision))
                                 wrapMode: Text.Wrap
                             }
+                        }
+                        // Rename…: the name this computer shows for the vault; its file
+                        // stays as it is (the owner, D-084).
+                        DialogWindow {
+                            id: renameWindow
+                            fitsContent: true
+                            objectName: "renameVaultWindow"
+                            memoryName: "renameVault"
+                            transientParent: settingsWindow
+                            property string vaultFile: ""
+                            title: qsTr("Rename vault")
+                            standardButtons: Dialog.Ok | Dialog.Cancel
+                            Component.onCompleted: renameWindow.standardButton(Dialog.Ok).text = qsTr("Rename")
+                            function ask(chosen) {
+                                vaultFile = chosen
+                                vaultNameField.text = VaultController.vaultNameOf(chosen, VaultController.vaultNamesRevision)
+                                open()
+                                vaultNameField.forceActiveFocus()
+                                vaultNameField.selectAll()
+                            }
+                            TextField {
+                                id: vaultNameField
+                                objectName: "vaultNameField"
+                                Layout.fillWidth: true
+                                onAccepted: renameWindow.accept()
+                            }
+                            onAccepted: VaultController.renameVault(vaultFile, vaultNameField.text)
                         }
                         // Move…: where to, then the file here or the WebDAV folder (D-060).
                         StorageWindow {
@@ -1547,7 +1581,7 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 Label {
                                     visible: moveStatus.busy
-                                    text: qsTr("Moving “%1”…").arg(VaultController.vaultNameOf(moveStatus.vaultFile))
+                                    text: qsTr("Moving “%1”…").arg(VaultController.vaultNameOf(moveStatus.vaultFile, VaultController.vaultNamesRevision))
                                     wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                 }
@@ -1590,7 +1624,7 @@ ApplicationWindow {
                                 objectName: "dialogText"
                                 Layout.fillWidth: true
                                 textFormat: Text.PlainText
-                                readonly property string name: VaultController.vaultNameOf(refusalWindow.vaultFile)
+                                readonly property string name: VaultController.vaultNameOf(refusalWindow.vaultFile, VaultController.vaultNamesRevision)
                                 text: refusalWindow.refusal === 1
                                       ? qsTr("“%1” is your primary vault and cannot be deleted while you have other vaults. To delete it, first make another vault primary with Make primary.").arg(name)
                                       : (refusalWindow.refusal === 2 ? qsTr("The vault “%1” is currently open.").arg(name)
@@ -1641,7 +1675,7 @@ ApplicationWindow {
                                       + (forgetWindow.onWebDav
                                          ? qsTr("The vault in the remote location is not deleted, but the local copy on this computer is, together with any changes that are not synced yet.")
                                          : qsTr("Nothing is deleted, only the name of the vault is removed from the list of vaults.")),
-                                    qsTr("Are you sure you want Chrono Vault to forget “%1”?").arg(VaultController.vaultNameOf(forgetWindow.vaultFile))])
+                                    qsTr("Are you sure you want Chrono Vault to forget “%1”?").arg(VaultController.vaultNameOf(forgetWindow.vaultFile, VaultController.vaultNamesRevision))])
                                 wrapMode: Text.Wrap
                             }
                         }
@@ -1693,7 +1727,7 @@ ApplicationWindow {
                                 text: disconnectWindow.paragraphs([
                                     qsTr("Chrono Vault keeps a local copy of every vault that is stored in a remote location, like %1, so you can keep working while you are offline. Changes are synced automatically once your connection is restored.").arg(disconnectWindow.storageName),
                                     qsTr("Disconnecting from the remote vault makes the local copy a separate individual vault. Both vaults continue to exist and nothing is deleted, but changes in one vault are no longer synced with the other vault."),
-                                    qsTr("This action cannot be undone. Are you sure you want to disconnect from “%1”?").arg(VaultController.vaultNameOf(disconnectWindow.vaultFile))])
+                                    qsTr("This action cannot be undone. Are you sure you want to disconnect from “%1”?").arg(VaultController.vaultNameOf(disconnectWindow.vaultFile, VaultController.vaultNamesRevision))])
                                 wrapMode: Text.Wrap
                             }
                         }

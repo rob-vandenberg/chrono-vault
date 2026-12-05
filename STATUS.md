@@ -2,6 +2,10 @@
 
 ## Now
 
+**Version 1.0.134**: a vault is shown by its own file's name, a WebDAV or Google Drive vault by its name on the server
+(no longer "rob 2" after its working copy); Rename… in a vault's menu in Settings > Vaults gives it a name on this
+computer only (D-084).
+
 **Version 1.0.133**: every field's name can be changed in Field Options, a template's field (One-time code, User name,
 Password, …) too; it keeps its role, and emptied it shows its template's name again. Contents format 11: a version
 before 1.0.133 refuses a vault saved by 1.0.133 as made by a newer version (D-015). Android (ROADMAP 17) is on hold

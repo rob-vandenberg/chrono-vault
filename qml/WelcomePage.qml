@@ -21,9 +21,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// WelcomePage.qml 0.8.121
+// WelcomePage.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: The two tick boxes close together (D-082)
 // v0.8.120: Choose the master password in the one width; no text bold as a whole (D-082)
 // v0.8.115: The Google Drive window; a new vault created on Google Drive (D-080)
@@ -91,7 +92,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             Label {
                 objectName: "primaryNotFound"
-                text: qsTr("Your primary vault “%1” was not found.").arg(VaultController.vaultNameOf(VaultController.primaryVault))
+                text: qsTr("Your primary vault “%1” was not found.").arg(VaultController.vaultNameOf(VaultController.primaryVault, VaultController.vaultNamesRevision))
                 textFormat: Text.PlainText
                 color: "#e53e3e"
             }

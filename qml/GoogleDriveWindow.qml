@@ -21,9 +21,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// GoogleDriveWindow.qml 0.8.121
+// GoogleDriveWindow.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: Once signed in only the file dialog is on screen; a failure shown in its error line (D-082)
 // v0.8.120: Signed in: the file dialog opens by itself, a choice goes on at once, its Cancel ends it all; no Vault field (D-082)
 // v0.8.115: Initial release: a vault on Google Drive, made, opened or moved there (D-080)
@@ -218,7 +219,7 @@ DialogWindow {
 
         Label {
             visible: driveWindow.mode === "move"
-            text: qsTr("“%1” moves to the Google Drive folder you choose. Where it is now, it is deleted once its copy there is checked.").arg(VaultController.vaultNameOf(driveWindow.moveVault))
+            text: qsTr("“%1” moves to the Google Drive folder you choose. Where it is now, it is deleted once its copy there is checked.").arg(VaultController.vaultNameOf(driveWindow.moveVault, VaultController.vaultNamesRevision))
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }

@@ -1098,3 +1098,14 @@ Version 1.0.133 marks the move to the new workflow (the owner): delivery by the 
 `commit.sh`, `push.sh`, `build.sh` and `release.sh` (D-010); the project's rules now in its private `PROJECT-RULES.md`;
 `AGENTS.md` names the new scripts.
 
+## 5 December 2026: 1.0.134, a vault's own name and Rename
+
+The owner's pCloud vault, added through WebDAV, showed as "rob 2": a cloud vault was shown by its working copy's name,
+which gets a number when that name is taken here. `VaultController::vaultNameOf` now gives the name the person gave the
+vault on this computer (`vaults/names` in the vault list), else `fileNameOf`: a cloud vault's file on the server, a local
+vault's file. Every window passes `vaultNamesRevision`, so it follows a rename; the messages use the same name; the open
+vault's name has its own signal, so a rename does not clear the unlock page. Rename… and its dialog in Settings >
+Vaults (`qml/SettingsWindow.qml`). A move carries the name, Forget, Disconnect and Delete take it away
+(`carryVaultSettings`). Tests: test_vault_menu (renamed, after a restart, emptied, moved, forgotten; a WebDAV vault by
+its server name), test_delete_vault_windows (Rename… in Settings); the related tests pass.
+

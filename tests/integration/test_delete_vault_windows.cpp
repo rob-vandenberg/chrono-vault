@@ -18,9 +18,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_delete_vault_windows.cpp 0.8.130
+// test_delete_vault_windows.cpp 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: Rename… shows the new name at once (D-084)
 // v0.8.130: The warning first, then the password dialog (the owner, D-083)
 // v0.8.129: Two dialogs: the password dialog first, then the warning (the owner, D-083)
 // v0.8.123: The question on one line; whose password it asks; "Password" always; requires its keyfile (D-083)
@@ -237,6 +238,35 @@ private slots:
     }
 
     // The only vault, locked: deleted, the start page (the owner, Q10).
+    // Rename… in every vault's menu: the dialog holds the name, selected; the
+    // new name is shown at once (the owner, D-084).
+    void rename_shows_the_new_name_at_once()
+    {
+        const QString first = QStringLiteral("rename_shows_the_new_name_at_once");
+        QMetaObject::invokeMethod(settings(), "showWindow");
+        QTRY_VERIFY(settings()->isExposed());
+        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_") + first));
+        QObject* item = entry(QStringLiteral("renameVault_"), first);
+        QVERIFY(item && item->property("height").toDouble() > 0);
+        QQuickWindow* renaming = dialog("renameVaultWindow");
+        QVERIFY(renaming);
+        QVERIFY(QMetaObject::invokeMethod(item, "triggered"));
+        QVERIFY(comesUp(renaming));
+        QCOMPARE(renaming->title(), QStringLiteral("Rename vault"));
+        QQuickItem* field = seen(renaming->contentItem(), QStringLiteral("vaultNameField"));
+        QVERIFY(field);
+        QCOMPARE(field->property("text").toString(), first);
+        QCOMPARE(field->property("selectedText").toString(), first);
+        field->setProperty("text", QStringLiteral("Home"));
+        QTest::keyClick(renaming, Qt::Key_Return);
+        QTRY_VERIFY(!renaming->isVisible());
+        QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_Home")));
+        QCOMPARE(controller->vaultName(), QStringLiteral("Home"));
+        QVERIFY(QFileInfo::exists(controller->vaultPath()));
+        QCOMPARE(QFileInfo(controller->vaultPath()).completeBaseName(), first);
+    }
+
     void the_only_vault_leads_to_the_start_page()
     {
         const QString only = QStringLiteral("the_only_vault_leads_to_the_start_page");

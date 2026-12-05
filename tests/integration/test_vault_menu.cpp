@@ -34,9 +34,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_vault_menu.cpp 0.8.128
+// test_vault_menu.cpp 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: A vault renamed on this computer only; a WebDAV vault by its name on the server (D-084)
 // v0.8.128: Forget a locked vault only with its own password (D-060)
 // v0.6.106: Close and Lock per vault (D-075)
 // v0.5.81: An item deleted here is simply imported again (D-061)
@@ -556,6 +557,94 @@ private slots:
         const VaultContents contents = contentsFromJson(opened.contents).contents;
         QCOMPARE(contents.items.size(), 1);
         QVERIFY(contents.deletedItems.isEmpty());
+    }
+
+    // A name on this computer only: kept, after a restart too; empty or the
+    // file's name gives the file's name again; a move carries it, Forget
+    // takes it away; the file never changes (the owner, D-084).
+    void a_vault_is_renamed_on_this_computer_only()
+    {
+        QTemporaryDir folder;
+        const QString primary = folder.filePath(QStringLiteral("Primary.chronovault"));
+        const QString other = folder.filePath(QStringLiteral("Other.chronovault"));
+        auto controller = device();
+        QVERIFY(madeWithItem(*controller, primary));
+        QVERIFY(madeWithItem(*controller, other));
+        QSignalSpy names(controller.get(), &VaultController::vaultNamesChanged);
+        QSignalSpy name(controller.get(), &VaultController::vaultNameChanged);
+        QSignalSpy pathChanged(controller.get(), &VaultController::vaultPathChanged);
+        const int before = controller->vaultNamesRevision();
+
+        controller->renameVault(other, QStringLiteral("  Home banking "));
+        QCOMPARE(controller->vaultNameOf(other), QStringLiteral("Home banking"));
+        QCOMPARE(controller->vaultName(), QStringLiteral("Home banking")); // the open one
+        QCOMPARE(controller->vaultNameOf(primary), QStringLiteral("Primary"));
+        QVERIFY(controller->vaultNamesRevision() > before);
+        QCOMPARE(names.size(), 1);
+        QCOMPARE(name.size(), 1);
+        QVERIFY(pathChanged.isEmpty()); // a rename is no other vault
+        QVERIFY(QFileInfo::exists(other));
+        QCOMPARE(controller->vaults(), (QStringList{primary, other}));
+        // Two vaults may share a name.
+        controller->renameVault(primary, QStringLiteral("Home banking"));
+        QCOMPARE(controller->vaultNameOf(primary), QStringLiteral("Home banking"));
+        controller->renameVault(primary, QString());
+        QCOMPARE(controller->vaultNameOf(primary), QStringLiteral("Primary"));
+
+        // After a restart.
+        controller.reset();
+        controller = device();
+        QCOMPARE(controller->vaultNameOf(other), QStringLiteral("Home banking"));
+
+        // Emptied, or the file's name: the file's name, nothing kept.
+        controller->renameVault(other, QStringLiteral("   "));
+        QCOMPARE(controller->vaultNameOf(other), QStringLiteral("Other"));
+        controller->renameVault(other, QStringLiteral("Saved"));
+        controller->renameVault(other, QStringLiteral("Other"));
+        QCOMPARE(controller->vaultNameOf(other), QStringLiteral("Other"));
+        QVERIFY(!VaultsFile().contains(QStringLiteral("vaults/names")));
+
+        // A move carries it; Forget takes it away.
+        controller->renameVault(other, QStringLiteral("Saved"));
+        const QString to = folder.filePath(QStringLiteral("Moved.chronovault"));
+        QSignalSpy done(controller.get(), &VaultController::moveDone);
+        controller->moveVaultTo(other, QUrl::fromLocalFile(to));
+        const auto [ok, problem] = moved(done);
+        QVERIFY2(ok, qPrintable(problem));
+        QCOMPARE(controller->vaultNameOf(to), QStringLiteral("Saved"));
+        controller->askFor(to);
+        controller->proveWithPassword(QStringLiteral("pass"));
+        QTRY_VERIFY(!controller->askBusy());
+        controller->forgetVault(to);
+        controller->stopAsking();
+        QCOMPARE(controller->vaults(), QStringList{primary});
+        QVERIFY(!VaultsFile().contains(QStringLiteral("vaults/names")));
+    }
+
+    // A WebDAV vault by its file on the server, never by its working copy
+    // here, which may carry a number (the owner, D-084).
+    void a_webdav_vault_shows_its_name_on_the_server()
+    {
+        WebDavTestServer server;
+        QTemporaryDir folder;
+        auto controller = device();
+        QVERIFY(madeWithItem(*controller, folder.filePath(QStringLiteral("Primary.chronovault"))));
+        QVERIFY(connected(*controller, server));
+        // A working copy of that name is here already: the new one gets a number.
+        QVERIFY(QDir().mkpath(webDavDataFolder()));
+        QFile taken(webDavDataFolder() + QStringLiteral("/Home.chronovault"));
+        QVERIFY(taken.open(QIODevice::WriteOnly));
+        taken.close();
+        controller->createWebDavVault(QStringLiteral("Home"), QStringLiteral("pass"), QStringLiteral("pass"));
+        QTRY_VERIFY_WITH_TIMEOUT(controller->state() == State::Unlocked && controller->onWebDav(), 10000);
+        const QString workingCopy = controller->vaultPath();
+        QCOMPARE(QFileInfo(workingCopy).completeBaseName(), QStringLiteral("Home 2"));
+        QCOMPARE(controller->vaultNameOf(workingCopy), QStringLiteral("Home"));
+        QCOMPARE(controller->fileNameOf(workingCopy), QStringLiteral("Home"));
+        controller->renameVault(workingCopy, QStringLiteral("Home at pCloud"));
+        QCOMPARE(controller->vaultNameOf(workingCopy), QStringLiteral("Home at pCloud"));
+        QTRY_VERIFY_WITH_TIMEOUT(controller->syncForTests() && !controller->syncForTests()->running(), 10000);
+        QVERIFY(server.files.contains(vaultName)); // the server's file keeps its name
     }
 
     void forget_takes_a_vault_off_the_list_and_leaves_its_file()

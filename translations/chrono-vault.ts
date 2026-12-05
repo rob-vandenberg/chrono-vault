@@ -297,7 +297,7 @@
 <context>
     <name>Attachment</name>
     <message>
-        <location filename="../src/core/item_differences.cpp" line="+49"/>
+        <location filename="../src/core/item_differences.cpp" line="+50"/>
         <source>%1 (earlier)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -722,7 +722,7 @@
 <context>
     <name>Field</name>
     <message>
-        <location filename="../src/core/vault_contents.cpp" line="+565"/>
+        <location filename="../src/core/vault_contents.cpp" line="+572"/>
         <source>User name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1839,7 +1839,7 @@
 <context>
     <name>ItemEditor</name>
     <message>
-        <location filename="../qml/ItemEditor.qml" line="+207"/>
+        <location filename="../qml/ItemEditor.qml" line="+208"/>
         <location line="+1"/>
         <source>New field</source>
         <translation type="unfinished"></translation>
@@ -1928,17 +1928,17 @@
     <message>
         <location line="+48"/>
         <location line="+42"/>
-        <location line="+404"/>
+        <location line="+406"/>
         <source>Section</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-378"/>
+        <location line="-380"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+467"/>
+        <location line="+477"/>
         <source>Add an attachment</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1958,7 +1958,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-725"/>
+        <location line="-735"/>
         <source>Numeric</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2039,12 +2039,12 @@
     </message>
     <message>
         <location line="+8"/>
-        <location line="+400"/>
+        <location line="+402"/>
         <source>Field</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-326"/>
+        <location line="-328"/>
         <source>Change the icon</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2074,12 +2074,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>Delete Field</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+51"/>
         <source>Section Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2545,7 +2545,7 @@
 <context>
     <name>QuickUnlock</name>
     <message>
-        <location filename="../src/ui/quick_unlock_linux.cpp" line="+114"/>
+        <location filename="../src/ui/quick_unlock_linux.cpp" line="+118"/>
         <source>fingerprint</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2614,7 +2614,7 @@
 <context>
     <name>SettingsWindow</name>
     <message>
-        <location filename="../qml/SettingsWindow.qml" line="+384"/>
+        <location filename="../qml/SettingsWindow.qml" line="+385"/>
         <location line="+373"/>
         <source>%1%</source>
         <translation type="unfinished"></translation>
@@ -2673,12 +2673,12 @@
     </message>
     <message>
         <location line="-150"/>
-        <location line="+1250"/>
+        <location line="+1283"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1251"/>
+        <location line="-1284"/>
         <location line="+450"/>
         <source>Vaults</source>
         <translation type="unfinished"></translation>
@@ -2824,12 +2824,17 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+141"/>
+        <location line="+147"/>
         <source>Make primary vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-108"/>
+        <location line="-126"/>
+        <source>Rename…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>Import…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2874,7 +2879,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+109"/>
+        <location line="+14"/>
+        <source>Rename vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+120"/>
         <source>Delete the vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2950,7 +2965,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-986"/>
+        <location line="-1019"/>
         <source>Day</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3036,7 +3051,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+928"/>
+        <location line="+961"/>
         <source>Cancel, close a window</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3051,7 +3066,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-580"/>
+        <location line="-613"/>
         <source>Not found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3076,12 +3091,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>Forget…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+232"/>
+        <location line="+259"/>
         <source>Where should the vault be moved to?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3153,14 +3168,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1494"/>
-        <location line="+1507"/>
+        <location line="-1527"/>
+        <location line="+1540"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1507"/>
-        <location line="+1520"/>
+        <location line="-1540"/>
+        <location line="+1553"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3803,7 +3818,7 @@
 <context>
     <name>VaultController</name>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+261"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+269"/>
         <source>Field</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3813,7 +3828,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+307"/>
+        <location line="+308"/>
         <source>The vault file is no longer where it was.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3853,7 +3868,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-253"/>
+        <location line="-254"/>
         <source>Your change could not be saved: the folder cannot be written to, or the disk is full. The vault on disk is unchanged.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4860,32 +4875,32 @@
 <context>
     <name>chrono_vault::VaultController</name>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+451"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+452"/>
         <source>Choose where to keep the new vault.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+2735"/>
+        <location line="+2779"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+545"/>
         <source>Choose a master password.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2731"/>
-        <location line="+2736"/>
+        <location line="-2775"/>
+        <location line="+2780"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+4"/>
         <source>The two passwords are not the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2639"/>
-        <location line="+2603"/>
+        <location line="-2683"/>
+        <location line="+2647"/>
         <source>A file with that name already exists. Choose another name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2692"/>
+        <location line="-2736"/>
         <source>Creating the vault…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4897,7 +4912,7 @@
     <message>
         <location line="+37"/>
         <location line="+130"/>
-        <location line="+2158"/>
+        <location line="+2202"/>
         <location line="+467"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="+338"/>
         <location filename="../src/ui/vault_controller_vaults.cpp" line="+99"/>
@@ -4910,7 +4925,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2700"/>
+        <location line="-2744"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="-65"/>
         <source>The keyfile could not be read. The vault was not created.</source>
         <translation type="unfinished"></translation>
@@ -4922,12 +4937,12 @@
     </message>
     <message>
         <location line="+25"/>
-        <location line="+2571"/>
+        <location line="+2615"/>
         <source>%1 vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1383"/>
+        <location line="-1427"/>
         <source>%1 can no longer open this vault, so it was turned off. Unlock with the master password, then turn it on again in Settings &gt; Security.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4942,12 +4957,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+145"/>
+        <location line="+189"/>
         <source>Your new vault is ready.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2002"/>
+        <location line="-2046"/>
         <location line="+91"/>
         <location filename="../src/ui/vault_controller_pin.cpp" line="+340"/>
         <source>Unlocking…</source>
@@ -4966,12 +4981,12 @@
     </message>
     <message>
         <location line="+21"/>
-        <location line="+2128"/>
+        <location line="+2172"/>
         <source>The vault opened, but what it holds is damaged. It was not changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2062"/>
+        <location line="-2106"/>
         <source>The master password of this vault was changed on another computer. Type it, then turn %1 on again in Settings &gt; Security.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5003,7 +5018,7 @@
     </message>
     <message>
         <location line="-1170"/>
-        <location filename="../src/ui/vault_controller_conflicts.cpp" line="+211"/>
+        <location filename="../src/ui/vault_controller_conflicts.cpp" line="+215"/>
         <location line="+126"/>
         <source>Title</source>
         <translation type="unfinished"></translation>
@@ -5350,7 +5365,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+287"/>
+        <location line="+331"/>
         <source>Opening “%1”…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5395,7 +5410,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2345"/>
+        <location line="-2389"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="+63"/>
         <source>The master password of this vault was changed on another computer. Type it.</source>
         <translation type="unfinished"></translation>
@@ -5416,7 +5431,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+2387"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+2431"/>
         <source>Changing the master password…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5829,7 +5844,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller_conflicts.cpp" line="-179"/>
+        <location filename="../src/ui/vault_controller_conflicts.cpp" line="-182"/>
         <source>(not on the item)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5845,12 +5860,12 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+143"/>
+        <location line="+146"/>
         <source>(deleted)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-136"/>
+        <location line="-139"/>
         <source>A field no longer in the item</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5860,7 +5875,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>“%1” shown as dots</source>
         <translation type="unfinished"></translation>
     </message>

@@ -21,9 +21,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// DeleteVaultWindow.qml 0.8.131
+// DeleteVaultWindow.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.131: Continue next to Cancel; Delete, red at the left, is in the password dialog (the owner, D-083)
 // v0.8.130: First this warning, then the password in the standard dialog (the owner, D-083)
 // v0.8.129: Two dialogs: the password in the standard dialog first, then this warning (the owner, D-083)
@@ -41,7 +42,7 @@ DialogWindow {
 
     property string vaultFile: ""
     property bool deleting: false
-    readonly property string name: VaultController.vaultNameOf(vaultFile)
+    readonly property string name: VaultController.vaultNameOf(vaultFile, VaultController.vaultNamesRevision)
     // Just wide enough that the question stands on one line, in every
     // language (the owner, D-083).
     readonly property string question: qsTr("This action cannot be undone. Are you sure you want to delete the vault?")

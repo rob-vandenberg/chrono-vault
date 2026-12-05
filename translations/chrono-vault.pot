@@ -296,7 +296,7 @@ msgctxt "AskWindow|"
 msgid "Choose the vault's keyfile"
 msgstr ""
 
-#: ../src/core/item_differences.cpp:49
+#: ../src/core/item_differences.cpp:50
 #, qt-format
 msgctxt "Attachment|"
 msgid "%1 (earlier)"
@@ -699,167 +699,167 @@ msgctxt "ExportWindow|"
 msgid "JSON exports (*.json)"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:565
+#: ../src/core/vault_contents.cpp:572
 msgctxt "Field|"
 msgid "User name"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:566
+#: ../src/core/vault_contents.cpp:573
 msgctxt "Field|"
 msgid "Password"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:567
+#: ../src/core/vault_contents.cpp:574
 msgctxt "Field|"
 msgid "Web address"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:568
+#: ../src/core/vault_contents.cpp:575
 msgctxt "Field|"
 msgid "One-time code"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:569
+#: ../src/core/vault_contents.cpp:576
 msgctxt "Field|"
 msgid "Notes"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:570
+#: ../src/core/vault_contents.cpp:577
 msgctxt "Field|"
 msgid "Email address"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:571
+#: ../src/core/vault_contents.cpp:578
 msgctxt "Field|"
 msgid "Server"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:572
+#: ../src/core/vault_contents.cpp:579
 msgctxt "Field|"
 msgid "Cardholder"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:573
+#: ../src/core/vault_contents.cpp:580
 msgctxt "Field|"
 msgid "Card number"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:574
+#: ../src/core/vault_contents.cpp:581
 msgctxt "Field|"
 msgid "Expiry date"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:575
+#: ../src/core/vault_contents.cpp:582
 msgctxt "Field|"
 msgid "Security code"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:576
+#: ../src/core/vault_contents.cpp:583
 msgctxt "Field|"
 msgid "PIN"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:577
+#: ../src/core/vault_contents.cpp:584
 msgctxt "Field|"
 msgid "Full name"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:578
+#: ../src/core/vault_contents.cpp:585
 msgctxt "Field|"
 msgid "Date of birth"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:579
+#: ../src/core/vault_contents.cpp:586
 msgctxt "Field|"
 msgid "Address"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:580
+#: ../src/core/vault_contents.cpp:587
 msgctxt "Field|"
 msgid "Phone"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:581
+#: ../src/core/vault_contents.cpp:588
 msgctxt "Field|"
 msgid "Number"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:582
+#: ../src/core/vault_contents.cpp:589
 msgctxt "Field|"
 msgid "Nationality"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:583
+#: ../src/core/vault_contents.cpp:590
 msgctxt "Field|"
 msgid "Issued on"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:584
+#: ../src/core/vault_contents.cpp:591
 msgctxt "Field|"
 msgid "Expires on"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:585
+#: ../src/core/vault_contents.cpp:592
 msgctxt "Field|"
 msgid "Bank"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:586
+#: ../src/core/vault_contents.cpp:593
 msgctxt "Field|"
 msgid "Account holder"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:587
+#: ../src/core/vault_contents.cpp:594
 msgctxt "Field|"
 msgid "Account number"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:588
+#: ../src/core/vault_contents.cpp:595
 msgctxt "Field|"
 msgid "IBAN"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:589
+#: ../src/core/vault_contents.cpp:596
 msgctxt "Field|"
 msgid "BIC"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:590
+#: ../src/core/vault_contents.cpp:597
 msgctxt "Field|"
 msgid "Network name"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:591
+#: ../src/core/vault_contents.cpp:598
 msgctxt "Field|"
 msgid "Security"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:592
+#: ../src/core/vault_contents.cpp:599
 msgctxt "Field|"
 msgid "Product"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:593
+#: ../src/core/vault_contents.cpp:600
 msgctxt "Field|"
 msgid "License key"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:594
+#: ../src/core/vault_contents.cpp:601
 msgctxt "Field|"
 msgid "Licensed to"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:595
+#: ../src/core/vault_contents.cpp:602
 msgctxt "Field|"
 msgid "Organization"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:596
+#: ../src/core/vault_contents.cpp:603
 msgctxt "Field|"
 msgid "Member number"
 msgstr ""
 
-#: ../src/core/vault_contents.cpp:597
+#: ../src/core/vault_contents.cpp:604
 msgctxt "Field|"
 msgid "Vault file"
 msgstr ""
@@ -1800,264 +1800,264 @@ msgctxt "ItemDetails|"
 msgid "Save the attachment"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:207 ../qml/ItemEditor.qml:208
+#: ../qml/ItemEditor.qml:208 ../qml/ItemEditor.qml:209
 msgctxt "ItemEditor|"
 msgid "New field"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:382
+#: ../qml/ItemEditor.qml:383
 msgctxt "ItemEditor|"
 msgid "Title of the note"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:382
+#: ../qml/ItemEditor.qml:383
 msgctxt "ItemEditor|"
 msgid "Title, for example the site's name"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:570
+#: ../qml/ItemEditor.qml:571
 msgctxt "ItemEditor|"
 msgid "Tags"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:588
+#: ../qml/ItemEditor.qml:589
 msgctxt "ItemEditor|"
 msgid "Remove this tag"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:595
+#: ../qml/ItemEditor.qml:596
 msgctxt "ItemEditor|"
 msgid "Add a tag, for example Work/Servers, and press Enter"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:603
+#: ../qml/ItemEditor.qml:604
 msgctxt "ItemEditor|"
 msgid "Attachments"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:630
+#: ../qml/ItemEditor.qml:631
 msgctxt "ItemEditor|"
 msgid "Remove"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:640
+#: ../qml/ItemEditor.qml:641
 msgctxt "ItemEditor|"
 msgid "Reading the file…"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:311
+#: ../qml/ItemEditor.qml:312
 msgctxt "ItemEditor|"
 msgid "Save"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:86
+#: ../qml/ItemEditor.qml:87
 msgctxt "ItemEditor|"
 msgid "Text"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:87
+#: ../qml/ItemEditor.qml:88
 msgctxt "ItemEditor|"
 msgid "Password"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:94
+#: ../qml/ItemEditor.qml:95
 msgctxt "ItemEditor|"
 msgid "Username"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:93
+#: ../qml/ItemEditor.qml:94
 msgctxt "ItemEditor|"
 msgid "Phone"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:90
+#: ../qml/ItemEditor.qml:91
 msgctxt "ItemEditor|"
 msgid "Date"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:88
+#: ../qml/ItemEditor.qml:89
 msgctxt "ItemEditor|"
 msgid "PIN"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:207 ../qml/ItemEditor.qml:208
+#: ../qml/ItemEditor.qml:208 ../qml/ItemEditor.qml:209
 msgctxt "ItemEditor|"
 msgid "New section"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:256 ../qml/ItemEditor.qml:298
-#: ../qml/ItemEditor.qml:702
+#: ../qml/ItemEditor.qml:257 ../qml/ItemEditor.qml:299
+#: ../qml/ItemEditor.qml:705
 msgctxt "ItemEditor|"
 msgid "Section"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:324
+#: ../qml/ItemEditor.qml:325
 msgctxt "ItemEditor|"
 msgid "Cancel"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:791
+#: ../qml/ItemEditor.qml:802
 msgctxt "ItemEditor|"
 msgid "Add an attachment"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:830
+#: ../qml/ItemEditor.qml:841
 msgctxt "ItemEditor|"
 msgid "Save your changes?"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:834
+#: ../qml/ItemEditor.qml:845
 #, qt-format
 msgctxt "ItemEditor|"
 msgid "“%1” has changes that are not saved yet."
 msgstr ""
 
-#: ../qml/ItemEditor.qml:814
+#: ../qml/ItemEditor.qml:825
 msgctxt "ItemEditor|"
 msgid "A file is being read"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:89
+#: ../qml/ItemEditor.qml:90
 msgctxt "ItemEditor|"
 msgid "Numeric"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:91
+#: ../qml/ItemEditor.qml:92
 msgctxt "ItemEditor|"
 msgid "Email"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:92
+#: ../qml/ItemEditor.qml:93
 msgctxt "ItemEditor|"
 msgid "URL"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:95
+#: ../qml/ItemEditor.qml:96
 msgctxt "ItemEditor|"
 msgid "One-time Code"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:96
+#: ../qml/ItemEditor.qml:97
 msgctxt "ItemEditor|"
 msgid "Multiline"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:97
+#: ../qml/ItemEditor.qml:98
 msgctxt "ItemEditor|"
 msgid "Cardholder Name"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:98
+#: ../qml/ItemEditor.qml:99
 msgctxt "ItemEditor|"
 msgid "Card Number"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:99
+#: ../qml/ItemEditor.qml:100
 msgctxt "ItemEditor|"
 msgid "CVC"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:100
+#: ../qml/ItemEditor.qml:101
 msgctxt "ItemEditor|"
 msgid "Card PIN"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:101
+#: ../qml/ItemEditor.qml:102
 msgctxt "ItemEditor|"
 msgid "Expiry Date"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:102
+#: ../qml/ItemEditor.qml:103
 msgctxt "ItemEditor|"
 msgid "Bank Name"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:103
+#: ../qml/ItemEditor.qml:104
 msgctxt "ItemEditor|"
 msgid "Transaction Password"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:104
+#: ../qml/ItemEditor.qml:105
 msgctxt "ItemEditor|"
 msgid "Card Type"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:105
+#: ../qml/ItemEditor.qml:106
 msgctxt "ItemEditor|"
 msgid "Valid From"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:289
+#: ../qml/ItemEditor.qml:290
 msgctxt "ItemEditor|"
 msgid "Add"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:294
+#: ../qml/ItemEditor.qml:295
 msgctxt "ItemEditor|"
 msgid "Attachment"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:302 ../qml/ItemEditor.qml:702
+#: ../qml/ItemEditor.qml:303 ../qml/ItemEditor.qml:705
 msgctxt "ItemEditor|"
 msgid "Field"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:376
+#: ../qml/ItemEditor.qml:377
 msgctxt "ItemEditor|"
 msgid "Change the icon"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:502
+#: ../qml/ItemEditor.qml:503
 msgctxt "ItemEditor|"
 msgid "Enter secret key"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:533
+#: ../qml/ItemEditor.qml:534
 msgctxt "ItemEditor|"
 msgid "Generate"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:554
+#: ../qml/ItemEditor.qml:555
 msgctxt "ItemEditor|"
 msgid "Notes"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:563
+#: ../qml/ItemEditor.qml:564
 msgctxt "ItemEditor|"
 msgid "Add Note"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:659
+#: ../qml/ItemEditor.qml:660
 msgctxt "ItemEditor|"
 msgid "Field Options"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:687
+#: ../qml/ItemEditor.qml:689
 msgctxt "ItemEditor|"
 msgid "Delete Field"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:729
+#: ../qml/ItemEditor.qml:740
 msgctxt "ItemEditor|"
 msgid "Section Name"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:729
+#: ../qml/ItemEditor.qml:740
 msgctxt "ItemEditor|"
 msgid "Field Name"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:738
+#: ../qml/ItemEditor.qml:749
 msgctxt "ItemEditor|"
 msgid "Field Type"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:755
+#: ../qml/ItemEditor.qml:766
 msgctxt "ItemEditor|"
 msgid "Sensitive"
 msgstr ""
 
-#: ../qml/ItemEditor.qml:818
+#: ../qml/ItemEditor.qml:829
 msgctxt "ItemEditor|"
 msgid "The file you added is still being read. Try again in a moment."
 msgstr ""
@@ -2495,42 +2495,42 @@ msgctxt "PasswordField|"
 msgid "Show the password"
 msgstr ""
 
-#: ../src/ui/quick_unlock_linux.cpp:114
+#: ../src/ui/quick_unlock_linux.cpp:118
 msgctxt "QuickUnlock|"
 msgid "fingerprint"
 msgstr ""
 
-#: ../src/ui/quick_unlock_linux.cpp:117
+#: ../src/ui/quick_unlock_linux.cpp:121
 msgctxt "QuickUnlock|"
 msgid "Touch the fingerprint reader…"
 msgstr ""
 
-#: ../src/ui/quick_unlock_linux.cpp:121
+#: ../src/ui/quick_unlock_linux.cpp:125
 msgctxt "QuickUnlock|"
 msgid "The key could not be kept in the desktop keyring."
 msgstr ""
 
-#: ../src/ui/quick_unlock_linux.cpp:168
+#: ../src/ui/quick_unlock_linux.cpp:172
 msgctxt "QuickUnlock|"
 msgid "The keyring did not give the key back."
 msgstr ""
 
-#: ../src/ui/quick_unlock_linux.cpp:367
+#: ../src/ui/quick_unlock_linux.cpp:371
 msgctxt "QuickUnlock|"
 msgid "No fingerprint reader was found."
 msgstr ""
 
-#: ../src/ui/quick_unlock_linux.cpp:388
+#: ../src/ui/quick_unlock_linux.cpp:392
 msgctxt "QuickUnlock|"
 msgid "The fingerprint reader is in use by another program."
 msgstr ""
 
-#: ../src/ui/quick_unlock_linux.cpp:390 ../src/ui/quick_unlock_linux.cpp:410
+#: ../src/ui/quick_unlock_linux.cpp:394 ../src/ui/quick_unlock_linux.cpp:414
 msgctxt "QuickUnlock|"
 msgid "The fingerprint reader refused to start."
 msgstr ""
 
-#: ../src/ui/quick_unlock_linux.cpp:479
+#: ../src/ui/quick_unlock_linux.cpp:483
 msgctxt "QuickUnlock|"
 msgid "The fingerprint reader reported an error."
 msgstr ""
@@ -2560,168 +2560,168 @@ msgctxt "QuickUnlock|"
 msgid "The key could not be kept for this vault."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:384 ../qml/SettingsWindow.qml:757
+#: ../qml/SettingsWindow.qml:385 ../qml/SettingsWindow.qml:758
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "%1%"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:434
+#: ../qml/SettingsWindow.qml:435
 msgctxt "SettingsWindow|"
 msgid ""
 "Chrono Vault could not be set to start at startup. The other settings are "
 "kept."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:613 ../qml/SettingsWindow.qml:861
+#: ../qml/SettingsWindow.qml:614 ../qml/SettingsWindow.qml:862
 msgctxt "SettingsWindow|"
 msgid "Security"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:613 ../qml/SettingsWindow.qml:677
+#: ../qml/SettingsWindow.qml:614 ../qml/SettingsWindow.qml:678
 msgctxt "SettingsWindow|"
 msgid "General"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:680
+#: ../qml/SettingsWindow.qml:681
 msgctxt "SettingsWindow|"
 msgid "Theme"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:687
+#: ../qml/SettingsWindow.qml:688
 msgctxt "SettingsWindow|"
 msgid "Light"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:693
+#: ../qml/SettingsWindow.qml:694
 msgctxt "SettingsWindow|"
 msgid "Dark"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:699
+#: ../qml/SettingsWindow.qml:700
 msgctxt "SettingsWindow|"
 msgid "Follow the system"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:712
+#: ../qml/SettingsWindow.qml:713
 msgctxt "SettingsWindow|"
 msgid "UI scaling"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:776
+#: ../qml/SettingsWindow.qml:777
 msgctxt "SettingsWindow|"
 msgid "Keep Chrono Vault running in the system tray"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:764
+#: ../qml/SettingsWindow.qml:765
 msgctxt "SettingsWindow|"
 msgid "Start Chrono Vault at startup"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:614 ../qml/SettingsWindow.qml:1864
+#: ../qml/SettingsWindow.qml:615 ../qml/SettingsWindow.qml:1898
 msgctxt "SettingsWindow|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:613 ../qml/SettingsWindow.qml:1063
+#: ../qml/SettingsWindow.qml:614 ../qml/SettingsWindow.qml:1064
 msgctxt "SettingsWindow|"
 msgid "Vaults"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:770
+#: ../qml/SettingsWindow.qml:771
 msgctxt "SettingsWindow|"
 msgid "Start Chrono Vault minimized"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:783
+#: ../qml/SettingsWindow.qml:784
 msgctxt "SettingsWindow|"
 msgid "Use the Esc key to exit the program"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:812
+#: ../qml/SettingsWindow.qml:813
 msgctxt "SettingsWindow|"
 msgid "Check for updates"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:816
+#: ../qml/SettingsWindow.qml:817
 msgctxt "SettingsWindow|"
 msgid "Daily"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:816
+#: ../qml/SettingsWindow.qml:817
 msgctxt "SettingsWindow|"
 msgid "Weekly"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:816
+#: ../qml/SettingsWindow.qml:817
 msgctxt "SettingsWindow|"
 msgid "Monthly"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:816 ../qml/SettingsWindow.qml:833
-#: ../qml/SettingsWindow.qml:836 ../qml/SettingsWindow.qml:842
-#: ../qml/SettingsWindow.qml:887
+#: ../qml/SettingsWindow.qml:817 ../qml/SettingsWindow.qml:834
+#: ../qml/SettingsWindow.qml:837 ../qml/SettingsWindow.qml:843
+#: ../qml/SettingsWindow.qml:888
 msgctxt "SettingsWindow|"
 msgid "Never"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:529
+#: ../qml/SettingsWindow.qml:530
 msgctxt "SettingsWindow|"
 msgid "Chrono Vault - Settings"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:613
+#: ../qml/SettingsWindow.qml:614
 msgctxt "SettingsWindow|"
 msgid "Categories"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:613
+#: ../qml/SettingsWindow.qml:614
 msgctxt "SettingsWindow|"
 msgid "Tags"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:614
+#: ../qml/SettingsWindow.qml:615
 msgctxt "SettingsWindow|"
 msgid "Templates"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:850
+#: ../qml/SettingsWindow.qml:851
 msgctxt "SettingsWindow|"
 msgid ""
 "This desktop has no system tray, so closing the window ends Chrono Vault."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:870
+#: ../qml/SettingsWindow.qml:871
 msgctxt "SettingsWindow|"
 msgid "Change the Master Password"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:874
+#: ../qml/SettingsWindow.qml:875
 msgctxt "SettingsWindow|"
 msgid "Change"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:883
+#: ../qml/SettingsWindow.qml:884
 msgctxt "SettingsWindow|"
 msgid "Ask for the master password again, once every"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:931
+#: ../qml/SettingsWindow.qml:932
 msgctxt "SettingsWindow|"
 msgid "Autolock when"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:939
+#: ../qml/SettingsWindow.qml:940
 msgctxt "SettingsWindow|"
 msgid "Main window is closed"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1038
+#: ../qml/SettingsWindow.qml:1039
 msgctxt "SettingsWindow|"
 msgid "Check for leaked passwords and breached websites"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1044
+#: ../qml/SettingsWindow.qml:1045
 msgctxt "SettingsWindow|"
 msgid ""
 "With Have I Been Pwned. Of each password only the first 5 characters of its "
@@ -2729,79 +2729,84 @@ msgid ""
 "fetched whole."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1152
+#: ../qml/SettingsWindow.qml:1153
 msgctxt "SettingsWindow|"
 msgid "Primary vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1206
+#: ../qml/SettingsWindow.qml:1207
 msgctxt "SettingsWindow|"
 msgid "Open"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1170
+#: ../qml/SettingsWindow.qml:1171
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "This computer: %1"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1180
+#: ../qml/SettingsWindow.qml:1181
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "Last synchronized: %1"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1213
+#: ../qml/SettingsWindow.qml:1214
 msgctxt "SettingsWindow|"
 msgid "Close"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1236
+#: ../qml/SettingsWindow.qml:1237
 msgctxt "SettingsWindow|"
 msgid "Change PIN…"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1236
+#: ../qml/SettingsWindow.qml:1237
 msgctxt "SettingsWindow|"
 msgid "Set PIN…"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1249
+#: ../qml/SettingsWindow.qml:1250
 msgctxt "SettingsWindow|"
 msgid "Remove PIN…"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1258 ../qml/SettingsWindow.qml:1399
+#: ../qml/SettingsWindow.qml:1259 ../qml/SettingsWindow.qml:1406
 msgctxt "SettingsWindow|"
 msgid "Make primary vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1291
+#: ../qml/SettingsWindow.qml:1280
 msgctxt "SettingsWindow|"
-msgid "Import…"
+msgid "Rename…"
 msgstr ""
 
 #: ../qml/SettingsWindow.qml:1298
 msgctxt "SettingsWindow|"
-msgid "Export…"
+msgid "Import…"
 msgstr ""
 
 #: ../qml/SettingsWindow.qml:1305
 msgctxt "SettingsWindow|"
+msgid "Export…"
+msgstr ""
+
+#: ../qml/SettingsWindow.qml:1312
+msgctxt "SettingsWindow|"
 msgid "Disconnect…"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1320
+#: ../qml/SettingsWindow.qml:1327
 msgctxt "SettingsWindow|"
 msgid "Delete…"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1403
+#: ../qml/SettingsWindow.qml:1410
 msgctxt "SettingsWindow|"
 msgid "Make primary"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1412
+#: ../qml/SettingsWindow.qml:1419
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid ""
@@ -2809,17 +2814,17 @@ msgid ""
 "moved: what is remembered in “%2” stays there."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1466
+#: ../qml/SettingsWindow.qml:1473
 msgctxt "SettingsWindow|"
 msgid "Remove PIN"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1470
+#: ../qml/SettingsWindow.qml:1477
 msgctxt "SettingsWindow|"
 msgid "Remove"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1478
+#: ../qml/SettingsWindow.qml:1485
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid ""
@@ -2827,12 +2832,22 @@ msgid ""
 "is asked instead."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1587
+#: ../qml/SettingsWindow.qml:1499
+msgctxt "SettingsWindow|"
+msgid "Rename vault"
+msgstr ""
+
+#: ../qml/SettingsWindow.qml:1501
+msgctxt "SettingsWindow|"
+msgid "Rename"
+msgstr ""
+
+#: ../qml/SettingsWindow.qml:1621
 msgctxt "SettingsWindow|"
 msgid "Delete the vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1595
+#: ../qml/SettingsWindow.qml:1629
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid ""
@@ -2840,163 +2855,163 @@ msgid ""
 "vaults. To delete it, first make another vault primary with Make primary."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1596
+#: ../qml/SettingsWindow.qml:1630
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "The vault “%1” is currently open."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1597
+#: ../qml/SettingsWindow.qml:1631
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "The vault “%1” is currently closed."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1598
+#: ../qml/SettingsWindow.qml:1632
 msgctxt "SettingsWindow|"
 msgid "The vault must be locked before it can be forgotten."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1599
+#: ../qml/SettingsWindow.qml:1633
 msgctxt "SettingsWindow|"
 msgid "The vault must be locked before it can be disconnected."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1600
+#: ../qml/SettingsWindow.qml:1634
 msgctxt "SettingsWindow|"
 msgid "The vault must be locked before it can be deleted."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1622 ../qml/SettingsWindow.qml:1676
+#: ../qml/SettingsWindow.qml:1656 ../qml/SettingsWindow.qml:1710
 msgctxt "SettingsWindow|"
 msgid "Continue"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1640
+#: ../qml/SettingsWindow.qml:1674
 msgctxt "SettingsWindow|"
 msgid ""
 "Chrono Vault remembers every vault you have opened. If you no longer use a "
 "vault, you can tell Chrono Vault to forget it."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1642
+#: ../qml/SettingsWindow.qml:1676
 msgctxt "SettingsWindow|"
 msgid ""
 "The vault in the remote location is not deleted, but the local copy on this "
 "computer is, together with any changes that are not synced yet."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1643
+#: ../qml/SettingsWindow.qml:1677
 msgctxt "SettingsWindow|"
 msgid ""
 "Nothing is deleted, only the name of the vault is removed from the list of "
 "vaults."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1644
+#: ../qml/SettingsWindow.qml:1678
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "Are you sure you want Chrono Vault to forget “%1”?"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1805
+#: ../qml/SettingsWindow.qml:1839
 msgctxt "SettingsWindow|"
 msgid "Press the new key"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1837
+#: ../qml/SettingsWindow.qml:1871
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "Press a key for “%1”"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1873
+#: ../qml/SettingsWindow.qml:1907
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "%1 is assigned to “%2”. Reassign it to “%3”?"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:887
+#: ../qml/SettingsWindow.qml:888
 msgctxt "SettingsWindow|"
 msgid "Day"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:887
+#: ../qml/SettingsWindow.qml:888
 msgctxt "SettingsWindow|"
 msgid "Month"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:887
+#: ../qml/SettingsWindow.qml:888
 msgctxt "SettingsWindow|"
 msgid "Quarter"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:887
+#: ../qml/SettingsWindow.qml:888
 msgctxt "SettingsWindow|"
 msgid "Year"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:824
+#: ../qml/SettingsWindow.qml:825
 msgctxt "SettingsWindow|"
 msgid "Clear the clipboard after"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:846
+#: ../qml/SettingsWindow.qml:847
 msgctxt "SettingsWindow|"
 msgid "seconds"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:945
+#: ../qml/SettingsWindow.qml:946
 msgctxt "SettingsWindow|"
 msgid "System sleeps"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:953
+#: ../qml/SettingsWindow.qml:954
 msgctxt "SettingsWindow|"
 msgid "Chrono Vault is idle for"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:969 ../qml/SettingsWindow.qml:991
+#: ../qml/SettingsWindow.qml:970 ../qml/SettingsWindow.qml:992
 msgctxt "SettingsWindow|"
 msgid "Minutes"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:975
+#: ../qml/SettingsWindow.qml:976
 msgctxt "SettingsWindow|"
 msgid "System inactive for"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:996
+#: ../qml/SettingsWindow.qml:997
 msgctxt "SettingsWindow|"
 msgid "This desktop does not tell how long the system has been inactive."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1031
+#: ../qml/SettingsWindow.qml:1032
 msgctxt "SettingsWindow|"
 msgid "Hide sensitive fields: show them as dots until asked"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1009
+#: ../qml/SettingsWindow.qml:1010
 msgctxt "SettingsWindow|"
 msgid "Use Windows Hello to unlock vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1010
+#: ../qml/SettingsWindow.qml:1011
 msgctxt "SettingsWindow|"
 msgid "Use fingerprint to unlock vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:789
+#: ../qml/SettingsWindow.qml:790
 msgctxt "SettingsWindow|"
 msgid "Show subtitles in the item list"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:795
+#: ../qml/SettingsWindow.qml:796
 msgctxt "SettingsWindow|"
 msgid "Use website icons"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:801
+#: ../qml/SettingsWindow.qml:802
 msgctxt "SettingsWindow|"
 msgid ""
 "Each website in your vault is asked for its own icon, which that website can "
@@ -3004,85 +3019,85 @@ msgid ""
 "disk."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1729
+#: ../qml/SettingsWindow.qml:1763
 msgctxt "SettingsWindow|"
 msgid "Cancel, close a window"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1733
+#: ../qml/SettingsWindow.qml:1767
 msgctxt "SettingsWindow|"
 msgid "Esc"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1767
+#: ../qml/SettingsWindow.qml:1801
 msgctxt "SettingsWindow|"
 msgid "no key"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1187
+#: ../qml/SettingsWindow.qml:1188
 msgctxt "SettingsWindow|"
 msgid "Not found"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1171
+#: ../qml/SettingsWindow.qml:1172
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "%1: %2"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1198
+#: ../qml/SettingsWindow.qml:1199
 msgctxt "SettingsWindow|"
 msgid "Vault menu"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1223
+#: ../qml/SettingsWindow.qml:1224
 msgctxt "SettingsWindow|"
 msgid "Lock"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1268
+#: ../qml/SettingsWindow.qml:1269
 msgctxt "SettingsWindow|"
 msgid "Move…"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1278
+#: ../qml/SettingsWindow.qml:1285
 msgctxt "SettingsWindow|"
 msgid "Forget…"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1510
+#: ../qml/SettingsWindow.qml:1544
 msgctxt "SettingsWindow|"
 msgid "Where should the vault be moved to?"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1513
+#: ../qml/SettingsWindow.qml:1547
 msgctxt "SettingsWindow|"
 msgid "Chrono Vault vaults (*.chronovault)"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1531
+#: ../qml/SettingsWindow.qml:1565
 msgctxt "SettingsWindow|"
 msgid "Move the vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1550
+#: ../qml/SettingsWindow.qml:1584
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "Moving “%1”…"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1585 ../qml/SettingsWindow.qml:1616
+#: ../qml/SettingsWindow.qml:1619 ../qml/SettingsWindow.qml:1650
 msgctxt "SettingsWindow|"
 msgid "Forget the vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1586 ../qml/SettingsWindow.qml:1670
+#: ../qml/SettingsWindow.qml:1620 ../qml/SettingsWindow.qml:1704
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid "Disconnect from %1"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1694
+#: ../qml/SettingsWindow.qml:1728
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid ""
@@ -3091,7 +3106,7 @@ msgid ""
 "are synced automatically once your connection is restored."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1695
+#: ../qml/SettingsWindow.qml:1729
 msgctxt "SettingsWindow|"
 msgid ""
 "Disconnecting from the remote vault makes the local copy a separate "
@@ -3099,44 +3114,44 @@ msgid ""
 "changes in one vault are no longer synced with the other vault."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1696
+#: ../qml/SettingsWindow.qml:1730
 #, qt-format
 msgctxt "SettingsWindow|"
 msgid ""
 "This action cannot be undone. Are you sure you want to disconnect from “%1”?"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1882
+#: ../qml/SettingsWindow.qml:1916
 msgctxt "SettingsWindow|"
 msgid "This key has already been assigned"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1921
+#: ../qml/SettingsWindow.qml:1955
 msgctxt "SettingsWindow|"
 msgid "Create vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1930
+#: ../qml/SettingsWindow.qml:1964
 msgctxt "SettingsWindow|"
 msgid "Open vault"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1943
+#: ../qml/SettingsWindow.qml:1977
 msgctxt "SettingsWindow|"
 msgid "Waiting for Windows Hello fingerprint..."
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:1961
+#: ../qml/SettingsWindow.qml:1995
 msgctxt "SettingsWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:467 ../qml/SettingsWindow.qml:1974
+#: ../qml/SettingsWindow.qml:468 ../qml/SettingsWindow.qml:2008
 msgctxt "SettingsWindow|"
 msgid "OK"
 msgstr ""
 
-#: ../qml/SettingsWindow.qml:467 ../qml/SettingsWindow.qml:1987
+#: ../qml/SettingsWindow.qml:468 ../qml/SettingsWindow.qml:2021
 msgctxt "SettingsWindow|"
 msgid "Cancel"
 msgstr ""
@@ -3761,65 +3776,65 @@ msgctxt "VaultBox|"
 msgid "last used"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:261
+#: ../src/ui/vault_controller.cpp:269
 msgctxt "VaultController|"
 msgid "Field"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:269
+#: ../src/ui/vault_controller.cpp:277
 msgctxt "VaultController|"
 msgid "Section"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:576
+#: ../src/ui/vault_controller.cpp:585
 msgctxt "VaultController|"
 msgid "The vault file is no longer where it was."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:578
+#: ../src/ui/vault_controller.cpp:587
 msgctxt "VaultController|"
 msgid "The vault file could not be read."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:580
+#: ../src/ui/vault_controller.cpp:589
 msgctxt "VaultController|"
 msgid "This file is not a Chrono Vault vault."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:582
+#: ../src/ui/vault_controller.cpp:591
 msgctxt "VaultController|"
 msgid ""
 "This vault was made by a newer Chrono Vault. Update Chrono Vault to open it."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:585
+#: ../src/ui/vault_controller.cpp:594
 msgctxt "VaultController|"
 msgid "That password does not open this vault."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:587
+#: ../src/ui/vault_controller.cpp:596
 msgctxt "VaultController|"
 msgid "This file is too large to be a vault."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:589
+#: ../src/ui/vault_controller.cpp:598
 msgctxt "VaultController|"
 msgid "This vault now has another master password. Unlock it with that one."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:592
+#: ../src/ui/vault_controller.cpp:601
 msgctxt "VaultController|"
 msgid "This vault also needs its keyfile. Choose it below, then unlock."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:339
+#: ../src/ui/vault_controller.cpp:347
 msgctxt "VaultController|"
 msgid ""
 "Your change could not be saved: the folder cannot be written to, or the disk "
 "is full. The vault on disk is unchanged."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:345
+#: ../src/ui/vault_controller.cpp:353
 msgctxt "VaultController|"
 msgid "Your change could not be saved. The vault on disk is unchanged."
 msgstr ""
@@ -4845,40 +4860,40 @@ msgid ""
 "Chrono Vault %1 is installed and runs the next time you start Chrono Vault."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:796
+#: ../src/ui/vault_controller.cpp:805
 msgctxt "chrono_vault::VaultController|"
 msgid "Choose where to keep the new vault."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:800 ../src/ui/vault_controller.cpp:3535
+#: ../src/ui/vault_controller.cpp:809 ../src/ui/vault_controller.cpp:3588
 #: ../src/ui/vault_controller_webdav.cpp:545
 msgctxt "chrono_vault::VaultController|"
 msgid "Choose a master password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:804 ../src/ui/vault_controller.cpp:3540
+#: ../src/ui/vault_controller.cpp:813 ../src/ui/vault_controller.cpp:3593
 #: ../src/ui/vault_controller_webdav.cpp:549
 msgctxt "chrono_vault::VaultController|"
 msgid "The two passwords are not the same."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:901 ../src/ui/vault_controller.cpp:3504
+#: ../src/ui/vault_controller.cpp:910 ../src/ui/vault_controller.cpp:3557
 msgctxt "chrono_vault::VaultController|"
 msgid "A file with that name already exists. Choose another name."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:812
+#: ../src/ui/vault_controller.cpp:821
 msgctxt "chrono_vault::VaultController|"
 msgid "Creating the vault…"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:753
+#: ../src/ui/vault_controller.cpp:762
 msgctxt "chrono_vault::VaultController|"
 msgid "The setting to start at startup could not be saved."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:790 ../src/ui/vault_controller.cpp:920
-#: ../src/ui/vault_controller.cpp:3078 ../src/ui/vault_controller.cpp:3545
+#: ../src/ui/vault_controller.cpp:799 ../src/ui/vault_controller.cpp:929
+#: ../src/ui/vault_controller.cpp:3131 ../src/ui/vault_controller.cpp:3598
 #: ../src/ui/vault_controller_ask.cpp:338
 #: ../src/ui/vault_controller_vaults.cpp:99
 #: ../src/ui/vault_controller_vaults.cpp:111
@@ -4890,25 +4905,25 @@ msgctxt "chrono_vault::VaultController|"
 msgid "Wait until your last change is saved, then try again."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:845 ../src/ui/vault_controller_webdav.cpp:609
+#: ../src/ui/vault_controller.cpp:854 ../src/ui/vault_controller_webdav.cpp:609
 msgctxt "chrono_vault::VaultController|"
 msgid "The keyfile could not be read. The vault was not created."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:853
+#: ../src/ui/vault_controller.cpp:862
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "The new vault could not be created: the folder cannot be written to, or the "
 "disk is full."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:878 ../src/ui/vault_controller.cpp:3449
+#: ../src/ui/vault_controller.cpp:887 ../src/ui/vault_controller.cpp:3502
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%1 vault"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2066
+#: ../src/ui/vault_controller.cpp:2075
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -4916,32 +4931,32 @@ msgid ""
 "master password, then turn it on again in Settings > Security."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2899
+#: ../src/ui/vault_controller.cpp:2908
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "The vault was changed elsewhere and now has another master password. Unlock "
 "it with that one."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2909
+#: ../src/ui/vault_controller.cpp:2918
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "The vault was changed elsewhere, but that version cannot be read yet. Your "
 "vault stays open."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3054
+#: ../src/ui/vault_controller.cpp:3107
 msgctxt "chrono_vault::VaultController|"
 msgid "Your new vault is ready."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1052 ../src/ui/vault_controller.cpp:1143
+#: ../src/ui/vault_controller.cpp:1061 ../src/ui/vault_controller.cpp:1152
 #: ../src/ui/vault_controller_pin.cpp:340
 msgctxt "chrono_vault::VaultController|"
 msgid "Unlocking…"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1088
+#: ../src/ui/vault_controller.cpp:1097
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -4949,17 +4964,17 @@ msgid ""
 "master password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1096 ../src/ui/vault_controller_ask.cpp:191
+#: ../src/ui/vault_controller.cpp:1105 ../src/ui/vault_controller_ask.cpp:191
 msgctxt "chrono_vault::VaultController|"
 msgid "The keyfile could not be read. Choose it again below."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1117 ../src/ui/vault_controller.cpp:3245
+#: ../src/ui/vault_controller.cpp:1126 ../src/ui/vault_controller.cpp:3298
 msgctxt "chrono_vault::VaultController|"
 msgid "The vault opened, but what it holds is damaged. It was not changed."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1183
+#: ../src/ui/vault_controller.cpp:1192
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -4967,29 +4982,29 @@ msgid ""
 "then turn %1 on again in Settings > Security."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1195
+#: ../src/ui/vault_controller.cpp:1204
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "This vault was changed elsewhere since it was opened. Unlock it with its "
 "master password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1419
+#: ../src/ui/vault_controller.cpp:1428
 msgctxt "chrono_vault::VaultController|"
 msgid "Untitled note"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1420
+#: ../src/ui/vault_controller.cpp:1429
 msgctxt "chrono_vault::VaultController|"
 msgid "Untitled login"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1421
+#: ../src/ui/vault_controller.cpp:1430
 msgctxt "chrono_vault::VaultController|"
 msgid "Untitled item"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1497 ../src/ui/vault_controller.cpp:2725
+#: ../src/ui/vault_controller.cpp:1506 ../src/ui/vault_controller.cpp:2734
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -4997,139 +5012,139 @@ msgid ""
 "attachment first."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1555
-#: ../src/ui/vault_controller_conflicts.cpp:211
-#: ../src/ui/vault_controller_conflicts.cpp:337
+#: ../src/ui/vault_controller.cpp:1564
+#: ../src/ui/vault_controller_conflicts.cpp:215
+#: ../src/ui/vault_controller_conflicts.cpp:341
 msgctxt "chrono_vault::VaultController|"
 msgid "Title"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1557
-#: ../src/ui/vault_controller_conflicts.cpp:212
-#: ../src/ui/vault_controller_conflicts.cpp:338
+#: ../src/ui/vault_controller.cpp:1566
+#: ../src/ui/vault_controller_conflicts.cpp:216
+#: ../src/ui/vault_controller_conflicts.cpp:342
 msgctxt "chrono_vault::VaultController|"
 msgid "Subtitle"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1559
-#: ../src/ui/vault_controller_conflicts.cpp:213
-#: ../src/ui/vault_controller_conflicts.cpp:348
+#: ../src/ui/vault_controller.cpp:1568
+#: ../src/ui/vault_controller_conflicts.cpp:217
+#: ../src/ui/vault_controller_conflicts.cpp:352
 msgctxt "chrono_vault::VaultController|"
 msgid "Notes"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1561
-#: ../src/ui/vault_controller_conflicts.cpp:214
-#: ../src/ui/vault_controller_conflicts.cpp:349
+#: ../src/ui/vault_controller.cpp:1570
+#: ../src/ui/vault_controller_conflicts.cpp:218
+#: ../src/ui/vault_controller_conflicts.cpp:353
 msgctxt "chrono_vault::VaultController|"
 msgid "Website"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1649
+#: ../src/ui/vault_controller.cpp:1658
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” is left out of the Audit."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1649
+#: ../src/ui/vault_controller.cpp:1658
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” is in the Audit again."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1650
+#: ../src/ui/vault_controller.cpp:1659
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n items are left out of the Audit."
 msgid_plural "%n items are left out of the Audit."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1651
+#: ../src/ui/vault_controller.cpp:1660
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n items are in the Audit again."
 msgid_plural "%n items are in the Audit again."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1657
+#: ../src/ui/vault_controller.cpp:1666
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” was moved to the Trash."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1657
+#: ../src/ui/vault_controller.cpp:1666
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” was restored."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1658
+#: ../src/ui/vault_controller.cpp:1667
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” was archived."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1658
+#: ../src/ui/vault_controller.cpp:1667
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” is no longer archived."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1661
+#: ../src/ui/vault_controller.cpp:1670
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n items were moved to the Trash."
 msgid_plural "%n items were moved to the Trash."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1662
+#: ../src/ui/vault_controller.cpp:1671
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n items were restored."
 msgid_plural "%n items were restored."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1663
+#: ../src/ui/vault_controller.cpp:1672
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n items were archived."
 msgid_plural "%n items were archived."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1664
+#: ../src/ui/vault_controller.cpp:1673
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n items are no longer archived."
 msgid_plural "%n items are no longer archived."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1695
+#: ../src/ui/vault_controller.cpp:1704
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” is now in %2."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1696
+#: ../src/ui/vault_controller.cpp:1705
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n items are now in %1."
 msgid_plural "%n items are now in %1."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1720
+#: ../src/ui/vault_controller.cpp:1729
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” was deleted permanently."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1721
+#: ../src/ui/vault_controller.cpp:1730
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n items were deleted permanently."
 msgid_plural "%n items were deleted permanently."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1771
+#: ../src/ui/vault_controller.cpp:1780
 msgctxt "chrono_vault::VaultController|"
 msgid "Reading the export…"
 msgstr ""
@@ -5222,12 +5237,12 @@ msgctxt "chrono_vault::VaultController|"
 msgid "The attachments of this vault together may hold at most %1."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1806
+#: ../src/ui/vault_controller.cpp:1815
 msgctxt "chrono_vault::VaultController|"
 msgid "Nothing was imported: choose the export again."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1826
+#: ../src/ui/vault_controller.cpp:1835
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5235,14 +5250,14 @@ msgid ""
 "imported."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1880
+#: ../src/ui/vault_controller.cpp:1889
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n item(s) imported."
 msgid_plural "%n item(s) imported."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1882
+#: ../src/ui/vault_controller.cpp:1891
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n item(s) differ from the vault's: settle them in Sync Conflicts."
@@ -5250,13 +5265,13 @@ msgid_plural ""
 "%n item(s) differ from the vault's: settle them in Sync Conflicts."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:1983 ../src/ui/vault_controller.cpp:1985
-#: ../src/ui/vault_controller.cpp:1987
+#: ../src/ui/vault_controller.cpp:1992 ../src/ui/vault_controller.cpp:1994
+#: ../src/ui/vault_controller.cpp:1996
 msgctxt "chrono_vault::VaultController|"
 msgid "Not recognized. Try again."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1999
+#: ../src/ui/vault_controller.cpp:2008
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5264,24 +5279,24 @@ msgid ""
 "in Settings > Security."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2017
+#: ../src/ui/vault_controller.cpp:2026
 msgctxt "chrono_vault::VaultController|"
 msgid "That finger was not recognized."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2019
+#: ../src/ui/vault_controller.cpp:2028
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "The %1 is not available now."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2027
+#: ../src/ui/vault_controller.cpp:2036
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%1 could not be turned on for this vault."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2033
+#: ../src/ui/vault_controller.cpp:2042
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5289,81 +5304,81 @@ msgid ""
 "hand."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2054 ../src/ui/vault_controller_ask.cpp:239
+#: ../src/ui/vault_controller.cpp:2063 ../src/ui/vault_controller_ask.cpp:239
 msgctxt "chrono_vault::VaultController|"
 msgid "That finger was not recognized. Try again, or use the master password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2058 ../src/ui/vault_controller_ask.cpp:243
+#: ../src/ui/vault_controller.cpp:2067 ../src/ui/vault_controller_ask.cpp:243
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%1 is not available now. Use the master password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2059 ../src/ui/vault_controller_ask.cpp:244
+#: ../src/ui/vault_controller.cpp:2068 ../src/ui/vault_controller_ask.cpp:244
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%1 Use the master password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2186 ../src/ui/vault_controller_ask.cpp:221
+#: ../src/ui/vault_controller.cpp:2195 ../src/ui/vault_controller_ask.cpp:221
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "Waiting for your %1…"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2348 ../src/ui/vault_controller.cpp:2432
+#: ../src/ui/vault_controller.cpp:2357 ../src/ui/vault_controller.cpp:2441
 msgctxt "chrono_vault::VaultController|"
 msgid "Give the category a name."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2353 ../src/ui/vault_controller.cpp:2359
-#: ../src/ui/vault_controller.cpp:2437 ../src/ui/vault_controller.cpp:2443
+#: ../src/ui/vault_controller.cpp:2362 ../src/ui/vault_controller.cpp:2368
+#: ../src/ui/vault_controller.cpp:2446 ../src/ui/vault_controller.cpp:2452
 msgctxt "chrono_vault::VaultController|"
 msgid "There is already a category with that name."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2387
+#: ../src/ui/vault_controller.cpp:2396
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "This category still holds items or templates. Move or delete them first."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2503
+#: ../src/ui/vault_controller.cpp:2512
 msgctxt "chrono_vault::VaultController|"
 msgid "Give the template a name."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2556
+#: ../src/ui/vault_controller.cpp:2565
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "Copy of %1"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2614
+#: ../src/ui/vault_controller.cpp:2623
 msgctxt "chrono_vault::VaultController|"
 msgid "Give the tag a name."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2709
+#: ../src/ui/vault_controller.cpp:2718
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” is larger than %2, the most an attachment may hold."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2716
+#: ../src/ui/vault_controller.cpp:2725
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” could not be read."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2770
+#: ../src/ui/vault_controller.cpp:2779
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” was saved."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2772
+#: ../src/ui/vault_controller.cpp:2781
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5371,36 +5386,36 @@ msgid ""
 "full."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:2847
+#: ../src/ui/vault_controller.cpp:2856
 msgctxt "chrono_vault::VaultController|"
 msgid "The vault was changed elsewhere and was read again."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3134
+#: ../src/ui/vault_controller.cpp:3187
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "Opening “%1”…"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3138
+#: ../src/ui/vault_controller.cpp:3191
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” could not be opened. %2"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3184
+#: ../src/ui/vault_controller.cpp:3237
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "It was changed elsewhere since it was opened. Open it with its master "
 "password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3222
+#: ../src/ui/vault_controller.cpp:3275
 msgctxt "chrono_vault::VaultController|"
 msgid "Its keyfile could not be read."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3230
+#: ../src/ui/vault_controller.cpp:3283
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5408,7 +5423,7 @@ msgid ""
 "master password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3368
+#: ../src/ui/vault_controller.cpp:3421
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5416,13 +5431,13 @@ msgid ""
 "Try again."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3484
+#: ../src/ui/vault_controller.cpp:3537
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "Your credentials could not be remembered in “%1”."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3487
+#: ../src/ui/vault_controller.cpp:3540
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5430,14 +5445,14 @@ msgid ""
 "changed. Change it there by hand."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3518
+#: ../src/ui/vault_controller.cpp:3571
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "The keyfile could not be written: the folder cannot be written to, or the "
 "disk is full."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:1173 ../src/ui/vault_controller_ask.cpp:284
+#: ../src/ui/vault_controller.cpp:1182 ../src/ui/vault_controller_ask.cpp:284
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "The master password of this vault was changed on another computer. Type it."
@@ -5463,58 +5478,58 @@ msgid ""
 "disk is full."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3560
+#: ../src/ui/vault_controller.cpp:3613
 msgctxt "chrono_vault::VaultController|"
 msgid "Changing the master password…"
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3628
+#: ../src/ui/vault_controller.cpp:3681
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "The master password was changed. %1 keeps the new one; it may ask you once."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3634
+#: ../src/ui/vault_controller.cpp:3687
 msgctxt "chrono_vault::VaultController|"
 msgid "The master password was changed."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3639
+#: ../src/ui/vault_controller.cpp:3692
 msgctxt "chrono_vault::VaultController|"
 msgid "That is not the current master password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3642
+#: ../src/ui/vault_controller.cpp:3695
 msgctxt "chrono_vault::VaultController|"
 msgid "The keyfile could not be read. Nothing was changed."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3646
+#: ../src/ui/vault_controller.cpp:3699
 msgctxt "chrono_vault::VaultController|"
 msgid ""
 "The master password could not be changed: the folder cannot be written to, "
 "or the disk is full. The vault is unchanged."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3818
+#: ../src/ui/vault_controller.cpp:3871
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "Copied. The clipboard is cleared in %n second(s)."
 msgid_plural "Copied. The clipboard is cleared in %n second(s)."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:3821
+#: ../src/ui/vault_controller.cpp:3874
 msgctxt "chrono_vault::VaultController|"
 msgid "Copied."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3900
+#: ../src/ui/vault_controller.cpp:3953
 msgctxt "chrono_vault::VaultController|"
 msgid "The clipboard is cleared."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:4146
+#: ../src/ui/vault_controller.cpp:4199
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5522,7 +5537,7 @@ msgid ""
 "shows the other version."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:4158
+#: ../src/ui/vault_controller.cpp:4211
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5530,12 +5545,12 @@ msgid ""
 "Open it from the list of vaults with its own password."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:4190
+#: ../src/ui/vault_controller.cpp:4243
 msgctxt "chrono_vault::VaultController|"
 msgid "The vault was changed elsewhere; both versions were merged."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:4192
+#: ../src/ui/vault_controller.cpp:4245
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid ""
@@ -5546,7 +5561,7 @@ msgid_plural ""
 "the other is kept in the item."
 msgstr[0] ""
 
-#: ../src/ui/vault_controller.cpp:4198
+#: ../src/ui/vault_controller.cpp:4251
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%n item(s) deleted on one device and changed on the other were kept."
@@ -5697,7 +5712,7 @@ msgctxt "chrono_vault::VaultController|"
 msgid "The move was stopped. The vault stays where it was."
 msgstr ""
 
-#: ../src/ui/vault_controller.cpp:3127 ../src/ui/vault_controller_ask.cpp:334
+#: ../src/ui/vault_controller.cpp:3180 ../src/ui/vault_controller_ask.cpp:334
 #: ../src/ui/vault_controller_vaults.cpp:71
 msgctxt "chrono_vault::VaultController|"
 msgid "This vault is being moved. Unlock it once the move is done."
@@ -5936,196 +5951,196 @@ msgctxt "chrono_vault::VaultController|"
 msgid "That is not the PIN."
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:170
+#: ../src/ui/vault_controller_conflicts.cpp:171
 msgctxt "chrono_vault::VaultController|"
 msgid "(not on the item)"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:171
+#: ../src/ui/vault_controller_conflicts.cpp:172
 msgctxt "chrono_vault::VaultController|"
 msgid "Yes"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:171
+#: ../src/ui/vault_controller_conflicts.cpp:172
 msgctxt "chrono_vault::VaultController|"
 msgid "No"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:173
-#: ../src/ui/vault_controller_conflicts.cpp:316
+#: ../src/ui/vault_controller_conflicts.cpp:174
+#: ../src/ui/vault_controller_conflicts.cpp:320
 msgctxt "chrono_vault::VaultController|"
 msgid "(deleted)"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:180
+#: ../src/ui/vault_controller_conflicts.cpp:181
 msgctxt "chrono_vault::VaultController|"
 msgid "A field no longer in the item"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:194
+#: ../src/ui/vault_controller_conflicts.cpp:195
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "Name of “%1”"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:199
+#: ../src/ui/vault_controller_conflicts.cpp:203
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "“%1” shown as dots"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:204
+#: ../src/ui/vault_controller_conflicts.cpp:208
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "Earlier value of “%1”"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:205
+#: ../src/ui/vault_controller_conflicts.cpp:209
 msgctxt "chrono_vault::VaultController|"
 msgid "(not in its history)"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:206
-#: ../src/ui/vault_controller_conflicts.cpp:258
-#: ../src/ui/vault_controller_conflicts.cpp:261
-#: ../src/ui/vault_controller_conflicts.cpp:360
+#: ../src/ui/vault_controller_conflicts.cpp:210
+#: ../src/ui/vault_controller_conflicts.cpp:262
+#: ../src/ui/vault_controller_conflicts.cpp:265
+#: ../src/ui/vault_controller_conflicts.cpp:364
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%1 (%2)"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:221
-#: ../src/ui/vault_controller_conflicts.cpp:350
-#: ../src/ui/vault_controller_conflicts.cpp:530
-#: ../src/ui/vault_controller_conflicts.cpp:543
-#: ../src/ui/vault_controller_conflicts.cpp:559
+#: ../src/ui/vault_controller_conflicts.cpp:225
+#: ../src/ui/vault_controller_conflicts.cpp:354
+#: ../src/ui/vault_controller_conflicts.cpp:534
+#: ../src/ui/vault_controller_conflicts.cpp:547
+#: ../src/ui/vault_controller_conflicts.cpp:563
 msgctxt "chrono_vault::VaultController|"
 msgid "Category"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:225
-#: ../src/ui/vault_controller_conflicts.cpp:508
-#: ../src/ui/vault_controller_conflicts.cpp:559
+#: ../src/ui/vault_controller_conflicts.cpp:229
+#: ../src/ui/vault_controller_conflicts.cpp:512
+#: ../src/ui/vault_controller_conflicts.cpp:563
 msgctxt "chrono_vault::VaultController|"
 msgid "Template"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:233
+#: ../src/ui/vault_controller_conflicts.cpp:237
 msgctxt "chrono_vault::VaultController|"
 msgid "In the Trash"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:234
+#: ../src/ui/vault_controller_conflicts.cpp:238
 msgctxt "chrono_vault::VaultController|"
 msgid "In the Archive"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:235
+#: ../src/ui/vault_controller_conflicts.cpp:239
 msgctxt "chrono_vault::VaultController|"
 msgid "Favorite"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:236
+#: ../src/ui/vault_controller_conflicts.cpp:240
 msgctxt "chrono_vault::VaultController|"
 msgid "Excluded from Audit"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:237
+#: ../src/ui/vault_controller_conflicts.cpp:241
 msgctxt "chrono_vault::VaultController|"
 msgid "Autosubmit Login"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:246
+#: ../src/ui/vault_controller_conflicts.cpp:250
 msgctxt "chrono_vault::VaultController|"
 msgid "Icon"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:247
-#: ../src/ui/vault_controller_conflicts.cpp:248
+#: ../src/ui/vault_controller_conflicts.cpp:251
+#: ../src/ui/vault_controller_conflicts.cpp:252
 msgctxt "chrono_vault::VaultController|"
 msgid "The category's icon"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:247
-#: ../src/ui/vault_controller_conflicts.cpp:249
+#: ../src/ui/vault_controller_conflicts.cpp:251
+#: ../src/ui/vault_controller_conflicts.cpp:253
 msgctxt "chrono_vault::VaultController|"
 msgid "An icon of its own"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:250
+#: ../src/ui/vault_controller_conflicts.cpp:254
 msgctxt "chrono_vault::VaultController|"
 msgid "Another icon of its own"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:252
-#: ../src/ui/vault_controller_conflicts.cpp:353
+#: ../src/ui/vault_controller_conflicts.cpp:256
+#: ../src/ui/vault_controller_conflicts.cpp:357
 msgctxt "chrono_vault::VaultController|"
 msgid "Tag"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:256
-#: ../src/ui/vault_controller_conflicts.cpp:360
+#: ../src/ui/vault_controller_conflicts.cpp:260
+#: ../src/ui/vault_controller_conflicts.cpp:364
 msgctxt "chrono_vault::VaultController|"
 msgid "Attachment"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:263
+#: ../src/ui/vault_controller_conflicts.cpp:267
 msgctxt "chrono_vault::VaultController|"
 msgid "The item"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:264
+#: ../src/ui/vault_controller_conflicts.cpp:268
 msgctxt "chrono_vault::VaultController|"
 msgid "Deleted for good"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:265
+#: ../src/ui/vault_controller_conflicts.cpp:269
 msgctxt "chrono_vault::VaultController|"
 msgid "Kept"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:270
+#: ../src/ui/vault_controller_conflicts.cpp:274
 msgctxt "chrono_vault::VaultController|"
 msgid "(empty)"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:385
+#: ../src/ui/vault_controller_conflicts.cpp:389
 msgctxt "chrono_vault::VaultController|"
 msgid "Vault"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:385
+#: ../src/ui/vault_controller_conflicts.cpp:389
 msgctxt "chrono_vault::VaultController|"
 msgid "Import"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:388
+#: ../src/ui/vault_controller_conflicts.cpp:392
 msgctxt "chrono_vault::VaultController|"
 msgid "This device"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:388
+#: ../src/ui/vault_controller_conflicts.cpp:392
 msgctxt "chrono_vault::VaultController|"
 msgid "Other device"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:390
+#: ../src/ui/vault_controller_conflicts.cpp:394
 msgctxt "chrono_vault::VaultController|"
 msgid "Vault / This device"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:390
+#: ../src/ui/vault_controller_conflicts.cpp:394
 msgctxt "chrono_vault::VaultController|"
 msgid "Import / Other device"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:524
-#: ../src/ui/vault_controller_conflicts.cpp:559
+#: ../src/ui/vault_controller_conflicts.cpp:528
+#: ../src/ui/vault_controller_conflicts.cpp:563
 msgctxt "chrono_vault::VaultController|"
 msgid "Fields"
 msgstr ""
 
-#: ../src/ui/vault_controller_conflicts.cpp:540
+#: ../src/ui/vault_controller_conflicts.cpp:544
 #, qt-format
 msgctxt "chrono_vault::VaultController|"
 msgid "%1 (another icon)"

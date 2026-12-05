@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// VaultPage.qml 0.8.121
+// VaultPage.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.121: Every key is a first letter, at once: no typed word, no wait (D-081)
 // v0.8.120: The questions in the one width (D-082)
 // v0.8.119: Sort By: six orders, either way, per vault; headings by title only; a key brings its heading to the top (D-081)
@@ -775,8 +776,8 @@ Item {
                                 delegate: MenuItem {
                                     required property string modelData
                                     text: modelData === VaultController.primaryVault
-                                          ? qsTr("%1 (primary)").arg(VaultController.vaultNameOf(modelData))
-                                          : VaultController.vaultNameOf(modelData)
+                                          ? qsTr("%1 (primary)").arg(VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision))
+                                          : VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
                                     checkable: true
                                     checked: modelData === VaultController.vaultPath
                                     onTriggered: {

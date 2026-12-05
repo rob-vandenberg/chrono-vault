@@ -21,9 +21,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// UnlockPage.qml 0.7.111
+// UnlockPage.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vault's name follows a rename (D-084)
 // v0.7.111: Question dialogs fit their text (D-079)
 // v0.7.107: The PIN of the vault logged in with, the list with it, "Unlock using password instead"; the password of any vault but the primary (D-076)
 // v0.6.106: Close and Lock per vault; the primary first; back to the vault after a lock (D-075)
@@ -190,7 +191,7 @@ Item {
             objectName: "unlockLine"
             visible: !unlockPage.closed
             // Asked for its kept passwords only, the primary says where it leads (D-075).
-            readonly property string back: VaultController.vaultNameOf(VaultController.returnVault)
+            readonly property string back: VaultController.vaultNameOf(VaultController.returnVault, VaultController.vaultNamesRevision)
             readonly property bool goesBack: VaultController.returnVault !== ""
             textFormat: Text.PlainText
             // The primary asks its master password, any other vault its password (the owner, D-076).

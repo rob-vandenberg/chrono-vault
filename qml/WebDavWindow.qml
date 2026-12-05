@@ -21,9 +21,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// WebDavWindow.qml 0.8.121
+// WebDavWindow.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: Labels at the left of the fields, 580 wide, wider when the person makes it so (D-082)
 // v0.8.120: Connected: the file dialog opens by itself, a choice goes on at once, its Cancel ends it all; no Vault field (D-082)
 // v0.6.92: Exact sizes (D-069)
@@ -224,7 +225,7 @@ DialogWindow {
 
         Label {
             visible: webDavWindow.mode === "move"
-            text: qsTr("“%1” moves to the WebDAV folder you choose. Where it is now, it is deleted once its copy there is checked.").arg(VaultController.vaultNameOf(webDavWindow.moveVault))
+            text: qsTr("“%1” moves to the WebDAV folder you choose. Where it is now, it is deleted once its copy there is checked.").arg(VaultController.vaultNameOf(webDavWindow.moveVault, VaultController.vaultNamesRevision))
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }

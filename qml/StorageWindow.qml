@@ -22,9 +22,10 @@ import QtQuick.Controls.impl
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// StorageWindow.qml 0.8.120
+// StorageWindow.qml 1.0.134
 
 // --- Version history ----------------------------------------------------
+// v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.120: Create a vault and Move a vault exactly as large as their tiles; only Open a vault remembers its size (D-082)
 // v0.8.117: A cloud vault's line shows its account; the line was empty (arg takes one value in QML) (D-080 point 20)
 // v0.8.115: One tile per storage of the build; any storage named in the vault lines (D-080)
@@ -168,7 +169,7 @@ DialogWindow {
                 required property string modelData
                 readonly property var place: VaultController.vaultPlace(modelData)
                 readonly property bool found: VaultController.foundVaults.indexOf(modelData) >= 0
-                readonly property string name: VaultController.vaultNameOf(modelData)
+                readonly property string name: VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
                 objectName: "knownVault_" + name
                 width: ListView.view.width - 12 * Appearance.factor
                 height: vaultList.rowHeight
