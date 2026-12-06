@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 1.1.141**: a vault card in Settings > Vaults can be dragged from anywhere but its three dots ⋮; the grip
+"⠿" stays as the sign that it can (the owner, D-087).
+
 **Version 1.1.140**: Settings opened again on the Vaults page looks for the vaults again, so a vault back in its
 place (a drive come back) is no longer shown "Not found" (the owner).
 

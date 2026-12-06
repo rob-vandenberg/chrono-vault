@@ -1173,3 +1173,9 @@ On the Windows twin the vaults on P: stayed "Not found" after pCloud Drive broug
 to another page and back cleared it: the Vaults page looked only when it became visible inside Settings, and Settings
 opened again on the page it was last on, where the page stays visible. Settings now also looks when it is opened on
 the Vaults page. Test: settings_opened_again_on_vaults_looks_again in test_delete_vault_windows (18.8 s in all).
+
+## 6 December 2026: 1.1.141, a vault card dragged from anywhere
+
+The owner: a drag may start anywhere on a vault's card, the grip stays. The DragHandler moved from the grip to the
+card; it never takes a press from the three dots (no take-over from items). Test: test_vault_card_drag, new, with the
+grip's drag test moved out of test_delete_vault_windows, which went over 20 seconds with the new test.

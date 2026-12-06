@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 0.8.132
+# tests/integration/CMakeLists.txt 1.1.141
 
 # --- Version history ----------------------------------------------------
+# v1.1.141: test_vault_card_drag (the drag tests out of test_delete_vault_windows, D-087)
 # v0.8.132: test_quick_unlock_linux (the keyring's search attributes registered for D-Bus)
 # v0.8.122: test_delete_vault and test_delete_vault_windows (D-083)
 # v0.8.120: test_dialog_design and test_dialog_design_200; test_webdav_windows with the Google Drive test server (D-082)
@@ -338,6 +339,12 @@ qt_add_executable(test_delete_vault_windows test_delete_vault_windows.cpp intuit
 target_link_libraries(test_delete_vault_windows PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_delete_vault_windows)
 chrono_vault_add_test(test_delete_vault_windows)
+
+# The vaults' order by dragging a card (D-087).
+qt_add_executable(test_vault_card_drag test_vault_card_drag.cpp intuitive_fixture.h)
+target_link_libraries(test_vault_card_drag PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_vault_card_drag)
+chrono_vault_add_test(test_vault_card_drag)
 
 # The vault menu: Lock, Move… and Forget… (D-060).
 qt_add_executable(test_vault_menu test_vault_menu.cpp ../webdav_test_server.cpp ../webdav_test_server.h)

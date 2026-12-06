@@ -18,9 +18,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_delete_vault_windows.cpp 1.1.140
+// test_delete_vault_windows.cpp 1.1.141
 
 // --- Version history ----------------------------------------------------
+// v1.1.141: The drag tests moved to test_vault_card_drag (each test file under 20 seconds)
 // v1.1.140: Settings opened again on Vaults looks for the vaults again (the owner)
 // v1.1.138: The open vault gone from its server asks at once; Find vault…'s texts (D-086)
 // v1.1.137: A vault dragged by its grip in Settings > Vaults; Esc puts it back (D-087)
@@ -381,45 +382,6 @@ private slots:
         QTRY_VERIFY(!asked->isVisible());
         QVERIFY(QFile::rename(primary + QStringLiteral(".away"), primary));
         QVERIFY(QFile::rename(gone + QStringLiteral(".away"), gone));
-    }
-
-    // A vault dragged by its grip to another place in Settings > Vaults; Esc
-    // during a drag puts it back (the owner, D-087).
-    void a_vault_is_dragged_to_another_place()
-    {
-        const QString first = controller->vaultPath();
-        const QString second = folder.filePath(QStringLiteral("Second.chronovault"));
-        controller->createVault(QUrl::fromLocalFile(second), QStringLiteral("two"), QStringLiteral("two"), QUrl(), true);
-        QTRY_VERIFY(controller->vaultPath() == second && controller->state() == State::Unlocked);
-        QCOMPARE(controller->vaults(), (QStringList{first, second}));
-        QMetaObject::invokeMethod(settings(), "showWindow");
-        QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
-        const QString name = QFileInfo(first).completeBaseName();
-        QTRY_VERIFY(there(QStringLiteral("vaultGrip_") + name) && there(QStringLiteral("vaultGrip_Second")));
-        auto* view = qobject_cast<QQuickWindow*>(settings());
-        QVERIFY(view);
-        const auto drag = [&](QQuickItem* grip, QQuickItem* onto, bool escape) {
-            const QPoint from = grip->mapToScene(QPointF(grip->width() / 2, grip->height() / 2)).toPoint();
-            const QPoint to = onto->mapToScene(QPointF(onto->width() / 2, onto->height() / 2)).toPoint() + QPoint(0, 6);
-            QTest::mousePress(view, Qt::LeftButton, {}, from);
-            for (int step = 1; step <= 10; ++step) {
-                QTest::mouseMove(view, from + (to - from) * step / 10);
-                QTest::qWait(10);
-            }
-            if (escape) {
-                QTest::keyClick(view, Qt::Key_Escape);
-            }
-            QTest::mouseRelease(view, Qt::LeftButton, {}, to);
-        };
-        // Esc during the drag: the order stays, and the window stays open.
-        drag(there(QStringLiteral("vaultGrip_") + name), there(QStringLiteral("vaultGrip_Second")), true);
-        QCOMPARE(controller->vaults(), (QStringList{first, second}));
-        QVERIFY(view->isVisible());
-        // Dropped on the second row's place: the first goes there.
-        drag(there(QStringLiteral("vaultGrip_") + name), there(QStringLiteral("vaultGrip_Second")), false);
-        QTRY_COMPARE(controller->vaults(), (QStringList{second, first}));
-        QCOMPARE(controller->primaryVault(), first);
     }
 
     // Settings opened again on the Vaults page looks again: a vault back in
