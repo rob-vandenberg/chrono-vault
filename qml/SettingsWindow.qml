@@ -22,9 +22,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 1.1.138
+// SettingsWindow.qml 1.1.140
 
 // --- Version history ----------------------------------------------------
+// v1.1.140: Opened again on Vaults, it looks for the vaults again (the owner)
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.137: The vaults' order by dragging the grip at the left of a row (the owner, D-087)
 // v1.1.136: Move… and Rename… on a locked vault, its password first; Rename… renames the file; Find vault… (D-086)
@@ -502,6 +503,10 @@ ApplicationWindow {
             VaultController.cancelQuickUnlockSetup()
             VaultController.clearQuickUnlockMessage() // nothing left over for the next opening
             Appearance.showKept()
+        } else if (vaultsPage.visible) {
+            // Opened again on Vaults: the page itself stays visible, so it
+            // would not look; which vaults are there now (the owner).
+            VaultController.checkVaults()
         }
     }
 

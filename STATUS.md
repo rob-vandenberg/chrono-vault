@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 1.1.140**: Settings opened again on the Vaults page looks for the vaults again, so a vault back in its
+place (a drive come back) is no longer shown "Not found" (the owner).
+
 **Version 1.1.139**: the Linux packages are named with hyphens (`chrono-vault-1.1.139-amd64.deb`,
 `chrono-vault-1.1.139-x86_64.rpm`), and the update check looks for those names (D-021). An install of 1.1.138 or
 older no longer finds an update and is updated by hand once (the owner).

@@ -18,9 +18,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_delete_vault_windows.cpp 1.1.138
+// test_delete_vault_windows.cpp 1.1.140
 
 // --- Version history ----------------------------------------------------
+// v1.1.140: Settings opened again on Vaults looks for the vaults again (the owner)
 // v1.1.138: The open vault gone from its server asks at once; Find vault…'s texts (D-086)
 // v1.1.137: A vault dragged by its grip in Settings > Vaults; Esc puts it back (D-087)
 // v1.1.136: Rename… renames the locked vault after its password; a vault not found asks what now (D-086)
@@ -419,6 +420,30 @@ private slots:
         drag(there(QStringLiteral("vaultGrip_") + name), there(QStringLiteral("vaultGrip_Second")), false);
         QTRY_COMPARE(controller->vaults(), (QStringList{second, first}));
         QCOMPARE(controller->primaryVault(), first);
+    }
+
+    // Settings opened again on the Vaults page looks again: a vault back in
+    // its place is no longer "Not found" (the owner).
+    void settings_opened_again_on_vaults_looks_again()
+    {
+        const QString second = folder.filePath(QStringLiteral("Back.chronovault"));
+        controller->createVault(QUrl::fromLocalFile(second), QStringLiteral("two"), QStringLiteral("two"), QUrl(), true);
+        QTRY_VERIFY(controller->vaultPath() == second && controller->state() == State::Unlocked);
+        QTRY_VERIFY(controller->isIdle());
+        QVERIFY(QFile::rename(second, second + QStringLiteral(".away")));
+        QMetaObject::invokeMethod(settings(), "showWindow");
+        QTRY_VERIFY(settings()->isExposed());
+        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        QTRY_VERIFY(there(QStringLiteral("notFound_Back")));
+        QMetaObject::invokeMethod(settings(), "close");
+        QTRY_VERIFY(!settings()->isVisible());
+        QVERIFY(QFile::rename(second + QStringLiteral(".away"), second));
+        QMetaObject::invokeMethod(settings(), "showWindow");
+        QTRY_VERIFY(settings()->isExposed());
+        QCOMPARE(settings()->findChild<QObject*>(QStringLiteral("topics"))->property("currentIndex").toInt(), 2);
+        QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_Back")) && !there(QStringLiteral("notFound_Back")));
+        QMetaObject::invokeMethod(settings(), "close");
+        QTRY_VERIFY(!settings()->isVisible());
     }
 
     void the_only_vault_leads_to_the_start_page()

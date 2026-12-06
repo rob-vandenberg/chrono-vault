@@ -1166,3 +1166,10 @@ from the masters; the Windows setup already had hyphens. The update check (`inst
 and `-x86_64.rpm`; installs of 1.1.138 and older are updated by hand once (the owner). Test: test_release_check (the
 new names, and an underscore name no longer offered). The reviewers found test_updater and test_update_windows still
 on the old names; moved to the new ones, both pass.
+
+## 6 December 2026: 1.1.140, Settings opened again on Vaults looks again
+
+On the Windows twin the vaults on P: stayed "Not found" after pCloud Drive brought P: back. The owner found that switching
+to another page and back cleared it: the Vaults page looked only when it became visible inside Settings, and Settings
+opened again on the page it was last on, where the page stays visible. Settings now also looks when it is opened on
+the Vaults page. Test: settings_opened_again_on_vaults_looks_again in test_delete_vault_windows (18.8 s in all).
