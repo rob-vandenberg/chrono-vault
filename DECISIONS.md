@@ -96,3 +96,4 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-085](decisions/D-085.md) | Every vault has its own code (UUID) inside it; a working copy never makes one; Lock and Close first try to sync |
 | [D-086](decisions/D-086.md) | Not found with an amber broken chain; Forget, Find vault…, Retry, Cancel; Move and Rename on a locked vault, synced first; Rename renames the file; a folder per working copy |
 | [D-087](decisions/D-087.md) | The vaults in any order by dragging the grip ⠿ in Settings > Vaults, kept on this computer; the primary never changes by it |
+| [D-088](decisions/D-088.md) | A vault on a server is in the list once per account and address: a double is refused, the doubles made earlier are removed at start; another way to the same file is allowed |

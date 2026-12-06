@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "cloud_sync.h"
+#include "item_order.h"
 #include "settings_files.h"
 #include "vault_contents.h"
 #include "vault_controller.h"
@@ -32,9 +33,10 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_relink.cpp 1.1.138
+// vault_controller_relink.cpp 1.1.142
 
 // --- Version history ----------------------------------------------------
+// v1.1.142: A vault on a server in the list once per account and address; the doubles removed at start (D-088)
 // v1.1.138: A vault whose code is not known is found by its password and given a code; Retry asks the server (D-086)
 // v1.1.137: The vaults' order (D-087)
 // v1.1.136: Not found, Find vault…, Rename of the file, Move synced first, a folder per working copy (D-086)
@@ -45,6 +47,7 @@ namespace {
 const QString vaultSuffix = QStringLiteral(".chronovault");
 const QString codesKey = QStringLiteral("vaults/codes");
 const QString relinkingKey = QStringLiteral("vaults/relinking");
+const QString removingDoublesKey = QStringLiteral("vaults/removingDoubles");
 const QString goneKey = QStringLiteral("gone");
 
 // What a vault found elsewhere holds, read with its password and keyfile.
@@ -173,6 +176,102 @@ void VaultController::moveWorkingCopiesIntoFolders()
         settings.remove(relinkingKey);
         settings.sync();
     }
+}
+
+bool VaultController::cloudVaultListed(const CloudPlace& place) const
+{
+    const QString identity = cloudPlaceIdentity(place);
+    return std::any_of(vaultList.cbegin(), vaultList.cend(), [&identity](const QString& one) {
+        const auto listed = cloudPlaceOf(one);
+        return listed && cloudPlaceIdentity(*listed) == identity;
+    });
+}
+
+void VaultController::removeDoubleVaults()
+{
+    // A card removed last time but broken off before its files went: they go
+    // now. One still in the list was never removed, and is looked at again.
+    VaultsFile settings;
+    for (const QString& pending : settings.value(removingDoublesKey).toStringList()) {
+        const QStringList files = pending.split(QLatin1Char('\n'));
+        if (files.size() == 2 && !vaultList.contains(files[0])) {
+            removeWorkingCopy(files[0]);
+            QFile::remove(files[1]);
+        }
+    }
+    settings.remove(removingDoublesKey);
+
+    // The same vault reached the same way twice, made by 1.1.141 and older
+    // (the owner, D-088): the primary stays, else the one highest in the
+    // list. A double goes only when everything in it is on the server: one
+    // with a change not sent yet stays until it has synced (OR-15).
+    const QString primary = primaryVault();
+    QHash<QString, QString> kept; // identity -> the card that stays
+    for (const QString& one : vaultList) {
+        if (const auto place = cloudPlaceOf(one)) {
+            const QString identity = cloudPlaceIdentity(*place);
+            if (!kept.contains(identity) || one == primary) {
+                kept.insert(identity, one);
+            }
+        }
+    }
+    QStringList doubles;
+    QStringList pending;
+    QStringList secretNames;
+    QHash<QString, QString> keptFor; // a double -> the card that stays
+    for (const QString& one : vaultList) {
+        const auto place = cloudPlaceOf(one);
+        if (!place) {
+            continue;
+        }
+        const QString stays = kept.value(cloudPlaceIdentity(*place));
+        if (stays == one || one == primary || vaultFileStamp(one) != place->syncedStamp) {
+            continue;
+        }
+        doubles.append(one);
+        keptFor.insert(one, stays);
+        pending.append(one + QLatin1Char('\n') + cloudBasePath(*place));
+        secretNames.append(place->secretName());
+    }
+    if (doubles.isEmpty()) {
+        return;
+    }
+    // Written first, so a start broken off midway finishes it (OR-15.4).
+    settings.setValue(removingDoublesKey, pending);
+    settings.sync();
+    for (const QString& one : doubles) {
+        forgetCloudPlace(one);
+        carryVaultSettings(one, QString());
+        forgetOrderOf(one);
+        vaultList.removeAll(one);
+        if (lastUsed == one) {
+            // The vault used last is still the same vault.
+            lastUsed = keptFor.value(one);
+            settings.setValue(QStringLiteral("vault/lastPath"), lastUsed);
+        }
+    }
+    settings.setValue(QStringLiteral("vaults/list"), vaultList);
+    settings.sync();
+    for (const QString& files : pending) {
+        const QStringList both = files.split(QLatin1Char('\n'));
+        removeWorkingCopy(both[0]);
+        QFile::remove(both[1]);
+    }
+    settings.remove(removingDoublesKey);
+    // The server's passwords of the doubles go once the program runs, from
+    // the store it has then, never on the window's thread (OR-5).
+    QMetaObject::invokeMethod(
+        this,
+        [this, secretNames]() {
+            if (const std::shared_ptr<SecretStore> store = secrets) {
+                (void)QtConcurrent::run([store, secretNames]() {
+                    for (const QString& name : secretNames) {
+                        (void)store->remove(name);
+                    }
+                });
+            }
+        },
+        Qt::QueuedConnection);
 }
 
 void VaultController::removeWorkingCopy(const QString& workingCopy)

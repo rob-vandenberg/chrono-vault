@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_webdav.cpp 1.1.138
+// vault_controller_webdav.cpp 1.1.142
 
 // --- Version history ----------------------------------------------------
+// v1.1.142: A vault already in the list at that account and address is refused (D-088)
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: A working copy in a folder of its own, under the vault's name; a vault gone from the server is Not found (D-086)
 // v1.1.135: The unlock's sync waits for one still running from the lock (D-085)
@@ -703,6 +704,14 @@ void VaultController::openCloudVault(const CloudPlace& target, const QString& se
 {
     if (currentState == State::Unlocked && (dirty || savesRunning > 0)) {
         emit webDavDone(false, tr("Wait until your last change is saved, then try again."));
+        return;
+    }
+    CloudPlace asked = target;
+    asked.fileName = fileName;
+    if (cloudVaultListed(asked)) {
+        // The same vault reached the same way is never a second card (the
+        // owner, D-088).
+        emit webDavDone(false, tr("That vault is already in your list."));
         return;
     }
     QPointer<VaultController> self(this);

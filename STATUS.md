@@ -2,6 +2,10 @@
 
 ## Now
 
+**Version 1.1.142**: a vault on a server is in the list once per account and address. Opening it again says "That
+vault is already in your list."; the doubles earlier versions made are removed at start, each only when everything in
+it is on the server. The same file reached another way (a synced drive and WebDAV) stays allowed (D-088).
+
 **Version 1.1.141**: a vault card in Settings > Vaults can be dragged from anywhere but its three dots ⋮; the grip
 "⠿" stays as the sign that it can (the owner, D-087).
 

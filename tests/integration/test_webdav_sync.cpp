@@ -33,9 +33,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_webdav_sync.cpp 1.1.138
+// test_webdav_sync.cpp 1.1.142
 
 // --- Version history ----------------------------------------------------
+// v1.1.142: The second device keeps a list of its own (D-088)
 // v1.1.138: Lock, Close and Quit sync first, then lock (D-085)
 // v1.1.135: The vault's own code on every device; test_webdav_code (D-085)
 // v0.5.81: Retry sync of a WebDAV vault (D-061)
@@ -343,6 +344,9 @@ private slots:
     {
         WebDavTestServer server;
         auto first = device();
+        // Made before the vault is in the first device's list: it keeps a list
+        // of its own, as another device does (D-088).
+        auto second = device();
         QVERIFY(connected(*first, server));
         first->createWebDavVault(QStringLiteral("Home"), QStringLiteral("pass"), QStringLiteral("pass"));
         QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
@@ -354,7 +358,6 @@ private slots:
 
         // As an older version left it; the second device cannot reach it.
         dropCodeOnServer(server);
-        auto second = device();
         QVERIFY(connected(*second, server));
         QSignalSpy done(second.get(), &VaultController::webDavDone);
         second->openWebDavVault(vaultName);
@@ -514,12 +517,14 @@ private slots:
     {
         WebDavTestServer server;
         auto first = device();
+        // Made before the vault is in the first device's list: it keeps a list
+        // of its own, as another device does (D-088).
+        auto second = device();
         QVERIFY(connected(*first, server));
         first->createWebDavVault(QStringLiteral("Home"), QStringLiteral("pass"), QStringLiteral("pass"));
         QTRY_VERIFY_WITH_TIMEOUT(first->state() == State::Unlocked, 10000);
         QVERIFY(syncedNow(*first));
 
-        auto second = device();
         QVERIFY(connected(*second, server));
         QSignalSpy done(second.get(), &VaultController::webDavDone);
         second->openWebDavVault(vaultName);

@@ -30,9 +30,10 @@
 #include <QUrl>
 
 // --- Version ------------------------------------------------------------
-// cloud_storage.cpp 0.8.117
+// cloud_storage.cpp 1.1.142
 
 // --- Version history ----------------------------------------------------
+// v1.1.142: cloudPlaceIdentity (D-088)
 // v0.8.117: signedInAs answers NotSupported by default; shownCloudAccount (D-080 point 20)
 // v0.8.115: Google Drive in the list of storages, when the build has its client (D-080)
 // v0.8.114: Initial release: the base of every cloud storage, and where a vault is kept (D-080)
@@ -193,6 +194,21 @@ QString shownCloudAddress(const CloudPlace& place)
         return place.details.value(QStringLiteral("folderPath")).toString() + QLatin1Char('/') + place.fileName;
     }
     return place.fileName;
+}
+
+QString cloudPlaceIdentity(const CloudPlace& place)
+{
+    QString account;
+    QString folder;
+    if (place.kind == webDavKind) {
+        const WebDavPlace webDav = WebDavPlace::fromCloud(place);
+        account = webDav.user;
+        folder = webDav.folder.adjusted(QUrl::StripTrailingSlash | QUrl::NormalizePathSegments).toString();
+    } else if (place.kind == googleDriveKind) {
+        account = place.details.value(cloudAccountKey).toString();
+        folder = place.details.value(QStringLiteral("folderId")).toString();
+    }
+    return QStringList{place.kind, account, folder, place.fileName}.join(QLatin1Char('\n'));
 }
 
 QString shownCloudAccount(const CloudPlace& place)

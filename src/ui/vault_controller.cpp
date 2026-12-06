@@ -55,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 1.1.138
+// vault_controller.cpp 1.1.142
 
 // --- Version history ----------------------------------------------------
+// v1.1.142: The doubles of a vault on a server removed at start (D-088)
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: A vault's name is its file's; Not found, Find vault… and Retry; the code kept per vault (D-086)
 // v1.1.135: A vault gets its own code when opened; Lock and Close first try to sync (D-085)
@@ -484,6 +485,7 @@ VaultController::VaultController(QObject* parent) : QObject(parent)
     // computer go (the owner, D-086).
     vaults.remove(vaultNamesKey);
     moveWorkingCopiesIntoFolders();
+    removeDoubleVaults();
     // Only the primary's key lies behind the finger (the owner, D-043): a key
     // of another vault kept by an earlier version is removed.
     forgetQuickKeysButPrimary();

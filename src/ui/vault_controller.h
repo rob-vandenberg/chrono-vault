@@ -52,9 +52,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 1.1.138
+// vault_controller.h 1.1.142
 
 // --- Version history ----------------------------------------------------
+// v1.1.142: A vault on a server is in the list once per account and address; doubles removed at start (D-088)
 // v1.1.138: Lock, Close and Quit sync first; the open vault gone from the server asks at once (D-085, D-086)
 // v1.1.137: The vaults in any order, by dragging in Settings > Vaults (D-087)
 // v1.1.136: Not found, Find vault…, Rename of the file, Move synced first, a folder per working copy (D-086)
@@ -1112,6 +1113,11 @@ private:
     // withCloudPlace: its record on a server too (D-086).
     void relinkVault(const QString& from, const QString& to, bool withCloudPlace);
     void moveWorkingCopiesIntoFolders();
+    // The vault at that account and address is in the list already (D-088).
+    [[nodiscard]] bool cloudVaultListed(const CloudPlace& place) const;
+    // A card that is a double of another (D-088) goes when nothing of it is
+    // unsent; one broken off last time is finished first (OR-15.4).
+    void removeDoubleVaults();
     static void removeWorkingCopy(const QString& workingCopy);
     [[nodiscard]] bool isGone(const QString& vaultFile) const;
     void markGone(const QString& vaultFile);

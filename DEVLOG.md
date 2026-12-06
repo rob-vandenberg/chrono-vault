@@ -1179,3 +1179,14 @@ the Vaults page. Test: settings_opened_again_on_vaults_looks_again in test_delet
 The owner: a drag may start anywhere on a vault's card, the grip stays. The DragHandler moved from the grip to the
 card; it never takes a press from the three dots (no take-over from items). Test: test_vault_card_drag, new, with the
 grip's drag test moved out of test_delete_vault_windows, which went over 20 seconds with the new test.
+
+## 6 December 2026: 1.1.142, a vault on a server in the list once
+
+A screenshot showed the same WebDAV vault twice. pCloud held one file; opening a vault on a server never looked
+whether it was in the list already, so each opening made a working copy and a card of its own (the Windows twin had
+"webdavault" twice). The owner: the same account and address is refused, with "That vault is already in your list.",
+and the doubles are removed; another way to the same file stays allowed (D-088). cloudPlaceIdentity compares storage,
+account, folder and file; removeDoubleVaults runs at start, removing an extra card only when its working copy is
+unchanged since its last sync, written down first so a broken-off start finishes it. Test: test_double_vaults, new;
+the two-device tests of test_webdav_sync and test_google_drive now make the second device before the first lists the
+vault, so each keeps a list of its own.

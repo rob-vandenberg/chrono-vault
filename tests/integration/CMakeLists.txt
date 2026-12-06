@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 1.1.141
+# tests/integration/CMakeLists.txt 1.1.142
 
 # --- Version history ----------------------------------------------------
+# v1.1.142: test_double_vaults (D-088)
 # v1.1.141: test_vault_card_drag (the drag tests out of test_delete_vault_windows, D-087)
 # v0.8.132: test_quick_unlock_linux (the keyring's search attributes registered for D-Bus)
 # v0.8.122: test_delete_vault and test_delete_vault_windows (D-083)
@@ -359,3 +360,9 @@ target_include_directories(test_find_vault PRIVATE "${PROJECT_SOURCE_DIR}/tests"
 target_link_libraries(test_find_vault PRIVATE chrono_vault_ui Qt6::Gui Qt6::Network Qt6::Test)
 chrono_vault_strict_warnings(test_find_vault)
 chrono_vault_add_test(test_find_vault)
+
+qt_add_executable(test_double_vaults test_double_vaults.cpp ../webdav_test_server.cpp ../webdav_test_server.h)
+target_include_directories(test_double_vaults PRIVATE "${PROJECT_SOURCE_DIR}/tests")
+target_link_libraries(test_double_vaults PRIVATE chrono_vault_ui Qt6::Gui Qt6::Network Qt6::Test)
+chrono_vault_strict_warnings(test_double_vaults)
+chrono_vault_add_test(test_double_vaults)

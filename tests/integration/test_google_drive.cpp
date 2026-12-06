@@ -37,9 +37,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_google_drive.cpp 0.8.119
+// test_google_drive.cpp 1.1.142
 
 // --- Version history ----------------------------------------------------
+// v1.1.142: The second device keeps a list of its own (D-088)
 // v0.8.119: Disconnect leaves the vault on Drive (D-060)
 // v0.8.117: Each vault keeps its Google account's email; an older vault gets it at its next sync
 // v0.8.116: Two Google accounts in one run, each vault with its own; Google's account chooser always (D-080 point 13)
@@ -331,8 +332,10 @@ private slots:
         GoogleDriveTestServer server;
         use(server);
         auto first = device();
-        QVERIFY(createdOnDrive(*first));
+        // Made before the vault is in the first device's list: it keeps a list
+        // of its own, as another device does (D-088).
         auto second = device();
+        QVERIFY(createdOnDrive(*first));
         QVERIFY(signedIn(*second));
         QSignalSpy done(second.get(), &VaultController::webDavDone);
         second->openGoogleDriveVault(vaultName);

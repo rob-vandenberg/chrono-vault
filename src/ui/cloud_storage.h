@@ -32,9 +32,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// cloud_storage.h 0.8.117
+// cloud_storage.h 1.1.142
 
 // --- Version history ----------------------------------------------------
+// v1.1.142: cloudPlaceIdentity: the same account and address is the same vault in the list (D-088)
 // v0.8.117: signedInAs, shownCloudAccount and cloudAccountKey: the account in the place record (D-080 point 20)
 // v0.8.115: Superseded; Google Drive in the list of storages (D-080)
 // v0.8.114: Initial release: the base of every cloud storage, and where a vault is kept (D-080)
@@ -165,6 +166,11 @@ void forgetCloudPlace(const QString& workingCopy);
 // The account the vault is reached with, as the person reads it; "" when not
 // known yet. Kept in the place record on this computer, never in the vault.
 [[nodiscard]] QString shownCloudAccount(const CloudPlace& place);
+// The storage, the account, the folder and the file of a place, in one
+// string: two places with the same identity are one vault reached twice the
+// same way, which the list never holds (the owner, D-088). Another way to the
+// same file (a synced drive and WebDAV) has another identity.
+[[nodiscard]] QString cloudPlaceIdentity(const CloudPlace& place);
 // The key of the account in a place's details.
 inline const QString cloudAccountKey = QStringLiteral("account");
 
