@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// AboutWindow.qml 1.2.144
+// AboutWindow.qml 1.2.145
 
 // --- Version history ----------------------------------------------------
+// v1.2.145: Its font 11 points, the rest of the program's 10 (the owner, D-021)
 // v1.2.144: Sizes and colours as in section 6 of the application requirements (the owner, D-021)
 // v1.2.143: Only the text of our licence file, wrapped to the field (the owner, D-021)
 // v0.8.120: Resized by the person, its own size kept (D-082)
@@ -68,6 +69,9 @@ DialogWindow {
     // 18 around everything and from the icon to the licence field, 24 from
     // the field to the buttons.
     edge: 18 * Appearance.factor
+    // Its own font: 11 points at 100%, the program's 10 enlarged (the owner);
+    // the UI scaling enlarges it as every font.
+    font.pointSize: Appearance.font.pointSize * 11 / 10
     contentGap: 18 * Appearance.factor
     buttonsGap: 24 * Appearance.factor
     // The colours section 6 sets for both themes.
@@ -138,7 +142,7 @@ DialogWindow {
                 anchors.top: parent.top
                 text: qsTr("Chrono Vault %1").arg(VaultController.version)
                 font.bold: true
-                font.pointSize: Appearance.fontPointSize * 1.4
+                font.pointSize: aboutWindow.font.pointSize * 1.4
                 topPadding: 0
                 bottomPadding: 0
             }

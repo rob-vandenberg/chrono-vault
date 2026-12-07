@@ -1210,3 +1210,10 @@ link, the handle and the buttons' gradient and outline in section 6's colours. D
 edge, its gaps and a face for its standard buttons; the style's scroll bar a width and a handle colour; every other
 dialog keeps its look (D-021). Tests: test_about_box, new (sizes and pixel colours in both themes); test_main_window's
 sizes; test_dialog_design leaves the About box to test_about_box.
+
+## 7 December 2026: 1.2.145, the About box at 11 points
+
+Beside Chrono Compare's About box, Chrono Vault's text was smaller: Chrono Vault uses 10 points everywhere (D-017),
+Chrono Compare the desktop's size, 11 points on the owner's PC. The owner: the About box is 11 points, and section 6 of
+the application requirements says so. The window's own font is the program's asked size times 11/10, so the UI
+scaling enlarges it as every font; the name line 1.4 times that (D-021). Test: test_about_box checks the sizes.

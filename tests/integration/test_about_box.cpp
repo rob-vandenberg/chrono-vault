@@ -20,6 +20,7 @@
 #include "settings_files.h"
 
 #include <QColor>
+#include <QFont>
 #include <QImage>
 #include <QQmlApplicationEngine>
 #include <QQuickItem>
@@ -29,9 +30,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_about_box.cpp 1.2.144
+// test_about_box.cpp 1.2.145
 
 // --- Version history ----------------------------------------------------
+// v1.2.145: Its texts at 11 points, the name at 1.4 times that (the owner)
 // v1.2.144: Initial release: the About box as section 6 of the application requirements says (D-021)
 
 Q_IMPORT_QML_PLUGIN(ChronoVaultPlugin)
@@ -124,6 +126,18 @@ void TestAboutBox::the_about_box_is_built_as_section_6_says()
         QCOMPARE(text->property("rightPadding").toDouble(), 11.0);
         QCOMPARE(placeOf(check), QRectF(18, 442, 150, 36));
         QCOMPARE(placeOf(close), QRectF(571, 442, 100, 36));
+
+        // 11 points at 100% (the owner), the name 1.4 times that and bold.
+        auto* copyrightLine = about->findChild<QQuickItem*>(QStringLiteral("copyrightLine"));
+        QVERIFY(copyrightLine);
+        for (QQuickItem* one : {static_cast<QQuickItem*>(text), copyrightLine, siteLine, check, close}) {
+            QVERIFY2(qFuzzyCompare(one->property("font").value<QFont>().pointSizeF(), 11.0),
+                     qPrintable(one->objectName() + QStringLiteral(": ")
+                                + QString::number(one->property("font").value<QFont>().pointSizeF())));
+        }
+        const QFont name = nameLine->property("font").value<QFont>();
+        QVERIFY(qFuzzyCompare(name.pointSizeF(), 15.4));
+        QVERIFY(name.bold());
 
         QCOMPARE(siteLine->property("linkColor").value<QColor>(), look.link);
         QCOMPARE(check->property("palette").value<QObject*>()->property("buttonText").value<QColor>(), look.text);

@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 1.2.145**: every text of the About box is 11 points at 100% (the name 1.4 times that); the rest of the
+program keeps its 10 points (the owner, D-021).
+
 **Version 1.2.144**: the About box is built as section 6 of the application requirements says: its sizes (689 by 496
 at the least, an 80-pixel icon, a 629 by 302 licence field with an 18-pixel scroll bar, buttons 150 and 100 wide and
 36 high) and its colours in both themes (the owner, D-021).
