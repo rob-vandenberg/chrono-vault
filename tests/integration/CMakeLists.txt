@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 1.1.142
+# tests/integration/CMakeLists.txt 1.2.144
 
 # --- Version history ----------------------------------------------------
+# v1.2.144: test_about_box (D-021)
 # v1.1.142: test_double_vaults (D-088)
 # v1.1.141: test_vault_card_drag (the drag tests out of test_delete_vault_windows, D-087)
 # v0.8.132: test_quick_unlock_linux (the keyring's search attributes registered for D-Bus)
@@ -64,6 +65,18 @@ target_link_libraries(test_main_window PRIVATE
 )
 chrono_vault_strict_warnings(test_main_window)
 chrono_vault_add_test(test_main_window)
+
+qt_add_executable(test_about_box test_about_box.cpp)
+target_link_libraries(test_about_box PRIVATE
+    chrono_vault_ui
+    chrono_vault_uiplugin
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
+    Qt6::Test
+)
+chrono_vault_strict_warnings(test_about_box)
+chrono_vault_add_test(test_about_box)
 
 qt_add_executable(test_vault_controller test_vault_controller.cpp)
 target_link_libraries(test_vault_controller PRIVATE chrono_vault_ui Qt6::Gui Qt6::Test)

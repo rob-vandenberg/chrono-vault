@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// DialogWindow.qml 0.8.122
+// DialogWindow.qml 1.2.144
 
 // --- Version history ----------------------------------------------------
+// v1.2.144: The edge, the gaps and the standard buttons' look can be set (the About box)
 // v0.8.122: Enter never presses a button that says enterNeverPresses (Delete a vault, D-083)
 // v0.8.121: The edge 16, 8 between buttons, buttons alike only inside a group, 28 high (D-082)
 // v0.8.120: One design for every dialog: 440 wide, as tall as its content, one edge all round, the buttons of a row alike (D-082)
@@ -270,8 +271,15 @@ ApplicationWindow {
     modality: Qt.ApplicationModal
     visible: false
     // The edge around everything: 16 pixels on all four sides, the bottom
-    // too (the owner, D-082).
-    readonly property real edge: 16 * Appearance.factor
+    // too (the owner, D-082); a window with a layout of its own sets another.
+    property real edge: 16 * Appearance.factor
+    // The room between the parts of the content, and between the content and
+    // the buttons (16 pixels, the owner, D-082).
+    property alias contentGap: contentArea.gap
+    // A face of its own for the standard buttons (the About box); the button
+    // takes its size from it. Without one, the style's.
+    property Component standardButtonFace: null
+    property real buttonsGap: 16 * Appearance.factor
     // 8 pixels between the buttons of one group (the owner, D-082).
     readonly property real buttonGap: 8 * Appearance.factor
     // Buttons, fields and choices in a dialog are 28 pixels high, buttons
@@ -429,7 +437,7 @@ ApplicationWindow {
         }
         // 16 pixels between the content and the buttons, as between groups
         // (the owner, D-082).
-        gap: 16 * Appearance.factor
+        gap: dialogWindow.buttonsGap
 
         // The content scrolls only when the screen is too small for it.
         Flickable {
@@ -521,7 +529,13 @@ ApplicationWindow {
                 // Its buttons shown, each as wide as the widest in the row.
                 implicitWidth: contentItem ? contentItem.implicitWidth : 0
                 implicitHeight: contentItem ? contentItem.implicitHeight : 0
-                delegate: Button { width: dialogWindow.buttonWidth }
+                delegate: Button {
+                    width: dialogWindow.buttonWidth
+                    Component.onCompleted: {
+                        if (dialogWindow.standardButtonFace)
+                            background = dialogWindow.standardButtonFace.createObject(this, {button: this})
+                    }
+                }
                 onAccepted: dialogWindow.accept()
                 onRejected: dialogWindow.reject()
                 onDiscarded: dialogWindow.discard()

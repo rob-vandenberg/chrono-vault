@@ -1199,3 +1199,14 @@ word changed; only the title, the copyright line and the sample notice of "How t
 About box shows it as plain text, without the heading line; the other licences are no longer inside the program and
 ship beside it in `licences/` of every package, as before (D-021). Test: test_main_window's About box test. The owner
 set the version to 1.2.
+
+## 7 December 2026: 1.2.144, the About box as section 6 says
+
+The owner asked whether the About box follows section 6 of the application requirements; most sizes, the link colour
+and the buttons did not. Now: 18 around everything, an 80-pixel icon, 18 to the text lines and to the licence field,
+a text box of 629 by 302 whose border stands still around the text in view, 12 inside it, the scroll bar 18 wide and 6
+beside it, 24 to the buttons, Check for update 150 by 36, Close 100 by 36, the content 689 by 496 at the least; the
+link, the handle and the buttons' gradient and outline in section 6's colours. DialogWindow lets a window set its
+edge, its gaps and a face for its standard buttons; the style's scroll bar a width and a handle colour; every other
+dialog keeps its look (D-021). Tests: test_about_box, new (sizes and pixel colours in both themes); test_main_window's
+sizes; test_dialog_design leaves the About box to test_about_box.

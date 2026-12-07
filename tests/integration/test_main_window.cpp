@@ -33,9 +33,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 1.2.143
+// test_main_window.cpp 1.2.144
 
 // --- Version history ----------------------------------------------------
+// v1.2.144: The About box at 689 by 496 (section 6); its layout and colours tested in test_about_box
 // v1.2.143: The About box shows only the text of our licence file, as plain text (the owner, D-021)
 // v0.1.42: Tests of Esc through the menu bar and the About box (D-052)
 // v0.0.39: Tests of the settings tidied, the scroll bars and Esc in the About box (D-049)
@@ -56,7 +57,7 @@ class TestMainWindow : public QObject
 private slots:
     void initTestCase();
     void the_main_window_loads_without_qml_errors_and_is_titled_chrono_vault();
-    void the_about_box_opens_at_555_by_440();
+    void the_about_box_opens_at_689_by_496();
     void a_smaller_remembered_about_box_opens_at_its_minimum();
     void the_about_box_shows_only_our_licence();
     void the_tray_setting_says_keep_chrono_vault_running();
@@ -106,31 +107,31 @@ void TestMainWindow::the_main_window_loads_without_qml_errors_and_is_titled_chro
     window->close();
 }
 
-void TestMainWindow::the_about_box_opens_at_555_by_440()
+void TestMainWindow::the_about_box_opens_at_689_by_496()
 {
-    // Nothing remembered: it opens at 555 by 440 (the owner).
+    // Nothing remembered: it opens at 689 by 496 (section 6).
     chrono_vault::SettingsFile().remove(QStringLiteral("windows/about"));
     QQmlApplicationEngine engine;
     engine.loadFromModule("ChronoVault", "Main");
     QVERIFY(!engine.rootObjects().isEmpty());
     QObject* about = engine.rootObjects().constFirst()->findChild<QObject*>(QStringLiteral("aboutWindow"));
     QVERIFY(about);
-    QCOMPARE(about->property("width").toInt(), 555);
-    QCOMPARE(about->property("height").toInt(), 440);
+    QCOMPARE(about->property("width").toInt(), 689);
+    QCOMPARE(about->property("height").toInt(), 496);
     chrono_vault::SettingsFile().remove(QStringLiteral("windows/about"));
 }
 
 void TestMainWindow::a_smaller_remembered_about_box_opens_at_its_minimum()
 {
-    // Remembered at 500 by 300 from an older version: raised to 555 by 440.
+    // Remembered at 500 by 300 from an older version: raised to 689 by 496.
     chrono_vault::SettingsFile().setValue(QStringLiteral("windows/about/geometry"), QRect(100, 100, 500, 300));
     QQmlApplicationEngine engine;
     engine.loadFromModule("ChronoVault", "Main");
     QVERIFY(!engine.rootObjects().isEmpty());
     auto* about = qobject_cast<QWindow*>(engine.rootObjects().constFirst()->findChild<QObject*>(QStringLiteral("aboutWindow")));
     QVERIFY(about);
-    QCOMPARE(about->width(), 555);
-    QCOMPARE(about->height(), 440);
+    QCOMPARE(about->width(), 689);
+    QCOMPARE(about->height(), 496);
     chrono_vault::SettingsFile().remove(QStringLiteral("windows/about"));
 }
 
@@ -144,10 +145,10 @@ void TestMainWindow::the_about_box_shows_only_our_licence()
     QVERIFY(!engine.rootObjects().isEmpty());
     QObject* about = engine.rootObjects().constFirst()->findChild<QObject*>(QStringLiteral("aboutWindow"));
     QVERIFY(about);
-    // Never smaller than 555 by 440 (the owner), also when a smaller size is
+    // Never smaller than 689 by 496 (section 6), also when a smaller size is
     // remembered from before.
-    QCOMPARE(about->property("minimumWidth").toInt(), 555);
-    QCOMPARE(about->property("minimumHeight").toInt(), 440);
+    QCOMPARE(about->property("minimumWidth").toInt(), 689);
+    QCOMPARE(about->property("minimumHeight").toInt(), 496);
     QVERIFY(QMetaObject::invokeMethod(about, "open"));
     QTRY_VERIFY(about->property("visible").toBool());
 

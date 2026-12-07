@@ -24,9 +24,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// test_dialog_design.cpp 0.8.121
+// test_dialog_design.cpp 1.2.144
 
 // --- Version history ----------------------------------------------------
+// v1.2.144: The About box left to test_about_box (section 6, D-021)
 // v0.8.121: 16 edge, 8 in a group, 28 high, groups, Discard left, Yes and No words, growth at the top (D-082)
 // v0.8.120: Initial release: every dialog in the one design, at 100% and 200% (D-082)
 
@@ -242,6 +243,11 @@ private slots:
         const QList<QQuickWindow*> windows = window->findChildren<QQuickWindow*>();
         for (QQuickWindow* one : windows) {
             if (one == window || one == settingsWindow || !one->property("fitsContent").isValid() || one->isVisible()) {
+                continue;
+            }
+            // The About box has the layout of section 6 of the application
+            // requirements, tested in test_about_box (the owner).
+            if (one->objectName() == QLatin1String("aboutWindow")) {
                 continue;
             }
             QVERIFY(QMetaObject::invokeMethod(one, "open"));

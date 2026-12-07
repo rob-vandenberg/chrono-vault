@@ -29,7 +29,7 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-018](decisions/D-018.md) | Item icons: picked by the person, stored in the vault as 64-pixel PNG, contents format 2 |
 | [D-019](decisions/D-019.md) | The program's icon everywhere, the system tray, and the General settings for starting |
 | [D-020](decisions/D-020.md) | One Chrono Vault per person; every window and dialog remembers its size and place, the main window its state |
-| [D-021](decisions/D-021.md) | The update check (Daily, Weekly, Monthly, Never), the About box on F1 with the text of our licence (since 1.2.143), and the update downloaded, checked and installed as in Chrono Mail |
+| [D-021](decisions/D-021.md) | The update check (Daily, Weekly, Monthly, Never), the About box on F1 with the text of our licence (since 1.2.143) and the layout of section 6 of the application requirements (since 1.2.144), and the update downloaded, checked and installed as in Chrono Mail |
 | [D-022](decisions/D-022.md) | The settings window: a framed sidebar, and OK, Cancel and Restore defaults working as in Chrono Viewer |
 | [D-023](decisions/D-023.md) | The theme (Light, Dark, Follow the system), the program's own colours on every desktop, and the UI scaling of everything together (50% to 400% in steps of 5%) |
 | [D-024](decisions/D-024.md) | The update's windows as in Chrono Mail: the popup with Skip this update, Update downloaded, Restart or Close |

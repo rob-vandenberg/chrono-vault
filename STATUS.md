@@ -2,6 +2,10 @@
 
 ## Now
 
+**Version 1.2.144**: the About box is built as section 6 of the application requirements says: its sizes (689 by 496
+at the least, an 80-pixel icon, a 629 by 302 licence field with an 18-pixel scroll bar, buttons 150 and 100 wide and
+36 high) and its colours in both themes (the owner, D-021).
+
 **Version 1.2.143**: the About box shows only the text of our licence file, wrapped to the width of the field; the
 other licences ship beside the program. `LICENSE` has one line per paragraph (the owner, D-021).
 

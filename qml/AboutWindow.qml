@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// AboutWindow.qml 1.2.143
+// AboutWindow.qml 1.2.144
 
 // --- Version history ----------------------------------------------------
+// v1.2.144: Sizes and colours as in section 6 of the application requirements (the owner, D-021)
 // v1.2.143: Only the text of our licence file, wrapped to the field (the owner, D-021)
 // v0.8.120: Resized by the person, its own size kept (D-082)
 // v0.6.94: The main window keeps its size, the others scale along (D-070)
@@ -57,25 +58,69 @@ DialogWindow {
                 frame = drawn
         }
     }
-    // Opens at 555 by 440 and is never smaller, also when a smaller size was
-    // remembered from before (the owner).
-    firstWidth: Math.min(Math.round(555 * Appearance.factor), Appearance.screenRoom(this).width) - frame.width
-    firstHeight: Math.min(Math.round(440 * Appearance.factor), Appearance.screenRoom(this).height) - frame.height
-    minimumWidth: Math.min(Math.round(555 * Appearance.factor), Appearance.screenRoom(this).width) - frame.width
-    minimumHeight: Math.min(Math.round(440 * Appearance.factor), Appearance.screenRoom(this).height) - frame.height
+    // The application requirements, section 6 (the owner): its content opens
+    // at 689 by 496 and is never smaller, also when a smaller size was
+    // remembered from before; only a screen too small for it gives way.
+    firstWidth: Math.min(Math.round(689 * Appearance.factor), Appearance.screenRoom(this).width - frame.width)
+    firstHeight: Math.min(Math.round(496 * Appearance.factor), Appearance.screenRoom(this).height - frame.height)
+    minimumWidth: firstWidth
+    minimumHeight: firstHeight
+    // 18 around everything and from the icon to the licence field, 24 from
+    // the field to the buttons.
+    edge: 18 * Appearance.factor
+    contentGap: 18 * Appearance.factor
+    buttonsGap: 24 * Appearance.factor
+    // The colours section 6 sets for both themes.
+    readonly property bool dark: palette.window.hslLightness < 0.5
+    readonly property color linkColour: dark ? "#5A88B5" : "#5E8ABE"
+    readonly property color handleColour: dark ? "#707173" : "#A4A4A4"
+    readonly property color buttonTop: dark ? "#4B4E52" : "#FEFEFE"
+    readonly property color buttonBottom: dark ? "#404347" : "#E4E4E4"
+    readonly property color buttonOutline: dark ? "#212224" : "#AFAFAF"
+    readonly property color buttonText: dark ? "#E8E8E8" : "#1C1C1C"
+    // A button of this window: 36 high, its gradient and outline; the
+    // keyboard's button keeps its blue edge, a pressed one is the darker colour.
+    component ButtonFace: Rectangle {
+        required property Item button
+        property real wide: 100
+        implicitWidth: Math.round(wide * Appearance.factor)
+        implicitHeight: Math.round(36 * Appearance.factor)
+        radius: Math.round(2 * Appearance.factor)
+        border.width: 1
+        border.color: button.visualFocus ? aboutWindow.palette.highlight : aboutWindow.buttonOutline
+        gradient: Gradient {
+            GradientStop { position: 0; color: aboutWindow.buttonTop }
+            GradientStop { position: 1; color: aboutWindow.buttonBottom }
+        }
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1
+            radius: parent.radius
+            visible: parent.button.down
+            color: aboutWindow.buttonBottom
+        }
+    }
+    // Close: 100 wide, its text in the buttons' colour.
+    standardButtonFace: Component {
+        ButtonFace {
+            wide: 100
+            Component.onCompleted: button.palette.buttonText = Qt.binding(function() { return aboutWindow.buttonText })
+        }
+    }
     title: qsTr("About Chrono Vault")
     standardButtons: Dialog.Close
 
     // The icon with the name, the version and the copyright beside it.
     ExactRow {
-        gap: 16 * Appearance.factor
+        gap: 18 * Appearance.factor
         Layout.fillWidth: true
 
         Image {
+            objectName: "aboutIcon"
             source: "qrc:/icons/chrono-vault.svg"
-            sourceSize: Qt.size(Math.round(64 * Appearance.factor), Math.round(64 * Appearance.factor))
-            Layout.preferredWidth: Math.round(64 * Appearance.factor)
-            Layout.preferredHeight: Math.round(64 * Appearance.factor)
+            sourceSize: Qt.size(Math.round(80 * Appearance.factor), Math.round(80 * Appearance.factor))
+            Layout.preferredWidth: Math.round(80 * Appearance.factor)
+            Layout.preferredHeight: Math.round(80 * Appearance.factor)
             Layout.alignment: Qt.AlignTop
         }
         // The name at the top of the icon, the link at its bottom, the
@@ -83,7 +128,7 @@ DialogWindow {
         Item {
             id: heading
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(64 * Appearance.factor, nameLine.height + copyrightLine.height + siteLine.height)
+            Layout.preferredHeight: Math.max(80 * Appearance.factor, nameLine.height + copyrightLine.height + siteLine.height)
             implicitWidth: Math.max(nameLine.implicitWidth, copyrightLine.implicitWidth, siteLine.implicitWidth)
             Layout.alignment: Qt.AlignTop
 
@@ -104,7 +149,7 @@ DialogWindow {
                 anchors.bottom: parent.bottom
                 text: aboutWindow.link(address, address)
                 textFormat: Text.StyledText
-                linkColor: aboutWindow.palette.link
+                linkColor: aboutWindow.linkColour
                 topPadding: 0
                 bottomPadding: 0
                 onLinkActivated: Qt.openUrlExternally(address)
@@ -129,9 +174,6 @@ DialogWindow {
         contentHeight: licenceText.implicitHeight
         Layout.fillWidth: true
         Layout.fillHeight: true
-        // More room around it (the owner): 8 pixels above, 2 below.
-        Layout.topMargin: 8 * Appearance.factor
-        Layout.bottomMargin: 2 * Appearance.factor
         // A normal scroll bar, arrows at both ends, always there (the owner,
         // D-046, D-049): the style's own, beside the text.
         ScrollBar.vertical: ScrollBar {
@@ -139,12 +181,28 @@ DialogWindow {
             objectName: "licenceScrollBar"
             parent: licenceScroll
             x: licenceScroll.mirrored ? 0 : licenceScroll.width - width
-            y: licenceScroll.topPadding
-            height: licenceScroll.height - licenceScroll.topPadding
+            y: 0
+            height: licenceScroll.height
             orientation: Qt.Vertical
             policy: ScrollBar.AlwaysOn
+            thickness: Math.round(18 * Appearance.factor)
+            handleColor: aboutWindow.handleColour
         }
-        rightPadding: licenceScrollBar.width + 6 * Appearance.factor
+        // The text box: its 1-pixel border stands still around the part of the
+        // text in view, 6 from the scroll bar; the text scrolls inside it.
+        objectName: "licenceField"
+        readonly property real besideBar: licenceScrollBar.width + 6 * Appearance.factor
+        topPadding: 1
+        bottomPadding: 1
+        leftPadding: mirrored ? besideBar + 1 : 1
+        rightPadding: mirrored ? 1 : besideBar + 1
+        leftInset: mirrored ? besideBar : 0
+        rightInset: mirrored ? 0 : besideBar
+        background: Rectangle {
+            objectName: "licenceBox"
+            color: aboutWindow.palette.base
+            border.color: aboutWindow.palette.mid
+        }
         // Up/Down a line, Page Up/Down a page, Home/End the start and end,
         // as a person expects of a text to read (the owner, D-046).
         function scrollTo(y) {
@@ -175,19 +233,26 @@ DialogWindow {
             }
             readOnly: true
             selectByMouse: true
+            // 12 between the border and the text on all four sides: the
+            // border's own pixel and 11 more.
+            topPadding: 12 * Appearance.factor - 1
+            bottomPadding: 12 * Appearance.factor - 1
+            leftPadding: 12 * Appearance.factor - 1
+            rightPadding: 12 * Appearance.factor - 1
             wrapMode: TextEdit.Wrap
             textFormat: TextEdit.PlainText
             text: Licences.text
-            background: Rectangle {
-                color: aboutWindow.palette.base
-                border.color: aboutWindow.palette.mid
-            }
+            background: null
         }
     }
 
     leftButtons: [
         Button {
+            id: checkButton
             objectName: "checkForUpdateButton"
+            // 150 wide.
+            palette.buttonText: aboutWindow.buttonText
+            background: ButtonFace { button: checkButton; wide: 150 }
             text: qsTr("Check for update")
             enabled: Updater.state !== Updater.Checking
             onClicked: {

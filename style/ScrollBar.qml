@@ -4,9 +4,10 @@
 // Copyright (C) 2026 Rob Vandenberg
 //
 // --- Version ------------------------------------------------------------
-// ScrollBar.qml 0.0.39
+// ScrollBar.qml 1.2.144
 //
 // --- Version history ----------------------------------------------------
+// v1.2.144: Its width and a solid handle colour can be set (the About box)
 // v0.0.39: Initial release (D-049)
 
 import QtQuick
@@ -19,7 +20,9 @@ import QtQuick.Templates as T
 T.ScrollBar {
     id: control
 
-    readonly property int thickness: Math.round(14 * UiScale.factor)
+    property int thickness: Math.round(14 * UiScale.factor)
+    // A solid handle colour of its own; without one, the text colour shaded.
+    property color handleColor: "transparent"
     readonly property int arrowLength: thickness
 
     implicitWidth: vertical ? thickness : Math.max(implicitBackgroundWidth + leftInset + rightInset,
@@ -41,8 +44,8 @@ T.ScrollBar {
         implicitWidth: control.thickness - 4
         implicitHeight: control.thickness - 4
         radius: Math.round(2 * UiScale.factor)
-        color: control.palette.text
-        opacity: control.pressed ? 0.6 : (control.hovered ? 0.5 : 0.4)
+        color: control.handleColor.a > 0 ? control.handleColor : control.palette.text
+        opacity: control.handleColor.a > 0 ? 1 : (control.pressed ? 0.6 : (control.hovered ? 0.5 : 0.4))
     }
 
     background: Rectangle {
