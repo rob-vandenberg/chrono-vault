@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 1.2.146 LANGUAGES CXX)
+project(chrono-vault VERSION 1.2.147 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.146
+# CMakeLists.txt 1.2.147
 
 # --- Version history ----------------------------------------------------
+# v1.2.147: Version 1.2.147; the answer of Check for update 16 from the button
 # v1.2.146: Version 1.2.146; the answer of Check for update at most 360 wide
 # v1.2.145: Version 1.2.145; the About box's texts at 11 points
 # v1.2.144: Version 1.2.144; the About box as section 6 of the application requirements says

@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// AboutWindow.qml 1.2.146
+// AboutWindow.qml 1.2.147
 
 // --- Version history ----------------------------------------------------
+// v1.2.147: The answer of Check for update 16 from the button (section 6)
 // v1.2.146: The answer of Check for update at most 360 wide (the owner)
 // v1.2.145: Its font 11 points, the rest of the program's 10 (the owner, D-021)
 // v1.2.144: Sizes and colours as in section 6 of the application requirements (the owner, D-021)
@@ -276,6 +277,8 @@ DialogWindow {
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
             Layout.maximumWidth: 360 * Appearance.factor
+            // 16 from Check for update: the row's 8 and 8 more (section 6).
+            Layout.leftMargin: 8 * Appearance.factor
         }
     ]
     // Help > Check for update.

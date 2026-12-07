@@ -1222,3 +1222,8 @@ scaling enlarges it as every font; the name line 1.4 times that (D-021). Test: t
 
 At 11 points "You have the newest version, 1.2.145." broke before the version: the answer beside Check for update was
 at most 260 wide. The owner: 360, room enough without touching Close.
+
+## 7 December 2026: 1.2.147, the answer of Check for update 16 from the button
+
+Section 6 now asks 16 between Check for update and the text after it, in an area 360 wide that wraps; the row of
+left buttons gave 8. The answer takes 8 more on its left. Test: test_about_box.
