@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 1.2.146**: the answer beside Check for update in the About box is at most 360 wide, so "You have the newest
+version" and the version stay on one line (the owner).
+
 **Version 1.2.145**: every text of the About box is 11 points at 100% (the name 1.4 times that); the rest of the
 program keeps its 10 points (the owner, D-021).
 

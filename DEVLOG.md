@@ -1217,3 +1217,8 @@ Beside Chrono Compare's About box, Chrono Vault's text was smaller: Chrono Vault
 Chrono Compare the desktop's size, 11 points on the owner's PC. The owner: the About box is 11 points, and section 6 of
 the application requirements says so. The window's own font is the program's asked size times 11/10, so the UI
 scaling enlarges it as every font; the name line 1.4 times that (D-021). Test: test_about_box checks the sizes.
+
+## 7 December 2026: 1.2.146, the answer of Check for update 360 wide
+
+At 11 points "You have the newest version, 1.2.145." broke before the version: the answer beside Check for update was
+at most 260 wide. The owner: 360, room enough without touching Close.

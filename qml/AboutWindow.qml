@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// AboutWindow.qml 1.2.145
+// AboutWindow.qml 1.2.146
 
 // --- Version history ----------------------------------------------------
+// v1.2.146: The answer of Check for update at most 360 wide (the owner)
 // v1.2.145: Its font 11 points, the rest of the program's 10 (the owner, D-021)
 // v1.2.144: Sizes and colours as in section 6 of the application requirements (the owner, D-021)
 // v1.2.143: Only the text of our licence file, wrapped to the field (the owner, D-021)
@@ -274,7 +275,7 @@ DialogWindow {
                   || Updater.state === Updater.Unreachable || Updater.state === Updater.Failed ? Updater.message : ""
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
-            Layout.maximumWidth: 260 * Appearance.factor
+            Layout.maximumWidth: 360 * Appearance.factor
         }
     ]
     // Help > Check for update.
