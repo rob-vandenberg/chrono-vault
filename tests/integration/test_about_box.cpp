@@ -30,9 +30,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_about_box.cpp 1.2.145
+// test_about_box.cpp 1.2.147
 
 // --- Version history ----------------------------------------------------
+// v1.2.147: The answer of Check for update 16 after the button, at most 360 wide
 // v1.2.145: Its texts at 11 points, the name at 1.4 times that (the owner)
 // v1.2.144: Initial release: the About box as section 6 of the application requirements says (D-021)
 
@@ -126,6 +127,18 @@ void TestAboutBox::the_about_box_is_built_as_section_6_says()
         QCOMPARE(text->property("rightPadding").toDouble(), 11.0);
         QCOMPARE(placeOf(check), QRectF(18, 442, 150, 36));
         QCOMPARE(placeOf(close), QRectF(571, 442, 100, 36));
+        // The answer of Check for update: 16 after the button, at most 360
+        // wide, wrapping beyond that.
+        auto* note = about->findChild<QQuickItem*>(QStringLiteral("updateNote"));
+        QVERIFY(note);
+        note->setProperty("text", QStringLiteral("You have the newest version, 1.2.147."));
+        note->setVisible(true);
+        QTRY_COMPARE(note->mapToScene(QPointF(0, 0)).x(), 184.0);
+        QCOMPARE(note->property("lineCount").toInt(), 1);
+        note->setProperty("text", QString(QStringLiteral("word ")).repeated(40));
+        QTRY_VERIFY(note->property("lineCount").toInt() > 1);
+        QVERIFY(note->width() <= 360.0);
+        note->setVisible(false);
 
         // 11 points at 100% (the owner), the name 1.4 times that and bold.
         auto* copyrightLine = about->findChild<QQuickItem*>(QStringLiteral("copyrightLine"));

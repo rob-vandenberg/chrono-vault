@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 1.2.147**: the answer beside Check for update in the About box starts 16 from the button (section 6 of the
+application requirements).
+
 **Version 1.2.146**: the answer beside Check for update in the About box is at most 360 wide, so "You have the newest
 version" and the version stay on one line (the owner).
 
