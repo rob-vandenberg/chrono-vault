@@ -1190,3 +1190,12 @@ account, folder and file; removeDoubleVaults runs at start, removing an extra ca
 unchanged since its last sync, written down first so a broken-off start finishes it. Test: test_double_vaults, new;
 the two-device tests of test_webdav_sync and test_google_drive now make the second device before the first lists the
 vault, so each keeps a list of its own.
+
+## 7 December 2026: 1.2.143, only our licence in the About box
+
+The owner: the About box's text holds only the text of the licence file, nothing else, and `LICENSE` loses its hard
+wraps inside sentences, so the text wraps to the width of the field. `LICENSE` now has one line per paragraph, not a
+word changed; only the title, the copyright line and the sample notice of "How to Apply" keep their own lines. The
+About box shows it as plain text, without the heading line; the other licences are no longer inside the program and
+ship beside it in `licences/` of every package, as before (D-021). Test: test_main_window's About box test. The owner
+set the version to 1.2.

@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 1.2.143**: the About box shows only the text of our licence file, wrapped to the width of the field; the
+other licences ship beside the program. `LICENSE` has one line per paragraph (the owner, D-021).
+
 **Version 1.1.142**: a vault on a server is in the list once per account and address. Opening it again says "That
 vault is already in your list."; the doubles earlier versions made are removed at start, each only when everything in
 it is on the server. The same file reached another way (a synced drive and WebDAV) stays allowed (D-088).

@@ -33,9 +33,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.1.42
+// test_main_window.cpp 1.2.143
 
 // --- Version history ----------------------------------------------------
+// v1.2.143: The About box shows only the text of our licence file, as plain text (the owner, D-021)
 // v0.1.42: Tests of Esc through the menu bar and the About box (D-052)
 // v0.0.39: Tests of the settings tidied, the scroll bars and Esc in the About box (D-049)
 // v0.0.38: The settings in chrono-vault.ini, the vaults in chrono-vault.conf (D-026)
@@ -57,7 +58,7 @@ private slots:
     void the_main_window_loads_without_qml_errors_and_is_titled_chrono_vault();
     void the_about_box_opens_at_555_by_440();
     void a_smaller_remembered_about_box_opens_at_its_minimum();
-    void the_about_box_shows_every_licence_ours_first();
+    void the_about_box_shows_only_our_licence();
     void the_tray_setting_says_keep_chrono_vault_running();
     void the_licences_scroll_by_keys_and_nothing_bounces();
     void the_settings_scroll_bar_stands_beside_the_page();
@@ -133,26 +134,8 @@ void TestMainWindow::a_smaller_remembered_about_box_opens_at_its_minimum()
     chrono_vault::SettingsFile().remove(QStringLiteral("windows/about"));
 }
 
-void TestMainWindow::the_about_box_shows_every_licence_ours_first()
+void TestMainWindow::the_about_box_shows_only_our_licence()
 {
-    // Every licence that ships has its text inside the program, ours first.
-    const QList<chrono_vault::Licence> licences = chrono_vault::shippedLicences();
-    QVERIFY(licences.size() >= 6);
-    QVERIFY(licences.constFirst().covers.contains(QStringLiteral("GNU Affero General Public License")));
-    QVERIFY(licences.constFirst().text.contains(QStringLiteral("GNU AFFERO GENERAL PUBLIC LICENSE")));
-    for (const QString& expected : {QStringLiteral("GNU LESSER GENERAL PUBLIC LICENSE"),
-                                    QStringLiteral("Version 3, 29 June 2007"), QStringLiteral("Version 2, June 1991"),
-                                    QStringLiteral("Apache License"), QStringLiteral("SIL OPEN FONT LICENSE")}) {
-        bool found = false;
-        for (const chrono_vault::Licence& licence : licences) {
-            found = found || licence.text.contains(expected);
-        }
-        QVERIFY2(found, qPrintable(expected));
-    }
-    for (int i = 0; i < 6; ++i) {
-        QVERIFY2(!licences.at(i).text.isEmpty(), qPrintable(licences.at(i).covers));
-    }
-
     QList<QQmlError> qmlWarnings;
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlEngine::warnings, &engine,
@@ -168,14 +151,21 @@ void TestMainWindow::the_about_box_shows_every_licence_ours_first()
     QVERIFY(QMetaObject::invokeMethod(about, "open"));
     QTRY_VERIFY(about->property("visible").toBool());
 
-    // The text area: our licence first, then a bar, then the others.
+    // The text area: the text of our licence file and nothing else (the
+    // owner): no heading, no other licence, as plain text.
     QObject* text = about->findChild<QObject*>(QStringLiteral("licenceText"));
     QVERIFY(text);
     QVERIFY(text->property("readOnly").toBool());
     const QString shown = text->property("text").toString();
-    const qsizetype ours = shown.indexOf(QStringLiteral("GNU AFFERO GENERAL PUBLIC LICENSE"));
-    const qsizetype qt = shown.indexOf(QStringLiteral("GNU LESSER GENERAL PUBLIC LICENSE"));
-    QVERIFY(ours >= 0 && qt > ours);
+    QCOMPARE(shown, chrono_vault::Licences::text());
+    QVERIFY(shown.trimmed().startsWith(QStringLiteral("GNU AFFERO GENERAL PUBLIC LICENSE")));
+    QVERIFY(!shown.contains(QStringLiteral("GNU LESSER GENERAL PUBLIC LICENSE")));
+    QVERIFY(!shown.contains(QStringLiteral("Chrono Vault")));
+    QCOMPARE(text->property("textFormat").toInt(), int(Qt::PlainText));
+    // One line per paragraph, so the field wraps it to its own width.
+    QVERIFY(shown.contains(QStringLiteral("Everyone is permitted to copy and distribute verbatim copies of this license "
+                                          "document, but changing it is not allowed.\n")));
+    QVERIFY(shown.count(QLatin1Char('\n')) < 300);
     QVERIFY(text->property("length").toInt() > 10000);
 
     // Check for update at the bottom left, Close at the bottom right, on one row.

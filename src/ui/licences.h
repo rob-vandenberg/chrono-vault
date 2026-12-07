@@ -16,33 +16,20 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 #pragma once
 
-#include <QList>
 #include <QObject>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
 // --- Version ------------------------------------------------------------
-// licences.h 0.0.8
+// licences.h 1.2.143
 
 // --- Version history ----------------------------------------------------
+// v1.2.143: Only the text of LICENSE (the owner, D-021)
 // v0.0.8: Initial release (D-021)
 
 namespace chrono_vault {
 
-// One licence the About box shows: what it covers, and its text (empty for a
-// part shipped under terms that come without a text).
-struct Licence
-{
-    QString covers;
-    QString text;
-};
-
-// Every licence Chrono Vault ships, our own AGPL-3.0 first (D-021). The texts
-// are carried inside the program.
-[[nodiscard]] QList<Licence> shippedLicences();
-
-// The licences as the About box shows them: each with a line naming what it
-// covers, a horizontal bar between them.
+// The text of LICENSE, our own AGPL-3.0, as the About box shows it (D-021).
 class Licences : public QObject
 {
     Q_OBJECT

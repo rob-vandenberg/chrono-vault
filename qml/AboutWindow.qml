@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// AboutWindow.qml 0.8.120
+// AboutWindow.qml 1.2.143
 
 // --- Version history ----------------------------------------------------
+// v1.2.143: Only the text of our licence file, wrapped to the field (the owner, D-021)
 // v0.8.120: Resized by the person, its own size kept (D-082)
 // v0.6.94: The main window keeps its size, the others scale along (D-070)
 // v0.6.92: Exact sizes (D-069)
@@ -120,8 +121,8 @@ DialogWindow {
         }
     }
 
-    // Every licence Chrono Vault ships, ours first, filling the window between
-    // the top lines and the buttons.
+    // The text of our licence file and nothing else, wrapped to the width of the
+    // field (the owner), filling the window between the top lines and the buttons.
     ScrollView {
         id: licenceScroll
         contentWidth: availableWidth
@@ -175,7 +176,7 @@ DialogWindow {
             readOnly: true
             selectByMouse: true
             wrapMode: TextEdit.Wrap
-            textFormat: TextEdit.RichText
+            textFormat: TextEdit.PlainText
             text: Licences.text
             background: Rectangle {
                 color: aboutWindow.palette.base

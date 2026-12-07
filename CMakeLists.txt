@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 1.1.142 LANGUAGES CXX)
+project(chrono-vault VERSION 1.2.143 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.134
+# CMakeLists.txt 1.2.143
 
 # --- Version history ----------------------------------------------------
+# v1.2.143: Version 1.2.143; the About box shows only our licence, its paragraphs one line each
 # v1.0.134: Version 1.0.134; a vault shows its own name and can be renamed on this computer (D-084)
 # v1.0.133: Version 1.0.133; every field's name can be changed, a template's field too (D-015 point 3)
 # v0.8.132: Version 0.8.132; fingerprint unlock on Linux registers the keyring's search attributes for D-Bus

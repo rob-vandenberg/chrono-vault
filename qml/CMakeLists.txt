@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# qml/CMakeLists.txt 0.8.119
+# qml/CMakeLists.txt 1.2.143
 
 # --- Version history ----------------------------------------------------
+# v1.2.143: Only our LICENSE inside the program, for the About box (D-021)
 # v0.8.119: The item list's order and each item's use (D-081)
 # v0.8.115: Google Drive: its storage, the Google client from the build, Qt Network Authorization (D-080)
 # v0.8.114: The cloud storage base, its WebDAV storage and CloudSync (D-080)
@@ -240,22 +241,12 @@ qt_add_resources(chrono_vault_ui chrono_vault_icons
         "${PROJECT_SOURCE_DIR}/art/places-device.svg"
         "${PROJECT_SOURCE_DIR}/art/folder.svg"
 )
-# The licences Chrono Vault ships, shown in the About box (D-021).
+# Our licence, shown in the About box (D-021); the others ship beside the program.
 set_source_files_properties("${PROJECT_SOURCE_DIR}/LICENSE" PROPERTIES QT_RESOURCE_ALIAS "AGPL-3.0.txt")
-set_source_files_properties("${PROJECT_SOURCE_DIR}/packaging/licences/LGPL-3.0.txt" PROPERTIES QT_RESOURCE_ALIAS "LGPL-3.0.txt")
-set_source_files_properties("${PROJECT_SOURCE_DIR}/packaging/licences/GPL-3.0.txt" PROPERTIES QT_RESOURCE_ALIAS "GPL-3.0.txt")
-set_source_files_properties("${PROJECT_SOURCE_DIR}/packaging/licences/GPL-2.0.txt" PROPERTIES QT_RESOURCE_ALIAS "GPL-2.0.txt")
-set_source_files_properties("${PROJECT_SOURCE_DIR}/packaging/licences/Apache-2.0.txt" PROPERTIES QT_RESOURCE_ALIAS "Apache-2.0.txt")
-set_source_files_properties("${PROJECT_SOURCE_DIR}/fonts/OFL.txt" PROPERTIES QT_RESOURCE_ALIAS "OFL-1.1.txt")
 qt_add_resources(chrono_vault_ui chrono_vault_licences
     PREFIX "/licences"
     FILES
         "${PROJECT_SOURCE_DIR}/LICENSE"
-        "${PROJECT_SOURCE_DIR}/packaging/licences/LGPL-3.0.txt"
-        "${PROJECT_SOURCE_DIR}/packaging/licences/GPL-3.0.txt"
-        "${PROJECT_SOURCE_DIR}/packaging/licences/GPL-2.0.txt"
-        "${PROJECT_SOURCE_DIR}/packaging/licences/Apache-2.0.txt"
-        "${PROJECT_SOURCE_DIR}/fonts/OFL.txt"
 )
 # The fonts, Google's Noto under the SIL Open Font License (OR-2, the owner's
 # exception), carried inside the program so every system shows the same.
