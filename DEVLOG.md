@@ -1248,6 +1248,13 @@ A field's label in an item's view was cut with "…" at the width of its column.
 only a label too long for two lines is cut; the row grows with it (D-033). The editor keeps its labels on one line.
 Test: test_item_pages, inside the first test, because a window more took the file past its 20 seconds.
 
+## 28 December 2026: 2.0.152, the library is fetched
+
+CMake takes the Chrono Quick Library with FetchContent: the folder beside this one first, else its version on GitHub. The picture
+`art/vault-not-found.svg` was used since 1.1.136 but not in git, so a clean copy could not be built; it is in git now.
+It builds and passes its tests on Windows too. Every window is gone before a restart begins, the icons come from the library's own parts, a
+translation is no longer looked for, the Linux packages get the UI themes, and a test sees that Qt gets `-nograb`.
+
 ## 28 December 2026: 2.0.151, on the Chrono Quick Library
 
 All windows moved to the Chrono Quick Library (D-090); our own style, scaling, updater, window memory, file windows,

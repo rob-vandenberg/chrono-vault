@@ -22,9 +22,10 @@
 #include <QQmlComponent>
 
 // --- Version ------------------------------------------------------------
-// test_vault_rows.cpp 2.0.151
+// test_vault_rows.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: Builds on Windows without a warning
 // v2.0.151: The Chrono Quick Library's test helpers
 // v1.2.148: A row shows the full name of the vault's file (D-084)
 // v1.1.136: Another primary and kept credentials apart, as test_vault_row_credentials (OR-11)
@@ -450,18 +451,18 @@ private slots:
         };
         opens();
         QCOMPARE(storage->title(), QStringLiteral("Open a vault"));
-        QQuickItem* list = seen(storage->contentItem(), QStringLiteral("knownVaults"));
-        QVERIFY(list && list->isVisible());
-        QCOMPARE(list->property("count").toInt(), controller->vaults().size() - 1); // not the open one
+        QQuickItem* known = seen(storage->contentItem(), QStringLiteral("knownVaults"));
+        QVERIFY(known && known->isVisible());
+        QCOMPARE(known->property("count").toInt(), controller->vaults().size() - 1); // not the open one
         QVERIFY(seen(storage->contentItem(), QStringLiteral("openDeviceTile")));
         QQuickItem* ok = seen(storage->contentItem(), QStringLiteral("openChosenButton"));
         QVERIFY(ok && !ok->isEnabled());
         // Taller: the room goes to the list, the tiles keep theirs.
         storage->grabWindow();
-        const qreal listHigh = list->height();
+        const qreal listHigh = known->height();
         const qreal tileHigh = seen(storage->contentItem(), QStringLiteral("openDeviceTile"))->height();
         storage->setHeight(storage->height() + 200);
-        QTRY_VERIFY(list->height() > listHigh + 150);
+        QTRY_VERIFY(known->height() > listHigh + 150);
         QCOMPARE(seen(storage->contentItem(), QStringLiteral("openDeviceTile"))->height(), tileHigh);
         // A Closed one: a double click opens it at once.
         QQuickItem* row = nullptr;
@@ -481,8 +482,8 @@ private slots:
         QVERIFY(ok->isEnabled());
         storage->requestActivate();
         QTRY_COMPARE(QGuiApplication::focusWindow(), storage);
-        list->forceActiveFocus();
-        QTRY_VERIFY(list->hasActiveFocus());
+        known->forceActiveFocus();
+        QTRY_VERIFY(known->hasActiveFocus());
         QTest::keyClick(storage, Qt::Key_Return);
         auto* ask = window->findChild<QQuickWindow*>(QStringLiteral("openKnownAsk"));
         QTRY_VERIFY(ask && ask->isVisible());
@@ -515,7 +516,7 @@ private slots:
         const int other = box->property("count").toInt() - 1;
         QVERIFY(QMetaObject::invokeMethod(box, "activated", Q_ARG(int, other)));
         QTRY_VERIFY(storage->isVisible());
-        QVERIFY(!list->isVisible());
+        QVERIFY(!known->isVisible());
         QVERIFY(!ok->isVisible()); // no list: no OK, only Cancel
         storage->close();
         QTRY_VERIFY(!storage->isVisible());
@@ -562,11 +563,11 @@ private slots:
         QTRY_VERIFY(!large->property("visible").toBool());
         window->requestActivate();
         QTRY_COMPARE(QGuiApplication::focusWindow(), window);
-        QObject* list = seen(item, QStringLiteral("box"))->property("popup").value<QObject*>();
-        QMetaObject::invokeMethod(list, "open");
-        QTRY_VERIFY(list->property("opened").toBool());
+        QObject* known = seen(item, QStringLiteral("box"))->property("popup").value<QObject*>();
+        QMetaObject::invokeMethod(known, "open");
+        QTRY_VERIFY(known->property("opened").toBool());
         other.requestActivate();
-        QTRY_VERIFY(!list->property("visible").toBool());
+        QTRY_VERIFY(!known->property("visible").toBool());
     }
 
 #endif

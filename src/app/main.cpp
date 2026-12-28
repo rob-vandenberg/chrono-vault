@@ -33,16 +33,15 @@
 
 #include <QCoreApplication>
 #include <QGuiApplication>
-#include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
-#include <QTranslator>
 #include <QtQml/QQmlExtensionPlugin>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 2.0.151
+// main.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: Every window is gone before a restart begins; no translation is looked for, the program is English only
 // v2.0.151: The windows, the look and the updates from the Chrono Quick Library, without Qt Widgets
 // v0.8.124: A minimized start goes to the taskbar while the tray icon is off (D-019)
 // v0.0.40: The shipped icons copied into the person's folder at start (D-050)
@@ -108,45 +107,40 @@ int main(int argc, char* argv[])
     // written over (D-050).
     chrono_vault::copyMissingIcons();
 
-    // US English is written in the code; another language is used when a
-    // translation of the system's language is carried inside the program.
-    QTranslator translator;
-    if (translator.load(QLocale(), QStringLiteral("chrono-vault"), QStringLiteral("_"),
-                        QStringLiteral(":/i18n"))) {
-        QCoreApplication::installTranslator(&translator);
-    }
+    int result = 0;
+    { // The windows are gone before a restart begins.
+        QQmlApplicationEngine engine;
+        QObject::connect(
+            &engine, &QQmlApplicationEngine::objectCreationFailed, &application,
+            []() { QCoreApplication::exit(1); }, Qt::QueuedConnection);
+        engine.loadFromModule("ChronoVault", "Main");
+        if (engine.rootObjects().isEmpty()) {
+            return 1;
+        }
+        auto* window = qobject_cast<QQuickWindow*>(engine.rootObjects().constFirst());
+        auto* controller = engine.singletonInstance<chrono_vault::VaultController*>("ChronoVault", "VaultController");
+        const bool trayAvailable = chrono_vault::SystemTray::isAvailable();
+        controller->setTrayAvailable(trayAvailable);
+        chrono_vault::SystemTray tray(controller, window);
+        QObject::connect(&instance, &chrono_vault::SingleInstance::showRequested, &tray,
+                         &chrono_vault::SystemTray::showWindow);
+        // Without the tray icon a minimized start goes to the taskbar (D-019).
+        chrono_vault::showMainWindow(window, controller->startMinimized(), trayAvailable && controller->keepInTray());
+        // Every way to end asks about unsaved work first.
+        const auto quit = [window]() { QMetaObject::invokeMethod(window, "requestQuit"); };
+        QObject::connect(updater, &chrono_quick::CUpdater::quitRequested, window, quit);
+        QObject::connect(updater, &chrono_quick::CUpdater::restartRequested, window, [updater, quit]() {
+            chrono_quick::CProgramRestart::ask({}, updater->installedProgramFile());
+            quit();
+        });
+        QObject::connect(chrono_quick::CProgram::instance(), &chrono_quick::CProgram::restartRequested, window, [quit]() {
+            chrono_quick::CProgramRestart::ask();
+            quit();
+        });
+        updater->startAutomaticChecks();
 
-    QQmlApplicationEngine engine;
-    QObject::connect(
-        &engine, &QQmlApplicationEngine::objectCreationFailed, &application,
-        []() { QCoreApplication::exit(1); }, Qt::QueuedConnection);
-    engine.loadFromModule("ChronoVault", "Main");
-    if (engine.rootObjects().isEmpty()) {
-        return 1;
+        result = QGuiApplication::exec();
     }
-    auto* window = qobject_cast<QQuickWindow*>(engine.rootObjects().constFirst());
-    auto* controller = engine.singletonInstance<chrono_vault::VaultController*>("ChronoVault", "VaultController");
-    const bool trayAvailable = chrono_vault::SystemTray::isAvailable();
-    controller->setTrayAvailable(trayAvailable);
-    chrono_vault::SystemTray tray(controller, window);
-    QObject::connect(&instance, &chrono_vault::SingleInstance::showRequested, &tray,
-                     &chrono_vault::SystemTray::showWindow);
-    // Without the tray icon a minimized start goes to the taskbar (D-019).
-    chrono_vault::showMainWindow(window, controller->startMinimized(), trayAvailable && controller->keepInTray());
-    // Every way to end asks about unsaved work first.
-    const auto quit = [window]() { QMetaObject::invokeMethod(window, "requestQuit"); };
-    QObject::connect(updater, &chrono_quick::CUpdater::quitRequested, window, quit);
-    QObject::connect(updater, &chrono_quick::CUpdater::restartRequested, window, [updater, quit]() {
-        chrono_quick::CProgramRestart::ask({}, updater->installedProgramFile());
-        quit();
-    });
-    QObject::connect(chrono_quick::CProgram::instance(), &chrono_quick::CProgram::restartRequested, window, [quit]() {
-        chrono_quick::CProgramRestart::ask();
-        quit();
-    });
-    updater->startAutomaticChecks();
-
-    const int result = QGuiApplication::exec();
     chrono_quick::CProgramRestart::run();
     return result;
 }

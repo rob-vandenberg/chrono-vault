@@ -18,13 +18,13 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import QtQuick.Controls.impl
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 2.0.151
+// SettingsWindow.qml 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the library's Preferences window: its General page, themes, Apply, search, import and export
 // v1.2.148: A vault card shows the full name of its file (the owner, D-084)
 // v1.1.141: A vault card is dragged from anywhere but its three dots; the grip stays (the owner, D-087)
@@ -846,11 +846,11 @@ CPreferencesWindow {
                             CToolTip { visible: overGrip.hovered && !cardDrag.active; text: qsTr("Drag to change the order") }
                         }
                         // Where it is kept (the owner, D-079).
-                        IconImage {
-                            source: vaultRow.place.placePicture
-                            color: CStyle.colours.text
-                            sourceSize.width: Math.round(32 * CScale.factor)
-                            sourceSize.height: Math.round(32 * CScale.factor)
+                        CIconText {
+                            icon.source: vaultRow.place.placePicture
+                            icon.color: CStyle.colours.text
+                            icon.width: Math.round(32 * CScale.factor)
+                            icon.height: Math.round(32 * CScale.factor)
                             Layout.preferredWidth: Math.round(32 * CScale.factor)
                             Layout.preferredHeight: Math.round(32 * CScale.factor)
                             Layout.alignment: Qt.AlignVCenter

@@ -18,8 +18,8 @@ and high-contrast themes, or one of your own.
 
 ## Building
 
-Qt 6.10 or newer, OpenSSL 3 and CMake, and the Chrono Quick Library in a folder `chrono-quick-library` beside this one
-(or elsewhere, with `-DCHRONO_VAULT_QUICK_LIBRARY=<folder>`).
+Qt 6.10 or newer, OpenSSL 3 and CMake. CMake fetches the Chrono Quick Library by itself; a folder `chrono-quick-library`
+beside this one is used instead when it is there.
 
 ## Licence
 

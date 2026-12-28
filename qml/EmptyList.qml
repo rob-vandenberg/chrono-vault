@@ -17,13 +17,13 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls.impl
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// EmptyList.qml 2.0.151
+// EmptyList.qml 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
 // v0.6.86: The lists of the audit (D-065)
@@ -78,13 +78,14 @@ CExactColumn {
         return qsTr("No items in %1").arg(found ? found.name : "")
     }
 
-    IconImage {
+    CIconText {
         objectName: "emptyVault"
         visible: !emptyList.searching && !emptyList.filter.startsWith("audit:")
-        source: "qrc:/icons/empty-vault.svg"
-        color: CStyle.colours.text
+        icon.source: "qrc:/icons/empty-vault.svg"
+        icon.color: CStyle.colours.text
+        icon.width: Math.round(150 * CScale.factor)
+        icon.height: Math.round(130 * CScale.factor)
         opacity: 0.6
-        sourceSize: Qt.size(Math.round(150 * CScale.factor), Math.round(130 * CScale.factor))
         Layout.alignment: Qt.AlignHCenter
         Layout.bottomMargin: 12 * CScale.factor
     }

@@ -19,13 +19,13 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import QtQuick.Controls.impl
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SyncConflictsWindow.qml 2.0.151
+// SyncConflictsWindow.qml 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v0.8.128: The password dialog's action: retry (D-073)
 // v0.8.121: Three groups of buttons, alike only inside a group (D-082)
@@ -235,9 +235,8 @@ DialogWindow {
 
     FontMetrics { id: metrics; font: Application.font }
 
-    component Why: IconLabel {
+    component Why: CIconText {
         property string kind: "both"
-        display: T.AbstractButton.IconOnly
         icon.source: "qrc:/icons/conflict-" + (kind === "deletedThere" ? "deleted-there"
                                                : kind === "deletedHere" ? "deleted-here"
                                                : kind === "imported" ? "import" : "both") + ".svg"

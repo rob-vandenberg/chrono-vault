@@ -19,13 +19,13 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import QtQuick.Controls.impl
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// StorageWindow.qml 2.0.151
+// StorageWindow.qml 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vaults' names follow a rename (D-084)
@@ -200,11 +200,11 @@ DialogWindow {
                     anchors.margins: 10 * CScale.factor
                     gap: 8 * CScale.factor
                     // Where it is kept: a places picture in the text colour (the owner, D-079).
-                    IconImage {
-                        source: knownRow.place.placePicture
-                        color: CStyle.colours.text
-                        sourceSize.width: Math.round(32 * CScale.factor)
-                        sourceSize.height: Math.round(32 * CScale.factor)
+                    CIconText {
+                        icon.source: knownRow.place.placePicture
+                        icon.color: CStyle.colours.text
+                        icon.width: Math.round(32 * CScale.factor)
+                        icon.height: Math.round(32 * CScale.factor)
                         Layout.preferredWidth: Math.round(32 * CScale.factor)
                         Layout.preferredHeight: Math.round(32 * CScale.factor)
                         Layout.alignment: Qt.AlignVCenter

@@ -34,9 +34,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_reader.cpp 2.0.151
+// test_reader.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The words of Windows Hello on Windows
 // v2.0.151: With the windows of the Chrono Quick Library
 // v0.8.130: Forget and Disconnect: the warning first, then the password dialog (D-060)
 // v0.8.129: Forget and Disconnect: the password dialog first, then the warning; the words of forget, disconnect and delete (D-060)
@@ -146,6 +147,15 @@ bool turnOn(VaultController& controller, const QString& password = QStringLitera
 }
 
 } // namespace
+
+// What the program calls the reader on this system.
+#ifdef Q_OS_WIN
+const QString readerName = QStringLiteral("Windows Hello");
+const QString readerWithArticle = readerName;
+#else
+const QString readerName = QStringLiteral("fingerprint");
+const QString readerWithArticle = QStringLiteral("the fingerprint");
+#endif
 
 // The fingerprint reader is held only while a finger is asked, and given
 // back the moment that is settled (the owner, D-042).
@@ -479,10 +489,10 @@ void TestReader::ticking_the_box_asks_the_master_password_before_the_touch()
     // Ticked: the standard master password dialog, no finger, the box still unticked.
     QVERIFY(QMetaObject::invokeMethod(box, "click"));
     QTRY_VERIFY(asked->isVisible());
-    QCOMPARE(asked->title(), QStringLiteral("Use fingerprint to unlock vault"));
+    QCOMPARE(asked->title(), QStringLiteral("Use %1 to unlock vault").arg(readerName));
     QCOMPARE(asked->property("vaultFile").toString(), controller->primaryVault());
     QCOMPARE(asked->findChild<QObject*>(QStringLiteral("askHeading"))->property("text").toString(),
-             QStringLiteral("Enter the Master Password to turn on the fingerprint"));
+             QStringLiteral("Enter the Master Password to turn on %1").arg(readerWithArticle));
     QCOMPARE(asked->findChild<QObject*>(QStringLiteral("askOk"))->property("text").toString(), QStringLiteral("Turn on"));
     QCOMPARE(reader->asked, 0);
     QVERIFY(!box->property("checked").toBool());
@@ -574,7 +584,8 @@ void TestReader::every_action_has_its_own_words_and_forget_asks_only_for_another
     QCOMPARE(says("pin", primary), (L{"Change PIN", "Enter the Master Password to change the PIN", "Change PIN"}));
     asked->setProperty("changesPin", false);
     QCOMPARE(says("fingerprint", primary),
-             (L{"Use fingerprint to unlock vault", "Enter the Master Password to turn on the fingerprint", "Turn on"}));
+             (L{QStringLiteral("Use %1 to unlock vault").arg(readerName),
+                QStringLiteral("Enter the Master Password to turn on %1").arg(readerWithArticle), "Turn on"}));
     asked->setProperty("newPrimaryName", QStringLiteral("other"));
     QCOMPARE(says("primary", primary),
              (L{"Make primary vault", "Enter the Master Password to make “other” your primary vault", "Make primary"}));

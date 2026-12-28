@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 2.0.151
+# build_in_container.sh 2.0.152
 #
 # --- Version history ----------------------------------------------------
+# v2.0.152: The Chrono Quick Library is fetched by CMake; its license goes along
 # v2.0.151: The Chrono Quick Library from /chrono-quick-library; the style folder is gone (D-090)
 # v0.8.115: The Google client for Google Drive, from the environment the private script gives (D-080)
 # v0.0.40: The icons for the icon picker copied in too (D-050)
@@ -16,9 +17,8 @@
 # v0.0.5: Qt's TLS plugins and OpenSSL's libssl, for HTTPS to GitHub (D-021)
 # v0.0.4: Initial release, modelled on Chrono Viewer's
 #
-# Runs inside the builder image, started by build-release.sh. /src is the project, read only, and
-# /chrono-quick-library the Chrono Quick Library, read only; /out receives the
-# program folder; /cache keeps the compiler's cache between builds.
+# Runs inside the builder image, started by build.sh. /src is the project, read only; /out receives the program folder;
+# /cache keeps the compiler's cache between builds. The Chrono Quick Library is fetched from its repository by CMake.
 #
 # It builds the program in Release against our own Qt and OpenSSL and makes the program folder: the program,
 # qt.conf, lib/ with every library of Qt and OpenSSL it needs, plugins/ with Qt's plugins, qml/ with Qt's QML
@@ -38,19 +38,18 @@ stop() {
     exit 1
 }
 
-[[ -f /chrono-quick-library/CMakeLists.txt ]] || stop "the Chrono Quick Library is not in /chrono-quick-library."
-
 # Only what a build needs is copied in, never the whole folder.
 rm -rf /work
 mkdir -p /work
-tar -C /src -cf - CMakeLists.txt LICENSE cmake src qml art fonts icons packaging translations | tar -C /work -xf -
+tar -C /src -cf - CMakeLists.txt LICENSE cmake src qml art fonts icons packaging translations ui-themes | tar -C /work -xf -
 
 cmake -S /work -B /work/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCHRONO_VAULT_BUILD_TESTS=OFF \
     -DCMAKE_PREFIX_PATH="$QT" -DOPENSSL_ROOT_DIR="$SSL" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-    -DCMAKE_INSTALL_PREFIX="$OUT" -DCHRONO_VAULT_QUICK_LIBRARY=/chrono-quick-library \
+    -DCMAKE_INSTALL_PREFIX="$OUT" \
     -DCHRONO_VAULT_GOOGLE_CLIENT_ID="${CHRONO_VAULT_GOOGLE_CLIENT_ID:-}" \
     -DCHRONO_VAULT_GOOGLE_CLIENT_SECRET="${CHRONO_VAULT_GOOGLE_CLIENT_SECRET:-}" >/dev/null
 cmake --build /work/build
+LIBRARY="$(cat /work/build/chrono-quick-library-folder.txt)"
 rm -rf "$OUT"
 cmake --install /work/build >/dev/null
 cp /work/packaging/qt.conf "$OUT/qt.conf"
@@ -138,6 +137,7 @@ licence qt /work/packaging/licences/LGPL-3.0.txt /work/packaging/licences/GPL-3.
     /work/packaging/licences/GPL-2.0.txt "$QT"/sbom/*.spdx*
 licence openssl "$SSL/licences/LICENSE.txt"
 licence noto-fonts /work/fonts/OFL.txt
+licence chrono-quick-library "$LIBRARY/LICENSE"
 find "$LICENCES" -type f -exec chmod 0644 {} +
 
 # The program starts here, with no screen, and keeps running: a first check before the packages.

@@ -22,9 +22,10 @@
 #include <QTcpSocket>
 
 // --- Version ------------------------------------------------------------
-// test_audit_windows.cpp 2.0.151
+// test_audit_windows.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: Builds on Windows without a warning
 // v2.0.151: The Chrono Quick Library's test helpers
 // v0.8.121: A window that fits the test screen, used once it has that size (P2)
 // v0.6.86: Initial release (D-065)
@@ -98,11 +99,11 @@ class TestAuditWindows : public IntuitiveFixture
         controller->saveItem(item);
         return item.value(QStringLiteral("id")).toString();
     }
-    int number(const char* list) const { return controller->audit().value(QString::fromLatin1(list)).toInt(); }
+    int number(const char* group) const { return controller->audit().value(QString::fromLatin1(group)).toInt(); }
     QString state(const char* check) const { return controller->audit().value(QString::fromLatin1(check)).toString(); }
-    QString cardText(const char* list)
+    QString cardText(const char* group)
     {
-        QQuickItem* card = part(qPrintable(QStringLiteral("auditCard_") + QString::fromLatin1(list)));
+        QQuickItem* card = part(qPrintable(QStringLiteral("auditCard_") + QString::fromLatin1(group)));
         return card ? card->property("instead").toString() : QStringLiteral("no card");
     }
     void useServer()

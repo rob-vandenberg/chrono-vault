@@ -25,16 +25,25 @@
 #include <QStandardPaths>
 
 // --- Version ------------------------------------------------------------
-// autostart.cpp 0.0.4
+// autostart.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: A program in Qt's test mode never touches the person's own startup entry
 // v0.0.4: Initial release
 
 namespace chrono_vault::autostart {
 
 namespace {
 
-QString windowsKey = QStringLiteral("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run");
+QString testKey; // empty: the real one
+[[maybe_unused]] QString windowsKey()
+{
+    if (!testKey.isEmpty()) {
+        return testKey;
+    }
+    return QStandardPaths::isTestModeEnabled() ? QStringLiteral("HKEY_CURRENT_USER\\Software\\Chrono Vault Tests\\Run")
+                                               : QStringLiteral("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run");
+}
 const QString entryName = QStringLiteral("Chrono Vault");
 
 QString linuxEntryPath()
@@ -47,13 +56,13 @@ QString linuxEntryPath()
 
 void setWindowsKeyForTests(const QString& key)
 {
-    windowsKey = key;
+    testKey = key;
 }
 
 bool isEnabled()
 {
 #ifdef Q_OS_WIN
-    return QSettings(windowsKey, QSettings::NativeFormat).contains(entryName);
+    return QSettings(windowsKey(), QSettings::NativeFormat).contains(entryName);
 #else
     return QFile::exists(linuxEntryPath());
 #endif
@@ -62,7 +71,7 @@ bool isEnabled()
 bool setEnabled(bool enabled, const QString& program)
 {
 #ifdef Q_OS_WIN
-    QSettings run(windowsKey, QSettings::NativeFormat);
+    QSettings run(windowsKey(), QSettings::NativeFormat);
     if (enabled) {
         run.setValue(entryName, QStringLiteral("\"%1\"").arg(QDir::toNativeSeparators(program)));
     } else {

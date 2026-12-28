@@ -26,9 +26,10 @@
 #include <QSignalSpy>
 
 // --- Version ------------------------------------------------------------
-// test_dialog_keys.cpp 0.8.120
+// test_dialog_keys.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: Builds on Windows without a warning
 // v0.8.120: A long text's lines measured, its paragraphs apart (D-082)
 // v0.6.103: One standard dialog for a master password, a PIN or a finger (D-073)
 // v0.6.97: A long text breaks in a window of normal width (D-061)
@@ -174,10 +175,10 @@ private slots:
                 QVERIFY(picture.save(installed.filePath(QStringLiteral("%1/a%2.png").arg(QLatin1String(group)).arg(number, 2, 10, QLatin1Char('0')))));
             }
         }
-        QFile list(installed.filePath(QStringLiteral("icons.md")));
-        QVERIFY(list.open(QIODevice::WriteOnly));
-        list.write("web: Web\ncards: Cards\n");
-        list.close();
+        QFile index(installed.filePath(QStringLiteral("icons.md")));
+        QVERIFY(index.open(QIODevice::WriteOnly));
+        index.write("web: Web\ncards: Cards\n");
+        index.close();
         setIconsFoldersForTests(installed.path(), installed.path());
         QQuickWindow* picker = named("iconPicker");
         QVERIFY(QMetaObject::invokeMethod(picker, "start", Q_ARG(QVariant, QStringLiteral("qrc:/icons/item-login.svg"))));

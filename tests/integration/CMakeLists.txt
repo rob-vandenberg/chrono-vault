@@ -19,6 +19,7 @@
 # tests/integration/CMakeLists.txt 2.0.151
 
 # --- Version history ----------------------------------------------------
+# v2.0.152: Longer limits for the slowest tests
 # v2.0.151: The Chrono Quick Library's test helpers
 # v1.2.148: test_deleting (D-089)
 # v1.2.144: test_about_box (D-021)
@@ -55,6 +56,12 @@
 # v0.0.4: The window test uses the UI library, for the style; the tray and icon tests
 # v0.0.3: The tests of the controller and of the pages
 # v0.0.1: Initial release
+
+qt_add_executable(test_no_grab test_no_grab.cpp)
+target_link_libraries(test_no_grab PRIVATE chrono_vault_ui Qt6::Core Qt6::Gui Qt6::Test)
+target_compile_definitions(test_no_grab PRIVATE CHRONO_VAULT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+chrono_vault_strict_warnings(test_no_grab)
+chrono_vault_add_test(test_no_grab)
 
 qt_add_executable(test_main_window test_main_window.cpp)
 target_link_libraries(test_main_window PRIVATE
@@ -369,8 +376,16 @@ chrono_vault_add_test(test_closing)
 
 # No color in the code, and Chrono Vault's own readable in every theme; the check is the library's.
 qt_add_executable(test_theme_colours test_theme_colours.cpp)
-target_include_directories(test_theme_colours PRIVATE "${CHRONO_VAULT_QUICK_LIBRARY}/tests")
+target_include_directories(test_theme_colours PRIVATE "${chrono_quick_library_SOURCE_DIR}/tests")
 target_compile_definitions(test_theme_colours PRIVATE SOURCE_FOLDER="${PROJECT_SOURCE_DIR}")
 target_link_libraries(test_theme_colours PRIVATE chrono_quick Qt6::Gui Qt6::Test)
 chrono_vault_strict_warnings(test_theme_colours)
 chrono_vault_add_test(test_theme_colours)
+
+# Slower on Windows: seconds for each connection that is refused, and a slower screen.
+if(WIN32)
+    set_tests_properties(test_google_drive PROPERTIES TIMEOUT 90)
+    set_tests_properties(test_webdav_sync PROPERTIES TIMEOUT 40)
+endif()
+# Opens every window of the program: 17 seconds in a debug build.
+set_tests_properties(test_library_windows PROPERTIES TIMEOUT 40)

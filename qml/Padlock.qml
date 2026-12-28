@@ -16,13 +16,13 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls.impl
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Padlock.qml 2.0.151
+// Padlock.qml 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v1.1.136: A vault not found: an amber broken chain, "Not found" (the owner, D-086)
 // v0.7.113: The padlock pictures renamed padlock-locked, -closed, -open
@@ -30,7 +30,7 @@ import Chrono.Quick
 // v0.6.103: Initial release (D-073)
 
 // Open or locked, seen by shape and color (the owner, D-071).
-ColorImage {
+CIconText {
     id: padlock
     property string vaultFile: ""
     // 2 Open, 1 Closed, 0 Locked (the owner, D-074).
@@ -44,10 +44,11 @@ ColorImage {
     property color paper: CStyle.colours.windowBackground // what it is drawn on
     property color ink: CStyle.colours.text
     readonly property real wide: (open ? 22.5 : 18) * CScale.factor
-    source: missing ? "qrc:/icons/vault-not-found.svg" : open ? "qrc:/icons/padlock-open.svg"
+    icon.source: missing ? "qrc:/icons/vault-not-found.svg" : open ? "qrc:/icons/padlock-open.svg"
             : vaultState === 1 ? "qrc:/icons/padlock-closed.svg" : "qrc:/icons/padlock-locked.svg"
-    color: missing ? OwnColours.missing(CStyle.colours) : open ? OwnColours.good(CStyle.colours) : Qt.tint(paper, Qt.alpha(ink, 0.6))
-    sourceSize: Qt.size(Math.round(wide), Math.round(18 * CScale.factor))
+    icon.color: missing ? OwnColours.missing(CStyle.colours) : open ? OwnColours.good(CStyle.colours) : Qt.tint(paper, Qt.alpha(ink, 0.6))
+    icon.width: Math.round(wide)
+    icon.height: Math.round(18 * CScale.factor)
     HoverHandler { id: overPadlock }
     CToolTip { visible: overPadlock.hovered; text: missing ? qsTr("Not found") : open ? qsTr("Open") : vaultState === 1 ? qsTr("Closed") : qsTr("Locked") }
 }

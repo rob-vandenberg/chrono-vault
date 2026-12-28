@@ -37,9 +37,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_google_drive.cpp 1.1.142
+// test_google_drive.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: Waits longer for refused connections, for Windows
 // v1.1.142: The second device keeps a list of its own (D-088)
 // v0.8.119: Disconnect leaves the vault on Drive (D-060)
 // v0.8.117: Each vault keeps its Google account's email; an older vault gets it at its next sync
@@ -120,14 +121,14 @@ bool signedIn(VaultController& controller)
     return connected.wait(10000) && connected.constFirst().at(0).toBool() && (shown.size() > 0 || shown.wait(10000));
 }
 
-bool syncedNow(VaultController& controller)
+bool syncedNow(VaultController& controller, int milliseconds = 10000)
 {
     controller.syncNow();
     return QTest::qWaitFor(
         [&controller]() {
             return controller.isIdle() && controller.syncForTests() && !controller.syncForTests()->running();
         },
-        10000);
+        milliseconds);
 }
 
 bool addHere(VaultController& controller, const QString& title)
@@ -424,7 +425,7 @@ private slots:
         QVERIFY(createdOnDrive(*first));
         server.reset(); // Google cannot be reached
         QVERIFY(addHere(*first, QStringLiteral("Mine")));
-        QVERIFY(syncedNow(*first));
+        QVERIFY(syncedNow(*first, 30000)); // Windows takes seconds for each connection that is refused
         QVERIFY(first->syncProblem().contains(QStringLiteral("Google Drive cannot be reached")));
         QTRY_COMPARE_WITH_TIMEOUT(shownTitles(*first), QStringList{QStringLiteral("Mine")}, 10000);
     }

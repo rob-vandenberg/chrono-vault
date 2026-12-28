@@ -28,9 +28,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_file_pickers.cpp 2.0.151
+// test_file_pickers.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The home folder of the test on Windows
 // v2.0.151: With the windows of the Chrono Quick Library
 // v0.6.94: The main window keeps its size, the others scale along (D-070)
 // v0.3.64: A new vault's default folder, Documents/chrono-vault (D-058)
@@ -60,8 +61,11 @@ private slots:
         QVERIFY(home.isValid());
         const QByteArray realHome = qgetenv("HOME");
         qputenv("HOME", home.path().toUtf8());
+        const QByteArray realProfile = qgetenv("USERPROFILE"); // where Windows looks
+        qputenv("USERPROFILE", home.path().toUtf8());
         const QUrl folder = VaultController::vaultsFolder();
         qputenv("HOME", realHome);
+        qputenv("USERPROFILE", realProfile);
         QVERIFY(folder.toLocalFile().endsWith(QStringLiteral("/chrono-vault")));
         QVERIFY(folder.toLocalFile().startsWith(home.path()));
         QVERIFY(QFileInfo(folder.toLocalFile()).isDir());

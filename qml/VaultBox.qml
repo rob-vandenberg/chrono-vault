@@ -18,13 +18,13 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import QtQuick.Controls.impl
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultBox.qml 2.0.151
+// VaultBox.qml 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vaults' names follow a rename (D-084)
@@ -76,10 +76,11 @@ CDropDown {
         gap: 8 * CScale.factor
         Item { Layout.preferredWidth: (vaultBox.large ? 6 : 0) * CScale.factor }
         // A places picture, one colour in the text colour (the owner, D-079).
-        IconImage {
-            source: vaultBox.otherName !== "" ? vaultBox.otherPicture : vaultBox.iconOf(vaultBox.shown)
-            color: CStyle.colours.buttonText
-            sourceSize: Qt.size(vaultBox.pictureSize, vaultBox.pictureSize)
+        CIconText {
+            icon.source: vaultBox.otherName !== "" ? vaultBox.otherPicture : vaultBox.iconOf(vaultBox.shown)
+            icon.color: CStyle.colours.buttonText
+            icon.width: vaultBox.pictureSize
+            icon.height: vaultBox.pictureSize
             Layout.preferredWidth: vaultBox.pictureSize
             Layout.preferredHeight: vaultBox.pictureSize
         }
@@ -168,11 +169,12 @@ CDropDown {
         }
         contentItem: CExactRow {
             gap: 10 * CScale.factor
-            IconImage {
+            CIconText {
                 visible: !vaultRow.isOther
-                source: vaultRow.isOther ? "" : vaultBox.iconOf(vaultRow.modelData)
-                color: CStyle.colours.buttonText
-                sourceSize: Qt.size(Math.round(24 * CScale.factor), Math.round(24 * CScale.factor))
+                icon.source: vaultRow.isOther ? "" : vaultBox.iconOf(vaultRow.modelData)
+                icon.color: CStyle.colours.buttonText
+                icon.width: Math.round(24 * CScale.factor)
+                icon.height: Math.round(24 * CScale.factor)
                 Layout.preferredWidth: Math.round(24 * CScale.factor)
                 Layout.preferredHeight: Math.round(24 * CScale.factor)
             }

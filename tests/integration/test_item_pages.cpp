@@ -39,9 +39,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// test_item_pages.cpp 2.0.151
+// test_item_pages.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The file window that was just closed is not answered again
 // v2.0.151: With the windows of the Chrono Quick Library
 // v1.2.150: A long label of a field on two lines (D-033)
 // v1.0.133: A template's field renamed through Field Options
@@ -112,7 +113,7 @@ void answerNextFileDialog(std::function<void(QQuickWindow*)> answer)
     poll->setInterval(20);
     QObject::connect(poll, &QTimer::timeout, poll, [poll, answer]() {
         if (auto* dialog = qobject_cast<QQuickWindow*>(QGuiApplication::focusWindow());
-            dialog && dialog->objectName() == QLatin1String("filePickerWindow")) {
+            dialog && dialog->isVisible() && dialog->objectName() == QLatin1String("filePickerWindow")) { // not the one just closed
             poll->stop();
             poll->deleteLater();
             answer(dialog);
@@ -564,7 +565,7 @@ void TestItemPages::the_export_window_asks_the_master_password_first()
         answerFileWindow(dialog, target);
     });
     prove(QStringLiteral("a"));
-    QTRY_VERIFY(QFile::exists(target));
+    QTRY_VERIFY2(QFile::exists(target), qPrintable(exportWindow->property("problem").toString()));
     QObject* saveDialog = exportWindow->findChild<QObject*>(QStringLiteral("exportSaveDialog"));
     QVERIFY(saveDialog);
     QCOMPARE(saveDialog->property("currentFolder").toUrl(), QUrl::fromLocalFile(folder.filePath(QStringLiteral("exports"))));

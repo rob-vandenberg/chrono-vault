@@ -34,9 +34,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_icon_picker.cpp 2.0.151
+// test_icon_picker.cpp 2.0.152
 
 // --- Version history ----------------------------------------------------
+// v2.0.152: The line ends of Windows
 // v2.0.151: With the windows of the Chrono Quick Library; the first start doesn't wait for the disk after each icon
 // v0.2.57: Searching the icons by name; the category dialog's icon opens the picker (the owner)
 // v0.2.56: Folders inside folders, "-" lines, shipped lines added (the owner, D-050)
@@ -165,12 +166,12 @@ private slots:
         writeText(personal + QStringLiteral("/icons.md"), "web: My sites\n- creditcard: Credit Card\n\n");
         QVERIFY(copyMissingIcons());
         QFile kept(personal + QStringLiteral("/icons.md"));
-        QVERIFY(kept.open(QIODevice::ReadOnly));
+        QVERIFY(kept.open(QIODevice::ReadOnly | QIODevice::Text));
         QCOMPARE(kept.readAll(), QByteArray("web: My sites\n- creditcard: Credit Card\nsymbols/digits: Digits\n"));
         kept.close();
         // A second start adds nothing more.
         QVERIFY(copyMissingIcons());
-        QVERIFY(kept.open(QIODevice::ReadOnly));
+        QVERIFY(kept.open(QIODevice::ReadOnly | QIODevice::Text));
         QCOMPARE(kept.readAll(), QByteArray("web: My sites\n- creditcard: Credit Card\nsymbols/digits: Digits\n"));
         setIconsFoldersForTests(QString(), QString());
     }

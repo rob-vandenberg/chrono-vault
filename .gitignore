@@ -51,6 +51,7 @@ art/*
 !art/copy.svg
 !art/crown.svg
 !art/empty-vault.svg
+!art/vault-not-found.svg
 !art/audit-leaked.svg
 !art/audit-reused.svg
 !art/audit-weak.svg
