@@ -41,9 +41,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// test_item_pages.cpp 1.0.133
+// test_item_pages.cpp 1.2.150
 
 // --- Version history ----------------------------------------------------
+// v1.2.150: A long label of a field on two lines (D-033)
 // v1.0.133: A template's field renamed through Field Options
 // v0.6.103: One standard dialog for a master password, a PIN or a finger (D-073)
 // v0.5.78.3: The export's chooser over the open import window
@@ -211,6 +212,48 @@ void TestItemPages::an_item_shows_a_card_per_section_and_hidden_values_as_dots()
     QVERIFY(values.contains(QStringLiteral("••••••••")));
     QVERIFY(!values.contains(QStringLiteral("secret")));
     QCOMPARE(values.size(), 3);
+
+    // A label too long for its column stands on two lines, whole; one too long
+    // for two lines ends with "…". Its row has room for it (D-033).
+    const QString shortLabel = QStringLiteral("Phone");
+    const QString longLabel = QStringLiteral("Home Assistant Access Token");
+    const QString longestLabel = QStringLiteral("The access token of the home assistant that runs on the server "
+                                                "in the cupboard under the stairs");
+    QVariantMap labels = controller->newLogin();
+    QVariantList labelFields;
+    for (const QString& label : {shortLabel, longLabel, longestLabel}) {
+        labelFields << QVariantMap{{"role", ""}, {"label", label}, {"kind", "text"}, {"value", "x"}};
+    }
+    labels.insert(QStringLiteral("fields"), labelFields);
+    labels.insert(QStringLiteral("title"), QStringLiteral("Labels"));
+    const QString labelsId = labels.value(QStringLiteral("id")).toString();
+    QVERIFY(controller->saveItem(labels));
+    QTRY_VERIFY(controller->isIdle());
+    QVERIFY(QMetaObject::invokeMethod(page, "showItem", Q_ARG(QVariant, labelsId)));
+
+    const auto labelNamed = [root](const QString& text) -> QQuickItem* {
+        for (QQuickItem* label : visualItems(root, QStringLiteral("fieldName"))) {
+            if (label->isVisible() && label->property("text").toString() == text) {
+                return label;
+            }
+        }
+        return nullptr;
+    };
+    QTRY_VERIFY(labelNamed(longestLabel));
+    QQuickItem* one = labelNamed(shortLabel);
+    QQuickItem* two = labelNamed(longLabel);
+    QQuickItem* cut = labelNamed(longestLabel);
+    QVERIFY(one && two);
+    QTRY_COMPARE(one->property("lineCount").toInt(), 1);
+    QTRY_COMPARE(two->property("lineCount").toInt(), 2);
+    QTRY_COMPARE(cut->property("lineCount").toInt(), 2);
+    QVERIFY(!one->property("truncated").toBool());
+    QVERIFY(!two->property("truncated").toBool());
+    QVERIFY(cut->property("truncated").toBool());
+    for (QQuickItem* label : {one, two, cut}) {
+        QVERIFY(label->y() >= 0);
+        QVERIFY(label->y() + label->height() <= label->parentItem()->height());
+    }
 
     // Moved to the Trash and shown there: Restore brings it back.
     controller->moveToTrash(id, true);

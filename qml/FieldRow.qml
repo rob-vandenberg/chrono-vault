@@ -19,9 +19,10 @@ import QtQuick
 import QtQuick.Controls
 
 // --- Version ------------------------------------------------------------
-// FieldRow.qml 1.2.149
+// FieldRow.qml 1.2.150
 
 // --- Version history ----------------------------------------------------
+// v1.2.150: A label too long for its column wraps onto two lines (D-033)
 // v1.2.149: The copy button directly left of the three dots; a code's ring stays between them (D-039)
 // v1.2.148: The copy button on every field, only while the mouse is over its row (D-039)
 // v0.8.119: A copy or the website opened is a use of the item (D-081)
@@ -53,7 +54,8 @@ Item {
     readonly property var remarks: kind === "password" && VaultController.audit
                                    ? VaultController.auditRemarks(details.itemId, modelData.uid || 0) : []
     readonly property real remarksHeight: remarks.length > 0 ? remarkColumn.implicitHeight + 4 * Appearance.factor : 0
-    implicitHeight: Math.max(details.rowHeight, valueText.implicitHeight + remarksHeight + 30 * Appearance.factor)
+    implicitHeight: Math.max(details.rowHeight, nameText.implicitHeight + 20 * Appearance.factor,
+                             valueText.implicitHeight + remarksHeight + 30 * Appearance.factor)
 
     HoverHandler { id: hover }
     readonly property string toCopy: kind === "totp" ? code : modelData.value
@@ -85,11 +87,16 @@ Item {
         height: 1
         color: details.lineColour
     }
+    // On two lines when it is too long for one, "…" after that.
     Label {
+        id: nameText
+        objectName: "fieldName"
         text: row.modelData.name
         textFormat: Text.PlainText
         horizontalAlignment: Text.AlignRight
         opacity: 0.7
+        wrapMode: Text.Wrap
+        maximumLineCount: 2
         elide: Text.ElideRight
         width: details.labelWidth
         anchors.verticalCenter: parent.verticalCenter

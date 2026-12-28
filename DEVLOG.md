@@ -1241,3 +1241,9 @@ test_deleting, new; test_menus, test_selecting, test_intuitive, test_vault_rows,
 The copy button stood where the one-time code has it, which left a gap for a ring no other field has. Now it stands
 directly left of the three dots; the one-time code's row is unchanged. The values of all other fields have their width
 from before 1.2.148 back (D-039). Tests: test_deleting, test_menus.
+
+## 28 December 2026: 1.2.150, a long label on two lines
+
+A field's label in an item's view was cut with "…" at the width of its column. It now wraps onto a second line, and
+only a label too long for two lines is cut; the row grows with it (D-033). The editor keeps its labels on one line.
+Test: test_item_pages, inside the first test, because a window more took the file past its 20 seconds.

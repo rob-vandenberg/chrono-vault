@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 1.2.149 LANGUAGES CXX)
+project(chrono-vault VERSION 1.2.150 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.149
+# CMakeLists.txt 1.2.150
 
 # --- Version history ----------------------------------------------------
+# v1.2.150: Version 1.2.150; a long label of a field on two lines
 # v1.2.149: Version 1.2.149; the copy button next to the three dots
 # v1.2.148: Version 1.2.148; Empty Trash, Delete Permanently, a copy button on every field
 # v1.2.147: Version 1.2.147; the answer of Check for update 16 from the button

@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 1.2.150**: a field's label too long for its column in an item's view wraps onto two lines; one that needs
+more ends with "…" on the second (the owner, D-033).
+
 **Version 1.2.149**: the copy button of a field stands directly left of the three dots; on a one-time code's row the
 ring stays between them (the owner, D-039).
 
