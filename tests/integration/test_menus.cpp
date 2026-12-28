@@ -34,9 +34,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_menus.cpp 0.8.119
+// test_menus.cpp 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: Delete Permanently's own key; a default key given away before; the copy button under the mouse (D-089, D-039)
 // v0.8.119: Four tests in test_menus_second, so each binary stays under 20 seconds (OR-11)
 // v0.7.111: The arrows move the selection in the key-in-use window (D-079)
 // v0.6.95: UI scaling to 200%, Options in Tools, Lock vault in File, first sizes and headings (the owner)
@@ -244,7 +245,7 @@ void TestMenus::the_menus_hold_their_entries_in_order_with_their_shortcuts()
     QCOMPARE(menuEntries(2),
              QStringList({"&Item", "Add to Favorites", "Archive [Shift+Backspace]", "Change Category",
                           "Exclude from Audit",
-                          "Move to Trash [Backspace]", "Restore", "Delete Permanently… [Backspace]", "---",
+                          "Move to Trash [Backspace]", "Restore", "Delete Permanently… [Shift+Del]", "---",
                           "Copy Username [Shift+Ctrl+U]", "Copy E-mail [Shift+Ctrl+E]", "Copy Password [Shift+Ctrl+P]",
                           "Show Passwords [Shift+Ctrl+H]", "Copy URL [Shift+Ctrl+R]", "Copy OTP [Shift+Ctrl+T]",
                           "Launch URL [Shift+Ctrl+L]"}));
@@ -509,7 +510,14 @@ void TestMenus::clear_clipboard_empties_it_and_the_code_has_a_copy_button()
                  .isEmpty());
     auto* root = qobject_cast<QQuickWindow*>(window)->contentItem();
     QQuickItem* copyCode = nullptr;
-    QTRY_VERIFY((copyCode = visualItem(root, QStringLiteral("copyCodeButton"))) != nullptr);
+    // Only while the mouse is over the row (D-039).
+    QQuickItem* value = nullptr;
+    QTRY_VERIFY((value = visualItem(root, QStringLiteral("fieldValue"))) != nullptr);
+    auto* quickWindow = qobject_cast<QQuickWindow*>(window);
+    QTest::mouseMove(quickWindow, QPoint(1, 1));
+    QTRY_VERIFY(!visualItem(root, QStringLiteral("copyButton")));
+    QTest::mouseMove(quickWindow, value->mapToScene(QPointF(10, value->height() / 2)).toPoint());
+    QTRY_VERIFY((copyCode = visualItem(root, QStringLiteral("copyButton"))) != nullptr);
     QVERIFY(QMetaObject::invokeMethod(copyCode, "clicked"));
     QCOMPARE(clipboard->text(), controller->oneTimeCode(codeSecret));
 
@@ -607,6 +615,12 @@ void TestMenus::keyboard_shortcuts_are_set_on_their_page_and_kept()
     QObject* restore = settings->findChild<QObject*>(QStringLiteral("restoreDefaultsButton"));
     QVERIFY(catcher && ok && cancel && restore);
     QCOMPARE(controller->keysOf(QStringLiteral("sidebar")), QStringList{QStringLiteral("Ctrl+B")});
+    // Shift+Del given to another action before Delete Permanently had it stays there (D-089).
+    QCOMPARE(controller->keysOf(QStringLiteral("deletePermanently")), QStringList{QStringLiteral("Shift+Del")});
+    controller->setKeys(QStringLiteral("archive"), {QStringLiteral("Shift+Del")});
+    QVERIFY(controller->keysOf(QStringLiteral("deletePermanently")).isEmpty());
+    controller->setKeys(QStringLiteral("archive"), controller->defaultKeysOf(QStringLiteral("archive")));
+    QCOMPARE(controller->keysOf(QStringLiteral("deletePermanently")), QStringList{QStringLiteral("Shift+Del")});
     const auto keyMap = [settings](const char* action) {
         return settings->property("keyMap").toMap().value(QString::fromLatin1(action)).toStringList();
     };
@@ -640,6 +654,10 @@ void TestMenus::keyboard_shortcuts_are_set_on_their_page_and_kept()
         QVERIFY(noKey && aKey);
         QCOMPARE(noKey->mapToScene(QPointF(0, 0)).x(), aKey->mapToScene(QPointF(0, 0)).x());
     }
+
+    // Delete Permanently has a line of its own (D-089).
+    QVERIFY(visualItem(shortcutsPage, QStringLiteral("shortcutRow_deletePermanently")));
+    QCOMPARE(keyMap("deletePermanently"), QStringList{QStringLiteral("Shift+Del")});
 
     // A new key added to Lock vault, kept with OK and shown in the menu.
     QMetaObject::invokeMethod(catcher, "askFor", Q_ARG(QVariant, QStringLiteral("lock")), Q_ARG(QVariant, QStringLiteral("Lock vault")));

@@ -52,9 +52,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 1.1.142
+// vault_controller.h 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: Items deleted for good past the Trash, when asked so (D-089); fullFileNameOf (D-084)
 // v1.1.142: A vault on a server is in the list once per account and address; doubles removed at start (D-088)
 // v1.1.138: Lock, Close and Quit sync first; the open vault gone from the server asks at once (D-085, D-086)
 // v1.1.137: The vaults in any order, by dragging in Settings > Vaults (D-087)
@@ -483,6 +484,9 @@ public:
     [[nodiscard]] Q_INVOKABLE QString vaultNameOf(const QString& vaultFile, int namesRevision = 0) const;
     // The name of the vault's own file (D-084).
     [[nodiscard]] Q_INVOKABLE QString fileNameOf(const QString& vaultFile) const;
+    // The same as it stands on the disk or the server, ".chronovault" included,
+    // for Settings > Vaults (the owner, D-084).
+    [[nodiscard]] Q_INVOKABLE QString fullFileNameOf(const QString& vaultFile, int namesRevision = 0) const;
     // Renames the vault's file, here or on the server, with its working copy;
     // a locked vault whose password was just proven, synced first. moveDone
     // answers (D-086).
@@ -664,7 +668,9 @@ public:
     Q_INVOKABLE void placeItems(const QStringList& ids, const QString& place, bool on);
     // Their category alone: the fields and the template stay (D-063).
     Q_INVOKABLE void setCategoryOf(const QStringList& ids, const QString& categoryId);
-    Q_INVOKABLE void deleteItems(const QStringList& ids);
+    // For good. Only what is in the Trash, unless anywhere (D-089): an item
+    // restored elsewhere while the question was open stays.
+    Q_INVOKABLE void deleteItems(const QStringList& ids, bool anywhere = false);
     [[nodiscard]] Q_INVOKABLE QStringList trashedItems() const;
     // Reads a picked picture as an item icon (D-018): the PNG in base64, or
     // empty when the file is not used, with a message saying why.

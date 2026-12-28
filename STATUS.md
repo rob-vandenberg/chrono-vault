@@ -2,6 +2,10 @@
 
 ## Now
 
+**Version 1.2.148**: "Empty Trash…" in the right-click menu of Trash in the sidebar; "Delete Permanently…" on any
+selected item with Shift+Delete, always after its question (D-089); a copy button on every field while the mouse is
+over it (D-039); Settings > Vaults shows a vault's full file name, "rob.chronovault" (D-084).
+
 **Version 1.2.147**: the answer beside Check for update in the About box starts 16 from the button (section 6 of the
 application requirements).
 

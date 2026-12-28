@@ -1227,3 +1227,11 @@ at most 260 wide. The owner: 360, room enough without touching Close.
 
 Section 6 now asks 16 between Check for update and the text after it, in an area 360 wide that wraps; the row of
 left buttons gave 8. The answer takes 8 more on its left. Test: test_about_box.
+
+## 28 December 2026: 1.2.148, Empty Trash, Delete Permanently, a copy button on every field
+
+"Empty Trash…" in the right-click menu of Trash in the sidebar; "Delete Permanently…" on any selected item, always in
+the Item and right-click menus, with Shift+Delete and a line in Settings > Keyboard shortcuts, always after its question
+(D-089). The one-time code's copy button is on every field, shown only under the mouse; values wrap a little earlier,
+so the button never covers them (D-039). Settings > Vaults shows a vault's full file name (D-084). Tests:
+test_deleting, new; test_menus, test_selecting, test_intuitive, test_vault_rows, test_delete_vault_windows.

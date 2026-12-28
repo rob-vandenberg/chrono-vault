@@ -18,9 +18,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_delete_vault_windows.cpp 1.1.141
+// test_delete_vault_windows.cpp 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: A renamed vault's row shows its file's full new name (D-084)
 // v1.1.141: The drag tests moved to test_vault_card_drag (each test file under 20 seconds)
 // v1.1.140: Settings opened again on Vaults looks for the vaults again (the owner)
 // v1.1.138: The open vault gone from its server asks at once; Find vault…'s texts (D-086)
@@ -284,6 +285,8 @@ private slots:
         QCOMPARE(QFileInfo(controller->vaultPath()).fileName(), QStringLiteral("Home.chronovault"));
         QVERIFY(QFileInfo::exists(controller->vaultPath()));
         QCOMPARE(controller->vaultName(), QStringLiteral("Home"));
+        QTRY_VERIFY(there(QStringLiteral("vaultFileName_Home")));
+        QTRY_COMPARE(there(QStringLiteral("vaultFileName_Home"))->property("text").toString(), QStringLiteral("Home.chronovault"));
     }
 
     // A vault not found, chosen to open: Forget, Find vault…, Retry and

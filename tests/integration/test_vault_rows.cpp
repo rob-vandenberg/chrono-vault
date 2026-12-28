@@ -22,9 +22,10 @@
 #include <QQmlComponent>
 
 // --- Version ------------------------------------------------------------
-// test_vault_rows.cpp 1.1.136
+// test_vault_rows.cpp 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: A row shows the full name of the vault's file (D-084)
 // v1.1.136: Another primary and kept credentials apart, as test_vault_row_credentials (OR-11)
 // v0.8.127: Make primary asks the master password, the current primary's (D-074)
 // v0.8.120: The unlock question 440 wide; opened and locked in its row in the second binary (D-082, OR-11)
@@ -103,6 +104,15 @@ private slots:
                      QStringLiteral("This computer: %1").arg(QDir::toNativeSeparators(first)));
         QTRY_COMPARE(there(QStringLiteral("placeLine_cloudy"))->property("text").toString(),
                      QStringLiteral("WebDAV: anne on cloud.example.com"));
+
+        // Each by the full name of its file (the owner, D-084), a cloud vault's
+        // as on the server, never as its working copy here.
+        QCOMPARE(there(QStringLiteral("vaultFileName_") + name)->property("text").toString(), QFileInfo(first).fileName());
+        QCOMPARE(there(QStringLiteral("vaultFileName_cloudy"))->property("text").toString(), QStringLiteral("cloudy.chronovault"));
+        CloudPlace elsewhere = place.toCloud();
+        elsewhere.fileName = QStringLiteral("rob.chronovault");
+        rememberCloudPlace(second, elsewhere);
+        QCOMPARE(controller->fullFileNameOf(second), QStringLiteral("rob.chronovault"));
 
         // An account kept in the place record is shown as it was kept.
         CloudPlace kept = place.toCloud();

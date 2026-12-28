@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// Main.qml 1.1.138
+// Main.qml 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: Delete Permanently… on any item, with a key of its own (D-089)
 // v1.1.138: Quit syncs first; a vault gone from the server while open asks at once (the owner, D-085, D-086)
 // v1.1.136: A vault not found asks: Forget, Find vault…, Retry, Cancel (the owner, D-086)
 // v0.8.128: The password dialog's action: webdav (D-073)
@@ -147,7 +148,7 @@ ApplicationWindow {
         action_newVault, action_openVault, action_lock, action_changeMasterPassword, action_import, action_export,
         action_quit, action_showItemCounts, action_hideSidebar, action_sidebar,
         action_hideSensitive, action_showCategories, action_showTags, action_showAudit, action_showOthers, action_archive,
-        action_moveToTrash, action_copyUsername, action_copyEmail, action_copyPassword, action_showPasswords,
+        action_moveToTrash, action_deletePermanently, action_copyUsername, action_copyEmail, action_copyPassword, action_showPasswords,
         action_copyUrl, action_copyOtp, action_launchUrl, action_syncNow, action_clearClipboard,
         action_generatePassword, action_preferences, action_checkUpdates, action_supportWebsite, action_shortcuts, action_about
     ]
@@ -543,11 +544,12 @@ ApplicationWindow {
                     }
                     Action {
                         id: action_deletePermanently
-                        property string shownKeys: mainWindow.firstKey("moveToTrash")
+                        property string actionId: "deletePermanently"
+                        property string shownKeys: mainWindow.firstKey(actionId)
                         objectName: "deletePermanentlyAction"
                         text: qsTr("Delete Permanently…")
-                        enabled: mainWindow.itemsFree && vaultPage.anyTrashed
-                        onTriggered: vaultPage.deleteChosen()
+                        enabled: mainWindow.itemsFree
+                        onTriggered: vaultPage.deletePermanentlyChosen()
                     }
                     MenuSeparator {}
                     Action {

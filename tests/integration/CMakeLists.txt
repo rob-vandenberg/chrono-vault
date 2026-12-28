@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 1.2.144
+# tests/integration/CMakeLists.txt 1.2.148
 
 # --- Version history ----------------------------------------------------
+# v1.2.148: test_deleting (D-089)
 # v1.2.144: test_about_box (D-021)
 # v1.1.142: test_double_vaults (D-088)
 # v1.1.141: test_vault_card_drag (the drag tests out of test_delete_vault_windows, D-087)
@@ -111,6 +112,11 @@ qt_add_executable(test_selecting test_selecting.cpp intuitive_fixture.h)
 target_link_libraries(test_selecting PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_selecting)
 chrono_vault_add_test(test_selecting)
+
+qt_add_executable(test_deleting test_deleting.cpp intuitive_fixture.h)
+target_link_libraries(test_deleting PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_deleting)
+chrono_vault_add_test(test_deleting)
 
 qt_add_executable(test_dialog_keys test_dialog_keys.cpp intuitive_fixture.h)
 target_link_libraries(test_dialog_keys PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)

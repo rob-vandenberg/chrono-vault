@@ -20,9 +20,10 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// VaultPage.qml 1.0.134
+// VaultPage.qml 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: Empty Trash… on Trash in the sidebar; Delete Permanently… on any item (D-089)
 // v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.121: Every key is a first letter, at once: no typed word, no wait (D-081)
 // v0.8.120: The questions in the one width (D-082)
@@ -486,12 +487,26 @@ Item {
             return
         whenClosed(function() {
             if (ids.some(isTrashed))
-                foreverQuestion.ask(ids, nameOf(ids))
+                foreverQuestion.ask(ids, nameOf(ids), false)
             else
                 placeQuestion.ask(qsTr("Move %1 to the Trash?").arg(nameOf(ids)), function() {
                     actOn(ids, function(all) { VaultController.placeItems(all, "trashed", true) })
                 })
         })
+    }
+    // For good at once, past the Trash, after its question (D-089).
+    function deletePermanentlyChosen() {
+        const ids = selectedIds.slice()
+        if (ids.length === 0)
+            return
+        // Asked in the Trash: one restored elsewhere before the Yes stays.
+        const anywhere = !ids.every(isTrashed)
+        whenClosed(function() { foreverQuestion.ask(ids, nameOf(ids), anywhere) })
+    }
+    function emptyTrash() {
+        const ids = VaultController.trashedItems()
+        if (ids.length > 0)
+            foreverQuestion.ask(ids, qsTr("%n item(s)", "", ids.length), false)
     }
     function restoreChosen() { restoreItems(selectedIds.slice()) }
     function archiveChosen() { archiveItems(selectedIds.slice()) }
@@ -1001,6 +1016,20 @@ Item {
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("trash")
                         counted: true; countFilter: "trash"
+                        TapHandler {
+                            acceptedButtons: Qt.RightButton
+                            onTapped: trashMenu.popup()
+                        }
+                        Menu {
+                            id: trashMenu
+                            objectName: "trashMenu"
+                            Action {
+                                objectName: "emptyTrashAction"
+                                text: qsTr("Empty Trash…")
+                                enabled: VaultController.revision >= 0 && VaultController.items.countOf("trash") > 0
+                                onTriggered: vaultPage.emptyTrash()
+                            }
+                        }
                     }
                 }
             }
@@ -1120,10 +1149,7 @@ Item {
                     objectName: "emptyTrashButton"
                     text: qsTr("Empty Trash…")
                     enabled: parent.any
-                    onClicked: {
-                        const ids = VaultController.trashedItems()
-                        foreverQuestion.ask(ids, qsTr("%n item(s)", "", ids.length))
-                    }
+                    onClicked: vaultPage.emptyTrash()
                 }
             }
 
@@ -1427,10 +1453,9 @@ Item {
             onTriggered: vaultPage.restoreChosen()
         }
         MenuItem {
+            objectName: "listMenuDeletePermanently"
             text: qsTr("Delete Permanently…")
-            visible: vaultPage.anyTrashed
-            height: visible ? implicitHeight : 0
-            onTriggered: vaultPage.deleteChosen()
+            onTriggered: vaultPage.deletePermanentlyChosen()
         }
     }
 
@@ -1473,12 +1498,15 @@ Item {
         memoryName: "foreverQuestion"
         property var ids: []
         property string what: ""
+        // Also items that are not in the Trash (D-089).
+        property bool anywhere: false
         title: qsTr("Delete permanently?")
         standardButtons: Dialog.Yes | Dialog.No
         defaultButton: Dialog.No // Enter never deletes for good
-        function ask(chosenIds, name) {
+        function ask(chosenIds, name, alsoOutsideTheTrash) {
             ids = chosenIds
             what = name
+            anywhere = alsoOutsideTheTrash === true
             open()
         }
         ExactColumn {
@@ -1491,7 +1519,8 @@ Item {
         }
         onAccepted: {
             const gone = ids
-            vaultPage.actOn(gone, function(all) { VaultController.deleteItems(all) })
+            const everywhere = anywhere
+            vaultPage.actOn(gone, function(all) { VaultController.deleteItems(all, everywhere) })
         }
     }
     // The vault locks: what was asked is no longer asked.

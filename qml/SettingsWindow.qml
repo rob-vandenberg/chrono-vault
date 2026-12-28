@@ -22,9 +22,10 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 1.1.141
+// SettingsWindow.qml 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: A vault card shows the full name of its file (the owner, D-084)
 // v1.1.141: A vault card is dragged from anywhere but its three dots; the grip stays (the owner, D-087)
 // v1.1.140: Opened again on Vaults, it looks for the vaults again (the owner)
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
@@ -1228,7 +1229,8 @@ ApplicationWindow {
                                             gap: 6 * Appearance.factor
                                             Layout.fillWidth: true
                                             Label {
-                                                text: vaultRow.name
+                                                objectName: "vaultFileName_" + vaultRow.name
+                                                text: VaultController.fullFileNameOf(vaultRow.modelData, VaultController.vaultNamesRevision)
                                                 textFormat: Text.PlainText
                                                 font.bold: true
                                                 font.strikeout: !vaultRow.found

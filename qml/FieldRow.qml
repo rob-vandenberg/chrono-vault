@@ -19,9 +19,10 @@ import QtQuick
 import QtQuick.Controls
 
 // --- Version ------------------------------------------------------------
-// FieldRow.qml 0.8.119
+// FieldRow.qml 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: The copy button on every field, only while the mouse is over its row (D-039)
 // v0.8.119: A copy or the website opened is a use of the item (D-081)
 // v0.6.100: Padlocks and Open in Settings > Vaults; round picture buttons (D-071)
 // v0.6.92: Exact sizes (D-069)
@@ -96,7 +97,8 @@ Item {
         id: valueText
         objectName: "fieldValue"
         x: details.labelWidth + 24 * Appearance.factor
-        width: parent.width - x - 90 * Appearance.factor
+        // Never under the copy button: 114 wide from the right edge.
+        width: parent.width - x - 120 * Appearance.factor
         anchors.verticalCenter: row.kind === "multiline" ? undefined : parent.verticalCenter
         anchors.verticalCenterOffset: -row.remarksHeight / 2
         y: row.kind === "multiline" ? 15 * Appearance.factor : 0
@@ -166,16 +168,17 @@ Item {
             visible: row.remarks.some(function(one) { return one.kind === "leaked" || one.kind === "breached" })
         }
     }
-    // The one-time code copied with one click, left of its ring (D-039).
+    // The value copied with one click, as a whole and also while it is hidden;
+    // in the same place on every row, left of a code's ring (D-039).
     PictureButton {
-        objectName: "copyCodeButton"
-        visible: row.kind === "totp" && row.code !== ""
+        objectName: "copyButton"
+        visible: hover.hovered && row.toCopy !== ""
         icon.source: "qrc:/icons/copy.svg"
         icon.color: details.palette.buttonText
         anchors.right: ring.left
         anchors.rightMargin: 6 * Appearance.factor
         anchors.verticalCenter: parent.verticalCenter
-        onClicked: row.copy(row.code)
+        onClicked: row.copy(row.toCopy)
         ToolTip.visible: hovered
         ToolTip.text: qsTr("Copy")
     }

@@ -23,9 +23,10 @@
 #include <QScopeGuard>
 
 // --- Version ------------------------------------------------------------
-// test_intuitive.cpp 0.8.121
+// test_intuitive.cpp 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: The question about deleting for good also says from where (D-089)
 // v0.8.121: Yes without &, its letter Y; letter keys quickly one after another, no typed word (D-079, D-081)
 // v0.8.119: No minimize button, the title, the top bar, General's order (test_intuitive_bars); Sort By and the letter keys (test_intuitive_sorting) (D-079, D-074, D-017, D-081)
 // v0.7.111: A question fits its text; Enter, Esc, Y and N as the owner set them (D-079)
@@ -114,7 +115,8 @@ private slots:
         QTest::keyClick(lasting, Qt::Key_Return);
         QTRY_VERIFY(!lasting->isVisible());
         QVERIFY(!controller->item(gone).isEmpty() && controller->item(gone).contains(QStringLiteral("id")));
-        QVERIFY(QMetaObject::invokeMethod(lasting, "ask", Q_ARG(QVariant, QStringList{gone}), Q_ARG(QVariant, QString())));
+        QVERIFY(QMetaObject::invokeMethod(lasting, "ask", Q_ARG(QVariant, QStringList{gone}), Q_ARG(QVariant, QString()),
+                                          Q_ARG(QVariant, false)));
         QVERIFY(QMetaObject::invokeMethod(lasting, "accept"));
         QTRY_VERIFY(!controller->item(gone).contains(QStringLiteral("id")));
     }

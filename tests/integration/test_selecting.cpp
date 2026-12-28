@@ -20,9 +20,10 @@
 #include "theme.h"
 
 // --- Version ------------------------------------------------------------
-// test_selecting.cpp 0.6.90
+// test_selecting.cpp 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: Delete Permanently… in every item's right-click menu (D-089)
 // v0.6.90: The background of every pop-up (D-067)
 // v0.6.88: The settings' topics in their new order (D-066)
 // v0.6.86: The audit above the counts (D-065)
@@ -226,7 +227,8 @@ private slots:
         QTRY_VERIFY(menu->property("opened").toBool());
         QCOMPARE(chosen().size(), 2);
         QCOMPARE(offered(), (QStringList{QStringLiteral("Add to Favorites"), QStringLiteral("Archive"),
-                                         QStringLiteral("Change Category"), QStringLiteral("Exclude from Audit"), QStringLiteral("Move to Trash")}));
+                                         QStringLiteral("Change Category"), QStringLiteral("Exclude from Audit"), QStringLiteral("Move to Trash"),
+                                         QStringLiteral("Delete Permanently…")}));
         QMetaObject::invokeMethod(menu, "close");
         QTRY_VERIFY(!menu->property("visible").toBool());
         controller->placeItems({idAt(0)}, QStringLiteral("trashed"), true);

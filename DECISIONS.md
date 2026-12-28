@@ -47,7 +47,7 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-036](decisions/D-036.md) | Website icons: off by default, asked of each website itself, kept in memory only (autonomous mode) |
 | [D-037](decisions/D-037.md) | Export in the reference program's format: master password first, a plain warning, the whole vault, readable by the person alone (autonomous mode) |
 | [D-038](decisions/D-038.md) | Unlocking with a fingerprint: Windows Hello on Windows, fprintd and the keyring on Linux (weaker), the master password once a year (autonomous mode) |
-| [D-039](decisions/D-039.md) | The menus after the reference program's: File, View, Item, Tools, Help, their shortcuts, the one-time code's copy button |
+| [D-039](decisions/D-039.md) | The menus after the reference program's: File, View, Item, Tools, Help, their shortcuts, the copy button of every field under the mouse |
 | [D-040](decisions/D-040.md) | Settings > Security: Change the Master Password, and Autolock when the window closes, the system sleeps, Chrono Vault or the system is idle |
 | [D-041](decisions/D-041.md) | Waits after wrong master passwords: 3 at once, then 10 seconds, a minute, 10 minutes, an hour after every 25; kept through a restart |
 | [D-042](decisions/D-042.md) | The sidebar collapses to its icons and its groups fold; wider splitters; the fingerprint reader held only while a finger is asked, a switch with a one-time touch |
@@ -92,8 +92,9 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-081](decisions/D-081.md) | Sort By: six orders either way, kept per vault; headings by title only; a key brings its heading to the top |
 | [D-082](decisions/D-082.md) | One design for every dialog, as the owner's mockups: 16 all round, 8 inside a group, buttons alike only inside a group, buttons and fields 28 high; fixed or resizable by its content; Google Drive shows only its file dialog once signed in |
 | [D-083](decisions/D-083.md) | Delete a vault: every vault's menu; the primary, open or closed say why not; a locked vault: the warning with Continue, then its own password with Delete red at the left; on its server first, then everything of it on this computer |
-| [D-084](decisions/D-084.md) | A vault's name: its file's, a cloud vault's on the server; Rename… renames the file since 1.1.136 (D-086) |
+| [D-084](decisions/D-084.md) | A vault's name: its file's, a cloud vault's on the server; Rename… renames the file since 1.1.136 (D-086); the full file name in Settings > Vaults |
 | [D-085](decisions/D-085.md) | Every vault has its own code (UUID) inside it; a working copy never makes one; Lock and Close first try to sync |
 | [D-086](decisions/D-086.md) | Not found with an amber broken chain; Forget, Find vault…, Retry, Cancel; Move and Rename on a locked vault, synced first; Rename renames the file; a folder per working copy |
 | [D-087](decisions/D-087.md) | The vaults in any order by dragging the grip ⠿ in Settings > Vaults, kept on this computer; the primary never changes by it |
 | [D-088](decisions/D-088.md) | A vault on a server is in the list once per account and address: a double is refused, the doubles made earlier are removed at start; another way to the same file is allowed |
+| [D-089](decisions/D-089.md) | Empty Trash… on Trash in the sidebar; Delete Permanently… on any item, Shift+Delete, always after its question |

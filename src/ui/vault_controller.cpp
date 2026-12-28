@@ -55,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 1.1.142
+// vault_controller.cpp 1.2.148
 
 // --- Version history ----------------------------------------------------
+// v1.2.148: Delete Permanently on any item, Shift+Del; a default key another action was given stays with it (D-089); fullFileNameOf (D-084)
 // v1.1.142: The doubles of a vault on a server removed at start (D-088)
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: A vault's name is its file's; Not found, Find vault… and Retry; the code kept per vault (D-086)
@@ -1823,7 +1824,7 @@ void VaultController::setCategoryOf(const QStringList& ids, const QString& categ
         false);
 }
 
-void VaultController::deleteItems(const QStringList& ids)
+void VaultController::deleteItems(const QStringList& ids, bool anywhere)
 {
     if (currentState != State::Unlocked) {
         return;
@@ -1831,8 +1832,8 @@ void VaultController::deleteItems(const QStringList& ids)
     QList<QUuid> gone;
     QString title;
     for (const Item& one : std::as_const(contents.items)) {
-        // Only what is in the Trash is ever deleted for good.
-        if (one.trashed && ids.contains(one.id.toString(QUuid::WithoutBraces))) {
+        // Only what is in the Trash, unless the person asked for more (D-089).
+        if ((one.trashed || anywhere) && ids.contains(one.id.toString(QUuid::WithoutBraces))) {
             gone.append(one.id);
             title = one.title;
         }
@@ -3142,6 +3143,13 @@ QString VaultController::fileNameOf(const QString& vaultFile) const
     return QFileInfo(vaultFile).completeBaseName();
 }
 
+QString VaultController::fullFileNameOf(const QString& vaultFile, int namesRevision) const
+{
+    Q_UNUSED(namesRevision)
+    const auto place = cloudPlaceOf(vaultFile);
+    return place && !place->fileName.isEmpty() ? place->fileName : QFileInfo(vaultFile).fileName();
+}
+
 void VaultController::rememberPrimary()
 {
     if ((currentState != State::Unlocked && !onlyKeyStore) || path != primaryVault()) {
@@ -3982,6 +3990,7 @@ QStringList VaultController::defaultKeysOf(const QString& action) const
         {QStringLiteral("quit"), {QStringLiteral("Ctrl+Q")}},
         {QStringLiteral("archive"), {QStringLiteral("Shift+Backspace")}},
         {QStringLiteral("moveToTrash"), {QStringLiteral("Backspace"), QStringLiteral("Del")}},
+        {QStringLiteral("deletePermanently"), {QStringLiteral("Shift+Del")}},
         {QStringLiteral("copyUsername"), {QStringLiteral("Shift+Ctrl+U")}},
         {QStringLiteral("copyEmail"), {QStringLiteral("Shift+Ctrl+E")}},
         {QStringLiteral("copyPassword"), {QStringLiteral("Shift+Ctrl+P")}},
@@ -4003,7 +4012,19 @@ QStringList VaultController::keysOf(const QString& action) const
 {
     SettingsFile settings;
     const QString settingName = QStringLiteral("shortcuts/") + action;
-    return settings.contains(settingName) ? settings.value(settingName).toStringList() : defaultKeysOf(action);
+    if (settings.contains(settingName)) {
+        return settings.value(settingName).toStringList();
+    }
+    // A key the person gave to another action before this one had it by default
+    // stays with that action: two shortcuts on one key would both do nothing.
+    QStringList keys = defaultKeysOf(action);
+    settings.beginGroup(QStringLiteral("shortcuts"));
+    const QStringList changed = settings.childKeys();
+    for (const QString& other : changed) {
+        const QStringList taken = settings.value(other).toStringList();
+        keys.removeIf([&taken](const QString& key) { return taken.contains(key); });
+    }
+    return keys;
 }
 
 void VaultController::setKeys(const QString& action, const QStringList& keys)
