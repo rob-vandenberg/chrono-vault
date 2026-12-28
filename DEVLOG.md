@@ -1248,6 +1248,11 @@ A field's label in an item's view was cut with "…" at the width of its column.
 only a label too long for two lines is cut; the row grows with it (D-033). The editor keeps its labels on one line.
 Test: test_item_pages, inside the first test, because a window more took the file past its 20 seconds.
 
+## 29 December 2026: 2.0.153, shortcuts with Shift and a sign
+
+With the Chrono Quick Library 0.0.8 a shortcut such as Ctrl+Shift+8 works; before, it was kept as Ctrl+Shift+* and never ran. Such a
+kept key is corrected when it is read. On Windows Qt gets the arguments unchanged.
+
 ## 28 December 2026: 2.0.152, the library is fetched
 
 CMake takes the Chrono Quick Library with FetchContent: the folder beside this one first, else its version on GitHub. The picture

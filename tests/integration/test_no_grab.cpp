@@ -22,9 +22,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_no_grab.cpp 2.0.152
+// test_no_grab.cpp 2.0.153
 
 // --- Version history ----------------------------------------------------
+// v2.0.153: What Qt gets on each system
 // v2.0.152: Initial release
 
 // Qt never takes the keyboard and mouse of the whole desktop for an open menu: it gets "-nograb" at every start.
@@ -43,8 +44,13 @@ private slots:
         for (int index = 0; index < given.count(); ++index) {
             words.append(QString::fromLocal8Bit(given.values()[index]));
         }
+#ifdef Q_OS_WIN
+        // The switch means nothing there: the arguments stay as they are.
+        QCOMPARE(words.size(), 2);
+#else
         QCOMPARE(words.size(), 3);
         QVERIFY(words.contains(QStringLiteral("-nograb")));
+#endif
         QVERIFY(words.contains(QStringLiteral("--debug")));
     }
 
