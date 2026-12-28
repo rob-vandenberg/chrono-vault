@@ -1235,3 +1235,9 @@ the Item and right-click menus, with Shift+Delete and a line in Settings > Keybo
 (D-089). The one-time code's copy button is on every field, shown only under the mouse; values wrap a little earlier,
 so the button never covers them (D-039). Settings > Vaults shows a vault's full file name (D-084). Tests:
 test_deleting, new; test_menus, test_selecting, test_intuitive, test_vault_rows, test_delete_vault_windows.
+
+## 28 December 2026: 1.2.149, the copy button next to the three dots
+
+The copy button stood where the one-time code has it, which left a gap for a ring no other field has. Now it stands
+directly left of the three dots; the one-time code's row is unchanged. The values of all other fields have their width
+from before 1.2.148 back (D-039). Tests: test_deleting, test_menus.

@@ -19,9 +19,10 @@ import QtQuick
 import QtQuick.Controls
 
 // --- Version ------------------------------------------------------------
-// FieldRow.qml 1.2.148
+// FieldRow.qml 1.2.149
 
 // --- Version history ----------------------------------------------------
+// v1.2.149: The copy button directly left of the three dots; a code's ring stays between them (D-039)
 // v1.2.148: The copy button on every field, only while the mouse is over its row (D-039)
 // v0.8.119: A copy or the website opened is a use of the item (D-081)
 // v0.6.100: Padlocks and Open in Settings > Vaults; round picture buttons (D-071)
@@ -97,8 +98,8 @@ Item {
         id: valueText
         objectName: "fieldValue"
         x: details.labelWidth + 24 * Appearance.factor
-        // Never under the copy button: 114 wide from the right edge.
-        width: parent.width - x - 120 * Appearance.factor
+        // Never under the copy button: 78 from the right edge, 114 beside a ring.
+        width: parent.width - x - (row.kind === "totp" ? 120 : 90) * Appearance.factor
         anchors.verticalCenter: row.kind === "multiline" ? undefined : parent.verticalCenter
         anchors.verticalCenterOffset: -row.remarksHeight / 2
         y: row.kind === "multiline" ? 15 * Appearance.factor : 0
@@ -169,13 +170,13 @@ Item {
         }
     }
     // The value copied with one click, as a whole and also while it is hidden;
-    // in the same place on every row, left of a code's ring (D-039).
+    // directly left of the three dots, or of a code's ring (D-039).
     PictureButton {
         objectName: "copyButton"
         visible: hover.hovered && row.toCopy !== ""
         icon.source: "qrc:/icons/copy.svg"
         icon.color: details.palette.buttonText
-        anchors.right: ring.left
+        anchors.right: ring.visible ? ring.left : menuButton.left
         anchors.rightMargin: 6 * Appearance.factor
         anchors.verticalCenter: parent.verticalCenter
         onClicked: row.copy(row.toCopy)

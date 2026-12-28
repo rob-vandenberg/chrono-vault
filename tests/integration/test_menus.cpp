@@ -34,9 +34,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_menus.cpp 1.2.148
+// test_menus.cpp 1.2.149
 
 // --- Version history ----------------------------------------------------
+// v1.2.149: The code's ring between its copy button and the three dots (D-039)
 // v1.2.148: Delete Permanently's own key; a default key given away before; the copy button under the mouse (D-089, D-039)
 // v0.8.119: Four tests in test_menus_second, so each binary stays under 20 seconds (OR-11)
 // v0.7.111: The arrows move the selection in the key-in-use window (D-079)
@@ -518,6 +519,10 @@ void TestMenus::clear_clipboard_empties_it_and_the_code_has_a_copy_button()
     QTRY_VERIFY(!visualItem(root, QStringLiteral("copyButton")));
     QTest::mouseMove(quickWindow, value->mapToScene(QPointF(10, value->height() / 2)).toPoint());
     QTRY_VERIFY((copyCode = visualItem(root, QStringLiteral("copyButton"))) != nullptr);
+    // The ring of 26 stands between it and the three dots, 6 and 10 beside it.
+    QQuickItem* dots = visualItem(value->parentItem(), QStringLiteral("rowMenuButton"));
+    QVERIFY(dots);
+    QCOMPARE(qRound(dots->x() - (copyCode->x() + copyCode->width())), 42);
     QVERIFY(QMetaObject::invokeMethod(copyCode, "clicked"));
     QCOMPARE(clipboard->text(), controller->oneTimeCode(codeSecret));
 

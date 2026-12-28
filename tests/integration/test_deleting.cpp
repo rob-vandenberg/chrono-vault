@@ -18,9 +18,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_deleting.cpp 1.2.148
+// test_deleting.cpp 1.2.149
 
 // --- Version history ----------------------------------------------------
+// v1.2.149: The copy button next to the three dots (D-039)
 // v1.2.148: Initial release: Delete Permanently past the Trash, Empty Trash… in the sidebar, a field's copy button (D-089, D-039)
 
 Q_IMPORT_QML_PLUGIN(ChronoVaultPlugin)
@@ -150,6 +151,10 @@ private slots:
             QQuickItem* button = nullptr;
             QTRY_VERIFY((button = seen(value->parentItem(), QStringLiteral("copyButton"))) != nullptr);
             QVERIFY(value->x() + value->width() <= button->x()); // never over the value
+            // Directly left of the three dots, no gap where a ring would be.
+            QQuickItem* dots = seen(value->parentItem(), QStringLiteral("rowMenuButton"));
+            QVERIFY(dots);
+            QCOMPARE(qRound(dots->x() - (button->x() + button->width())), 6);
             // It stays when the mouse goes to it, and a click copies all of it.
             // (Without a screen Qt leaves the hover of buttons off.)
             button->setProperty("hoverEnabled", true);

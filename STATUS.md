@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 1.2.149**: the copy button of a field stands directly left of the three dots; on a one-time code's row the
+ring stays between them (the owner, D-039).
+
 **Version 1.2.148**: "Empty Trash…" in the right-click menu of Trash in the sidebar; "Delete Permanently…" on any
 selected item with Shift+Delete, always after its question (D-089); a copy button on every field while the mouse is
 over it (D-039); Settings > Vaults shows a vault's full file name, "rob.chronovault" (D-084).
