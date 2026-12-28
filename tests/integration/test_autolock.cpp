@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 #include "app_setup.h"
 #include "system_activity.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 
 #include <QFile>
@@ -31,9 +32,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_autolock.cpp 0.0.40
+// test_autolock.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v0.0.40: Tests of the icon picker and the reminder's place (D-050)
 // v0.0.39: Tests of the settings tidied, the scroll bars and Esc in the About box (D-049)
 // v0.0.38: The settings in chrono-vault.ini, the vaults in chrono-vault.conf (D-026)
@@ -85,7 +87,7 @@ void TestAutolock::initTestCase()
     QStandardPaths::setTestModeEnabled(true);
     QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
     QCoreApplication::setApplicationName(QStringLiteral("test_autolock"));
-    applyStyle();
+    startForTests();
 }
 
 void TestAutolock::cleanupTestCase()
@@ -219,7 +221,7 @@ void TestAutolock::the_security_settings_show_keep_and_restore_autolock()
     auto* controller = engine.singletonInstance<VaultController*>("ChronoVault", "VaultController");
     QObject* settings = window->findChild<QObject*>(QStringLiteral("settingsWindow"));
     QVERIFY(controller && settings);
-    QObject* topics = settings->findChild<QObject*>(QStringLiteral("topics"));
+    QObject* topics = settings;
     QObject* ok = settings->findChild<QObject*>(QStringLiteral("okButton"));
     QObject* restore = settings->findChild<QObject*>(QStringLiteral("restoreDefaultsButton"));
     QObject* change = settings->findChild<QObject*>(QStringLiteral("changeMasterPasswordButton"));
@@ -231,7 +233,7 @@ void TestAutolock::the_security_settings_show_keep_and_restore_autolock()
     // Autolock's four are tick boxes in one frame (D-049).
     for (const char* name : {"lockWhenClosedBox", "lockOnSleepBox"}) {
         QVERIFY2(QString::fromLatin1(settings->findChild<QObject*>(QString::fromLatin1(name))->metaObject()->className())
-                     .contains(QStringLiteral("CheckBox")),
+                     .contains(QStringLiteral("CTickBox")),
                  name);
     }
     QVERIFY(settings->findChild<QObject*>(QStringLiteral("autolockGroup")));
@@ -240,7 +242,7 @@ void TestAutolock::the_security_settings_show_keep_and_restore_autolock()
     {
         QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
         QTRY_VERIFY(settings->property("visible").toBool());
-        topics->setProperty("currentIndex", 1);
+        settings->setProperty("currentSection", 1);
         const auto top = [settings](const char* name) {
             auto* item = settings->findChild<QQuickItem*>(QString::fromLatin1(name));
             return item ? item->mapToScene(QPointF(0, 0)).y() : -1.0;
@@ -257,9 +259,9 @@ void TestAutolock::the_security_settings_show_keep_and_restore_autolock()
     QVERIFY(reminder && clipboard);
     QCOMPARE(reminder->property("count").toInt(), 5);
     QCOMPARE(reminder->property("currentIndex").toInt(), 2);
-    settings->setProperty("clipboardClearSeconds", 0);
+    ownSettings(settings)->setProperty("clipboardClearSeconds", 0);
     QCOMPARE(clipboard->property("displayText").toString(), QStringLiteral("Never"));
-    settings->setProperty("clipboardClearSeconds", 30);
+    ownSettings(settings)->setProperty("clipboardClearSeconds", 30);
     QCOMPARE(clipboard->property("displayText").toString(), QStringLiteral("30"));
     // A field emptied by the person keeps the value it had.
     QJSValue fromText = clipboard->property("valueFromText").value<QJSValue>();
@@ -272,12 +274,12 @@ void TestAutolock::the_security_settings_show_keep_and_restore_autolock()
     // OK keeps every choice.
     QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
     QTRY_VERIFY(settings->property("visible").toBool());
-    topics->setProperty("currentIndex", 1);
-    settings->setProperty("lockWhenClosed", true);
-    settings->setProperty("lockOnSleep", true);
-    settings->setProperty("idleLockOn", false);
-    settings->setProperty("systemIdleLockOn", true);
-    settings->setProperty("systemIdleMinutes", 25);
+    settings->setProperty("currentSection", 1);
+    ownSettings(settings)->setProperty("lockWhenClosed", true);
+    ownSettings(settings)->setProperty("lockOnSleep", true);
+    ownSettings(settings)->setProperty("idleLockOn", false);
+    ownSettings(settings)->setProperty("systemIdleLockOn", true);
+    ownSettings(settings)->setProperty("systemIdleMinutes", 25);
     QVERIFY(QMetaObject::invokeMethod(ok, "clicked"));
     QTRY_VERIFY(!settings->property("visible").toBool());
     QVERIFY(controller->lockWhenClosed());
@@ -289,8 +291,9 @@ void TestAutolock::the_security_settings_show_keep_and_restore_autolock()
     // Restore defaults on Security puts them back, kept with OK.
     QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
     QTRY_VERIFY(settings->property("visible").toBool());
-    topics->setProperty("currentIndex", 1);
+    settings->setProperty("currentSection", 1);
     QVERIFY(QMetaObject::invokeMethod(restore, "clicked"));
+    QVERIFY(confirmDefaults());
     QVERIFY(QMetaObject::invokeMethod(ok, "clicked"));
     QTRY_VERIFY(!settings->property("visible").toBool());
     QVERIFY(!controller->lockWhenClosed());

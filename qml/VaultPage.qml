@@ -16,13 +16,15 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultPage.qml 1.2.148
+// VaultPage.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.2.148: Empty Trash… on Trash in the sidebar; Delete Permanently… on any item (D-089)
 // v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.121: Every key is a first letter, at once: no typed word, no wait (D-081)
@@ -114,23 +116,23 @@ Item {
 
     // The sidebar collapsed to its icons (D-042).
     readonly property bool collapsed: VaultController.sidebarCollapsed
-    readonly property real collapsedWidth: 64 * Appearance.factor
-    property real expandedWidth: 220 * Appearance.factor
+    readonly property real collapsedWidth: 64 * CScale.factor
+    property real expandedWidth: 220 * CScale.factor
     function setCollapsed(on) {
         if (on === collapsed)
             return
         if (on)
             expandedWidth = vaultColumn.width
         VaultController.sidebarCollapsed = on
-        vaultColumn.SplitView.preferredWidth = on ? collapsedWidth : expandedWidth
+        vaultColumn.T.SplitView.preferredWidth = on ? collapsedWidth : expandedWidth
     }
-    Component.onCompleted: if (collapsed) vaultColumn.SplitView.preferredWidth = collapsedWidth
+    Component.onCompleted: if (collapsed) vaultColumn.T.SplitView.preferredWidth = collapsedWidth
     // The narrowest the expanded sidebar gets (the owner, 23 November 2026).
-    readonly property real sidebarMinimum: 180 * Appearance.factor
+    readonly property real sidebarMinimum: 180 * CScale.factor
     // Dragging its splitter: the sidebar holds at its minimum, or at its icons,
     // while the pointer travels 80 pixels more; then it snaps shut or open, as
     // the collapse button does (the owner, 23 November 2026).
-    readonly property real snapTravel: 80 * Appearance.factor
+    readonly property real snapTravel: 80 * CScale.factor
     function dragSidebarTo(x) {
         if (!collapsed && x < sidebarMinimum - snapTravel) {
             setCollapsed(true)
@@ -147,27 +149,26 @@ Item {
         property bool selected: false
         property bool focused: false
         property bool hovered: false
-        readonly property color ink: vaultPage.palette.text
+        readonly property color ink: CStyle.colours.text
         color: selected ? Qt.rgba(ink.r, ink.g, ink.b, 0.10)
                : hovered ? Qt.rgba(ink.r, ink.g, ink.b, 0.05) : "transparent"
-        radius: Math.round(4 * Appearance.factor)
+        radius: Math.round(4 * CScale.factor)
         Rectangle {
             objectName: "chosenBar"
             visible: mark.focused
-            width: 3 * Appearance.factor
-            height: parent.height - 12 * Appearance.factor
+            width: 3 * CScale.factor
+            height: parent.height - 12 * CScale.factor
             anchors.verticalCenter: parent.verticalCenter
             radius: width / 2
-            color: vaultPage.palette.highlight
+            color: CStyle.colours.selectionBackground
         }
     }
 
     // An entry of the left column: its icon alone while collapsed, its name
     // then shown on hover (D-042).
-    component SideEntry: ItemDelegate {
-        display: vaultPage.collapsed ? AbstractButton.IconOnly : AbstractButton.TextBesideIcon
-        ToolTip.visible: vaultPage.collapsed && hovered
-        ToolTip.text: text
+    component SideEntry: CListRow {
+        display: vaultPage.collapsed ? T.AbstractButton.IconOnly : T.AbstractButton.TextBesideIcon
+        CToolTip { visible: vaultPage.collapsed && parent.hovered; text: parent.text }
         Layout.fillWidth: true
         // The one the list shows: gray, with the blue bar, as a selected and
         // focused item in the list (D-063).
@@ -184,8 +185,10 @@ Item {
         // Collapsed, an entry is exactly as tall as expanded, and its icon
         // larger, centred in that height (the owner, D-049).
         implicitHeight: entryMeasure.implicitHeight
-        icon.width: vaultPage.collapsed ? vaultPage.collapsedIconSize : Math.round(16 * Appearance.factor)
-        icon.height: vaultPage.collapsed ? vaultPage.collapsedIconSize : Math.round(16 * Appearance.factor)
+        // Without the room of its count, which is known only later: an entry fills the column.
+        implicitWidth: implicitContentWidth + 2 * padding
+        icon.width: vaultPage.collapsed ? vaultPage.collapsedIconSize : Math.round(16 * CScale.factor)
+        icon.height: vaultPage.collapsed ? vaultPage.collapsedIconSize : Math.round(16 * CScale.factor)
         topPadding: vaultPage.collapsed ? Math.floor((implicitHeight - icon.height) / 2) : padding
         bottomPadding: vaultPage.collapsed ? Math.ceil((implicitHeight - icon.height) / 2) : padding
         // The number of items under it, with View > Show Item Counts (D-039):
@@ -197,52 +200,52 @@ Item {
                                          ? VaultController.items.countOf(countFilter) : 0
         readonly property bool countShown: counted && VaultController.showItemCounts && !vaultPage.collapsed
                                            && itemCount > 0
-        rightPadding: padding + (countShown ? countLabel.implicitWidth + 10 * Appearance.factor : 0)
-        Label {
+        rightPadding: padding + (countShown ? countLabel.implicitWidth + 10 * CScale.factor : 0)
+        CText {
             id: countLabel
             objectName: "count_" + parent.countFilter
             visible: parent.countShown
             text: parent.itemCount
             opacity: 0.6
             anchors.right: parent.right
-            anchors.rightMargin: 10 * Appearance.factor
+            anchors.rightMargin: 10 * CScale.factor
             anchors.verticalCenter: parent.verticalCenter
         }
     }
-    readonly property int collapsedIconSize: Math.round(24 * Appearance.factor)
+    readonly property int collapsedIconSize: Math.round(24 * CScale.factor)
     // An expanded entry, never shown: its height is every entry's height.
-    ItemDelegate {
+    CListRow {
         id: entryMeasure
         visible: false
         text: qsTr("Home") // any one line of text: only its height counts
-        display: AbstractButton.TextBesideIcon
+        display: T.AbstractButton.TextBesideIcon
         icon.source: "qrc:/icons/home.svg"
     }
     // A group's heading: its triangle folds or unfolds the group, in both
     // states of the sidebar; the name only while expanded (D-042).
-    component GroupHeading: ExactRow {
+    component GroupHeading: CExactRow {
         id: heading
         property string title: ""
         property string key: ""
         property bool folded: false
         signal foldToggled()
         gap: 0
-        Layout.topMargin: 14 * Appearance.factor
+        Layout.topMargin: 14 * CScale.factor
         Layout.fillWidth: true
-        ToolButton {
+        CButton {
+            flat: true
             objectName: "foldButton_" + heading.key
             // Collapsed: the button spans the column, so its triangle stands
             // centered, as in the owner's mockup.
             Layout.fillWidth: vaultPage.collapsed
             text: heading.folded ? "▸" : "▾"
             opacity: 0.7
-            implicitWidth: 24 * Appearance.factor
-            implicitHeight: 22 * Appearance.factor
+            implicitWidth: 24 * CScale.factor
+            implicitHeight: 22 * CScale.factor
             onClicked: heading.foldToggled()
-            ToolTip.visible: vaultPage.collapsed && hovered
-            ToolTip.text: heading.title
+            CToolTip { visible: vaultPage.collapsed && parent.hovered; text: heading.title }
         }
-        Label {
+        CText {
             visible: !vaultPage.collapsed
             Layout.fillWidth: true
             text: heading.title
@@ -599,7 +602,7 @@ Item {
     // Ctrl+F goes to the search field (D-062).
     Shortcut {
         sequences: [StandardKey.Find]
-        enabled: vaultPage.visible && Appearance.focusWindow === vaultPage.Window.window
+        enabled: vaultPage.visible && CScale.focusWindow === vaultPage.Window.window
         onActivated: {
             searchField.forceActiveFocus(Qt.ShortcutFocusReason)
             searchField.selectAll()
@@ -615,45 +618,47 @@ Item {
         }
     }
 
-    SplitView {
+    CSplitView {
         anchors.fill: parent
         // 8 pixels to catch with the mouse (the owner); the line shown stays
         // as thin as before (D-042).
         handle: Item {
             id: splitHandle
-            implicitWidth: Math.max(8, 8 * Appearance.factor)
+            implicitWidth: Math.max(8, 8 * CScale.factor)
             // The sidebar's own splitter, while held: where the pointer is
             // decides whether the sidebar snaps shut or open.
             Timer {
                 interval: 16
                 repeat: true
-                running: splitHandle.SplitHandle.pressed && vaultColumn.visible
+                running: splitHandle.T.SplitHandle.pressed && vaultColumn.visible
                          && splitHandle.x <= vaultColumn.width + 1
-                onTriggered: vaultPage.dragSidebarTo(Appearance.pointerIn(vaultPage).x)
+                onTriggered: vaultPage.dragSidebarTo(VaultController.pointerIn(vaultPage).x)
             }
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 2
                 height: parent.height
-                color: parent.SplitHandle.pressed ? vaultPage.palette.dark
-                       : parent.SplitHandle.hovered ? vaultPage.palette.midlight : vaultPage.palette.mid
+                color: parent.T.SplitHandle.pressed ? CStyle.colours.splitterGrip
+                       : parent.T.SplitHandle.hovered ? CStyle.colours.scrollbarHandleHover : CStyle.colours.fieldBorder
             }
         }
 
         // Left: the vault, then Home (all items), Favorites, the categories
         // and the tags, each narrowing the list (D-027, D-028).
-        Pane {
+        T.Pane {
             id: vaultColumn
             objectName: "vaultColumn"
             // View > Hide Sidebar (D-039).
             visible: !VaultController.sidebarHidden
-            SplitView.preferredWidth: 220 * Appearance.factor
+            T.SplitView.preferredWidth: 220 * CScale.factor
             // Collapsed: a narrow column of fixed width (D-042).
-            SplitView.minimumWidth: vaultPage.collapsed ? vaultPage.collapsedWidth : vaultPage.sidebarMinimum
-            SplitView.maximumWidth: vaultPage.collapsed ? vaultPage.collapsedWidth : Number.POSITIVE_INFINITY
-            padding: vaultPage.collapsed ? 6 * Appearance.factor : 12 * Appearance.factor
+            T.SplitView.minimumWidth: vaultPage.collapsed ? vaultPage.collapsedWidth : vaultPage.sidebarMinimum
+            T.SplitView.maximumWidth: vaultPage.collapsed ? vaultPage.collapsedWidth : Number.POSITIVE_INFINITY
+            verticalPadding: vaultPage.collapsed ? 6 * CScale.factor : 12 * CScale.factor
+            // Collapsed, the icons stand in the middle of the room left of the scroll bar.
+            horizontalPadding: vaultPage.collapsed ? 0 : 12 * CScale.factor
             // The cards' own colour, the theme's Base (the owner, 23 November 2026).
-            background: Rectangle { color: vaultPage.palette.base }
+            background: Rectangle { color: CStyle.colours.fieldBackground }
 
             readonly property var categoryList: VaultController.revision >= 0 ? VaultController.categories() : []
             readonly property var tagList: VaultController.revision >= 0 ? VaultController.tags() : []
@@ -703,54 +708,57 @@ Item {
                 }
             }
 
-            ScrollView {
+            CScrollView {
                 id: columnScroll
                 anchors.fill: parent
                 contentWidth: availableWidth
                 clip: true
 
-                ExactColumn {
+                CExactColumn {
                     id: sideColumn
-                    width: columnScroll.availableWidth
-                    gap: 2 * Appearance.factor
+                    readonly property real aside: vaultPage.collapsed ? 4 * CScale.factor : 0
+                    x: aside
+                    width: columnScroll.availableWidth - 2 * aside
+                    gap: 2 * CScale.factor
 
                     // Collapses the sidebar to its icons, or expands it (D-042).
                     PictureButton {
                         objectName: "sidebarToggle"
+                        Layout.alignment: vaultPage.collapsed ? Qt.AlignHCenter : Qt.AlignLeft
                         icon.source: "qrc:/icons/sidebar.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         onClicked: vaultPage.setCollapsed(!vaultPage.collapsed)
-                        ToolTip.visible: hovered
-                        ToolTip.text: vaultPage.collapsed ? qsTr("Expand the sidebar") : qsTr("Collapse the sidebar")
+                        CToolTip { visible: parent.hovered; text: vaultPage.collapsed ? qsTr("Expand the sidebar") : qsTr("Collapse the sidebar") }
                     }
 
                     // The vault shown; it opens the list of the person's
                     // vaults, and New vault and Open vault (D-030).
-                    ItemDelegate {
+                    CListRow {
                         id: vaultChooser
                         objectName: "vaultChooser"
                         Layout.fillWidth: true
-                        Layout.bottomMargin: 14 * Appearance.factor
+                        Layout.bottomMargin: 14 * CScale.factor
+                        horizontalPadding: vaultPage.collapsed ? 0 : 6 * CScale.factor
                         onClicked: vaultMenu.popup(this, 0, height)
-                        ToolTip.visible: vaultPage.collapsed && hovered
-                        ToolTip.text: VaultController.vaultName
+                        CToolTip { visible: vaultPage.collapsed && parent.hovered; text: VaultController.vaultName }
                         // Collapsed: the icon with its ▾ below it (D-042).
                         contentItem: GridLayout {
                             columns: vaultPage.collapsed ? 1 : 3
-                            columnSpacing: 10 * Appearance.factor
+                            columnSpacing: 10 * CScale.factor
                             rowSpacing: 0
                             Image {
+                                objectName: "vaultPicture"
                                 Layout.alignment: Qt.AlignHCenter
                                 source: "qrc:/icons/chrono-vault.svg"
-                                sourceSize: Qt.size(Math.round(36 * Appearance.factor), Math.round(36 * Appearance.factor))
-                                Layout.preferredWidth: Math.round(36 * Appearance.factor)
-                                Layout.preferredHeight: Math.round(36 * Appearance.factor)
+                                sourceSize: Qt.size(Math.round(36 * CScale.factor), Math.round(36 * CScale.factor))
+                                Layout.preferredWidth: Math.round(36 * CScale.factor)
+                                Layout.preferredHeight: Math.round(36 * CScale.factor)
                             }
-                            ExactColumn {
+                            CExactColumn {
                                 visible: !vaultPage.collapsed
                                 gap: 0
                                 Layout.fillWidth: true
-                                Label {
+                                CText {
                                     objectName: "vaultName"
                                     text: VaultController.vaultName
                                     textFormat: Text.PlainText
@@ -758,7 +766,7 @@ Item {
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
-                                Label {
+                                CText {
                                     objectName: "vaultPlace"
                                     text: VaultController.inCloud ? VaultController.storageName : qsTr("Local file")
                                     opacity: 0.7
@@ -766,33 +774,32 @@ Item {
                                     Layout.fillWidth: true
                                 }
                                 // Why the last sync failed; gone after the next good one (D-057).
-                                Label {
+                                CText {
                                     objectName: "syncProblem"
                                     visible: VaultController.syncProblem !== ""
                                     text: VaultController.syncProblem
-                                    color: "#d32f2f"
+                                    color: CStyle.colours.textAlarm
                                     wrapMode: Text.Wrap
                                     maximumLineCount: 3
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
                             }
-                            Label {
+                            CText {
                                 text: "▾"
                                 opacity: 0.7
                                 Layout.alignment: Qt.AlignHCenter
                             }
                         }
-                        Menu {
+                        CMenu {
                             id: vaultMenu
                             objectName: "vaultMenu"
                             Instantiator {
                                 model: VaultController.vaults
-                                delegate: MenuItem {
+                                delegate: CMenuItem {
                                     required property string modelData
-                                    text: modelData === VaultController.primaryVault
-                                          ? qsTr("%1 (primary)").arg(VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision))
-                                          : VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
+                                    readonly property string name: CMnemonics.escaped(VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision))
+                                    text: modelData === VaultController.primaryVault ? qsTr("%1 (primary)").arg(name) : name
                                     checkable: true
                                     checked: modelData === VaultController.vaultPath
                                     onTriggered: {
@@ -803,12 +810,12 @@ Item {
                                 onObjectAdded: function(index, object) { vaultMenu.insertItem(index, object) }
                                 onObjectRemoved: function(index, object) { vaultMenu.removeItem(object) }
                             }
-                            MenuSeparator {}
-                            Action {
+                            CMenuSeparator {}
+                            T.Action {
                                 text: qsTr("New vault…")
                                 onTriggered: vaultPage.newVaultRequested()
                             }
-                            Action {
+                            T.Action {
                                 text: qsTr("Open vault…")
                                 onTriggered: vaultPage.openVaultRequested()
                             }
@@ -819,7 +826,7 @@ Item {
                         objectName: "homeEntry"
                         text: qsTr("Home")
                         icon.source: "qrc:/icons/home.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === ""
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("")
@@ -829,7 +836,7 @@ Item {
                         objectName: "favouritesEntry"
                         text: qsTr("Favorites")
                         icon.source: "qrc:/icons/star.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "favourites"
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("favourites")
@@ -862,10 +869,10 @@ Item {
                                 acceptedButtons: Qt.RightButton
                                 onTapped: categoryMenu.popup()
                             }
-                            Menu {
+                            CMenu {
                                 id: categoryMenu
                                 objectName: "categoryMenu_" + categoryEntry.modelData.id
-                                Action {
+                                T.Action {
                                     text: qsTr("Edit…")
                                     onTriggered: {
                                         sidebarCategoryEditor.active = true
@@ -883,12 +890,12 @@ Item {
                         folded: VaultController.tagsFolded
                         onFoldToggled: VaultController.tagsFolded = !VaultController.tagsFolded
                     }
-                    Label {
+                    CText {
                         visible: VaultController.showTags && !VaultController.tagsFolded && !vaultPage.collapsed
                                  && vaultColumn.tagList.length === 0
                         text: qsTr("No tags yet.")
                         opacity: 0.6
-                        Layout.leftMargin: 8 * Appearance.factor
+                        Layout.leftMargin: 8 * CScale.factor
                     }
                     Repeater {
                         model: VaultController.showTags && !VaultController.tagsFolded ? vaultColumn.tagList : []
@@ -898,9 +905,9 @@ Item {
                             objectName: "tagEntry_" + modelData.tag
                             text: modelData.name
                             icon.source: "qrc:/icons/tag.svg"
-                            icon.color: vaultPage.palette.buttonText
+                            icon.color: CStyle.colours.buttonText
                             // A nested tag stands under the one above it.
-                            leftPadding: (8 + (vaultPage.collapsed ? 0 : 16 * modelData.depth)) * Appearance.factor
+                            leftPadding: (vaultPage.collapsed ? 6 : 8 + 16 * modelData.depth) * CScale.factor
                             chosen: VaultController.filter === "tag:" + modelData.tag
                             Layout.fillWidth: true
                             onClicked: vaultPage.choose("tag:" + modelData.tag)
@@ -909,13 +916,13 @@ Item {
                                 acceptedButtons: Qt.RightButton
                                 onTapped: tagMenu.popup()
                             }
-                            Menu {
+                            CMenu {
                                 id: tagMenu
-                                Action {
+                                T.Action {
                                     text: qsTr("Rename tag…")
                                     onTriggered: tagDialog.ask(tagEntry.modelData.tag)
                                 }
-                                Action {
+                                T.Action {
                                     text: qsTr("Remove tag")
                                     onTriggered: VaultController.removeTag(tagEntry.modelData.tag)
                                 }
@@ -936,7 +943,7 @@ Item {
                         visible: VaultController.showAudit && !VaultController.auditFolded
                         text: qsTr("Leaked")
                         icon.source: "qrc:/icons/audit-leaked.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "audit:leaked"
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("audit:leaked")
@@ -947,7 +954,7 @@ Item {
                         visible: VaultController.showAudit && !VaultController.auditFolded
                         text: qsTr("Reused")
                         icon.source: "qrc:/icons/audit-reused.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "audit:reused"
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("audit:reused")
@@ -958,7 +965,7 @@ Item {
                         visible: VaultController.showAudit && !VaultController.auditFolded
                         text: qsTr("Weak")
                         icon.source: "qrc:/icons/audit-weak.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "audit:weak"
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("audit:weak")
@@ -969,7 +976,7 @@ Item {
                         visible: VaultController.showAudit && !VaultController.auditFolded
                         text: qsTr("Old")
                         icon.source: "qrc:/icons/audit-old.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "audit:old"
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("audit:old")
@@ -980,7 +987,7 @@ Item {
                         visible: VaultController.showAudit && !VaultController.auditFolded
                         text: qsTr("Breached websites")
                         icon.source: "qrc:/icons/audit-breached.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "audit:breached"
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("audit:breached")
@@ -1000,7 +1007,7 @@ Item {
                         visible: VaultController.showOthers && !VaultController.othersFolded
                         text: qsTr("Archive")
                         icon.source: "qrc:/icons/archive.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "archive"
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("archive")
@@ -1011,7 +1018,7 @@ Item {
                         visible: VaultController.showOthers && !VaultController.othersFolded
                         text: qsTr("Trash")
                         icon.source: "qrc:/icons/trash.svg"
-                        icon.color: vaultPage.palette.buttonText
+                        icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "trash"
                         Layout.fillWidth: true
                         onClicked: vaultPage.choose("trash")
@@ -1020,10 +1027,10 @@ Item {
                             acceptedButtons: Qt.RightButton
                             onTapped: trashMenu.popup()
                         }
-                        Menu {
+                        CMenu {
                             id: trashMenu
                             objectName: "trashMenu"
-                            Action {
+                            T.Action {
                                 objectName: "emptyTrashAction"
                                 text: qsTr("Empty Trash…")
                                 enabled: VaultController.revision >= 0 && VaultController.items.countOf("trash") > 0
@@ -1036,12 +1043,12 @@ Item {
         }
 
         // Middle: the search, the order, and the items under letter headings.
-        ExactColumn {
-            SplitView.preferredWidth: 300 * Appearance.factor
-            SplitView.minimumWidth: 200 * Appearance.factor
-            gap: 4 * Appearance.factor
+        CExactColumn {
+            T.SplitView.preferredWidth: 300 * CScale.factor
+            T.SplitView.minimumWidth: 200 * CScale.factor
+            gap: 4 * CScale.factor
 
-            TextField {
+            CTextField {
                 id: searchField
                 objectName: "searchField"
                 // Down and Enter go to the list, Esc clears it and goes there
@@ -1061,19 +1068,20 @@ Item {
                 text: VaultController.searchText
                 onTextEdited: VaultController.searchText = text
                 Layout.fillWidth: true
-                Layout.topMargin: 8 * Appearance.factor
-                Layout.leftMargin: 13 * Appearance.factor
-                Layout.rightMargin: 13 * Appearance.factor
+                Layout.topMargin: 8 * CScale.factor
+                Layout.leftMargin: 13 * CScale.factor
+                Layout.rightMargin: 13 * CScale.factor
             }
 
-            ExactRow {
-                gap: 2 * Appearance.factor
-                Layout.leftMargin: 13 * Appearance.factor
-                Label {
+            CExactRow {
+                gap: 2 * CScale.factor
+                Layout.leftMargin: 13 * CScale.factor
+                CText {
                     text: qsTr("Sort By:")
                     opacity: 0.7
                 }
-                ToolButton {
+                CButton {
+                    flat: true
                     objectName: "sortButton"
                     // In the order of VaultController.sortBy (D-081).
                     readonly property var names: [qsTr("Title"), qsTr("URL"), qsTr("Created Time"), qsTr("Modified Time"),
@@ -1083,12 +1091,12 @@ Item {
                     onClicked: sortMenu.popup(this, 0, height)
                     // What to sort by, a line, then which way; one tick in each
                     // part (the owner, D-081).
-                    Menu {
+                    CMenu {
                         id: sortMenu
                         objectName: "sortMenu"
                         Instantiator {
                             model: 6
-                            delegate: MenuItem {
+                            delegate: CMenuItem {
                                 required property int index
                                 objectName: "sortBy_" + index
                                 text: sortMenu.parent.names[index]
@@ -1102,8 +1110,8 @@ Item {
                             onObjectAdded: function(index, object) { sortMenu.insertItem(index, object) }
                             onObjectRemoved: function(index, object) { sortMenu.removeItem(object) }
                         }
-                        MenuSeparator {}
-                        MenuItem {
+                        CMenuSeparator {}
+                        CMenuItem {
                             objectName: "sortAscending"
                             text: qsTr("Ascending")
                             checkable: true
@@ -1113,7 +1121,7 @@ Item {
                                 checked = Qt.binding(function() { return !VaultController.sortDescending })
                             }
                         }
-                        MenuItem {
+                        CMenuItem {
                             objectName: "sortDescending"
                             text: qsTr("Descending")
                             checkable: true
@@ -1128,12 +1136,12 @@ Item {
             }
 
             // The Trash as a whole (D-062).
-            ExactRow {
+            CExactRow {
                 visible: vaultPage.inTrash
-                gap: 6 * Appearance.factor
-                Layout.leftMargin: 13 * Appearance.factor
+                gap: 6 * CScale.factor
+                Layout.leftMargin: 13 * CScale.factor
                 readonly property bool any: VaultController.revision >= 0 && VaultController.items.countOf("trash") > 0
-                Button {
+                CButton {
                     objectName: "restoreAllButton"
                     text: qsTr("Restore all")
                     enabled: parent.any
@@ -1145,7 +1153,7 @@ Item {
                         })
                     }
                 }
-                Button {
+                CButton {
                     objectName: "emptyTrashButton"
                     text: qsTr("Empty Trash…")
                     enabled: parent.any
@@ -1163,8 +1171,8 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 // 5 pixels more at the left and right (the owner, 23 November 2026).
-                Layout.leftMargin: 5 * Appearance.factor
-                Layout.rightMargin: 5 * Appearance.factor
+                Layout.leftMargin: 5 * CScale.factor
+                Layout.rightMargin: 5 * CScale.factor
                 activeFocusOnTab: true
                 keyNavigationEnabled: false
                 highlightMoveDuration: 0 // the view is there at once, however far
@@ -1239,40 +1247,40 @@ Item {
                 // Headings only by title (the owner, D-081).
                 section.property: VaultController.items.headings ? "initial" : ""
                 section.criteria: ViewSection.FullString
-                section.delegate: Label {
+                section.delegate: CText {
                     required property string section
                     text: section
                     font.bold: true
                     opacity: 0.7
-                    leftPadding: 12 * Appearance.factor
-                    topPadding: 6 * Appearance.factor
-                    bottomPadding: 2 * Appearance.factor
+                    leftPadding: 12 * CScale.factor
+                    topPadding: 6 * CScale.factor
+                    bottomPadding: 2 * CScale.factor
                 }
 
-                delegate: ItemDelegate {
+                delegate: CListRow {
                     id: listEntry
                     width: ListView.view.width
                     // Selected: gray; focused: the blue bar (D-063).
                     objectName: "itemRow_" + index
                     focusPolicy: Qt.NoFocus
-                    readonly property color textColour: vaultPage.palette.text
+                    readonly property color textColour: CStyle.colours.text
                     background: ChosenMark {
                         selected: vaultPage.selectedIds.indexOf(model.itemId) >= 0
                         focused: model.itemId === vaultPage.chosenItemId
                         hovered: listEntry.hovered
                     }
-                    contentItem: ExactRow {
-                        gap: 10 * Appearance.factor
+                    contentItem: CExactRow {
+                        gap: 10 * CScale.factor
                         Image {
                             source: model.icon
-                            sourceSize: Qt.size(Math.round(36 * Appearance.factor), Math.round(36 * Appearance.factor))
-                            Layout.preferredWidth: Math.round(36 * Appearance.factor)
-                            Layout.preferredHeight: Math.round(36 * Appearance.factor)
+                            sourceSize: Qt.size(Math.round(36 * CScale.factor), Math.round(36 * CScale.factor))
+                            Layout.preferredWidth: Math.round(36 * CScale.factor)
+                            Layout.preferredHeight: Math.round(36 * CScale.factor)
                         }
-                        ExactColumn {
-                            gap: 2 * Appearance.factor
+                        CExactColumn {
+                            gap: 2 * CScale.factor
                             Layout.fillWidth: true
-                            Label {
+                            CText {
                                 text: model.title
                                 textFormat: Text.PlainText
                                 color: listEntry.textColour
@@ -1280,7 +1288,7 @@ Item {
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
-                            Label {
+                            CText {
                                 visible: VaultController.showSubtitles && text !== ""
                                 text: model.subtitle
                                 textFormat: Text.PlainText
@@ -1294,10 +1302,10 @@ Item {
                         Rectangle {
                             objectName: "mergedMark"
                             visible: model.merged
-                            implicitWidth: 8 * Appearance.factor
+                            implicitWidth: 8 * CScale.factor
                             implicitHeight: implicitWidth
                             radius: width / 2
-                            color: "#d32f2f"
+                            color: CStyle.colours.textAlarm
                         }
                     }
                     // A click gives the list the keyboard; Ctrl adds or takes
@@ -1333,7 +1341,7 @@ Item {
                 EmptyList {
                     objectName: "emptyList"
                     anchors.centerIn: parent
-                    width: parent.width - 24 * Appearance.factor
+                    width: parent.width - 24 * CScale.factor
                     visible: itemList.count === 0
                     categories: vaultColumn.categoryList
                     onSettingsRequested: vaultPage.leakSettingRequested()
@@ -1343,7 +1351,7 @@ Item {
 
         // Right: nothing chosen, the chosen item read-only, or the editor.
         StackLayout {
-            SplitView.fillWidth: true
+            T.SplitView.fillWidth: true
             currentIndex: editor.itemId !== "" ? 2 : (vaultPage.chosenItemId !== "" ? 1 : 0)
 
             VaultOverview {
@@ -1391,7 +1399,7 @@ Item {
     }
 
     // An item's right-click menu (D-062).
-    Menu {
+    CMenu {
         id: listMenu
         objectName: "itemListMenu"
         // A submenu's entry has no visible of its own to set.
@@ -1404,7 +1412,7 @@ Item {
                 }
             }
         }
-        MenuItem {
+        CMenuItem {
             objectName: "listMenuEdit"
             text: qsTr("Edit")
             visible: !vaultPage.several && !vaultPage.anyTrashed
@@ -1416,13 +1424,13 @@ Item {
                 vaultPage.editShown()
             }
         }
-        MenuItem {
+        CMenuItem {
             text: vaultPage.allFavourite ? qsTr("Remove from Favorites") : qsTr("Add to Favorites")
             visible: !vaultPage.anyTrashed
             height: visible ? implicitHeight : 0
             onTriggered: vaultPage.favouriteChosen()
         }
-        MenuItem {
+        CMenuItem {
             text: vaultPage.allArchived ? qsTr("Unarchive") : qsTr("Archive")
             visible: !vaultPage.anyTrashed
             height: visible ? implicitHeight : 0
@@ -1432,27 +1440,27 @@ Item {
             objectName: "listMenuCategory"
             onChosen: function(categoryId) { vaultPage.changeCategory(categoryId) }
         }
-        MenuItem {
+        CMenuItem {
             objectName: "listMenuAudit"
             text: vaultPage.allExcluded ? qsTr("Include in Audit") : qsTr("Exclude from Audit")
             visible: !vaultPage.anyTrashed
             height: visible ? implicitHeight : 0
             onTriggered: vaultPage.excludeChosen()
         }
-        MenuItem {
+        CMenuItem {
             objectName: "listMenuTrash"
             text: qsTr("Move to Trash")
             visible: !vaultPage.anyTrashed
             height: visible ? implicitHeight : 0
             onTriggered: vaultPage.deleteChosen()
         }
-        MenuItem {
+        CMenuItem {
             text: qsTr("Restore")
             visible: vaultPage.anyTrashed
             height: visible ? implicitHeight : 0
             onTriggered: vaultPage.restoreChosen()
         }
-        MenuItem {
+        CMenuItem {
             objectName: "listMenuDeletePermanently"
             text: qsTr("Delete Permanently…")
             onTriggered: vaultPage.deletePermanentlyChosen()
@@ -1468,14 +1476,14 @@ Item {
         property string question: ""
         property var action: null
         title: qsTr("Chrono Vault")
-        standardButtons: Dialog.Yes | Dialog.No
+        standardButtons: CStandardButton.Yes | CStandardButton.No
         function ask(words, doIt) {
             question = words
             action = doIt
             open()
         }
-        ExactColumn {
-            Label {
+        CExactColumn {
+            CText {
                 objectName: "placeQuestionText"
                 text: placeQuestion.question
                 textFormat: Text.PlainText
@@ -1501,16 +1509,16 @@ Item {
         // Also items that are not in the Trash (D-089).
         property bool anywhere: false
         title: qsTr("Delete permanently?")
-        standardButtons: Dialog.Yes | Dialog.No
-        defaultButton: Dialog.No // Enter never deletes for good
+        standardButtons: CStandardButton.Yes | CStandardButton.No
+        defaultButton: CStandardButton.No // Enter never deletes for good
         function ask(chosenIds, name, alsoOutsideTheTrash) {
             ids = chosenIds
             what = name
             anywhere = alsoOutsideTheTrash === true
             open()
         }
-        ExactColumn {
-            Label {
+        CExactColumn {
+            CText {
                 text: qsTr("%1 will be removed from the vault for good. This cannot be undone.").arg(foreverQuestion.what)
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap

@@ -17,6 +17,7 @@
 
 #include "app_setup.h"
 #include "settings_files.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 #include "vault_file.h"
 
@@ -33,9 +34,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_sync_conflicts.cpp 0.6.103
+// test_sync_conflicts.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v0.6.103: One standard dialog for a master password, a PIN or a finger (D-073)
 // v0.5.82: The program's own style; the free room at a button's sides
 // v0.5.81: Initial release (D-061)
@@ -138,7 +140,7 @@ private slots:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
-        applyStyle(); // the program's own, as at its start
+        startForTests(); // the program's own, as at its start
         QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
         QCoreApplication::setApplicationName(QStringLiteral("test_sync_conflicts"));
     }
@@ -346,6 +348,15 @@ private slots:
         // Nothing ticked: every button greyed, none hidden.
         for (const char* name : {"useLeftButton", "useRightButton", "retryButton", "keepHereButton", "keepBothButton"}) {
             QVERIFY2(button(list, name)->isVisible() && !button(list, name)->isEnabled(), name);
+        }
+        // A click ticks a row, the next one takes the tick away; Check all does the same with all of them.
+        for (const char* name : {"conflictTick_0", "conflictsCheckAll", "conflictTick_0"}) {
+            for (const bool ticks : {true, false}) {
+                QQuickItem* box = button(list, name);
+                QTest::mouseClick(list, Qt::LeftButton, {}, box->mapToScene(QPointF(box->height() / 2, box->height() / 2)).toPoint());
+                QTRY_COMPARE(list->property("tickedCount").toInt() > 0, ticks);
+                QCOMPARE(button(list, name)->property("checked").toBool(), ticks);
+            }
         }
         QVERIFY(QMetaObject::invokeMethod(button(list, "invertSelectionButton"), "clicked"));
         QTRY_VERIFY(button(list, "retryButton")->isEnabled());

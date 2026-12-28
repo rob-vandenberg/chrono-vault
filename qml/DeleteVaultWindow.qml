@@ -16,14 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// DeleteVaultWindow.qml 1.0.134
+// DeleteVaultWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.131: Continue next to Cancel; Delete, red at the left, is in the password dialog (the owner, D-083)
 // v0.8.130: First this warning, then the password in the standard dialog (the owner, D-083)
@@ -46,12 +46,7 @@ DialogWindow {
     // Just wide enough that the question stands on one line, in every
     // language (the owner, D-083).
     readonly property string question: qsTr("This action cannot be undone. Are you sure you want to delete the vault?")
-    TextMetrics {
-        id: questionWidth
-        font: deleteWindow.font
-        text: deleteWindow.question
-    }
-    fitWidth: Math.max(440, Math.ceil((questionWidth.advanceWidth + 1) / Appearance.factor) + 32)
+    fitWidth: Math.max(440, Math.ceil(CWindowTools.widthOf(question, Application.font)) + 33)
     // The vault's password after this warning; a delete that fails says why
     // there, and the password can be typed again.
     AskWindow {
@@ -77,9 +72,9 @@ DialogWindow {
         askWindow.askVault(file)
     }
 
-    standardButtons: Dialog.Cancel
-    defaultButton: Dialog.Cancel
-    rightButtons: Button {
+    standardButtons: CStandardButton.Cancel
+    defaultButton: CStandardButton.Cancel
+    ownAtRight: CButton {
         objectName: "deleteContinue"
         text: qsTr("Continue")
         onClicked: deleteWindow.go()
@@ -98,13 +93,13 @@ DialogWindow {
         }
     }
 
-    ExactColumn {
-        gap: 16 * Appearance.factor
+    CExactColumn {
+        gap: 16 * CScale.factor
         Layout.fillWidth: true
-        ExactColumn {
-            gap: 8 * Appearance.factor
+        CExactColumn {
+            gap: 8 * CScale.factor
             Layout.fillWidth: true
-            Label {
+            CText {
                 objectName: "deleteWarning"
                 text: qsTr("WARNING: You are about to delete the vault “%1”.").arg(deleteWindow.name)
                 textFormat: Text.PlainText
@@ -112,7 +107,7 @@ DialogWindow {
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
-            Label {
+            CText {
                 objectName: "dialogText"
                 textFormat: Text.RichText
                 text: deleteWindow.paragraphs([

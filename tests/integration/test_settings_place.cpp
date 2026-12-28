@@ -17,9 +17,9 @@
 
 #include "app_setup.h"
 #include "quick_unlock.h"
+#include "program_shortcuts.h"
 #include "settings_files.h"
 #include "vault_controller.h"
-#include "window_memory.h"
 
 #include <QFile>
 #include <QFileInfo>
@@ -28,9 +28,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_settings_place.cpp 0.0.38
+// test_settings_place.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The Chrono Quick Library's test helpers
 // v0.0.38: The two files, chrono-vault.ini and chrono-vault.conf; --reset deletes the first (D-026)
 // v0.0.30: Initial release (D-044)
 
@@ -39,6 +40,14 @@ using State = VaultController::State;
 
 // Where Chrono Vault keeps what it stores, and --reset (D-026); --debug's log
 // (D-044).
+static void giveLockAKey()
+{
+    SettingsFile settings;
+    ProgramShortcuts keys(&settings);
+    keys.setKeys({{QStringLiteral("lock"), {QKeySequence(QStringLiteral("Ctrl+K"))}}});
+    keys.saveKeys();
+}
+
 class TestSettingsPlace : public QObject
 {
     Q_OBJECT
@@ -80,7 +89,7 @@ private slots:
             QVERIFY(!vault.isEmpty());
             controller.setAutoLockMinutes(17);
             controller.setEscapeExits(true);
-            controller.setKeys(QStringLiteral("lock"), {QStringLiteral("Ctrl+K")});
+            giveLockAKey();
             typeWrong(controller);
         }
         QSettings settings(SettingsFile().fileName(), QSettings::IniFormat);
@@ -111,7 +120,7 @@ private slots:
             QVERIFY(!vault.isEmpty());
             controller.setAutoLockMinutes(17);
             controller.setEscapeExits(true);
-            controller.setKeys(QStringLiteral("lock"), {QStringLiteral("Ctrl+K")});
+            giveLockAKey();
             for (int attempt = 0; attempt < 3; ++attempt) {
                 typeWrong(controller);
             }
@@ -130,9 +139,12 @@ private slots:
         // Every setting at its default, the windows as never placed.
         QCOMPARE(controller.autoLockMinutes(), 5);
         QVERIFY(!controller.escapeExits());
-        QCOMPARE(controller.keysOf(QStringLiteral("lock")), QStringList{QStringLiteral("Ctrl+L")});
+        {
+            SettingsFile settings;
+            QCOMPARE(ProgramShortcuts(&settings).keys(QStringLiteral("lock")), QList<QKeySequence>{QKeySequence(QStringLiteral("Ctrl+L"))});
+        }
         QVERIFY(!controller.quickUnlockEnabled());
-        QCOMPARE(WindowMemory::savedState(QStringLiteral("main")), Qt::WindowNoState);
+        QVERIFY(!SettingsFile().contains(QStringLiteral("windows/main-size")));
         // The vault as it was configured, and its wait, are still there.
         QCOMPARE(controller.vaults(), QStringList{vault});
         QCOMPARE(controller.vaultPath(), vault);

@@ -16,25 +16,26 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Controls.impl
 import QtQuick.Layouts
+import QtQuick.Controls.impl
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// EmptyList.qml 0.6.92
+// EmptyList.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
 // v0.6.86: The lists of the audit (D-065)
 // v0.5.83: Initial release (D-063)
 
 // What a list without items shows: an open, empty vault and why; a search
 // that finds nothing only says so.
-ExactColumn {
+CExactColumn {
     id: emptyList
     property var categories: []
     signal settingsRequested()
-    gap: 4 * Appearance.factor
+    gap: 4 * CScale.factor
 
     readonly property string filter: VaultController.filter
     readonly property bool searching: VaultController.searchText !== ""
@@ -81,13 +82,13 @@ ExactColumn {
         objectName: "emptyVault"
         visible: !emptyList.searching && !emptyList.filter.startsWith("audit:")
         source: "qrc:/icons/empty-vault.svg"
-        color: advice.palette.text
+        color: CStyle.colours.text
         opacity: 0.6
-        sourceSize: Qt.size(Math.round(150 * Appearance.factor), Math.round(130 * Appearance.factor))
+        sourceSize: Qt.size(Math.round(150 * CScale.factor), Math.round(130 * CScale.factor))
         Layout.alignment: Qt.AlignHCenter
-        Layout.bottomMargin: 12 * Appearance.factor
+        Layout.bottomMargin: 12 * CScale.factor
     }
-    Label {
+    CText {
         objectName: "emptyHeadline"
         text: emptyList.headline
         textFormat: Text.PlainText
@@ -97,7 +98,7 @@ ExactColumn {
         horizontalAlignment: Text.AlignHCenter
         Layout.fillWidth: true
     }
-    Label {
+    CText {
         id: advice
         objectName: "emptyAdvice"
         visible: !emptyList.searching && emptyList.forNewItems
@@ -107,18 +108,18 @@ ExactColumn {
         horizontalAlignment: Text.AlignHCenter
         Layout.fillWidth: true
     }
-    Button {
+    CButton {
         objectName: "emptyAuditButton"
         visible: !emptyList.searching && (emptyList.onlineState === "failed"
                                           || (emptyList.onlineState === "off" && !VaultController.checkLeaks))
         text: emptyList.onlineState === "failed" ? qsTr("Check now") : qsTr("Settings…")
         onClicked: emptyList.onlineState === "failed" ? VaultController.checkLeaksNow() : emptyList.settingsRequested()
         Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 8 * Appearance.factor
+        Layout.topMargin: 8 * CScale.factor
     }
     AuditSource {
         visible: !emptyList.searching && emptyList.onlineState === "done"
         Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 8 * Appearance.factor
+        Layout.topMargin: 8 * CScale.factor
     }
 }

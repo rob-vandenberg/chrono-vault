@@ -16,13 +16,13 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "intuitive_fixture.h"
-#include "appearance.h"
 #include "theme.h"
 
 // --- Version ------------------------------------------------------------
-// test_selecting.cpp 1.2.148
+// test_selecting.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The Chrono Quick Library's test helpers
 // v1.2.148: Delete Permanently… in every item's right-click menu (D-089)
 // v0.6.90: The background of every pop-up (D-067)
 // v0.6.88: The settings' topics in their new order (D-066)
@@ -36,15 +36,23 @@ class TestSelecting : public IntuitiveFixture
 {
     Q_OBJECT
 
+    // The color of the main menu itself.
+    QColor menuBackground()
+    {
+        QObject* menu = window->findChild<QObject*>(QStringLiteral("fileMenu"));
+        return menu->property("background").value<QObject*>()->property("color").value<QColor>();
+    }
+
 private slots:
     void every_popup_has_the_main_menus_background()
     {
         // Every menu, submenu and choice box's list, also after the theme is
         // switched while Chrono Vault runs (D-067).
-        auto* look = engine->singletonInstance<Appearance*>("ChronoVault", "Appearance");
-        for (const Theme theme : {Theme::Light, Theme::Dark, Theme::Light}) {
-            look->show(int(theme), 100);
-            const QColor wanted = (theme == Theme::Dark ? darkPalette() : lightPalette()).color(QPalette::Button);
+        using chrono_quick::CProgram;
+        auto* program = CProgram::instance();
+        for (const CProgram::ThemeChoice theme : {CProgram::Light, CProgram::Dark, CProgram::Light}) {
+            program->setTheme(theme);
+            const QColor wanted = menuBackground();
             int menus = 0;
             int lists = 0;
             QList<QObject*> all = window->findChildren<QObject*>();
@@ -67,7 +75,7 @@ private slots:
             QVERIFY2(menus >= 12, qPrintable(QString::number(menus)));
             QVERIFY2(lists >= 3, qPrintable(QString::number(lists)));
         }
-        Appearance::applyKept();
+        program->revert();
     }
 
     void several_items_are_chosen_and_acted_on_together()

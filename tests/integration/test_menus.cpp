@@ -16,6 +16,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 #include "app_setup.h"
 #include "item_list_model.h"
+#include "chrono_quick/sections_window/c_shortcuts.h"
+#include "program_shortcuts.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 
 #include <QClipboard>
@@ -34,9 +37,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_menus.cpp 1.2.149
+// test_menus.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v1.2.149: The code's ring between its copy button and the three dots (D-039)
 // v1.2.148: Delete Permanently's own key; a default key given away before; the copy button under the mouse (D-089, D-039)
 // v0.8.119: Four tests in test_menus_second, so each binary stays under 20 seconds (OR-11)
@@ -134,7 +138,7 @@ void TestMenus::initTestCase()
     QStandardPaths::setTestModeEnabled(true);
     QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
     QCoreApplication::setApplicationName(QStringLiteral("test_menus"));
-    applyStyle();
+    startForTests();
 }
 
 void TestMenus::cleanupTestCase()
@@ -223,7 +227,7 @@ QStringList TestMenus::menuEntries(int menu) const
             continue;
         }
         QString text = entry->property("text").toString();
-        if (const QString keys = entry->property("shortcutText").toString(); !keys.isEmpty()) {
+        if (const QString keys = entry->property("shownKeys").toString(); !keys.isEmpty()) {
             text += QStringLiteral(" [") + keys + QLatin1Char(']');
         }
         entries << text;
@@ -247,11 +251,11 @@ void TestMenus::the_menus_hold_their_entries_in_order_with_their_shortcuts()
              QStringList({"&Item", "Add to Favorites", "Archive [Shift+Backspace]", "Change Category",
                           "Exclude from Audit",
                           "Move to Trash [Backspace]", "Restore", "Delete Permanently… [Shift+Del]", "---",
-                          "Copy Username [Shift+Ctrl+U]", "Copy E-mail [Shift+Ctrl+E]", "Copy Password [Shift+Ctrl+P]",
-                          "Show Passwords [Shift+Ctrl+H]", "Copy URL [Shift+Ctrl+R]", "Copy OTP [Shift+Ctrl+T]",
-                          "Launch URL [Shift+Ctrl+L]"}));
+                          "Copy Username [Ctrl+Shift+U]", "Copy E-mail [Ctrl+Shift+E]", "Copy Password [Ctrl+Shift+P]",
+                          "Show Passwords [Ctrl+Shift+H]", "Copy URL [Ctrl+Shift+R]", "Copy OTP [Ctrl+Shift+T]",
+                          "Launch URL [Ctrl+Shift+L]"}));
     QCOMPARE(menuEntries(3), QStringList({"&Tools", "Sync Now [Ctrl+J]", "Sync Conflicts…",
-                                          "Clear Clipboard [Shift+Ctrl+B]", "Generate Password [Ctrl+G]", "---", "Options"}));
+                                          "Clear Clipboard [Ctrl+Shift+B]", "Generate Password [Ctrl+G]", "---", "Options"}));
     // Sync Now only for a vault kept on a WebDAV server (D-057).
     QObject* syncNow = window->findChild<QObject*>(QStringLiteral("syncNowAction"));
     QVERIFY(syncNow);
@@ -382,7 +386,7 @@ void TestMenus::shortcuts_stand_aside_while_a_text_field_is_typed_in()
     search->forceActiveFocus();
     QTRY_VERIFY(window->property("typing").toBool());
     // The menus still show their shortcuts meanwhile.
-    QVERIFY(menuEntries(2).contains(QStringLiteral("Copy Username [Shift+Ctrl+U]")));
+    QVERIFY(menuEntries(2).contains(QStringLiteral("Copy Username [Ctrl+Shift+U]")));
     QTest::keyClick(quickWindow, Qt::Key_X);
     QTRY_COMPARE(search->property("text").toString(), QStringLiteral("x"));
     QTest::keyClick(quickWindow, Qt::Key_Backspace);
@@ -390,7 +394,7 @@ void TestMenus::shortcuts_stand_aside_while_a_text_field_is_typed_in()
     QVERIFY(!controller->item(id).value(QStringLiteral("trashed")).toBool());
 
     // Keys a text field never uses are commands while typing (the owner):
-    // Shift+Ctrl+U copies, F1 opens About; Ctrl+A stays the field's own.
+    // Ctrl+Shift+U copies, F1 opens About; Ctrl+A stays the field's own.
     QGuiApplication::clipboard()->clear();
     QTest::keyClick(quickWindow, Qt::Key_U, Qt::ShiftModifier | Qt::ControlModifier);
     QCOMPARE(QGuiApplication::clipboard()->text(), QStringLiteral("rob"));
@@ -410,7 +414,7 @@ void TestMenus::shortcuts_stand_aside_while_a_text_field_is_typed_in()
     QTRY_COMPARE(QGuiApplication::focusWindow(), quickWindow);
     search->forceActiveFocus();
 
-    // Outside a text field, Shift+Ctrl+U copies and Backspace moves to the Trash.
+    // Outside a text field, Ctrl+Shift+U copies and Backspace moves to the Trash.
     auto* list = window->findChild<QQuickItem*>(QStringLiteral("itemList"));
     list->forceActiveFocus();
     QTRY_VERIFY(!window->property("typing").toBool());
@@ -610,152 +614,88 @@ void TestMenus::the_sidebar_collapses_to_icons_and_its_groups_fold()
 void TestMenus::keyboard_shortcuts_are_set_on_their_page_and_kept()
 {
     QVERIFY(open(QStringLiteral("keys")));
-    QObject* settings = window->findChild<QObject*>(QStringLiteral("settingsWindow"));
-    QObject* catcher = window->findChild<QObject*>(QStringLiteral("keyCatcher"));
-    if (!catcher) {
-        catcher = settings->findChild<QObject*>(QStringLiteral("keyCatcher"));
-    }
-    QObject* ok = settings->findChild<QObject*>(QStringLiteral("okButton"));
-    QObject* cancel = settings->findChild<QObject*>(QStringLiteral("cancelButton"));
-    QObject* restore = settings->findChild<QObject*>(QStringLiteral("restoreDefaultsButton"));
-    QVERIFY(catcher && ok && cancel && restore);
-    QCOMPARE(controller->keysOf(QStringLiteral("sidebar")), QStringList{QStringLiteral("Ctrl+B")});
+    auto* keys = chrono_quick::CShortcuts::instance();
+    const auto of = [keys](const char* action) { return keys->keys(QString::fromLatin1(action)); };
+    keys->restoreDefaults();
+    keys->save();
+    QCOMPARE(of("sidebar"), QStringList{QStringLiteral("Ctrl+B")});
+    // Del and Backspace are keys of the list, not of the window with the shortcuts (D-089).
+    QCOMPARE(of("moveToTrash"), QStringList({QStringLiteral("Backspace"), QStringLiteral("Del")}));
+    QCOMPARE(of("deletePermanently"), QStringList{QStringLiteral("Shift+Del")});
+
     // Shift+Del given to another action before Delete Permanently had it stays there (D-089).
-    QCOMPARE(controller->keysOf(QStringLiteral("deletePermanently")), QStringList{QStringLiteral("Shift+Del")});
-    controller->setKeys(QStringLiteral("archive"), {QStringLiteral("Shift+Del")});
-    QVERIFY(controller->keysOf(QStringLiteral("deletePermanently")).isEmpty());
-    controller->setKeys(QStringLiteral("archive"), controller->defaultKeysOf(QStringLiteral("archive")));
-    QCOMPARE(controller->keysOf(QStringLiteral("deletePermanently")), QStringList{QStringLiteral("Shift+Del")});
-    const auto keyMap = [settings](const char* action) {
-        return settings->property("keyMap").toMap().value(QString::fromLatin1(action)).toStringList();
-    };
-
-    // Help > Keyboard shortcuts… opens the page.
+    {
+        SettingsFile settings;
+        settings.setValue(QStringLiteral("shortcuts/archive"), QStringList{QStringLiteral("Shift+Del")});
+        QVERIFY(ProgramShortcuts(&settings).keys(QStringLiteral("deletePermanently")).isEmpty());
+        settings.remove(QStringLiteral("shortcuts/archive"));
+    }
+    // Help > Keyboard shortcuts… opens the library's window.
+    QObject* shortcuts = window->findChild<QObject*>(QStringLiteral("shortcutsWindow"));
+    QVERIFY(shortcuts);
     QMetaObject::invokeMethod(action(QStringLiteral("shortcutsAction")), "trigger");
-    QTRY_VERIFY(settings->property("visible").toBool());
+    QTRY_VERIFY(shortcuts->property("visible").toBool());
 
-    // The page is as tall as the topic shown, not the tallest one (D-047).
-    auto* shortcutsPage = settings->findChild<QQuickItem*>(QStringLiteral("shortcutsPage"));
-    QQuickItem* flick = shortcutsPage->parentItem();
-    while (flick && !flick->property("contentHeight").isValid()) {
-        flick = flick->parentItem();
-    }
-    QVERIFY(flick);
-    QTRY_VERIFY(qAbs(flick->property("contentHeight").toReal() - shortcutsPage->implicitHeight()) <= 12);
-    QObject* topicList = settings->findChild<QObject*>(QStringLiteral("topics"));
-    topicList->setProperty("currentIndex", 0);
-    QTRY_VERIFY(flick->property("contentHeight").toReal() < shortcutsPage->implicitHeight() - 100);
-    topicList->setProperty("currentIndex", 6);
-    // "no key" stands in the keys' own column, at their left edge.
-    {
-        QQuickItem* noKey = nullptr;
-        QQuickItem* aKey = nullptr;
-        std::function<void(QQuickItem*)> walk = [&](QQuickItem* item) {
-            if (item->objectName() == QLatin1String("noKey") && item->isVisible() && !noKey) noKey = item;
-            if (item->objectName() == QLatin1String("shortcutKey") && item->isVisible() && !aKey) aKey = item;
-            for (QQuickItem* child : item->childItems()) walk(child);
-        };
-        walk(shortcutsPage);
-        QVERIFY(noKey && aKey);
-        QCOMPARE(noKey->mapToScene(QPointF(0, 0)).x(), aKey->mapToScene(QPointF(0, 0)).x());
-    }
-
-    // Delete Permanently has a line of its own (D-089).
-    QVERIFY(visualItem(shortcutsPage, QStringLiteral("shortcutRow_deletePermanently")));
-    QCOMPARE(keyMap("deletePermanently"), QStringList{QStringLiteral("Shift+Del")});
-
-    // A new key added to Lock vault, kept with OK and shown in the menu.
-    QMetaObject::invokeMethod(catcher, "askFor", Q_ARG(QVariant, QStringLiteral("lock")), Q_ARG(QVariant, QStringLiteral("Lock vault")));
-    QMetaObject::invokeMethod(catcher, "take", Q_ARG(QVariant, QStringLiteral("Ctrl+K")));
-    QCOMPARE(keyMap("lock"), QStringList({QStringLiteral("Ctrl+L"), QStringLiteral("Ctrl+K")}));
-
-    // While the box waits, a key is the new key, never a command (P29):
-    // Shift+Ctrl+P (Copy Password) asks about the key in use; Return is
-    // taken as a key and leaves the settings window open.
-    {
-        auto* box = qobject_cast<QWindow*>(catcher);
-        QVERIFY(box);
-        QMetaObject::invokeMethod(catcher, "askFor", Q_ARG(QVariant, QStringLiteral("lock")), Q_ARG(QVariant, QStringLiteral("Lock vault")));
-        box->requestActivate();
-        QTRY_COMPARE(QGuiApplication::focusWindow(), box);
-        QTest::keyClick(box, Qt::Key_P, Qt::ShiftModifier | Qt::ControlModifier);
-        QTRY_COMPARE(catcher->property("pendingKey").toString(), QStringLiteral("Shift+Ctrl+P"));
-        QVERIFY(QMetaObject::invokeMethod(settings->findChild<QObject*>(QStringLiteral("keyTakenCancel")), "clicked"));
-        QCOMPARE(keyMap("copyPassword"), QStringList{QStringLiteral("Shift+Ctrl+P")});
-        QMetaObject::invokeMethod(catcher, "askFor", Q_ARG(QVariant, QStringLiteral("lock")), Q_ARG(QVariant, QStringLiteral("Lock vault")));
-        box->requestActivate();
-        QTRY_COMPARE(QGuiApplication::focusWindow(), box);
-        QTest::keyClick(box, Qt::Key_Return);
-        QTRY_VERIFY(keyMap("lock").contains(QStringLiteral("Return")));
-        QVERIFY(settings->property("visible").toBool());
-        QMetaObject::invokeMethod(settings, "takeKey", Q_ARG(QVariant, QStringLiteral("lock")), Q_ARG(QVariant, QStringLiteral("Return")));
-    }
-
-    // A key already taken: Cancel changes nothing, OK moves that one key.
-    QMetaObject::invokeMethod(catcher, "askFor", Q_ARG(QVariant, QStringLiteral("copyOtp")), Q_ARG(QVariant, QStringLiteral("Copy OTP")));
-    QMetaObject::invokeMethod(catcher, "take", Q_ARG(QVariant, QStringLiteral("Ctrl+K")));
-    QCOMPARE(catcher->property("pendingKey").toString(), QStringLiteral("Ctrl+K"));
-    QObject* keyTaken = settings->findChild<QObject*>(QStringLiteral("keyTaken"));
-    QVERIFY(keyTaken && keyTaken->property("visible").toBool());
-    QVERIFY(!catcher->property("visible").toBool());
-    QVERIFY(keyTaken->property("informative").toString().contains(QStringLiteral("Ctrl+K")));
-    // The arrows move the selection, which shows its edge (D-079).
-    {
-        auto* takenWindow = qobject_cast<QQuickWindow*>(keyTaken);
-        auto* okButton = settings->findChild<QQuickItem*>(QStringLiteral("keyTakenOk"));
-        auto* cancelButton = settings->findChild<QQuickItem*>(QStringLiteral("keyTakenCancel"));
-        QTRY_COMPARE(QGuiApplication::focusWindow(), takenWindow);
-        QTRY_VERIFY(cancelButton->hasActiveFocus() && cancelButton->property("visualFocus").toBool());
-        QTest::keyClick(takenWindow, Qt::Key_Right);
-        QTRY_VERIFY(okButton->hasActiveFocus() && okButton->property("visualFocus").toBool());
-        QTest::keyClick(takenWindow, Qt::Key_Left);
-        QTRY_VERIFY(cancelButton->hasActiveFocus());
-    }
-    QVERIFY(QMetaObject::invokeMethod(settings->findChild<QObject*>(QStringLiteral("keyTakenCancel")), "clicked"));
-    QCOMPARE(keyMap("lock"), QStringList({QStringLiteral("Ctrl+L"), QStringLiteral("Ctrl+K")}));
-    QMetaObject::invokeMethod(catcher, "askFor", Q_ARG(QVariant, QStringLiteral("copyOtp")), Q_ARG(QVariant, QStringLiteral("Copy OTP")));
-    QMetaObject::invokeMethod(catcher, "take", Q_ARG(QVariant, QStringLiteral("Ctrl+K")));
-    QVERIFY(QMetaObject::invokeMethod(settings->findChild<QObject*>(QStringLiteral("keyTakenOk")), "clicked"));
-    QCOMPARE(keyMap("lock"), QStringList{QStringLiteral("Ctrl+L")});
-    QCOMPARE(keyMap("copyOtp"), QStringList({QStringLiteral("Shift+Ctrl+T"), QStringLiteral("Ctrl+K")}));
-
-    // A key removed: no key at all is allowed.
-    QMetaObject::invokeMethod(settings, "takeKey", Q_ARG(QVariant, QStringLiteral("generatePassword")), Q_ARG(QVariant, QStringLiteral("Ctrl+G")));
-    QVERIFY(keyMap("generatePassword").isEmpty());
-    QVERIFY(QMetaObject::invokeMethod(ok, "clicked"));
-    QTRY_VERIFY(!settings->property("visible").toBool());
-    QCOMPARE(controller->keysOf(QStringLiteral("copyOtp")), QStringList({QStringLiteral("Shift+Ctrl+T"), QStringLiteral("Ctrl+K")}));
-    QVERIFY(controller->keysOf(QStringLiteral("generatePassword")).isEmpty());
+    // A key added, one taken from another action, one removed; kept with OK and shown in the menu.
+    keys->give(QStringLiteral("lock"), QStringLiteral("Ctrl+K"));
+    QCOMPARE(of("lock"), QStringList({QStringLiteral("Ctrl+L"), QStringLiteral("Ctrl+K")}));
+    keys->give(QStringLiteral("copyOtp"), QStringLiteral("Ctrl+K"));
+    QCOMPARE(of("lock"), QStringList{QStringLiteral("Ctrl+L")});
+    keys->take(QStringLiteral("generatePassword"), 0);
+    QVERIFY(of("generatePassword").isEmpty());
+    QVERIFY(QMetaObject::invokeMethod(shortcuts, "accept"));
+    QTRY_VERIFY(!shortcuts->property("visible").toBool());
+    QCOMPARE(SettingsFile().value(QStringLiteral("shortcuts/copyOtp")).toStringList(),
+             QStringList({QStringLiteral("Ctrl+Shift+T"), QStringLiteral("Ctrl+K")}));
     QCOMPARE(action(QStringLiteral("generatePasswordAction"))->property("shownKeys").toString(), QString());
 
-    // Cancel throws changes away.
-    QVERIFY(QMetaObject::invokeMethod(settings, "showShortcuts"));
-    QTRY_VERIFY(settings->property("visible").toBool());
-    QMetaObject::invokeMethod(settings, "takeKey", Q_ARG(QVariant, QStringLiteral("lock")), Q_ARG(QVariant, QStringLiteral("Ctrl+L")));
-    QVERIFY(QMetaObject::invokeMethod(cancel, "clicked"));
-    QTRY_VERIFY(!settings->property("visible").toBool());
-    QCOMPARE(controller->keysOf(QStringLiteral("lock")), QStringList{QStringLiteral("Ctrl+L")});
+    // Cancel throws changes away, after its question.
+    QMetaObject::invokeMethod(action(QStringLiteral("shortcutsAction")), "trigger");
+    QTRY_VERIFY(shortcuts->property("visible").toBool());
+    keys->take(QStringLiteral("lock"), 0);
+    QVERIFY(of("lock").isEmpty());
+    QVERIFY(QMetaObject::invokeMethod(shortcuts, "pressEscape"));
+    QVERIFY(discardChanges());
+    QTRY_VERIFY(!shortcuts->property("visible").toBool());
+    QCOMPARE(of("lock"), QStringList{QStringLiteral("Ctrl+L")});
+    // The keys of version 1 are read as they were written, another order of the modifiers too.
+    {
+        SettingsFile settings;
+        settings.setValue(QStringLiteral("shortcuts/archive"), QStringList{QStringLiteral("Ctrl+Shift+Y"), QStringLiteral("Backspace")});
+        const ProgramShortcuts read(&settings);
+        QCOMPARE(read.keys(QStringLiteral("archive")).size(), 2);
+        QCOMPARE(read.keys(QStringLiteral("archive")).at(0), QKeySequence(QStringLiteral("Ctrl+Shift+Y")));
+        // The default of another action gives way to it.
+        QCOMPARE(read.keys(QStringLiteral("moveToTrash")), QList<QKeySequence>{QKeySequence(QStringLiteral("Del"))});
+        settings.remove(QStringLiteral("shortcuts/archive"));
+    }
 
-    // A key the person set works: Ctrl+K copies the code; Ctrl+B collapses
-    // the sidebar.
-    QVERIFY(QMetaObject::invokeMethod(page, "showItem", Q_ARG(QVariant, QString())));
+    // Every key version 1 took is still one, also those of a text field or a list.
+    {
+        const QStringList chosen{QStringLiteral("Ctrl+C"), QStringLiteral("Ctrl+Return"), QStringLiteral("Space"), QStringLiteral("K")};
+        SettingsFile settings;
+        settings.setValue(QStringLiteral("shortcuts/copyPassword"), chosen);
+        QList<QKeySequence> expected;
+        for (const QString& key : chosen) {
+            expected << QKeySequence(key);
+        }
+        QCOMPARE(ProgramShortcuts(&settings).keys(QStringLiteral("copyPassword")), expected);
+        settings.remove(QStringLiteral("shortcuts/copyPassword"));
+    }
+
+    // The keys work: Ctrl+B collapses the sidebar, also when it is set to another key.
     auto* quickWindow = qobject_cast<QQuickWindow*>(window);
     quickWindow->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(quickWindow));
     window->findChild<QQuickItem*>(QStringLiteral("itemList"))->forceActiveFocus();
     QTest::keyClick(quickWindow, Qt::Key_B, Qt::ControlModifier);
     QTRY_VERIFY(controller->sidebarCollapsed());
-    QTest::keyClick(quickWindow, Qt::Key_B, Qt::ControlModifier);
+    keys->give(QStringLiteral("sidebar"), QStringLiteral("Ctrl+J"));
+    QCOMPARE(of("sidebar").size(), 2);
+    QTest::keyClick(quickWindow, Qt::Key_J, Qt::ControlModifier);
     QTRY_VERIFY(!controller->sidebarCollapsed());
-
-    // Restore defaults puts back the keys Chrono Vault starts with.
-    QVERIFY(QMetaObject::invokeMethod(settings, "showShortcuts"));
-    QTRY_VERIFY(settings->property("visible").toBool());
-    QVERIFY(QMetaObject::invokeMethod(restore, "clicked"));
-    QVERIFY(QMetaObject::invokeMethod(ok, "clicked"));
-    QTRY_VERIFY(!settings->property("visible").toBool());
-    QCOMPARE(controller->keysOf(QStringLiteral("copyOtp")), QStringList{QStringLiteral("Shift+Ctrl+T")});
-    QCOMPARE(controller->keysOf(QStringLiteral("generatePassword")), QStringList{QStringLiteral("Ctrl+G")});
+    keys->restoreDefaults();
+    keys->save();
 }
 
 // After a menu closes, the keyboard is back in the window's content, never
@@ -852,7 +792,7 @@ void TestMenus::every_category_has_edit_and_reset_or_delete_and_a_right_click_me
     QVERIFY(!cars.isEmpty());
     auto* settings = qobject_cast<QQuickWindow*>(window->findChild<QObject*>(QStringLiteral("settingsWindow")));
     QVERIFY(settings && QMetaObject::invokeMethod(settings, "showWindow"));
-    settings->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 3);
+    settings->setProperty("currentSection", 3);
     QQuickItem* root = settings->contentItem();
     QQuickItem* edit = nullptr;
     QTRY_VERIFY((edit = visualItem(root, QStringLiteral("categoryEdit_login"))) != nullptr);

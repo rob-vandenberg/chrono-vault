@@ -16,31 +16,28 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// CategoriesPage.qml 0.6.92
+// CategoriesPage.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: Without a heading of its own: the settings window names the page
 // v0.6.92: Exact sizes (D-069)
 // v0.6.88: Initial release, out of CustomizePage.qml (D-066)
 
 // Settings > Categories (D-027, D-056, D-066): those of the unlocked vault,
 // shown or hidden, edited, reset or deleted. Kept in the vault at once.
-ExactColumn {
+CExactColumn {
     id: categoriesPage
     objectName: "categoriesPage"
-    gap: 8 * Appearance.factor
+    gap: 8 * CScale.factor
 
     readonly property bool unlocked: VaultController.state === VaultController.Unlocked
     readonly property var categoryList: VaultController.revision >= 0 ? VaultController.categories() : []
 
-    Label {
-        text: qsTr("Categories")
-        font.pointSize: Appearance.fontPointSize * 1.4
-    }
-    Label {
+    CText {
         text: categoriesPage.unlocked
               ? qsTr("The categories belong to the vault that is open. Changes here are kept in it at once.")
               : qsTr("Unlock a vault to change its categories.")
@@ -51,29 +48,28 @@ ExactColumn {
 
     Repeater {
         model: categoriesPage.unlocked ? categoriesPage.categoryList : []
-        delegate: ExactRow {
+        delegate: CExactRow {
             id: categoryRow
             required property var modelData
             Layout.fillWidth: true
-            gap: 6 * Appearance.factor
+            gap: 6 * CScale.factor
             Image {
                 source: categoryRow.modelData.icon
-                sourceSize: Qt.size(Math.round(20 * Appearance.factor), Math.round(20 * Appearance.factor))
+                sourceSize: Qt.size(Math.round(20 * CScale.factor), Math.round(20 * CScale.factor))
             }
-            CheckBox {
+            CTickBox {
                 objectName: "categoryShown_" + categoryRow.modelData.id
-                text: categoryRow.modelData.name
+                text: CMnemonics.escaped(categoryRow.modelData.name)
                 checked: !categoryRow.modelData.hidden
                 onToggled: VaultController.setCategoryHidden(categoryRow.modelData.id, !checked)
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("Shown in the left column")
+                CToolTip { visible: parent.hovered; text: qsTr("Shown in the left column") }
                 Layout.fillWidth: true
             }
-            Label {
+            CText {
                 text: qsTr("%n item(s)", "", categoryRow.modelData.count)
                 opacity: 0.7
             }
-            Button {
+            CButton {
                 objectName: "categoryEdit_" + categoryRow.modelData.id
                 text: qsTr("Edit…")
                 onClicked: {
@@ -83,7 +79,7 @@ ExactColumn {
             }
             // Always on: a Reset of a category already as the program has it
             // changes nothing (the owner).
-            Button {
+            CButton {
                 objectName: "categoryRemove_" + categoryRow.modelData.id
                 text: categoryRow.modelData.builtIn ? qsTr("Reset") : qsTr("Delete")
                 onClicked: categoryRow.modelData.builtIn ? VaultController.resetCategory(categoryRow.modelData.id)
@@ -91,7 +87,7 @@ ExactColumn {
             }
         }
     }
-    Button {
+    CButton {
         objectName: "newCategoryButton"
         visible: categoriesPage.unlocked
         text: qsTr("New category…")
@@ -113,7 +109,7 @@ ExactColumn {
         memoryName: "category"
         property string categoryId: ""
         title: qsTr("New category")
-        standardButtons: Dialog.Ok | Dialog.Cancel
+        standardButtons: CStandardButton.Ok | CStandardButton.Cancel
         function ask(id, name) {
             categoryId = id
             categoryName.text = name
@@ -121,14 +117,14 @@ ExactColumn {
             categoryName.forceActiveFocus()
             categoryName.selectAll()
         }
-        ExactColumn {
-            Label {
+        CExactColumn {
+            CText {
                 text: qsTr("Name of the category:")
             }
-            TextField {
+            CTextField {
                 id: categoryName
                 objectName: "categoryNameField"
-                Layout.preferredWidth: 320 * Appearance.factor
+                Layout.preferredWidth: 320 * CScale.factor
                 Layout.fillWidth: true
                 onAccepted: categoryDialog.accept()
             }

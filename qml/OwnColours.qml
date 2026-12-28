@@ -14,33 +14,28 @@
 //
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
-#pragma once
 
-#include <QObject>
-#include <QString>
-#include <QtQml/qqmlregistration.h>
+pragma Singleton
+import QtQuick
 
 // --- Version ------------------------------------------------------------
-// licences.h 1.2.143
+// OwnColours.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
-// v1.2.143: Only the text of LICENSE (the owner, D-021)
-// v0.0.8: Initial release (D-021)
+// v2.0.151: Initial release
 
-namespace chrono_vault {
-
-// The text of LICENSE, our own AGPL-3.0, as the About box shows it (D-021).
-class Licences : public QObject
-{
-    Q_OBJECT
-    QML_ELEMENT
-    QML_SINGLETON
-
-    Q_PROPERTY(QString text READ text CONSTANT)
-
-public:
-    explicit Licences(QObject* parent = nullptr) : QObject(parent) {}
-    [[nodiscard]] static QString text();
-};
-
-} // namespace chrono_vault
+// The colors that only Chrono Vault has, from the theme in use: ui-themes/chrono-vault-*.json, or the theme's own.
+QtObject {
+    function named(colours, name) {
+        void colours.text // so what uses it follows a change of theme
+        return colours.ofApplication("chrono-vault", name)
+    }
+    // Healthy: a good score, a list without problems, an open padlock.
+    function good(colours) { return named(colours, "good") }
+    function fair(colours) { return named(colours, "fair") }
+    function poor(colours) { return named(colours, "poor") }
+    // A vault that is not found.
+    function missing(colours) { return named(colours, "missing") }
+    // What differs in a sync conflict.
+    function difference(colours) { return named(colours, "difference") }
+}

@@ -16,14 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// MasterPasswordWindow.qml 0.8.121
+// MasterPasswordWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.121: The current password apart from the new pair (D-082)
 // v0.8.120: The one width of every dialog; no text bold as a whole (D-082)
 // v0.6.95: UI scaling to 200%, Options in Tools, Lock vault in File, first sizes and headings (the owner)
@@ -41,10 +41,10 @@ DialogWindow {
     id: passwordWindow
     memoryName: "masterPassword"
     // As the owner measured it.
-    firstWidth: 445 * Appearance.factor
-    firstHeight: 210 * Appearance.factor
+    firstWidth: 445 * CScale.factor
+    firstHeight: 210 * CScale.factor
     title: qsTr("Change master password or keyfile")
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: CStandardButton.Ok | CStandardButton.Cancel
 
     property url keyfile
     readonly property bool passwordsAgree: newPassword.text !== "" && newPassword.text === repeatedPassword.text
@@ -62,7 +62,7 @@ DialogWindow {
     }
 
     // Set once the button exists; a binding to it made earlier never took hold.
-    Component.onCompleted: passwordWindow.standardButton(Dialog.Ok).enabled = Qt.binding(function() { return passwordWindow.ready })
+    Component.onCompleted: passwordWindow.standardButton(CStandardButton.Ok).enabled = Qt.binding(function() { return passwordWindow.ready })
 
     onAccepted: {
         VaultController.changeMasterPassword(currentPassword.text, newPassword.text, repeatedPassword.text,
@@ -77,8 +77,8 @@ DialogWindow {
         repeatedPassword.clear()
     }
 
-    ExactColumn {
-        gap: 8 * Appearance.factor
+    CExactColumn {
+        gap: 8 * CScale.factor
         PasswordField {
             id: currentPassword
             objectName: "currentPasswordField"
@@ -91,7 +91,7 @@ DialogWindow {
             placeholderText: qsTr("New master password")
             Layout.fillWidth: true
             // The current password apart from the new pair (the owner, D-082).
-            Layout.topMargin: 8 * Appearance.factor
+            Layout.topMargin: 8 * CScale.factor
         }
         PasswordField {
             id: repeatedPassword
@@ -100,41 +100,41 @@ DialogWindow {
             Layout.fillWidth: true
             onAccepted: if (passwordWindow.ready) passwordWindow.accept()
         }
-        Label {
+        CText {
             visible: repeatedPassword.text !== "" && !passwordWindow.passwordsAgree
             text: qsTr("The two passwords are not the same yet.")
         }
-        CheckBox {
+        CTickBox {
             id: useKeyfile
             objectName: "changeUseKeyfileBox"
             // 22 high, at the left edge, as in the mockup (D-082).
-            topPadding: 2 * Appearance.factor
-            bottomPadding: 2 * Appearance.factor
+            topPadding: 2 * CScale.factor
+            bottomPadding: 2 * CScale.factor
             leftPadding: 0
-            Layout.topMargin: 8 * Appearance.factor
+            Layout.topMargin: 8 * CScale.factor
             text: qsTr("Also lock the vault with a keyfile")
         }
-        ExactColumn {
+        CExactColumn {
             visible: useKeyfile.checked
-            gap: 8 * Appearance.factor
-            Label {
+            gap: 8 * CScale.factor
+            CText {
                 text: qsTr("Without its keyfile the vault cannot be opened, not even with the right password. Keep a copy of the keyfile somewhere safe, apart from the vault.")
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
-            Label {
+            CText {
                 text: passwordWindow.keyfile.toString() === "" ? qsTr("No keyfile chosen yet.")
                       : qsTr("Keyfile: %1").arg(decodeURIComponent(passwordWindow.keyfile.toString().replace(/^.*\//, "")))
                 elide: Text.ElideMiddle
                 opacity: 0.8
                 Layout.fillWidth: true
             }
-            ExactRow {
-                Button {
+            CExactRow {
+                CButton {
                     text: qsTr("Choose a keyfile…")
                     onClicked: chooseDialog.open()
                 }
-                Button {
+                CButton {
                     text: qsTr("Make a new keyfile…")
                     onClicked: makeDialog.open()
                 }
@@ -147,7 +147,6 @@ DialogWindow {
         memoryName: "MasterPasswordWindow.chooseDialog"
         parentWindow: passwordWindow
         title: qsTr("Choose a keyfile")
-        fileMode: FileDialog.OpenFile
         onAccepted: passwordWindow.keyfile = selectedFile
     }
     FilePicker {
@@ -155,7 +154,7 @@ DialogWindow {
         memoryName: "MasterPasswordWindow.makeDialog"
         parentWindow: passwordWindow
         title: qsTr("Where should the new keyfile be kept?")
-        fileMode: FileDialog.SaveFile
+        saves: true
         defaultSuffix: "chronovaultkey"
         nameFilters: [qsTr("Chrono Vault keyfiles (*.chronovaultkey)")]
         onAccepted: VaultController.makeKeyfile(selectedFile)

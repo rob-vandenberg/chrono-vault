@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 1.2.148
+# tests/integration/CMakeLists.txt 2.0.151
 
 # --- Version history ----------------------------------------------------
+# v2.0.151: The Chrono Quick Library's test helpers
 # v1.2.148: test_deleting (D-089)
 # v1.2.144: test_about_box (D-021)
 # v1.1.142: test_double_vaults (D-088)
@@ -67,18 +68,6 @@ target_link_libraries(test_main_window PRIVATE
 chrono_vault_strict_warnings(test_main_window)
 chrono_vault_add_test(test_main_window)
 
-qt_add_executable(test_about_box test_about_box.cpp)
-target_link_libraries(test_about_box PRIVATE
-    chrono_vault_ui
-    chrono_vault_uiplugin
-    Qt6::Gui
-    Qt6::Qml
-    Qt6::Quick
-    Qt6::Test
-)
-chrono_vault_strict_warnings(test_about_box)
-chrono_vault_add_test(test_about_box)
-
 qt_add_executable(test_vault_controller test_vault_controller.cpp)
 target_link_libraries(test_vault_controller PRIVATE chrono_vault_ui Qt6::Gui Qt6::Test)
 chrono_vault_strict_warnings(test_vault_controller)
@@ -122,11 +111,6 @@ qt_add_executable(test_dialog_keys test_dialog_keys.cpp intuitive_fixture.h)
 target_link_libraries(test_dialog_keys PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_dialog_keys)
 chrono_vault_add_test(test_dialog_keys)
-
-qt_add_executable(test_exact_scaling test_exact_scaling.cpp intuitive_fixture.h)
-target_link_libraries(test_exact_scaling PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
-chrono_vault_strict_warnings(test_exact_scaling)
-chrono_vault_add_test(test_exact_scaling)
 
 # Every dialog in the one design, at 100% and at 200% apart (D-082, OR-11).
 qt_add_executable(test_dialog_design test_dialog_design.cpp intuitive_fixture.h)
@@ -176,7 +160,7 @@ chrono_vault_strict_warnings(test_pages_second)
 chrono_vault_add_test(test_pages_second)
 
 qt_add_executable(test_tray test_tray.cpp)
-target_link_libraries(test_tray PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::Test)
+target_link_libraries(test_tray PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_tray)
 chrono_vault_add_test(test_tray)
 
@@ -189,21 +173,6 @@ qt_add_executable(test_windows test_windows.cpp)
 target_link_libraries(test_windows PRIVATE chrono_vault_ui Qt6::Gui Qt6::Network Qt6::Test)
 chrono_vault_strict_warnings(test_windows)
 chrono_vault_add_test(test_windows)
-
-qt_add_executable(test_updater test_updater.cpp)
-target_link_libraries(test_updater PRIVATE chrono_vault_ui Qt6::Network Qt6::Test)
-chrono_vault_strict_warnings(test_updater)
-chrono_vault_add_test(test_updater)
-
-qt_add_executable(test_appearance test_appearance.cpp)
-target_link_libraries(test_appearance PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::Test)
-chrono_vault_strict_warnings(test_appearance)
-chrono_vault_add_test(test_appearance)
-
-qt_add_executable(test_update_windows test_update_windows.cpp)
-target_link_libraries(test_update_windows PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::Network Qt6::Test)
-chrono_vault_strict_warnings(test_update_windows)
-chrono_vault_add_test(test_update_windows)
 
 qt_add_executable(test_customizing test_customizing.cpp)
 target_link_libraries(test_customizing PRIVATE chrono_vault_ui Qt6::Gui Qt6::Test)
@@ -231,12 +200,12 @@ chrono_vault_strict_warnings(test_website_icons)
 chrono_vault_add_test(test_website_icons)
 
 qt_add_executable(test_item_pages test_item_pages.cpp)
-target_link_libraries(test_item_pages PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::Test)
+target_link_libraries(test_item_pages PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_item_pages)
 chrono_vault_add_test(test_item_pages)
 
 qt_add_executable(test_file_pickers test_file_pickers.cpp)
-target_link_libraries(test_file_pickers PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::Test)
+target_link_libraries(test_file_pickers PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_file_pickers)
 chrono_vault_add_test(test_file_pickers)
 
@@ -385,3 +354,23 @@ target_include_directories(test_double_vaults PRIVATE "${PROJECT_SOURCE_DIR}/tes
 target_link_libraries(test_double_vaults PRIVATE chrono_vault_ui Qt6::Gui Qt6::Network Qt6::Test)
 chrono_vault_strict_warnings(test_double_vaults)
 chrono_vault_add_test(test_double_vaults)
+
+# What comes from the Chrono Quick Library, and the settings of version 1.
+qt_add_executable(test_library_windows test_library_windows.cpp intuitive_fixture.h)
+target_link_libraries(test_library_windows PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_library_windows)
+chrono_vault_add_test(test_library_windows)
+
+# The program ends, or stays, while another of its windows is open.
+qt_add_executable(test_closing test_closing.cpp intuitive_fixture.h)
+target_link_libraries(test_closing PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::GuiPrivate Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_closing)
+chrono_vault_add_test(test_closing)
+
+# No color in the code, and Chrono Vault's own readable in every theme; the check is the library's.
+qt_add_executable(test_theme_colours test_theme_colours.cpp)
+target_include_directories(test_theme_colours PRIVATE "${CHRONO_VAULT_QUICK_LIBRARY}/tests")
+target_compile_definitions(test_theme_colours PRIVATE SOURCE_FOLDER="${PROJECT_SOURCE_DIR}")
+target_link_libraries(test_theme_colours PRIVATE chrono_quick Qt6::Gui Qt6::Test)
+chrono_vault_strict_warnings(test_theme_colours)
+chrono_vault_add_test(test_theme_colours)

@@ -22,9 +22,10 @@
 #include <QQmlComponent>
 
 // --- Version ------------------------------------------------------------
-// test_vault_rows.cpp 1.2.148
+// test_vault_rows.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The Chrono Quick Library's test helpers
 // v1.2.148: A row shows the full name of the vault's file (D-084)
 // v1.1.136: Another primary and kept credentials apart, as test_vault_row_credentials (OR-11)
 // v0.8.127: Make primary asks the master password, the current primary's (D-074)
@@ -98,7 +99,7 @@ private slots:
 
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         const QString name = QFileInfo(first).completeBaseName();
         QTRY_COMPARE(there(QStringLiteral("placeLine_") + name)->property("text").toString(),
                      QStringLiteral("This computer: %1").arg(QDir::toNativeSeparators(first)));
@@ -146,7 +147,7 @@ private slots:
         QTRY_VERIFY(controller->vaultPath() == first && controller->state() == State::Unlocked && controller->isIdle());
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         const auto doubleClick = [this](const QString& name) {
             QQuickItem* line = there(QStringLiteral("placeLine_") + name);
             QVERIFY(line);
@@ -175,7 +176,7 @@ private slots:
         const QString second = QStringLiteral("second");
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         QTRY_VERIFY(there(QStringLiteral("padlock_") + first) && there(QStringLiteral("padlock_") + second));
         QVERIFY(opened(second) && !opened(first));
         QVERIFY(entry(QStringLiteral("openVault_"), first));
@@ -533,10 +534,10 @@ private slots:
     void a_menu_fits_its_entries_and_closes_with_its_window()
     {
         QQmlComponent made(engine.get());
-        made.setData("import QtQuick\nimport QtQuick.Controls\n"
-                     "Item { id: all; property Menu small: Menu { MenuItem { text: 'Copy' } MenuSeparator {} }\n"
-                     "property Menu large: Menu { MenuItem { text: 'Copy' } MenuItem { objectName: 'long'; text: 'An entry that is a good deal longer' } }\n"
-                     "ComboBox { objectName: 'box'; y: 200; model: ['One', 'Two'] } }", QUrl());
+        made.setData("import QtQuick\nimport Chrono.Quick\n"
+                     "Item { id: all; property CMenu small: CMenu { CMenuItem { text: 'Copy' } CMenuSeparator {} }\n"
+                     "property CMenu large: CMenu { CMenuItem { text: 'Copy' } CMenuItem { objectName: 'long'; text: 'An entry that is a good deal longer' } }\n"
+                     "CDropDown { objectName: 'box'; y: 200; model: ['One', 'Two'] } }", QUrl());
         std::unique_ptr<QObject> all(made.create());
         QVERIFY2(all, qPrintable(made.errorString()));
         auto* item = qobject_cast<QQuickItem*>(all.get());

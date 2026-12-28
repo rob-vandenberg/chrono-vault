@@ -16,58 +16,81 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Dialogs
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// FilePicker.qml 0.2.51
+// FilePicker.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The library's file window
 // v0.2.51: Initial release (D-055)
 
-// A file dialog as Chrono Viewer's (D-055), in place of Qt Quick's own,
-// which on Linux is Qt's fallback with a fixed path and few places. It has
-// the properties and signals of Qt's FileDialog that Chrono Vault uses, so
-// a window only names it differently; FilePickers shows the dialog.
+// The library's window to open or save a file, with addresses (url) as the
+// rest of the program has them, and closed by a lock.
 QtObject {
     id: picker
     property string memoryName: ""
     property string title: ""
-    property int fileMode: FileDialog.OpenFile
+    property bool saves: false
     property var nameFilters: []
     property string defaultSuffix: ""
     property url selectedFile
-    property url currentFolder: FilePickers.homeFolder()
-    // The window it opens over: an item of that window, or the window.
+    property url currentFolder: CFiles.url(CFiles.home())
+    // The window it opens over.
     property var parentWindow: null
 
     signal accepted()
     signal rejected()
 
+    property int stateBefore: 0
+    // Made when it opens the first time: there are many pickers, and few are used.
+    property CFileDialog dialog: null
+    readonly property Component maker: Component { CFileDialog {
+        objectName: "filePickerWindow"
+        transientParent: !picker.parentWindow || picker.parentWindow instanceof Window ? picker.parentWindow : picker.parentWindow.Window.window
+        placeKey: "windows/" + (picker.memoryName !== "" ? picker.memoryName : "file")
+        firstSize: Qt.size(880, 640)
+        mode: picker.saves ? CFileDialog.Save : CFileDialog.Open
+        nameFilters: picker.nameFilters.length > 0 ? picker.nameFilters : [qsTr("All files (*)")]
+        defaultSuffix: picker.defaultSuffix
+        onChosen: paths => {
+            if (VaultController.state !== picker.stateBefore) {
+                picker.rejected()
+                return
+            }
+            picker.selectedFile = CFiles.url(paths[0])
+            // The next time it opens where the person went.
+            picker.currentFolder = CFiles.url(CFiles.above(paths[0]))
+            picker.accepted()
+        }
+        onRejected: picker.rejected()
+    } }
     // A lock while the dialog is open closes it as Cancel: what it was asked
     // for belongs to a vault that is now locked.
-    property bool picking: false
     property Connections lockWatcher: Connections {
         target: VaultController
         function onStateChanged() {
-            if (picker.picking)
-                FilePickers.closeOpenDialog()
+            if (picker.dialog && picker.dialog.visible)
+                picker.dialog.press(CStandardButton.Cancel)
         }
     }
 
+    // Proposes a name to save under, one that the window doesn't refuse: a sign that no file name can have becomes "_",
+    // a dot at the end goes, and a name that Windows keeps for itself, such as "aux.c", gets a "_" in front.
+    function propose(name) {
+        let good = name.replace(/[\\\/:*?"<>|\x00-\x1f]/g, "_").trim().replace(/[. ]+$/, "")
+        if (!CFiles.isGoodName(good))
+            good = "_" + good
+        selectedFile = currentFolder + "/" + encodeURIComponent(good)
+    }
     function open() {
-        const stateBefore = VaultController.state
-        picking = true
-        const chosen = FilePickers.pick(memoryName, title, fileMode === FileDialog.SaveFile, nameFilters,
-                                        defaultSuffix, selectedFile, currentFolder, parentWindow)
-        picking = false
-        if (chosen.toString() === "" || VaultController.state !== stateBefore) {
-            rejected()
-            return
-        }
-        selectedFile = chosen
-        // The next time it opens where the person went, as Qt's own does.
-        const path = chosen.toString()
-        currentFolder = path.substring(0, path.lastIndexOf("/"))
-        accepted()
+        stateBefore = VaultController.state
+        if (!dialog)
+            dialog = maker.createObject(picker)
+        const file = CFiles.path(selectedFile)
+        dialog.title = title
+        dialog.folder = file !== "" ? CFiles.above(file) : CFiles.path(currentFolder)
+        dialog.fileName = file !== "" ? CFiles.nameOf(file) : ""
+        dialog.ask()
     }
 }

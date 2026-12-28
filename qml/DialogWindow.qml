@@ -16,13 +16,15 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// DialogWindow.qml 1.2.144
+// DialogWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The library's dialog, with this program's own rules
 // v1.2.144: The edge, the gaps and the standard buttons' look can be set (the About box)
 // v0.8.122: Enter never presses a button that says enterNeverPresses (Delete a vault, D-083)
 // v0.8.121: The edge 16, 8 between buttons, buttons alike only inside a group, 28 high (D-082)
@@ -39,507 +41,166 @@ import QtQuick.Layouts
 // v0.0.7: An application window with the program's font, so the UI scaling reaches it (D-023)
 // v0.0.4: Initial release
 
-// A dialog as a window of its own (D-020): movable and resizable, it remembers
-// its size and place under its name and opens centred over the main window the
-// first time. Its buttons and answers are those of Qt's own Dialog.
-// An application window, not a plain one: only that carries a font, which
-// the UI scaling needs to reach the dialog's controls (D-023).
-ApplicationWindow {
+// Every dialog of Chrono Vault: the library's dialog, with what the owner
+// decided for this program (D-079, D-082, D-083). Its buttons are those named
+// by "standardButtons"; buttons of its own stand at the left ("ownAtLeft")
+// or before the standard ones ("ownAtRight") and answer their click themselves.
+CDialog {
     id: dialogWindow
-    font: Appearance.font
-    // The program's colours, never the desktop theme's (D-023).
-    Component.onCompleted: {
-        Appearance.dress(this)
-        markLetters()
-    }
-
     property string memoryName: ""
-    property alias standardButtons: buttonBox.standardButtons
-    readonly property bool opened: visible
+    property int standardButtons: CStandardButton.NoButton
     default property alias content: contentArea.data
-    // Buttons of the dialog's own, at the bottom left (as Check for update in
-    // About); the standard buttons stay at the bottom right.
-    property alias leftButtons: leftArea.data
-    // Buttons of the dialog's own at the bottom right, before the standard ones
-    // (as Download and Skip this update before Cancel).
-    property alias rightButtons: rightArea.data
-    property bool answered: false
-    // The button selected when the window opens, with the keyboard and its
-    // blue edge: the highlighted one, or what a window names itself (the safe
-    // one, when the other cannot be undone). Enter presses only the selected
-    // button (D-079).
-    property int defaultButton: Dialog.NoButton
-    property Item defaultItem: null
+    property alias contentGap: contentArea.gap
+    function has(button) { return (standardButtons & button) !== 0 }
+
+    // The decision at the right; Discard apart at the far left, in red.
+    buttons: [CStandardButton.Yes, CStandardButton.Ok, CStandardButton.Save, CStandardButton.Retry, CStandardButton.No,
+              CStandardButton.Close, CStandardButton.Cancel].filter(button => has(button))
+    leftButtons: has(CStandardButton.Discard) ? [{button: CStandardButton.Discard, isDanger: true}] : []
+    // Never Retry or Discard: what Enter does loses nothing.
+    defaultButton: {
+        const one = [CStandardButton.Ok, CStandardButton.Save, CStandardButton.Yes, CStandardButton.Close, CStandardButton.Cancel,
+                     CStandardButton.No].find(each => has(each))
+        return one === undefined ? null : one
+    }
+    // Enter presses the button that has the keyboard, never another one; the
+    // default one too where a window says so (Sync conflict, D-082).
+    enterNeedsButton: true
+
+    // The button selected when the window opens, unless the window puts the
+    // keyboard in a field itself (D-079).
     readonly property Item enterTarget: {
-        if (defaultItem)
-            return defaultItem
-        for (let i = 0; i < rightArea.children.length; ++i) {
-            const own = rightArea.children[i]
-            if (own.highlighted === true && own.visible)
-                return own
-        }
-        const wanted = defaultButton !== Dialog.NoButton ? [defaultButton]
-                     : [Dialog.Ok, Dialog.Save, Dialog.Yes, Dialog.Close, Dialog.Cancel, Dialog.No] // never Discard
-        const all = buttonBox.standardButtons
-        for (const one of wanted) {
-            if ((all & one) && buttonBox.standardButton(one))
-                return buttonBox.standardButton(one)
-        }
-        return null
+        const one = defaultItem || button(defaultButton !== null ? defaultButton : buttons[0])
+        return one && one.enabled && one.visible ? one : null
     }
-    // Enter presses the selected button, the default one too while the
-    // keyboard is on no button (Sync conflict: Apply once it can be used, the
-    // owner, D-082).
-    property bool enterWithoutButton: false
-    // A button, not a tick box or a choice.
-    function isButton(item) {
-        return item && typeof item.click === "function" && !item.indicator
-    }
-    function isTyping(item) {
-        return item && item.cursorPosition !== undefined
-    }
-    // A field to type in anywhere in the window's content (a text only to
-    // read, as the licences, is none).
-    function hasFields(item) {
-        const from = item || contentArea
-        for (let i = 0; i < from.children.length; ++i) {
-            const one = from.children[i]
-            if (one.visible && ((isTyping(one) && !one.readOnly) || hasFields(one)))
-                return true
-        }
-        return false
-    }
-    // Esc presses Cancel, or Close in a window without a field; nothing else
-    // (the owner, D-079).
-    function escTarget() {
-        const cancel = buttonBox.standardButton(Dialog.Cancel)
-        if (cancel && cancel.visible && cancel.enabled)
-            return cancel
-        const close = buttonBox.standardButton(Dialog.Close)
-        if (close && close.visible && close.enabled && !hasFields())
-            return close
-        return null
-    }
-    function pressEscape() {
-        const target = escTarget()
-        if (target)
-            target.click()
-    }
-    // Yes and No without a field: Y and N press them, the letter underlined
-    // and the translator's own (D-079).
-    readonly property bool asksYesNo: (standardButtons & Dialog.Yes) !== 0 && (standardButtons & Dialog.No) !== 0
-    property string yesLetter: ""
-    property string noLetter: ""
-    function letterOf(text) {
-        const at = text.indexOf("&")
-        return at >= 0 && at + 1 < text.length ? text.charAt(at + 1).toUpperCase() : ""
-    }
-    function markLetters() {
-        const discard = buttonBox.standardButton(Dialog.Discard)
-        if (discard)
-            discard.visible = false
-        const yes = buttonBox.standardButton(Dialog.Yes)
-        const no = buttonBox.standardButton(Dialog.No)
-        // The translator's letters press the buttons; the words are shown
-        // without the "&": a "&" given to a button while it is made leaves it
-        // without any text at all (0.8.121, the dialog pictures).
-        const yesWords = qsTr("&Yes")
-        const noWords = qsTr("&No")
-        if (yes)
-            yes.text = yesWords.replace("&", "")
-        if (no)
-            no.text = noWords.replace("&", "")
-        yesLetter = yes ? letterOf(yesWords) : ""
-        noLetter = no ? letterOf(noWords) : ""
-    }
-    onStandardButtonsChanged: markLetters()
-    // A dialog of text, a few fields and buttons: one width for all of them,
-    // exactly as tall as its content, never resized, no size remembered. A
-    // window with a list, an editor or a file view says false: it is resized
-    // by the person and remembers that under its own name (the owner, D-082).
-    property bool fitsContent: true
-    // Opened: the keyboard on its button, unless the window put it in a field.
-    function focusDefault() {
-        if (!isTyping(activeFocusItem) && enterTarget && enterTarget.enabled && enterTarget.visible)
-            enterTarget.forceActiveFocus(Qt.TabFocusReason)
-    }
-    // A button holding the keyboard is the selected one, which Enter presses,
-    // so it always shows its blue edge (the owner, D-079). Passed on through
-    // the button row, or given back as the window becomes active, it would
-    // arrive as "other" or "window", which Qt draws without the edge.
+    firstItem: enterTarget
+    function standardButton(which) { return button(which) }
+    // A button holding the keyboard is the selected one, which Enter presses, so it always shows its edge (D-079). Given back as the
+    // window becomes active, the keyboard would arrive as "window", which is drawn without the edge.
     Connections {
-        target: dialogWindow.isButton(dialogWindow.activeFocusItem) ? dialogWindow.activeFocusItem : null
-        ignoreUnknownSignals: true
+        target: dialogWindow.activeFocusItem instanceof CButton ? dialogWindow.activeFocusItem : null
         function onFocusReasonChanged() { dialogWindow.markSelected() }
     }
     onActiveFocusItemChanged: markSelected()
     function markSelected() {
         const on = activeFocusItem
-        if (isButton(on) && on.focusReason !== undefined
-                && (on.focusReason === Qt.OtherFocusReason || on.focusReason === Qt.ActiveWindowFocusReason))
+        if (on instanceof CButton && (on.focusReason === Qt.OtherFocusReason || on.focusReason === Qt.ActiveWindowFocusReason))
             on.focusReason = Qt.TabFocusReason
     }
 
     signal shown()
-    signal accepted()
-    signal rejected()
     signal discarded()
-
-    // Shown without taking the keyboard from someone who is typing (an update
-    // found by itself, D-024).
-    function openQuietly() {
-        answered = false
-        if (!memory.hasSaved() && transientParent) {
-            x = transientParent.x + (transientParent.width - width) / 2
-            y = transientParent.y + (transientParent.height - height) / 2
-        }
-        show()
-        shown()
-    }
-    // Paragraphs for one label with textFormat Text.RichText, 8 pixels
-    // apart, as within a group (the owner, D-082); never read as markup.
-    function paragraphs(list) {
-        const escape = function(text) {
-            return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        }
-        const apart = Math.round(8 * Appearance.factor)
-        let joined = ""
-        for (let i = 0; i < list.length; ++i)
-            joined += "<p style=\"margin-top:0; margin-bottom:" + (i + 1 < list.length ? apart : 0) + "px\">" + escape(list[i]) + "</p>"
-        return joined
-    }
-    // A link for a label: the words (already translated) escaped, never read
-    // as markup.
-    function link(address, words) {
-        const escape = function(text) {
-            return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
-        }
-        return "<a href=\"" + escape(address) + "\">" + escape(words) + "</a>"
-    }
-
-    // While false the window cannot be closed (the system is installing).
-    property bool closable: true
-
-    function open() {
-        answered = false
-        if (!memory.hasSaved() && transientParent) {
-            x = transientParent.x + (transientParent.width - width) / 2
-            y = transientParent.y + (transientParent.height - height) / 2
-        }
-        show()
-        raise()
-        requestActivate()
-        focusDefault()
-        shown()
-    }
-    function accept() {
-        answered = true
+    mayClose: button => {
+        if (button !== CStandardButton.Discard)
+            return true
+        // Closed first, without a word of Cancel: what comes next can open a window.
+        CWindowBlocker.closeFrom(dialogWindow)
         hide()
-        accepted()
-    }
-    function reject() {
-        if (!closable)
-            return
-        answered = true
-        hide()
-        rejected()
-    }
-    function discard() {
-        answered = true
         discarded()
+        return false
     }
-    function buttonBox_yes() { return buttonBox.standardButton(Dialog.Yes) }
-    function buttonBox_no() { return buttonBox.standardButton(Dialog.No) }
-    function selectNext(forward) {
-        let next = activeFocusItem
-        for (let step = 0; step < 50; ++step) {
-            next = next.nextItemInFocusChain(forward)
-            if (!next || next === activeFocusItem)
-                return
-            if (isButton(next) && next.visible && next.enabled) {
-                next.forceActiveFocus(forward ? Qt.TabFocusReason : Qt.BacktabFocusReason)
-                return
-            }
-        }
+    onOpened: {
+        // Esc is Cancel, and Close only in a window without a field; nothing else, so never No (D-079).
+        escapeButton = has(CStandardButton.Cancel) ? CStandardButton.Cancel
+                       : has(CStandardButton.Close) && !firstField(contentArea) ? CStandardButton.Close : "none"
+        shown()
     }
-    function standardButton(button) {
-        return buttonBox.standardButton(button)
+    // Its own button in the title bar is always Cancel.
+    onClosing: close => {
+        reject()
+        close.accepted = !visible // one left open would stop the end of the program
+    }
+    function accept() { finish(CStandardButton.Ok) }
+    function discard() { press(CStandardButton.Discard) }
+    function reject() {
+        if (isClosable && visible)
+            finish(CStandardButton.Cancel)
     }
 
-    // A title and ×, never minimize or maximize (D-079).
-    flags: Appearance.questionFlags
-    modality: Qt.ApplicationModal
-    visible: false
-    // The edge around everything: 16 pixels on all four sides, the bottom
-    // too (the owner, D-082); a window with a layout of its own sets another.
-    property real edge: 16 * Appearance.factor
-    // The room between the parts of the content, and between the content and
-    // the buttons (16 pixels, the owner, D-082).
-    property alias contentGap: contentArea.gap
-    // A face of its own for the standard buttons (the About box); the button
-    // takes its size from it. Without one, the style's.
-    property Component standardButtonFace: null
-    property real buttonsGap: 16 * Appearance.factor
-    // 8 pixels between the buttons of one group (the owner, D-082).
-    readonly property real buttonGap: 8 * Appearance.factor
-    // Buttons, fields and choices in a dialog are 28 pixels high, buttons
-    // at least 88 wide (the owner, D-082): the style reads this.
-    readonly property bool dialogDesign: true
-    // The width of every dialog that fits its content: 440, a window of
-    // fields with long values (WebDAV) wider (the owner, D-082).
+    // Yes and No without a field: Y and N press them, the translator's own
+    // letters (D-079).
+    readonly property bool asksYesNo: has(CStandardButton.Yes) && has(CStandardButton.No)
+    function letterOf(text) {
+        const at = text.indexOf("&")
+        return at >= 0 ? text.charAt(at + 1).toUpperCase() : ""
+    }
+    Shortcut {
+        sequences: [dialogWindow.letterOf(qsTr("&Yes"))]
+        enabled: dialogWindow.active && dialogWindow.asksYesNo
+        onActivated: if (!dialogWindow.firstField(contentArea)) dialogWindow.button(CStandardButton.Yes).click()
+    }
+    Shortcut {
+        sequences: [dialogWindow.letterOf(qsTr("&No"))]
+        enabled: dialogWindow.active && dialogWindow.asksYesNo
+        onActivated: if (!dialogWindow.firstField(contentArea)) dialogWindow.button(CStandardButton.No).click()
+    }
+
+    // A dialog of text, a few fields and buttons: one width for all of them,
+    // exactly as tall as its content, never resized, no size remembered. A
+    // window with a list, an editor or a file view says false: the person
+    // resizes it, and it remembers that under its own name (D-082).
+    property bool fitsContent: true
     property real fitWidth: 440
-    readonly property real simpleWidth: Math.round(fitWidth * Appearance.factor)
-    // A dialog that fits its content in height, but may be made wider, so a
-    // long address shows whole (WebDAV, the owner, D-082).
     property bool widthResizable: false
-    // The room the screen gives a window, its frame taken off.
-    readonly property real roomHigh: Appearance.screenRoom(dialogWindow).height - Appearance.frameOf(dialogWindow).height
-    // Buttons are alike in width only inside a group that belongs together
-    // (the owner, D-082): the decision at the right (its own buttons and the
-    // standard ones) is one group; at the left, a ButtonGap starts a new one.
-    readonly property real buttonWidth: {
-        let widest = 0
-        for (let i = 0; i < rightArea.children.length; ++i) {
-            const one = rightArea.children[i]
-            if (isButton(one) && one.visible)
-                widest = Math.max(widest, one.implicitWidth)
-        }
-        const boxed = buttonBox.contentChildren
-        for (let i = 0; i < boxed.length; ++i) {
-            if (boxed[i].visible)
-                widest = Math.max(widest, boxed[i].implicitWidth)
-        }
-        return Math.ceil(widest)
-    }
-    // The widest button of the left group the button is in.
-    function leftGroupWidth(button) {
-        const all = leftArea.children
-        let at = 0
-        while (at < all.length && all[at] !== button)
-            ++at
-        let first = at
-        while (first > 0 && isButton(all[first - 1]))
-            --first
-        let widest = 0
-        for (let i = first; i < all.length && isButton(all[i]); ++i) {
-            if (all[i].visible)
-                widest = Math.max(widest, all[i].implicitWidth)
-        }
-        return Math.ceil(widest)
-    }
-    // Between two groups of buttons at the left: 16 pixels more than
-    // between the buttons of one group (the mockups, D-082).
-    component ButtonGap: Item {
-        implicitWidth: 16 * Appearance.factor
-        implicitHeight: 1
-    }
-    function sizeOwnButtons() {
-        for (let i = 0; i < rightArea.children.length; ++i) {
-            const one = rightArea.children[i]
-            if (isButton(one))
-                one.Layout.preferredWidth = Qt.binding(function() { return dialogWindow.buttonWidth })
-        }
-        for (let i = 0; i < leftArea.children.length; ++i) {
-            const one = leftArea.children[i]
-            if (isButton(one))
-                one.Layout.preferredWidth = Qt.binding(function() { return dialogWindow.leftGroupWidth(one) })
-        }
-    }
-    // The size it first opens at; then the person's own, which scales along
-    // with the UI scaling (D-070).
-    property real firstWidth: Math.max(400 * Appearance.factor, layout.implicitWidth + 2 * edge)
-    property real firstHeight: Math.max(160 * Appearance.factor, layout.implicitHeight + 2 * edge)
-    readonly property real fittedHeight: Math.min(Math.ceil(layout.implicitHeight + 2 * edge), roomHigh)
-    width: fitsContent ? minimumWidth : memory.wide(firstWidth, minimumWidth, memory.own)
-    height: fitsContent ? fittedHeight : memory.high(firstHeight, minimumHeight, memory.own)
-    // Never narrower than its content can take, so nothing is cut off or
-    // pushed outside: texts wrap within their reading width, and the window
-    // only grows wider (D-061).
-    // One width for every dialog that fits its content: its texts wrap
-    // within it, its fields fill it (D-082).
-    minimumWidth: fitsContent ? simpleWidth : layout.implicitWidth + 2 * edge
-    // A text taller than the screen scrolls inside the window (D-082).
-    minimumHeight: fitsContent ? fittedHeight : Math.min(layout.implicitHeight + 2 * edge, roomHigh)
+    readonly property real simpleWidth: Math.round(fitWidth * CScale.factor)
+    readonly property size screenRoom: CWindowTools.roomFor(dialogWindow)
+    readonly property real fittedHeight: Math.min(Math.ceil(wantedHeight), screenRoom.height)
+    property real firstWidth: Math.max(400 * CScale.factor, wantedWidth)
+    property real firstHeight: Math.max(160 * CScale.factor, wantedHeight)
+    placeKey: fitsContent || memoryName === "" ? "" : "windows/" + memoryName
+    isForgetting: fitsContent
+    firstSize: Qt.size((fitsContent ? simpleWidth : firstWidth) / CScale.factor, (fitsContent ? fittedHeight : firstHeight) / CScale.factor)
+    minimumWidth: fitsContent ? simpleWidth : Math.min(wantedWidth, screenRoom.width)
+    minimumHeight: fitsContent ? fittedHeight : Math.min(wantedHeight, screenRoom.height)
     maximumWidth: fitsContent && !widthResizable ? minimumWidth : 16777215
     maximumHeight: fitsContent ? fittedHeight : 16777215
-    color: palette.window
+    Binding on width { when: dialogWindow.fitsContent && !dialogWindow.widthResizable; value: dialogWindow.simpleWidth }
+    Binding on height { when: dialogWindow.fitsContent; value: dialogWindow.fittedHeight }
 
-    // Closed with its own title bar button: the same as Cancel.
-    onClosing: function(close) {
-        if (!closable) {
-            close.accepted = false
-            return
-        }
-        if (!answered) {
-            answered = true
-            rejected()
-        }
+    // Paragraphs for one text with textFormat Text.RichText, 8 pixels apart,
+    // as within a group (D-082); never read as markup.
+    function paragraphs(list) {
+        return list.map((words, index) => "<p style=\"margin-top:0; margin-bottom:" + (index + 1 < list.length ? 8 : 0) + "px\">"
+                                          + escaped(words) + "</p>").join("")
+    }
+    // A link for a text: the words (already translated) never read as markup.
+    function link(address, words) { return "<a href=\"" + escaped(address) + "\">" + escaped(words) + "</a>" }
+    function escaped(text) {
+        return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
     }
 
-    WindowMemory {
-        id: memory
-        window: dialogWindow
-        name: dialogWindow.fitsContent ? "" : dialogWindow.memoryName
-    }
-
-    // Only the active window's: a dialog made inside another has this key too,
-    // and two of them at once would make neither answer.
-    Shortcut {
-        sequences: [StandardKey.Cancel]
-        enabled: Appearance.focusWindow === dialogWindow
-        onActivated: dialogWindow.pressEscape()
-    }
-    Shortcut {
-        sequences: [dialogWindow.yesLetter]
-        enabled: Appearance.focusWindow === dialogWindow && dialogWindow.asksYesNo && dialogWindow.yesLetter !== ""
-        onActivated: if (!dialogWindow.hasFields()) dialogWindow.buttonBox_yes().click()
-    }
-    Shortcut {
-        sequences: [dialogWindow.noLetter]
-        enabled: Appearance.focusWindow === dialogWindow && dialogWindow.asksYesNo && dialogWindow.noLetter !== ""
-        onActivated: if (!dialogWindow.hasFields()) dialogWindow.buttonBox_no().click()
-    }
-
-    ExactColumn {
-        id: layout
-        anchors.fill: parent
-        anchors.margins: dialogWindow.edge
-        focus: true
-        // Esc also through the window's own keys, as Chrono Viewer's QDialog
-        // takes it (D-052): it closes the dialog when the shortcut did not.
-        Keys.onPressed: function(event) {
-            if (event.key === Qt.Key_Escape && event.modifiers === Qt.NoModifier) {
-                event.accepted = true
-                dialogWindow.pressEscape()
-            } else if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && !event.isAutoRepeat
-                       && (event.modifiers === Qt.NoModifier || event.modifiers === Qt.KeypadModifier)) {
-                // Enter presses the selected button only; a field that is
-                // typed in answers Enter itself (D-079).
-                const on = dialogWindow.activeFocusItem
-                if (dialogWindow.isButton(on) && on.enabled && on.visible) {
-                    event.accepted = true
-                    // Never a button that deletes for good (D-083).
-                    if (on.enterNeverPresses !== true)
-                        on.click()
-                } else if (dialogWindow.enterWithoutButton && !dialogWindow.isButton(on) && !dialogWindow.isTyping(on)) {
-                    const target = dialogWindow.enterTarget
-                    if (target && target.enabled && target.visible) {
-                        event.accepted = true
-                        target.click()
-                    }
-                }
-            } else if ((event.key === Qt.Key_Left || event.key === Qt.Key_Right) && event.modifiers === Qt.NoModifier
-                       && dialogWindow.isButton(dialogWindow.activeFocusItem)) {
-                // The arrows move the selection from button to button.
-                event.accepted = true
-                dialogWindow.selectNext(event.key === Qt.Key_Right)
-            }
-        }
-        // 16 pixels between the content and the buttons, as between groups
-        // (the owner, D-082).
-        gap: dialogWindow.buttonsGap
-
-        // The content scrolls only when the screen is too small for it.
+    // The content scrolls only when the screen is too small for it.
+    Item {
+        parent: dialogWindow.contents
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        implicitWidth: contentArea.implicitWidth
+        implicitHeight: contentArea.implicitHeight
         Flickable {
             id: scroller
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.preferredHeight: contentArea.implicitHeight
-            Layout.preferredWidth: contentArea.implicitWidth
-            implicitWidth: contentArea.implicitWidth
-            implicitHeight: contentArea.implicitHeight
+            anchors.fill: parent
             contentWidth: width
             contentHeight: contentArea.height
-            // Only a dialog that fits its content scrolls as a whole; a
-            // resizable one gives its list or editor the room.
-            clip: dialogWindow.fitsContent && contentArea.implicitHeight > height + 0.5
+            clip: dialogWindow.fitsContent && contentArea.implicitHeight > height + 1
             interactive: clip
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar { policy: scroller.interactive ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+            T.ScrollBar.vertical: CScrollBar { visible: scroller.interactive }
             // A resizable window gives its extra room to the part that grows;
-            // without one its content stays at the top, never spread out
-            // (the owner, D-082).
-            ExactColumn {
+            // without one its content stays at the top (D-082).
+            CExactColumn {
                 id: contentArea
                 objectName: "dialogContent"
+                gap: 8 * CScale.factor
                 width: scroller.width
-                readonly property bool grows: {
-                    for (let i = 0; i < children.length; ++i) {
-                        if (children[i].visible && children[i].Layout.fillHeight)
-                            return true
-                    }
-                    return false
-                }
-                height: dialogWindow.fitsContent || !grows ? Math.max(implicitHeight, dialogWindow.fitsContent ? scroller.height : 0)
-                                                          : scroller.height
+                readonly property bool grows: visibleChildren.some ? visibleChildren.some(one => one.Layout.fillHeight)
+                                                                   : Array.from(visibleChildren).some(one => one.Layout.fillHeight)
+                height: grows && !dialogWindow.fitsContent ? scroller.height : Math.max(implicitHeight, dialogWindow.fitsContent ? scroller.height : 0)
             }
         }
-
-        ExactRow {
-            Layout.fillWidth: true
-            gap: dialogWindow.buttonGap
-            // Discard apart at the far left, in the red of every button with
-            // red text (the owner, D-082); the box's own stays hidden, so
-            // Enter and Esc never reach it.
-            Button {
-                id: discardButton
-                objectName: "discardButton"
-                visible: (dialogWindow.standardButtons & Dialog.Discard) !== 0
-                text: qsTr("Discard")
-                palette.buttonText: "#ff6b6b"
-                onClicked: {
-                    const boxed = buttonBox.standardButton(Dialog.Discard)
-                    if (boxed)
-                        boxed.clicked()
-                }
-            }
-            ExactRow {
-                id: leftArea
-                gap: dialogWindow.buttonGap
-                onChildrenChanged: dialogWindow.sizeOwnButtons()
-            }
-            // The free room between the left buttons and the right ones, so
-            // the right ones stand against the right edge (a row of buttons
-            // cannot grow past them itself).
-            Item {
-                Layout.fillWidth: true
-            }
-            ExactRow {
-                id: rightArea
-                gap: dialogWindow.buttonGap
-                onChildrenChanged: dialogWindow.sizeOwnButtons()
-            }
-            DialogButtonBox {
-                id: buttonBox
-                // No edge, frame or room of its own: the window's edge is the
-                // only one, and the box is exactly as large as its buttons.
-                padding: 0
-                spacing: dialogWindow.buttonGap
-                background: null
-                alignment: Qt.AlignRight
-                // A row as wide as its buttons now, not as they were made.
-                // A row that leaves out a button not shown (Import's own OK).
-                contentItem: Row {
-                    spacing: buttonBox.spacing
-                    Repeater { model: buttonBox.contentModel }
-                }
-                // By its number of buttons: whether they show depends on the box.
-                visible: count > 0
-                contentWidth: implicitWidth
-                // Its buttons shown, each as wide as the widest in the row.
-                implicitWidth: contentItem ? contentItem.implicitWidth : 0
-                implicitHeight: contentItem ? contentItem.implicitHeight : 0
-                delegate: Button {
-                    width: dialogWindow.buttonWidth
-                    Component.onCompleted: {
-                        if (dialogWindow.standardButtonFace)
-                            background = dialogWindow.standardButtonFace.createObject(this, {button: this})
-                    }
-                }
-                onAccepted: dialogWindow.accept()
-                onRejected: dialogWindow.reject()
-                onDiscarded: dialogWindow.discard()
-            }
-        }
+    }
+    Component.onCompleted: {
+        const apart = button(CStandardButton.Discard)
+        if (apart)
+            apart.objectName = "discardButton"
     }
 }

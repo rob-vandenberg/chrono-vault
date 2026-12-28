@@ -16,13 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// CategoryEditor.qml 0.6.92
+// CategoryEditor.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
 // v0.2.58: "Show in sidebar", under "Name:" and 4 pixels higher (the owner)
 // v0.2.57: The icon at the left with a pen badge, the whole icon a button; the name beside it (the owner)
@@ -36,7 +37,7 @@ DialogWindow {
     objectName: "categoryEditor"
     memoryName: "categoryEditor"
     title: qsTr("Edit category")
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: CStandardButton.Ok | CStandardButton.Cancel
 
     property string categoryId: ""
     // The icon to keep: PNG in base64, or "" for the program's own.
@@ -55,18 +56,18 @@ DialogWindow {
         nameField.selectAll()
     }
 
-    readonly property color lineColour: Qt.rgba(palette.text.r, palette.text.g, palette.text.b, 0.14)
+    readonly property color lineColour: Qt.rgba(CStyle.colours.text.r, CStyle.colours.text.g, CStyle.colours.text.b, 0.14)
 
     // The icon at the left with a pen in a small circle, the whole icon a
     // button; the name to its right (the owner, as the item editor's).
-    ExactColumn {
-        gap: 12 * Appearance.factor
-        ExactRow {
-            gap: 16 * Appearance.factor
+    CExactColumn {
+        gap: 12 * CScale.factor
+        CExactRow {
+            gap: 16 * CScale.factor
             Item {
                 objectName: "categoryIcon"
-                Layout.preferredWidth: 52 * Appearance.factor
-                Layout.preferredHeight: 52 * Appearance.factor
+                Layout.preferredWidth: 52 * CScale.factor
+                Layout.preferredHeight: 52 * CScale.factor
                 Image {
                     anchors.fill: parent
                     source: categoryEditor.icon !== "" ? "data:image/png;base64," + categoryEditor.icon
@@ -74,20 +75,21 @@ DialogWindow {
                     sourceSize: Qt.size(width, height)
                     fillMode: Image.PreserveAspectFit
                 }
-                ToolButton {
+                CButton {
+                    flat: true
                     objectName: "categoryIconBadge"
-                    width: 22 * Appearance.factor
+                    width: 22 * CScale.factor
                     height: width
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
-                    anchors.margins: -4 * Appearance.factor
+                    anchors.margins: -4 * CScale.factor
                     icon.source: "qrc:/icons/edit.svg"
-                    icon.color: categoryEditor.palette.buttonText
-                    icon.width: Math.round(12 * Appearance.factor)
-                    icon.height: Math.round(12 * Appearance.factor)
+                    icon.color: CStyle.colours.buttonText
+                    icon.width: Math.round(12 * CScale.factor)
+                    icon.height: Math.round(12 * CScale.factor)
                     background: Rectangle {
                         radius: width / 2
-                        color: categoryEditor.palette.window
+                        color: CStyle.colours.windowBackground
                         border.color: categoryEditor.lineColour
                     }
                     onClicked: iconPicker.start(categoryEditor.defaultIcon)
@@ -99,18 +101,17 @@ DialogWindow {
                     cursorShape: Qt.PointingHandCursor
                     hoverEnabled: true
                     onClicked: iconPicker.start(categoryEditor.defaultIcon)
-                    ToolTip.visible: containsMouse
-                    ToolTip.text: qsTr("Change the icon")
+                    CToolTip { visible: parent.containsMouse; text: qsTr("Change the icon") }
                 }
             }
-            Label {
+            CText {
                 text: qsTr("Name:")
                 Layout.alignment: Qt.AlignVCenter
             }
-            TextField {
+            CTextField {
                 id: nameField
                 objectName: "categoryNameField"
-                Layout.preferredWidth: 280 * Appearance.factor
+                Layout.preferredWidth: 280 * CScale.factor
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
                 onAccepted: categoryEditor.accept()
@@ -118,13 +119,13 @@ DialogWindow {
         }
         // Under "Name:", 4 pixels higher (the owner): past the icon and the
         // row's spacing.
-        CheckBox {
+        CTickBox {
             id: shownBox
             objectName: "categoryShownBox"
             text: qsTr("Show in sidebar")
             // Its own padding taken off, so its square stands under "Name:".
-            Layout.leftMargin: (52 + 16) * Appearance.factor - leftPadding
-            Layout.topMargin: -4 * Appearance.factor
+            Layout.leftMargin: (52 + 16) * CScale.factor - leftPadding
+            Layout.topMargin: -4 * CScale.factor
         }
     }
 

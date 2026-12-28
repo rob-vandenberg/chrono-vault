@@ -12,9 +12,14 @@ exports of other password managers.
 
 ## State
 
-**A first, rudimentary version (0.0.4) for Linux and Windows.** Create a vault, add logins and secure notes, generate
-passwords, show one-time codes, copy with the clipboard cleared, lock and auto-lock, run in the system tray. The vault
-is a local file for now; WebDAV, pCloud and Google Drive follow.
+**Version 2.0 for Linux and Windows.** Vaults on this computer, on a WebDAV server and in Google Drive, with items,
+categories, tags, templates, attachments, one-time codes, an audit of the passwords, and import and export. Light, dark
+and high-contrast themes, or one of your own.
+
+## Building
+
+Qt 6.10 or newer, OpenSSL 3 and CMake, and the Chrono Quick Library in a folder `chrono-quick-library` beside this one
+(or elsewhere, with `-DCHRONO_VAULT_QUICK_LIBRARY=<folder>`).
 
 ## Licence
 

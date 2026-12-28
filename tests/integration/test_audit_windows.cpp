@@ -22,9 +22,10 @@
 #include <QTcpSocket>
 
 // --- Version ------------------------------------------------------------
-// test_audit_windows.cpp 0.8.121
+// test_audit_windows.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The Chrono Quick Library's test helpers
 // v0.8.121: A window that fits the test screen, used once it has that size (P2)
 // v0.6.86: Initial release (D-065)
 

@@ -16,14 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ImportWindow.qml 1.0.134
+// ImportWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.128: The password dialog's action: import (D-073)
 // v0.8.121: Fixed, 440 wide; the vault list under the words Another vault (D-082)
@@ -66,7 +66,7 @@ DialogWindow {
     // Items that differ from the vault's, to be settled after the import.
     signal conflictsToSettle()
     title: qsTr("Import")
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: CStandardButton.Ok | CStandardButton.Cancel
 
     // The vaults it can import from: every vault but the one shown.
     readonly property var otherVaults: {
@@ -92,7 +92,6 @@ DialogWindow {
         if (source === "export") {
             // The window stays open and the file dialog belongs to it, as
             // Browse… does.
-            FilePickers.logImportStep("Import window stays open", importWindow)
             exportDialog.open()
             return
         }
@@ -117,25 +116,25 @@ DialogWindow {
     // and opens again on the way to the file dialog. Import on the summary;
     // greyed while there is nothing to do. Set once the button exists; a
     // binding made earlier never took hold.
-    rightButtons: Button {
+    defaultItem: step === "choose" ? nextButton : null
+    ownAtRight: CButton {
+        id: nextButton
         objectName: "importNextButton"
         visible: importWindow.step === "choose"
         text: qsTr("Next…")
-        highlighted: true
         enabled: !importWindow.reading
                  && (importWindow.source === "export"
                      || importWindow.vaultFile !== "")
         onClicked: {
-            FilePickers.logImportStep("Next… clicked", importWindow)
             importWindow.next()
         }
     }
     Component.onCompleted: {
-        importWindow.standardButton(Dialog.Ok).text = qsTr("Import")
-        importWindow.standardButton(Dialog.Ok).visible = Qt.binding(function() {
+        importWindow.standardButton(CStandardButton.Ok).text = qsTr("Import")
+        importWindow.standardButton(CStandardButton.Ok).visible = Qt.binding(function() {
             return importWindow.step === "summary"
         })
-        importWindow.standardButton(Dialog.Ok).enabled = Qt.binding(function() {
+        importWindow.standardButton(CStandardButton.Ok).enabled = Qt.binding(function() {
             return !importWindow.reading && importWindow.step === "summary" && importWindow.summary.ok === true
         })
     }
@@ -173,34 +172,34 @@ DialogWindow {
     }
     onRejected: VaultController.cancelImport()
 
-    ExactColumn {
-        gap: 8 * Appearance.factor
+    CExactColumn {
+        gap: 8 * CScale.factor
         Layout.fillWidth: true
 
-        ExactColumn {
+        CExactColumn {
             visible: importWindow.step === "choose"
-            gap: 8 * Appearance.factor
+            gap: 8 * CScale.factor
             Layout.fillWidth: true
-            Label {
+            CText {
                 text: qsTr("Import into “%1” from:").arg(VaultController.vaultName)
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
-            RadioButton {
+            CRadioButton {
                 id: fromVault
                 objectName: "importFromVault"
                 text: qsTr("Another vault")
                 checked: importWindow.source === "vault"
                 onClicked: importWindow.source = "vault"
             }
-            ExactRow {
+            CExactRow {
                 enabled: importWindow.source === "vault"
-                gap: 8 * Appearance.factor
+                gap: 8 * CScale.factor
                 Layout.fillWidth: true
                 // The vault list starts under the words "Another vault" (the
                 // owner, D-082).
                 Layout.leftMargin: fromVault.leftPadding + fromVault.indicator.width + fromVault.spacing
-                ComboBox {
+                CDropDown {
                     id: vaultBox
                     objectName: "importVaultBox"
                     Layout.fillWidth: true
@@ -227,29 +226,29 @@ DialogWindow {
                         importWindow.vaultFile = list[index]
                     }
                 }
-                Button {
+                CButton {
                     objectName: "importBrowseButton"
                     text: qsTr("Browse…")
                     onClicked: vaultPicker.open()
                 }
             }
-            RadioButton {
+            CRadioButton {
                 objectName: "importFromExport"
                 text: qsTr("An export of %1").arg(importWindow.program)
                 checked: importWindow.source === "export"
                 onClicked: importWindow.source = "export"
             }
-            Label {
+            CText {
                 objectName: "importChooseProblem"
                 visible: importWindow.problem !== ""
                 text: importWindow.problem
-                color: "#e53e3e"
+                color: CStyle.colours.textAlarm
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
         }
 
-        Label {
+        CText {
             objectName: "importSummary"
             visible: importWindow.step === "summary" && importWindow.summary.ok === true
             text: qsTr("It holds %1 item(s), %2 attachment(s), %3 category(ies) and %4 template(s) of its own. They are added to “%5”. An item “%5” already has is never written over: when it differs, you choose afterwards.")
@@ -259,7 +258,7 @@ DialogWindow {
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
-        Label {
+        CText {
             objectName: "importProblem"
             visible: importWindow.step === "summary" && importWindow.summary.ok === false
             text: importWindow.summary.message || ""
@@ -276,7 +275,6 @@ DialogWindow {
         // Over this window, which stays open, as Browse… is (0.5.78.3).
         parentWindow: importWindow
         title: qsTr("Choose the export of %1").arg(importWindow.program)
-        fileMode: FileDialog.OpenFile
         nameFilters: [qsTr("JSON exports (*.json)"), qsTr("All files (*)")]
         onAccepted: {
             importWindow.reading = true
@@ -290,7 +288,6 @@ DialogWindow {
         memoryName: "ImportWindow.vaultPicker"
         parentWindow: importWindow
         title: qsTr("Choose the vault to import")
-        fileMode: FileDialog.OpenFile
         nameFilters: [qsTr("Chrono Vault vaults (*.chronovault)"), qsTr("All files (*)")]
         onAccepted: importWindow.vaultFile = VaultController.localPath(selectedFile)
     }

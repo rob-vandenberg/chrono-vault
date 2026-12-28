@@ -15,9 +15,11 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono_quick/dialog/c_standard_button.h"
 #include "app_setup.h"
 #include "icon_library.h"
 #include "settings_files.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 
 #include <QFile>
@@ -32,14 +34,32 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_icon_picker.cpp 0.2.57
+// test_icon_picker.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library; the first start doesn't wait for the disk after each icon
 // v0.2.57: Searching the icons by name; the category dialog's icon opens the picker (the owner)
 // v0.2.56: Folders inside folders, "-" lines, shipped lines added (the owner, D-050)
 // v0.0.40: Initial release (D-050)
 
 Q_IMPORT_QML_PLUGIN(ChronoVaultPlugin)
+
+#ifdef Q_OS_LINUX
+#include <sys/syscall.h>
+#include <unistd.h>
+// Qt calls these two in place of those of the system, so the waits for the disk can be counted.
+static int waitsForTheDisk = 0;
+extern "C" __attribute__((visibility("default"))) int fdatasync(int file)
+{
+    ++waitsForTheDisk;
+    return static_cast<int>(syscall(SYS_fdatasync, file));
+}
+extern "C" __attribute__((visibility("default"))) int fsync(int file)
+{
+    ++waitsForTheDisk;
+    return static_cast<int>(syscall(SYS_fsync, file));
+}
+#endif
 
 using namespace chrono_vault;
 using State = VaultController::State;
@@ -71,7 +91,7 @@ private slots:
         QStandardPaths::setTestModeEnabled(true);
         QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
         QCoreApplication::setApplicationName(QStringLiteral("test_icon_picker"));
-        applyStyle();
+        startForTests();
         SettingsFile().clear();
         VaultsFile().clear();
     }
@@ -180,6 +200,47 @@ private slots:
         QCOMPARE(sections.size(), 1);
         QCOMPARE(sections[0].toMap().value(QStringLiteral("heading")).toString(), QStringLiteral("My sites"));
         QCOMPARE(sections[0].toMap().value(QStringLiteral("icons")).toList().size(), 2);
+        setIconsFoldersForTests(QString(), QString());
+    }
+
+    // A first start stood still for many seconds on a busy disk: it waited for the disk after each of the icons.
+    void a_first_start_does_not_wait_for_the_disk_after_each_icon()
+    {
+        QTemporaryDir installed;
+        QTemporaryDir home;
+        const QString personal = home.filePath(QStringLiteral("chrono-vault/icons"));
+        setIconsFoldersForTests(installed.path(), personal);
+        QVERIFY(QDir(installed.path()).mkdir(QStringLiteral("web")));
+        writeText(installed.filePath(QStringLiteral("icons.md")), "web: Web\n");
+        for (int i = 0; i < 20; ++i) {
+            writeText(installed.filePath(QStringLiteral("web/%1.svg").arg(i)), "<svg/>" + QByteArray::number(i));
+        }
+#ifdef Q_OS_LINUX
+        // First that the count works: Qt's own copy waits.
+        waitsForTheDisk = 0;
+        QVERIFY(QFile::copy(installed.filePath(QStringLiteral("web/1.svg")), home.filePath(QStringLiteral("one.svg"))));
+        QCOMPARE(waitsForTheDisk, 1);
+        waitsForTheDisk = 0;
+#endif
+        QVERIFY(copyMissingIcons());
+#ifdef Q_OS_LINUX
+        QCOMPARE(waitsForTheDisk, 0);
+#endif
+        const auto textOf = [&personal](const QString& name) {
+            QFile file(personal + QLatin1Char('/') + name);
+            return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray("none");
+        };
+        for (int i = 0; i < 20; ++i) {
+            QCOMPARE(textOf(QStringLiteral("web/%1.svg").arg(i)), "<svg/>" + QByteArray::number(i));
+        }
+        // An icon left empty by a computer that failed is copied again; the person's own icon stays.
+        writeText(personal + QStringLiteral("/web/3.svg"), "");
+        writeText(personal + QStringLiteral("/web/4.svg"), "mine");
+        writeText(personal + QStringLiteral("/icons.md"), "");
+        QVERIFY(copyMissingIcons());
+        QCOMPARE(textOf(QStringLiteral("icons.md")), QByteArray("web: Web\n"));
+        QCOMPARE(textOf(QStringLiteral("web/3.svg")), QByteArray("<svg/>3"));
+        QCOMPARE(textOf(QStringLiteral("web/4.svg")), QByteArray("mine"));
         setIconsFoldersForTests(QString(), QString());
     }
 
@@ -355,7 +416,10 @@ private slots:
         QTRY_VERIFY(picker->isVisible());
 
         // OK is greyed until an icon is chosen; the chosen one has the check.
-        QObject* ok = picker->findChild<QObject*>(QStringLiteral("okButton"));
+        QVariant answer;
+        QVERIFY(QMetaObject::invokeMethod(picker, "standardButton", Q_RETURN_ARG(QVariant, answer),
+                                          Q_ARG(QVariant, int(chrono_quick::CStandardButton::Ok))));
+        auto* ok = answer.value<QObject*>();
         QVERIFY(ok);
         QVERIFY(!ok->property("enabled").toBool());
         const QString blue = controller->addCustomIcon(

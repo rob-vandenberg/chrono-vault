@@ -21,13 +21,14 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_no_bounce.cpp 0.7.112
+// test_no_bounce.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: Without the style, whose controls are now the Chrono Quick Library's
 // v0.7.112: Initial release (D-046)
 
 // D-046: nothing bounces. Every ListView, Flickable and GridView of ours stops
-// at its ends, and so do the lists Qt's style builds for menus and choice boxes.
+// at its ends.
 namespace {
 
 // The block that starts at the opening brace on line `first`, up to its
@@ -62,7 +63,6 @@ class TestNoBounce : public QObject {
 
 private slots:
     void every_list_of_ours_stops_at_its_ends();
-    void the_style_s_menus_and_choice_boxes_stop_at_their_ends();
 };
 
 void TestNoBounce::every_list_of_ours_stops_at_its_ends()
@@ -73,7 +73,7 @@ void TestNoBounce::every_list_of_ours_stops_at_its_ends()
     QStringList offenders;
     int found = 0;
     const QString root = QStringLiteral(CHRONO_VAULT_SOURCE_DIR);
-    for (const QString& folder : {QStringLiteral("qml"), QStringLiteral("style")}) {
+    for (const QString& folder : {QStringLiteral("qml")}) {
         const QDir dir(root + QLatin1Char('/') + folder);
         const QStringList files = dir.entryList({QStringLiteral("*.qml")}, QDir::Files);
         QVERIFY2(!files.isEmpty(), qPrintable(dir.path()));
@@ -94,21 +94,6 @@ void TestNoBounce::every_list_of_ours_stops_at_its_ends()
     }
     QVERIFY(found > 0);
     QVERIFY2(offenders.isEmpty(), qPrintable(offenders.join(QLatin1Char('\n'))));
-}
-
-void TestNoBounce::the_style_s_menus_and_choice_boxes_stop_at_their_ends()
-{
-    // Their lists are built by Qt's style, so they are stopped from outside;
-    // so are the scroll views' (D-046).
-    const QString root = QStringLiteral(CHRONO_VAULT_SOURCE_DIR "/style/");
-    for (const QString& name : {QStringLiteral("Menu.qml"), QStringLiteral("ComboBox.qml"),
-                               QStringLiteral("ScrollView.qml")}) {
-        const QString text = textOf(root + name);
-        QVERIFY2(!text.isEmpty(), qPrintable(name));
-        QVERIFY2(text.contains(QStringLiteral("\"boundsBehavior\"")) &&
-                     text.contains(QStringLiteral("Flickable.StopAtBounds")),
-                 qPrintable(name + QStringLiteral(" bounces")));
-    }
 }
 
 QTEST_GUILESS_MAIN(TestNoBounce)

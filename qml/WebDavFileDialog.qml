@@ -17,13 +17,15 @@
 
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// WebDavFileDialog.qml 0.8.121
+// WebDavFileDialog.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.121: Open while a Google Drive choice is carried out; 8 between its parts (D-082)
 // v0.8.120: Resized by the person; Google Drive's size apart from WebDAV's (D-082)
 // v0.8.115: Any storage's folders: WebDAV or Google Drive (D-080)
@@ -65,7 +67,7 @@ DialogWindow {
     signal chosen(string fileName, string folder)
 
     title: mode === "open" ? qsTr("Open a vault") : mode === "save" ? qsTr("Save the new vault") : qsTr("Choose a folder")
-    standardButtons: Dialog.Cancel
+    standardButtons: CStandardButton.Cancel
 
     readonly property string typedName: {
         const name = nameField.text.trim()
@@ -126,11 +128,12 @@ DialogWindow {
 
     onShown: (mode === "open" ? browser : nameField).forceActiveFocus()
 
-    rightButtons: Button {
+    defaultItem: chooseButton
+    ownAtRight: CButton {
+        id: chooseButton
         objectName: "fileDialogChooseButton"
         text: fileDialog.mode === "open" ? qsTr("Open") : fileDialog.mode === "save" ? qsTr("Save") : qsTr("Choose folder")
         enabled: fileDialog.ready
-        highlighted: true
         onClicked: fileDialog.choose()
     }
 
@@ -161,14 +164,14 @@ DialogWindow {
 
     // The list of files takes all extra room; the rest keeps its size (the
     // owner, D-082).
-    ExactColumn {
-        gap: 8 * Appearance.factor
+    CExactColumn {
+        gap: 8 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
         // Only the file dialog is seen once signed in to Google Drive, so
         // what it shows is said here (the owner, Q15 and D-082).
-        Label {
+        CText {
             objectName: "googleDriveOnlyOurs"
             visible: fileDialog.storage === "googledrive" && fileDialog.mode === "open"
             text: qsTr("Only vaults created or moved here by Chrono Vault are shown. To bring in another vault, open it from this computer and use Move to Google Drive…")
@@ -176,22 +179,22 @@ DialogWindow {
             opacity: 0.7
             Layout.fillWidth: true
         }
-        ExactRow {
-            gap: 8 * Appearance.factor
+        CExactRow {
+            gap: 8 * CScale.factor
             Layout.fillWidth: true
-            Button {
+            CButton {
                 objectName: "fileDialogBackButton"
                 text: qsTr("Back")
                 enabled: fileDialog.history.length > 0 && !fileDialog.waiting
                 onClicked: fileDialog.back()
             }
-            Button {
+            CButton {
                 objectName: "fileDialogUpButton"
                 text: qsTr("Up")
                 enabled: fileDialog.folderShown !== fileDialog.serverRoot && !fileDialog.waiting
                 onClicked: fileDialog.go("..", true)
             }
-            TextField {
+            CTextField {
                 objectName: "fileDialogPath"
                 // From the server's top, as the folder is shown in the WebDAV window.
                 text: fileDialog.storage === "googledrive" ? fileDialog.folderShown
@@ -199,7 +202,7 @@ DialogWindow {
                 readOnly: true
                 Layout.fillWidth: true
             }
-            Button {
+            CButton {
                 objectName: "fileDialogNewFolderButton"
                 text: qsTr("New folder…")
                 visible: fileDialog.mode !== "open"
@@ -210,19 +213,19 @@ DialogWindow {
                 }
             }
         }
-        ExactRow {
+        CExactRow {
             id: newFolderRow
             visible: false
-            gap: 8 * Appearance.factor
+            gap: 8 * CScale.factor
             Layout.fillWidth: true
-            TextField {
+            CTextField {
                 id: folderNameField
                 objectName: "fileDialogFolderNameField"
                 placeholderText: qsTr("Name of the new folder")
                 Layout.fillWidth: true
                 onAccepted: createFolder.clicked()
             }
-            Button {
+            CButton {
                 id: createFolder
                 objectName: "fileDialogCreateFolderButton"
                 text: qsTr("Create")
@@ -243,24 +246,24 @@ DialogWindow {
             }
         }
 
-        Frame {
+        Framed {
             padding: 1
             Layout.fillWidth: true
-            Layout.preferredWidth: 600 * Appearance.factor
-            Layout.preferredHeight: 300 * Appearance.factor
+            Layout.preferredWidth: 600 * CScale.factor
+            Layout.preferredHeight: 300 * CScale.factor
             Layout.fillHeight: true
-            ExactColumn {
+            CExactColumn {
                 anchors.fill: parent
                 gap: 0
                 // The columns' names.
-                ExactRow {
+                CExactRow {
                     gap: 0
                     Layout.fillWidth: true
-                    Layout.leftMargin: 8 * Appearance.factor
-                    Layout.rightMargin: 8 * Appearance.factor
-                    Label { text: qsTr("Name"); font.bold: true; Layout.fillWidth: true }
-                    Label { text: qsTr("Size"); font.bold: true; Layout.preferredWidth: 90 * Appearance.factor }
-                    Label { text: qsTr("Modified"); font.bold: true; Layout.preferredWidth: 150 * Appearance.factor }
+                    Layout.leftMargin: 8 * CScale.factor
+                    Layout.rightMargin: 8 * CScale.factor
+                    CText { text: qsTr("Name"); font.bold: true; Layout.fillWidth: true }
+                    CText { text: qsTr("Size"); font.bold: true; Layout.preferredWidth: 90 * CScale.factor }
+                    CText { text: qsTr("Modified"); font.bold: true; Layout.preferredWidth: 150 * CScale.factor }
                 }
                 ListView {
                     id: browser
@@ -269,10 +272,10 @@ DialogWindow {
                     boundsBehavior: Flickable.StopAtBounds
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    ScrollBar.vertical: ScrollBar {}
+                    T.ScrollBar.vertical: CScrollBar {}
                     model: fileDialog.entries
                     currentIndex: -1
-                    delegate: ItemDelegate {
+                    delegate: CListRow {
                         id: row
                         required property var modelData
                         required property int index
@@ -280,29 +283,29 @@ DialogWindow {
                         width: ListView.view.width
                         enabled: !fileDialog.waiting && (modelData.folder || fileDialog.mode !== "folder")
                         highlighted: !modelData.folder && modelData.name === nameField.text
-                        contentItem: ExactRow {
-                            gap: 8 * Appearance.factor
+                        contentItem: CExactRow {
+                            gap: 8 * CScale.factor
                             Image {
                                 source: row.modelData.folder ? "qrc:/icons/folder.svg" : "qrc:/icons/chrono-vault.svg"
-                                sourceSize: Qt.size(Math.round(20 * Appearance.factor), Math.round(20 * Appearance.factor))
-                                Layout.preferredWidth: Math.round(20 * Appearance.factor)
-                                Layout.preferredHeight: Math.round(20 * Appearance.factor)
+                                sourceSize: Qt.size(Math.round(20 * CScale.factor), Math.round(20 * CScale.factor))
+                                Layout.preferredWidth: Math.round(20 * CScale.factor)
+                                Layout.preferredHeight: Math.round(20 * CScale.factor)
                             }
-                            Label {
+                            CText {
                                 text: row.modelData.name
                                 textFormat: Text.PlainText
                                 elide: Text.ElideMiddle
                                 Layout.fillWidth: true
                             }
-                            Label {
+                            CText {
                                 text: row.modelData.size
                                 opacity: 0.8
-                                Layout.preferredWidth: 90 * Appearance.factor
+                                Layout.preferredWidth: 90 * CScale.factor
                             }
-                            Label {
+                            CText {
                                 text: row.modelData.modified
                                 opacity: 0.8
-                                Layout.preferredWidth: 150 * Appearance.factor
+                                Layout.preferredWidth: 150 * CScale.factor
                             }
                         }
                         onClicked: if (!modelData.folder) nameField.text = modelData.name
@@ -315,7 +318,7 @@ DialogWindow {
                             }
                         }
                     }
-                    Label {
+                    CText {
                         anchors.centerIn: parent
                         visible: browser.count === 0
                         text: qsTr("This folder is empty.")
@@ -325,23 +328,23 @@ DialogWindow {
             }
         }
 
-        Label {
+        CText {
             objectName: "fileDialogProblem"
             visible: fileDialog.problem !== "" || (fileDialog.mode === "save" && fileDialog.nameTaken)
                      || (fileDialog.mode === "save" && nameField.text.trim() !== "" && !fileDialog.goodName(nameField.text))
             text: fileDialog.problem !== "" ? fileDialog.problem
                 : fileDialog.nameTaken ? qsTr("A vault with that name is already in this folder. Choose another name.")
                 : qsTr("A name without / \\ : * ? \" < > |, not starting or ending with a dot.")
-            color: "#e53e3e"
+            color: CStyle.colours.textAlarm
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
-        ExactRow {
+        CExactRow {
             visible: fileDialog.mode !== "folder"
-            gap: 8 * Appearance.factor
+            gap: 8 * CScale.factor
             Layout.fillWidth: true
-            Label { text: qsTr("File name:") }
-            TextField {
+            CText { text: qsTr("File name:") }
+            CTextField {
                 id: nameField
                 objectName: "fileDialogNameField"
                 readOnly: fileDialog.mode === "open"

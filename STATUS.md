@@ -2,6 +2,11 @@
 
 ## Now
 
+**Version 2.0.151**: all windows are on the Chrono Quick Library, with UI themes (high contrast and one's own from a
+file), export and import of the settings, and a factory reset that leaves the vaults and their list alone. The
+settings of version 1 are taken over at the first start. The vault file, the sync and the storages are unchanged
+(D-090). Checked on Linux without a real desktop; not yet built on Windows.
+
 **Version 1.2.150**: a field's label too long for its column in an item's view wraps onto two lines; one that needs
 more ends with "…" on the second (the owner, D-033).
 

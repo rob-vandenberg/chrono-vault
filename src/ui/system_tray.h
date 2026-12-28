@@ -20,15 +20,20 @@
 #include <QObject>
 #include <QPointer>
 
+#include <memory>
+#include <vector>
+
 class QAction;
-class QMenu;
-class QSystemTrayIcon;
+class QPlatformMenu;
+class QPlatformMenuItem;
+class QPlatformSystemTrayIcon;
 class QWindow;
 
 // --- Version ------------------------------------------------------------
-// system_tray.h 0.8.124
+// system_tray.h 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The icon and its menu straight from Qt's platform part, without Qt Widgets
 // v0.8.124: The icon only while Keep Chrono Vault running in the system tray is on (D-019)
 // v0.6.96: One tray icon, the owner's, on every tray (D-064)
 // v0.5.85: The vault as its icon, for a dark or a light tray (D-064)
@@ -61,11 +66,16 @@ public:
 
 private:
     void updateLockAction();
+    void makeMenu();
+    void followSetting();
 
     QPointer<VaultController> controller;
     QPointer<QWindow> window;
-    QSystemTrayIcon* icon = nullptr;
-    QMenu* menu = nullptr;
+    // In this order: the icon goes first, then its menu, then the entries.
+    std::vector<std::unique_ptr<QPlatformMenuItem>> entries;
+    std::unique_ptr<QPlatformMenu> menu;
+    std::unique_ptr<QPlatformSystemTrayIcon> icon;
+    bool shown = false;
     QAction* show = nullptr;
     QAction* lock = nullptr;
     QAction* leave = nullptr;

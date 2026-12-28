@@ -20,6 +20,7 @@
 #include "app_setup.h"
 #include "item_list_model.h"
 #include "settings_files.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 #include "vault_file.h"
 
@@ -35,9 +36,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// intuitive_fixture.h 0.5.83
+// intuitive_fixture.h 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v0.5.83: Initial release, out of test_intuitive.cpp (D-063)
 
 using namespace chrono_vault;
@@ -121,7 +123,7 @@ protected slots:
         QStandardPaths::setTestModeEnabled(true);
         QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
         QCoreApplication::setApplicationName(QString::fromLatin1(metaObject()->className()));
-        applyStyle();
+        startForTests();
     }
     void init()
     {

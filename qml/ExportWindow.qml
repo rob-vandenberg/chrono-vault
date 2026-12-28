@@ -16,14 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ExportWindow.qml 0.8.128
+// ExportWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.128: The password dialog's action: export (D-073)
 // v0.8.120: Its text in normal weight, the one width (D-082)
 // v0.7.111: Question dialogs fit their text (D-079)
@@ -43,7 +43,7 @@ DialogWindow {
     property bool busy: false
     property string problem: ""
     title: qsTr("Export the vault")
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: CStandardButton.Ok | CStandardButton.Cancel
 
     function ask() {
         busy = false
@@ -53,8 +53,8 @@ DialogWindow {
 
     // Set once the button exists; a binding to it made earlier never took hold.
     Component.onCompleted: {
-        exportWindow.standardButton(Dialog.Ok).text = qsTr("Export…")
-        exportWindow.standardButton(Dialog.Ok).enabled = Qt.binding(function() { return !exportWindow.busy })
+        exportWindow.standardButton(CStandardButton.Ok).text = qsTr("Export…")
+        exportWindow.standardButton(CStandardButton.Ok).enabled = Qt.binding(function() { return !exportWindow.busy })
     }
 
     // Export… asks for the master password, or the finger, and then where; the
@@ -74,7 +74,6 @@ DialogWindow {
             // Said here too, not only in the main window behind this one.
             exportWindow.problem = ok ? "" : VaultController.message
             if (ok) {
-                exportWindow.answered = true
                 exportWindow.hide()
             }
         }
@@ -92,24 +91,24 @@ DialogWindow {
         transientParent: exportWindow
         action: "export"
         onRight: {
-            saveDialog.selectedFile = saveDialog.currentFolder + "/" + encodeURIComponent(VaultController.vaultName + ".json")
+            saveDialog.propose(VaultController.vaultName + ".json")
             saveDialog.open()
         }
     }
 
-    ExactColumn {
-        gap: 10 * Appearance.factor
+    CExactColumn {
+        gap: 10 * CScale.factor
         Layout.fillWidth: true
-        Label {
+        CText {
             text: qsTr("The export holds every password of “%1” unencrypted: anyone who gets the file can read them all. Keep it safe, and delete it when you no longer need it.").arg(VaultController.vaultName)
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
-        Label {
+        CText {
             objectName: "exportProblem"
             visible: exportWindow.problem !== ""
             text: exportWindow.problem
-            color: "#e53e3e"
+            color: CStyle.colours.textAlarm
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
@@ -121,7 +120,7 @@ DialogWindow {
         objectName: "exportSaveDialog"
         parentWindow: askWindow
         title: qsTr("Where should the export be saved?")
-        fileMode: FileDialog.SaveFile
+        saves: true
         defaultSuffix: "json"
         nameFilters: [qsTr("JSON exports (*.json)")]
         onAccepted: {

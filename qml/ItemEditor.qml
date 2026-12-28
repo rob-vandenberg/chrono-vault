@@ -16,14 +16,15 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ItemEditor.qml 1.0.133
+// ItemEditor.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.0.133: Every field's name can be changed in Field Options, a template's field too (D-015 point 3)
 // v0.8.121: Field Options as its mockup: the switch at the start of its column; Delete Field in the new red (D-082)
 // v0.8.120: Field options and the questions in the one width (D-082)
@@ -64,6 +65,7 @@ Item {
     // Files being read for this item; their answers come from the controller.
     property var waitingFor: []
     property bool isNew: false
+    property string loadedNote
     property bool changed: false
     property string icon: ""   // the item's own icon, PNG in base64; empty for the category's
 
@@ -71,15 +73,15 @@ Item {
     Keys.onEscapePressed: whenFree(close)
     Shortcut {
         sequences: [StandardKey.Save]
-        enabled: editor.itemId !== "" && editor.visible && Appearance.focusWindow === editor.Window.window && saveButton.enabled
+        enabled: editor.itemId !== "" && editor.visible && CScale.focusWindow === editor.Window.window && saveButton.enabled
         onActivated: saveButton.clicked()
     }
 
     property var afterAsking: null
     property var afterCancelling: null
 
-    readonly property real labelWidth: 170 * Appearance.factor // 50 to the left, as the view (the owner, 23 November 2026)
-    readonly property color lineColour: Qt.rgba(palette.text.r, palette.text.g, palette.text.b, 0.14)
+    readonly property real labelWidth: 170 * CScale.factor // 50 to the left, as the view (the owner, 23 November 2026)
+    readonly property color lineColour: Qt.rgba(CStyle.colours.text.r, CStyle.colours.text.g, CStyle.colours.text.b, 0.14)
     // The reference program's field types, in the order its Field Options lists them.
     // The field types, with the reference program's names, in its order
     // (D-051).
@@ -151,7 +153,8 @@ Item {
                                  deleted: field.deleted === true, hiddenType: field.hiddenType || "",
                                  uid: field.uid || 0 })
         kept = { subtitle: map.subtitle || "", autoSubmit: map.autoSubmit === true, website: map.website || "" }
-        noteArea.text = map.note || ""
+        loadedNote = map.note || ""
+        noteArea.text = loadedNote
         tagsModel.clear()
         for (let tag of map.tags)
             tagsModel.append({ tag: tag })
@@ -274,43 +277,43 @@ Item {
     ListModel { id: tagsModel }
     ListModel { id: attachmentsModel }
 
-    ExactColumn {
+    CExactColumn {
         anchors.fill: parent
         visible: editor.itemId !== ""
         gap: 0
 
         // "Add ▾" at the left; the blue Save and Cancel at the right, 12
         // pixels between the buttons and the icon below (the owner, D-050).
-        ExactRow {
+        CExactRow {
             Layout.fillWidth: true
-            Layout.margins: 16 * Appearance.factor
-            Layout.bottomMargin: 14 * Appearance.factor
-            Button {
+            Layout.margins: 16 * CScale.factor
+            Layout.bottomMargin: 14 * CScale.factor
+            CButton {
                 objectName: "addButton"
                 text: qsTr("Add") + "  ▾"
                 onClicked: addMenu.popup(this, 0, height)
-                Menu {
+                CMenu {
                     id: addMenu
-                    Action {
+                    T.Action {
                         text: qsTr("Attachment")
                         onTriggered: attachmentDialog.open()
                     }
-                    Action {
+                    T.Action {
                         text: qsTr("Section")
                         onTriggered: fieldOptions.showForNew("section")
                     }
-                    Action {
+                    T.Action {
                         text: qsTr("Field")
                         onTriggered: fieldOptions.showForNew("text")
                     }
                 }
             }
             Item { Layout.fillWidth: true }
-            Button {
+            CButton {
                 id: saveButton
                 objectName: "saveButton"
                 text: qsTr("Save")
-                highlighted: true
+                isDefault: true
                 // Not while a file is still being read: it would be left out.
                 enabled: (editor.changed || editor.isNew) && editor.waitingFor.length === 0
                 // Stored, then the editor closes on the saved item (the owner, 0.3.62).
@@ -320,7 +323,7 @@ Item {
                         editor.close()
                 }
             }
-            Button {
+            CButton {
                 objectName: "cancelButton"
                 text: qsTr("Cancel")
                 // Cancel means: leave without keeping the changes.
@@ -331,37 +334,38 @@ Item {
         }
 
         // The icon with its pencil badge, and the title across the width.
-        ExactRow {
-            gap: 16 * Appearance.factor
+        CExactRow {
+            gap: 16 * CScale.factor
             Layout.fillWidth: true
-            Layout.leftMargin: 16 * Appearance.factor
-            Layout.rightMargin: 16 * Appearance.factor
-            Layout.bottomMargin: 16 * Appearance.factor
+            Layout.leftMargin: 16 * CScale.factor
+            Layout.rightMargin: 16 * CScale.factor
+            Layout.bottomMargin: 16 * CScale.factor
             // A click anywhere on the icon opens the icon picker (D-050).
             Item {
                 objectName: "itemIcon"
-                Layout.preferredWidth: 52 * Appearance.factor
-                Layout.preferredHeight: 52 * Appearance.factor
+                Layout.preferredWidth: 52 * CScale.factor
+                Layout.preferredHeight: 52 * CScale.factor
                 Image {
                     objectName: "itemIconImage"
                     anchors.fill: parent
                     source: editor.icon !== "" ? "data:image/png;base64," + editor.icon : editor.defaultIcon
                     sourceSize: Qt.size(width, height)
                 }
-                ToolButton {
+                CButton {
+                    flat: true
                     objectName: "iconBadge"
-                    width: 22 * Appearance.factor
+                    width: 22 * CScale.factor
                     height: width
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
-                    anchors.margins: -4 * Appearance.factor
+                    anchors.margins: -4 * CScale.factor
                     icon.source: "qrc:/icons/edit.svg"
-                    icon.color: editor.palette.buttonText
-                    icon.width: Math.round(12 * Appearance.factor)
-                    icon.height: Math.round(12 * Appearance.factor)
+                    icon.color: CStyle.colours.buttonText
+                    icon.width: Math.round(12 * CScale.factor)
+                    icon.height: Math.round(12 * CScale.factor)
                     background: Rectangle {
                         radius: width / 2
-                        color: editor.palette.window
+                        color: CStyle.colours.windowBackground
                         border.color: editor.lineColour
                     }
                     onClicked: editor.chooseIcon()
@@ -373,11 +377,10 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     hoverEnabled: true
                     onClicked: editor.chooseIcon()
-                    ToolTip.visible: containsMouse
-                    ToolTip.text: qsTr("Change the icon")
+                    CToolTip { visible: parent.containsMouse; text: qsTr("Change the icon") }
                 }
             }
-            TextField {
+            CTextField {
                 id: titleField
                 objectName: "titleField"
                 placeholderText: editor.isNote ? qsTr("Title of the note") : qsTr("Title, for example the site's name")
@@ -388,27 +391,27 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: editor.palette.mid
+            color: CStyle.colours.fieldBorder
         }
 
-        ScrollView {
+        CScrollView {
             id: scroller
             Layout.fillWidth: true
             Layout.fillHeight: true
             contentWidth: availableWidth
             clip: true
 
-            ExactColumn {
-                width: scroller.availableWidth - 2 * 24 * Appearance.factor
-                x: 24 * Appearance.factor
-                gap: 4 * Appearance.factor
+            CExactColumn {
+                width: scroller.availableWidth - 2 * 24 * CScale.factor
+                x: 24 * CScale.factor
+                gap: 4 * CScale.factor
 
-                Item { Layout.preferredHeight: 12 * Appearance.factor }
+                Item { Layout.preferredHeight: 12 * CScale.factor }
 
                 Column {
                     id: fieldColumn
                     Layout.fillWidth: true
-                    spacing: 4 * Appearance.factor
+                    spacing: 4 * CScale.factor
 
                     // The row whose top is nearest to y, for dragging.
                     function indexAt(y) {
@@ -435,35 +438,35 @@ Item {
                             // Kept but never shown, as in the reference program (D-033).
                             visible: !(model.deleted === true || model.kind === "hidden")
                             width: fieldColumn.width
-                            height: visible ? Math.max(44 * Appearance.factor,
-                                                       line.implicitHeight + 12 * Appearance.factor) : 0
+                            height: visible ? Math.max(44 * CScale.factor,
+                                                       line.implicitHeight + 12 * CScale.factor) : 0
 
                             HoverHandler { id: rowHover }
                             Rectangle {
                                 anchors.fill: parent
-                                radius: Math.round(4 * Appearance.factor)
-                                color: Qt.rgba(editor.palette.text.r, editor.palette.text.g, editor.palette.text.b, 0.06)
+                                radius: Math.round(4 * CScale.factor)
+                                color: Qt.rgba(CStyle.colours.text.r, CStyle.colours.text.g, CStyle.colours.text.b, 0.06)
                                 visible: fieldRow.active
                             }
 
-                            ExactRow {
+                            CExactRow {
                                 id: line
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 anchors.verticalCenter: parent.verticalCenter
-                                gap: 12 * Appearance.factor
+                                gap: 12 * CScale.factor
 
                                 // The drag handle: drag it up or down to move the field.
-                                Label {
+                                CText {
                                     objectName: "dragHandle"
                                     text: "≡"
-                                    font.pointSize: Appearance.fontPointSize * 1.3
+                                    font.pointSize: Application.font.pointSize * 1.3
                                     opacity: fieldRow.active ? 0.8 : 0
-                                    Layout.leftMargin: 10 * Appearance.factor
+                                    Layout.leftMargin: 10 * CScale.factor
                                     MouseArea {
                                         id: dragArea
                                         anchors.fill: parent
-                                        anchors.margins: -6 * Appearance.factor
+                                        anchors.margins: -6 * CScale.factor
                                         cursorShape: Qt.SizeVerCursor
                                         onPositionChanged: function(mouse) {
                                             const point = mapToItem(fieldColumn, mouse.x, mouse.y)
@@ -473,33 +476,33 @@ Item {
                                         }
                                     }
                                 }
-                                Label {
+                                CText {
                                     visible: !fieldRow.isSection
                                     text: fieldRow.model.name
                                     textFormat: Text.PlainText
                                     horizontalAlignment: Text.AlignRight
                                     opacity: 0.7
                                     elide: Text.ElideRight
-                                    Layout.preferredWidth: editor.labelWidth - 30 * Appearance.factor
+                                    Layout.preferredWidth: editor.labelWidth - 30 * CScale.factor
                                     Layout.alignment: fieldRow.model.kind === "multiline" ? Qt.AlignTop : Qt.AlignVCenter
-                                    Layout.topMargin: fieldRow.model.kind === "multiline" ? 8 * Appearance.factor : 0
+                                    Layout.topMargin: fieldRow.model.kind === "multiline" ? 8 * CScale.factor : 0
                                 }
                                 // A section's heading, bold, at the value column.
-                                Label {
+                                CText {
                                     objectName: "editorSectionHeading"
                                     visible: fieldRow.isSection
                                     text: fieldRow.model.label
                                     textFormat: Text.PlainText
                                     font.bold: true
                                     opacity: 0.7
-                                    leftPadding: editor.labelWidth - 18 * Appearance.factor
+                                    leftPadding: editor.labelWidth - 18 * CScale.factor
                                     Layout.fillWidth: true
-                                    Layout.topMargin: 10 * Appearance.factor
+                                    Layout.topMargin: 10 * CScale.factor
                                 }
-                                TextField {
+                                CTextField {
                                     visible: !fieldRow.isSection && !fieldRow.isSecret && fieldRow.model.kind !== "multiline"
                                     text: fieldRow.model.value
-                                    font.family: fieldRow.model.kind === "totp" ? "Noto Sans Mono" : Appearance.font.family
+                                    font.family: fieldRow.model.kind === "totp" ? "Noto Sans Mono" : Application.font.family
                                     placeholderText: fieldRow.model.kind === "totp" ? qsTr("Enter secret key") : ""
                                     Layout.fillWidth: true
                                     onTextEdited: {
@@ -516,12 +519,12 @@ Item {
                                         editor.changed = true
                                     }
                                 }
-                                TextArea {
+                                CTextArea {
                                     visible: !fieldRow.isSection && !fieldRow.isSecret && fieldRow.model.kind === "multiline"
                                     text: fieldRow.model.value
                                     wrapMode: TextEdit.Wrap
                                     Layout.fillWidth: true
-                                    Layout.minimumHeight: 80 * Appearance.factor
+                                    Layout.minimumHeight: 80 * CScale.factor
                                     onTextChanged: {
                                         if (text !== fieldRow.model.value) {
                                             fieldsModel.setProperty(fieldRow.index, "value", text)
@@ -529,7 +532,7 @@ Item {
                                         }
                                     }
                                 }
-                                Button {
+                                CButton {
                                     visible: fieldRow.model.kind === "password"
                                     text: qsTr("Generate")
                                     onClicked: generator.openFor(fieldRow.index)
@@ -539,7 +542,7 @@ Item {
                                     objectName: "fieldOptionsButton"
                                     dots: true
                                     menuOpen: fieldOptions.visible && fieldOptions.fieldIndex === fieldRow.index
-                                    palette.buttonText: editor.palette.highlight
+                                    mark: isActive ? colours.iconButtonActiveIcon : colours.sliderFill
                                     opacity: fieldRow.active ? 1 : 0
                                     Layout.alignment: fieldRow.model.kind === "multiline" ? Qt.AlignTop : Qt.AlignVCenter
                                     onClicked: fieldOptions.showFor(fieldRow.index, false)
@@ -551,46 +554,46 @@ Item {
 
                 // The item's own Notes: every item has exactly one, always
                 // shown here, never deleted (the owner, D-051).
-                Label {
+                CText {
                     text: qsTr("Notes")
                     opacity: 0.7
-                    Layout.topMargin: 16 * Appearance.factor
+                    Layout.topMargin: 16 * CScale.factor
                 }
-                TextArea {
+                CTextArea {
                     id: noteArea
                     objectName: "noteArea"
                     Layout.fillWidth: true
-                    Layout.preferredHeight: Math.max(implicitHeight, 120 * Appearance.factor)
+                    Layout.preferredHeight: Math.max(implicitHeight, 120 * CScale.factor)
                     placeholderText: qsTr("Add Note")
                     wrapMode: TextEdit.Wrap
-                    onTextChanged: if (activeFocus) editor.changed = true
+                    // Compared with the note that was loaded: pasted by the menu, the box has no keyboard at that moment.
+                    onTextChanged: if (editor.itemId !== "" && text !== editor.loadedNote) editor.changed = true
                 }
 
                 // Tags (D-028).
-                Label {
+                CText {
                     text: qsTr("Tags")
                     opacity: 0.7
-                    Layout.topMargin: 16 * Appearance.factor
+                    Layout.topMargin: 16 * CScale.factor
                 }
                 Flow {
                     Layout.fillWidth: true
-                    spacing: 6 * Appearance.factor
+                    spacing: 6 * CScale.factor
                     visible: tagsModel.count > 0
                     Repeater {
                         model: tagsModel
-                        delegate: Button {
+                        delegate: CButton {
                             required property int index
                             required property string tag
                             objectName: "tagChip"
-                            text: tag + "  ×"
+                            text: CMnemonics.escaped(tag) + "  ×"
                             flat: true
                             onClicked: editor.removeTag(index)
-                            ToolTip.visible: hovered
-                            ToolTip.text: qsTr("Remove this tag")
+                            CToolTip { visible: parent.hovered; text: qsTr("Remove this tag") }
                         }
                     }
                 }
-                TextField {
+                CTextField {
                     id: tagField
                     objectName: "tagField"
                     placeholderText: qsTr("Add a tag, for example Work/Servers, and press Enter")
@@ -599,34 +602,34 @@ Item {
                 }
 
                 // Attachments (D-029): kept inside the vault, sealed.
-                Label {
+                CText {
                     visible: attachmentsModel.count > 0 || editor.waitingFor.length > 0
                     text: qsTr("Attachments")
                     opacity: 0.7
-                    Layout.topMargin: 16 * Appearance.factor
+                    Layout.topMargin: 16 * CScale.factor
                 }
                 Repeater {
                     model: attachmentsModel
-                    delegate: ExactRow {
+                    delegate: CExactRow {
                         required property int index
                         required property string name
                         required property double size
                         Layout.fillWidth: true
                         Image {
                             source: "qrc:/icons/attachment.svg"
-                            sourceSize: Qt.size(Math.round(16 * Appearance.factor), Math.round(16 * Appearance.factor))
+                            sourceSize: Qt.size(Math.round(16 * CScale.factor), Math.round(16 * CScale.factor))
                         }
-                        Label {
+                        CText {
                             text: name
                             textFormat: Text.PlainText
                             elide: Text.ElideMiddle
                             Layout.fillWidth: true
                         }
-                        Label {
+                        CText {
                             text: VaultController.sizeText(size)
                             opacity: 0.7
                         }
-                        Button {
+                        CButton {
                             flat: true
                             text: qsTr("Remove")
                             onClicked: {
@@ -636,13 +639,13 @@ Item {
                         }
                     }
                 }
-                Label {
+                CText {
                     visible: editor.waitingFor.length > 0
                     text: qsTr("Reading the file…")
                     opacity: 0.7
                 }
 
-                Item { Layout.preferredHeight: 24 * Appearance.factor }
+                Item { Layout.preferredHeight: 24 * CScale.factor }
             }
         }
     }
@@ -664,7 +667,7 @@ Item {
             changedBefore = editor.changed
             showFor(editor.addField(kind), true)
         }
-        standardButtons: Dialog.Save
+        standardButtons: CStandardButton.Save
         function showFor(index, isNewField) {
             const field = fieldsModel.get(index)
             fieldIndex = index
@@ -684,10 +687,10 @@ Item {
             nameField.forceActiveFocus()
             nameField.selectAll()
         }
-        leftButtons: Button {
+        ownAtLeft: CButton {
             objectName: "deleteFieldButton"
             text: qsTr("Delete Field")
-            palette.buttonText: "#ff6b6b" // every button with red text (the owner, D-082)
+            textColor: CStyle.colours.textAlarm // red (the owner, D-082)
             onClicked: {
                 fieldsModel.remove(fieldOptions.fieldIndex)
                 editor.changed = true
@@ -734,21 +737,21 @@ Item {
         // with labels at the left (the owner, D-082).
         GridLayout {
             columns: 2
-            columnSpacing: 12 * Appearance.factor
-            rowSpacing: 8 * Appearance.factor
+            columnSpacing: 12 * CScale.factor
+            rowSpacing: 8 * CScale.factor
             Layout.fillWidth: true
-            Label { text: fieldOptions.isSection ? qsTr("Section Name") : qsTr("Field Name") }
-            TextField {
+            CText { text: fieldOptions.isSection ? qsTr("Section Name") : qsTr("Field Name") }
+            CTextField {
                 id: nameField
                 objectName: "fieldNameField"
                 Layout.fillWidth: true
                 onAccepted: fieldOptions.accept()
             }
-            Label {
+            CText {
                 visible: !fieldOptions.isSection
                 text: qsTr("Field Type")
             }
-            ComboBox {
+            CDropDown {
                 id: typeBox
                 objectName: "fieldTypeBox"
                 visible: !fieldOptions.isSection
@@ -761,11 +764,11 @@ Item {
                         sensitiveSwitch.checked = true
                 }
             }
-            Label {
+            CText {
                 visible: !fieldOptions.isSection
                 text: qsTr("Sensitive")
             }
-            Switch {
+            CSwitch {
                 id: sensitiveSwitch
                 objectName: "sensitiveSwitch"
                 visible: !fieldOptions.isSection
@@ -800,7 +803,6 @@ Item {
         memoryName: "ItemEditor.attachmentDialog"
         parentWindow: editor
         title: qsTr("Add an attachment")
-        fileMode: FileDialog.OpenFile
         onAccepted: editor.addAttachment(selectedFile)
     }
 
@@ -823,9 +825,9 @@ Item {
         objectName: "readingDialog"
         memoryName: "readingAttachment"
         title: qsTr("A file is being read")
-        standardButtons: Dialog.Ok
-        ExactColumn {
-            Label {
+        standardButtons: CStandardButton.Ok
+        CExactColumn {
+            CText {
                 text: qsTr("The file you added is still being read. Try again in a moment.")
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -839,9 +841,9 @@ Item {
         memoryName: "unsavedChanges"
         objectName: "unsavedDialog"
         title: qsTr("Save your changes?")
-        standardButtons: Dialog.Save | Dialog.Discard | Dialog.Cancel
-        ExactColumn {
-            Label {
+        standardButtons: CStandardButton.Save | CStandardButton.Discard | CStandardButton.Cancel
+        CExactColumn {
+            CText {
                 text: qsTr("“%1” has changes that are not saved yet.").arg(titleField.text)
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true

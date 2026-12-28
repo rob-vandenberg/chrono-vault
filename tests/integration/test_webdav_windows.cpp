@@ -20,6 +20,7 @@
 #include "google_drive_storage.h"
 #include "google_drive_test_server.h"
 #include "settings_files.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 #include "webdav_sync.h"
 #include "webdav_test_server.h"
@@ -38,9 +39,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_webdav_windows.cpp 0.8.120
+// test_webdav_windows.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v0.8.120: Create and Move fit their tiles, Open keeps its size; WebDAV and Google Drive straight to the file dialog; Disconnect in paragraphs (D-082)
 // v0.8.119: The Disconnect dialog names the storage and the vault (D-060)
 // v0.6.106: Close and Lock per vault (D-075)
@@ -140,7 +142,7 @@ private slots:
         QStandardPaths::setTestModeEnabled(true);
         QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
         QCoreApplication::setApplicationName(QStringLiteral("test_webdav_windows"));
-        applyStyle();
+        startForTests();
     }
     void init()
     {
@@ -411,7 +413,7 @@ void TestWebDavWindows::a_new_vault_on_a_webdav_server_through_the_windows()
     QObject* settings = window->findChild<QObject*>(QStringLiteral("settingsWindow"));
     QVERIFY(settings);
     QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
-    settings->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+    settings->setProperty("currentSection", 2);
     QTRY_VERIFY(inWindow(settings, QStringLiteral("vaultMenuButton_Home")));
     const auto entryOf = [settings](const QString& name) -> QObject* {
         QQuickItem* button = inWindow(settings, QStringLiteral("vaultMenuButton_Home"));

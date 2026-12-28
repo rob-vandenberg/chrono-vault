@@ -15,12 +15,14 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono_quick/look/c_colours.h"
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_delete_vault_windows.cpp 1.2.148
+// test_delete_vault_windows.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The Chrono Quick Library's test helpers
 // v1.2.148: A renamed vault's row shows its file's full new name (D-084)
 // v1.1.141: The drag tests moved to test_vault_card_drag (each test file under 20 seconds)
 // v1.1.140: Settings opened again on Vaults looks for the vaults again (the owner)
@@ -68,7 +70,15 @@ class TestDeleteVaultWindows : public IntuitiveFixture
     bool askDelete(const QString& vault)
     {
         QObject* item = entry(QStringLiteral("deleteVault_"), vault);
-        return item && item->property("height").toDouble() > 0 && QMetaObject::invokeMethod(item, "triggered");
+        if (!item) {
+            return false;
+        }
+        // An entry that is not offered has no height in the open menu.
+        QObject* menu = there(QStringLiteral("vaultMenuButton_") + vault)->findChild<QObject*>(QStringLiteral("vaultMenu_") + vault);
+        QMetaObject::invokeMethod(menu, "open");
+        const bool isOffered = QTest::qWaitFor([&]() { return item->property("height").toDouble() > 0; }, 2000);
+        QMetaObject::invokeMethod(menu, "close");
+        return isOffered && QMetaObject::invokeMethod(item, "triggered");
     }
     // Forget… and Disconnect… only on a locked vault, refused as Delete (the owner, D-060).
     void refusedAs(QQuickWindow* refused, const QString& vaultFile, const QString& action, const QString& title,
@@ -102,7 +112,7 @@ private slots:
         const QString second = QStringLiteral("second");
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_") + first) && there(QStringLiteral("vaultMenuButton_") + second));
         QQuickWindow* refused = dialog("refusalWindow");
         QQuickWindow* question = dialog("deleteVaultWindow");
@@ -206,7 +216,8 @@ private slots:
         auto* action = qobject_cast<QQuickItem*>(ok);
         QVERIFY(action && action->isVisible());
         QCOMPARE(action->property("text").toString(), QStringLiteral("Delete"));
-        QCOMPARE(action->property("palette").value<QObject*>()->property("buttonText").value<QColor>(), QColor("#ff6b6b"));
+        QCOMPARE(action->property("contentItem").value<QObject*>()->property("color").value<QColor>(),
+                 action->isEnabled() ? chrono_quick::CColours::ofProgram()->textAlarm() : chrono_quick::CColours::ofProgram()->buttonTextDisabled());
         QVERIFY(std::abs(action->mapToScene(QPointF(0, 0)).x() - 16) <= 1);
         QVERIFY(!qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("askOk")))->isVisible());
         auto* askCancel = qvariant_cast<QQuickItem*>(asked->property("enterTarget"));
@@ -253,7 +264,7 @@ private slots:
         const QString first = QStringLiteral("rename_renames_the_locked_vault_after_its_password");
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_") + first));
         QTRY_VERIFY(entry(QStringLiteral("renameVault_"), first));
         QQuickWindow* refusal = dialog("refusalWindow");
@@ -342,7 +353,7 @@ private slots:
         QTRY_VERIFY(!where->isVisible());
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         QTRY_VERIFY(entry(QStringLiteral("findVault_"), QStringLiteral("Gone")));
         QVERIFY(QMetaObject::invokeMethod(entry(QStringLiteral("findVault_"), QStringLiteral("Gone")), "triggered"));
         QVERIFY(comesUp(where));
@@ -398,14 +409,14 @@ private slots:
         QVERIFY(QFile::rename(second, second + QStringLiteral(".away")));
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         QTRY_VERIFY(there(QStringLiteral("notFound_Back")));
         QMetaObject::invokeMethod(settings(), "close");
         QTRY_VERIFY(!settings()->isVisible());
         QVERIFY(QFile::rename(second + QStringLiteral(".away"), second));
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        QCOMPARE(settings()->findChild<QObject*>(QStringLiteral("topics"))->property("currentIndex").toInt(), 2);
+        QCOMPARE(settings()->property("currentSection").toInt(), 2);
         QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_Back")) && !there(QStringLiteral("notFound_Back")));
         QMetaObject::invokeMethod(settings(), "close");
         QTRY_VERIFY(!settings()->isVisible());
@@ -419,7 +430,7 @@ private slots:
         QTRY_COMPARE(controller->state(), State::Locked);
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         QTRY_VERIFY(there(QStringLiteral("vaultMenuButton_") + only));
         QQuickWindow* question = dialog("deleteVaultWindow");
         QQuickWindow* asked = dialog("deleteAskWindow");

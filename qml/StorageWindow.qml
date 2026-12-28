@@ -17,14 +17,16 @@
 
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Controls.impl
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import QtQuick.Controls.impl
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// StorageWindow.qml 1.1.136
+// StorageWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.120: Create a vault and Move a vault exactly as large as their tiles; only Open a vault remembers its size (D-082)
@@ -68,12 +70,13 @@ DialogWindow {
     fitsContent: !opening
     title: opening ? qsTr("Open a vault") : mode === "move" ? qsTr("Move a vault")
          : mode === "find" ? qsTr("Find a vault") : qsTr("Create a vault")
-    standardButtons: Dialog.Cancel
-    rightButtons: Button {
+    standardButtons: CStandardButton.Cancel
+    defaultItem: listShown ? openChosen : null
+    ownAtRight: CButton {
+        id: openChosen
         objectName: "openChosenButton"
         visible: storageWindow.listShown
         text: qsTr("OK")
-        highlighted: true
         enabled: storageWindow.selected !== "" && VaultController.foundVaults.indexOf(storageWindow.selected) >= 0
         onClicked: storageWindow.openSelected()
     }
@@ -94,34 +97,34 @@ DialogWindow {
         vaultChosen(file)
     }
 
-    component Tile: AbstractButton {
+    component Tile: T.AbstractButton {
         id: tile
         property string iconSource
-        implicitWidth: 132 * Appearance.factor
-        implicitHeight: tileColumn.implicitHeight + 20 * Appearance.factor
+        implicitWidth: 132 * CScale.factor
+        implicitHeight: tileColumn.implicitHeight + 20 * CScale.factor
         hoverEnabled: true
         activeFocusOnTab: true
         Keys.onReturnPressed: clicked()
         Keys.onEnterPressed: clicked()
         background: Rectangle {
-            radius: Math.round(8 * Appearance.factor)
-            color: tile.down ? Qt.darker(storageWindow.palette.highlight, 1.2)
-                 : tile.hovered || tile.activeFocus ? storageWindow.palette.highlight : "transparent"
+            radius: Math.round(8 * CScale.factor)
+            color: tile.down ? Qt.darker(CStyle.colours.selectionBackground, 1.2)
+                 : tile.hovered || tile.activeFocus ? CStyle.colours.selectionBackground : "transparent"
             opacity: tile.hovered || tile.activeFocus || tile.down ? 0.35 : 1
         }
         contentItem: Item {}
-        ExactColumn {
+        CExactColumn {
             id: tileColumn
             anchors.centerIn: parent
-            gap: 8 * Appearance.factor
+            gap: 8 * CScale.factor
             Image {
                 source: tile.iconSource
-                sourceSize: Qt.size(Math.round(48 * Appearance.factor), Math.round(48 * Appearance.factor))
-                Layout.preferredWidth: Math.round(48 * Appearance.factor)
-                Layout.preferredHeight: Math.round(48 * Appearance.factor)
+                sourceSize: Qt.size(Math.round(48 * CScale.factor), Math.round(48 * CScale.factor))
+                Layout.preferredWidth: Math.round(48 * CScale.factor)
+                Layout.preferredHeight: Math.round(48 * CScale.factor)
                 Layout.alignment: Qt.AlignHCenter
             }
-            Label {
+            CText {
                 text: tile.text
                 horizontalAlignment: Text.AlignHCenter
                 Layout.alignment: Qt.AlignHCenter
@@ -136,28 +139,28 @@ DialogWindow {
 
     // Opening: your vaults, then the storage locations in one row (the owner's
     // design, D-077). The list takes what room the window has beyond the tiles.
-    ExactColumn {
+    CExactColumn {
         visible: storageWindow.opening
-        gap: 10 * Appearance.factor
-        Layout.preferredWidth: 560 * Appearance.factor
+        gap: 10 * CScale.factor
+        Layout.preferredWidth: 560 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        Label {
+        CText {
             visible: storageWindow.listShown
             text: qsTr("Your vaults")
-            font.pointSize: Appearance.fontPointSize * 1.3
+            font.pointSize: Application.font.pointSize * 1.3
         }
         ListView {
             id: vaultList
             objectName: "knownVaults"
             visible: storageWindow.listShown
             clip: true
-            spacing: 6 * Appearance.factor
+            spacing: 6 * CScale.factor
             model: storageWindow.listShown ? storageWindow.known : []
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
-            readonly property real rowHeight: 64 * Appearance.factor
+            T.ScrollBar.vertical: CScrollBar {}
+            readonly property real rowHeight: 64 * CScale.factor
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: visible ? rowHeight * Math.min(count, 2) : 0
@@ -173,12 +176,12 @@ DialogWindow {
                 readonly property bool found: VaultController.foundVaults.indexOf(modelData) >= 0
                 readonly property string name: VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
                 objectName: "knownVault_" + name
-                width: ListView.view.width - 12 * Appearance.factor
+                width: ListView.view.width - 12 * CScale.factor
                 height: vaultList.rowHeight
-                radius: Math.round(6 * Appearance.factor)
-                color: storageWindow.selected === modelData ? Qt.alpha(storageWindow.palette.highlight, 0.45)
-                                                            : storageWindow.palette.base
-                border.color: storageWindow.palette.mid
+                radius: Math.round(6 * CScale.factor)
+                color: storageWindow.selected === modelData ? Qt.alpha(CStyle.colours.selectionBackground, 0.45)
+                                                            : CStyle.colours.fieldBackground
+                border.color: CStyle.colours.fieldBorder
                 TapHandler {
                     enabled: knownRow.found
                     onTapped: {
@@ -190,29 +193,29 @@ DialogWindow {
                         storageWindow.openSelected()
                     }
                 }
-                ExactRow {
+                CExactRow {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    anchors.margins: 10 * Appearance.factor
-                    gap: 8 * Appearance.factor
+                    anchors.margins: 10 * CScale.factor
+                    gap: 8 * CScale.factor
                     // Where it is kept: a places picture in the text colour (the owner, D-079).
                     IconImage {
                         source: knownRow.place.placePicture
-                        color: palette.windowText
-                        sourceSize.width: Math.round(32 * Appearance.factor)
-                        sourceSize.height: Math.round(32 * Appearance.factor)
-                        Layout.preferredWidth: Math.round(32 * Appearance.factor)
-                        Layout.preferredHeight: Math.round(32 * Appearance.factor)
+                        color: CStyle.colours.text
+                        sourceSize.width: Math.round(32 * CScale.factor)
+                        sourceSize.height: Math.round(32 * CScale.factor)
+                        Layout.preferredWidth: Math.round(32 * CScale.factor)
+                        Layout.preferredHeight: Math.round(32 * CScale.factor)
                         Layout.alignment: Qt.AlignVCenter
                     }
-                    ExactColumn {
+                    CExactColumn {
                         Layout.fillWidth: true
-                        gap: 2 * Appearance.factor
-                        ExactRow {
-                            gap: 6 * Appearance.factor
+                        gap: 2 * CScale.factor
+                        CExactRow {
+                            gap: 6 * CScale.factor
                             Layout.fillWidth: true
-                            Label {
+                            CText {
                                 text: knownRow.name
                                 textFormat: Text.PlainText
                                 font.bold: true
@@ -224,26 +227,26 @@ DialogWindow {
                             Image {
                                 visible: knownRow.modelData === VaultController.primaryVault
                                 source: "qrc:/icons/crown.svg"
-                                sourceSize: Qt.size(Math.round(18 * Appearance.factor), Math.round(18 * Appearance.factor))
-                                Layout.preferredWidth: Math.round(18 * Appearance.factor)
-                                Layout.preferredHeight: Math.round(18 * Appearance.factor)
+                                sourceSize: Qt.size(Math.round(18 * CScale.factor), Math.round(18 * CScale.factor))
+                                Layout.preferredWidth: Math.round(18 * CScale.factor)
+                                Layout.preferredHeight: Math.round(18 * CScale.factor)
                             }
                             Padlock {
                                 visible: knownRow.found
                                 vaultFile: knownRow.modelData
-                                paper: storageWindow.palette.base
-                                ink: storageWindow.palette.windowText
+                                paper: CStyle.colours.fieldBackground
+                                ink: CStyle.colours.text
                                 Layout.preferredWidth: Math.round(wide)
-                                Layout.preferredHeight: Math.round(18 * Appearance.factor)
+                                Layout.preferredHeight: Math.round(18 * CScale.factor)
                             }
                             Item { Layout.fillWidth: true }
-                            Label {
+                            CText {
                                 visible: !knownRow.found
                                 text: qsTr("Not found")
-                                color: "#e53e3e"
+                                color: CStyle.colours.textAlarm
                             }
                         }
-                        Label {
+                        CText {
                             objectName: "knownPlace_" + knownRow.name
                             text: knownRow.place.inCloud
                                   ? (knownRow.place.account ? qsTr("%1: %2").arg(knownRow.place.storageName).arg(knownRow.place.account)
@@ -259,13 +262,13 @@ DialogWindow {
                 }
             }
         }
-        Label {
+        CText {
             text: qsTr("Storage locations")
-            font.pointSize: Appearance.fontPointSize * 1.3
-            Layout.topMargin: storageWindow.listShown ? 8 * Appearance.factor : 0
+            font.pointSize: Application.font.pointSize * 1.3
+            Layout.topMargin: storageWindow.listShown ? 8 * CScale.factor : 0
         }
-        ExactRow {
-            gap: 8 * Appearance.factor
+        CExactRow {
+            gap: 8 * CScale.factor
             Tile {
                 objectName: "openDeviceTile"
                 text: qsTr("This Device")
@@ -286,18 +289,18 @@ DialogWindow {
         }
     }
 
-    ExactColumn {
+    CExactColumn {
         visible: !storageWindow.opening
-        gap: 10 * Appearance.factor
+        gap: 10 * CScale.factor
         Layout.fillWidth: true
 
         // As Open a vault: one row of storage locations (the owner, 0.7.109).
-        Label {
+        CText {
             text: qsTr("Storage locations")
-            font.pointSize: Appearance.fontPointSize * 1.3
+            font.pointSize: Application.font.pointSize * 1.3
         }
-        ExactRow {
-            gap: 8 * Appearance.factor
+        CExactRow {
+            gap: 8 * CScale.factor
             Tile {
                 objectName: "deviceTile"
                 text: qsTr("This Device")

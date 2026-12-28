@@ -16,31 +16,28 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// TagsPage.qml 0.6.92
+// TagsPage.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: Without a heading of its own: the settings window names the page
 // v0.6.92: Exact sizes (D-069)
 // v0.6.88: Initial release, out of CustomizePage.qml (D-066)
 
 // Settings > Tags (D-063, D-066): those of the unlocked vault, renamed and
 // removed as with a right-click in the sidebar. Kept in the vault at once.
-ExactColumn {
+CExactColumn {
     id: tagsPage
     objectName: "tagsPage"
-    gap: 8 * Appearance.factor
+    gap: 8 * CScale.factor
 
     readonly property bool unlocked: VaultController.state === VaultController.Unlocked
     readonly property var tagList: VaultController.revision >= 0 ? VaultController.tags() : []
 
-    Label {
-        text: qsTr("Tags")
-        font.pointSize: Appearance.fontPointSize * 1.4
-    }
-    Label {
+    CText {
         text: tagsPage.unlocked
               ? qsTr("The tags belong to the vault that is open. Changes here are kept in it at once.")
               : qsTr("Unlock a vault to change its tags.")
@@ -49,7 +46,7 @@ ExactColumn {
         Layout.fillWidth: true
     }
 
-    Label {
+    CText {
         visible: tagsPage.unlocked && tagsPage.tagList.length === 0
         text: qsTr("No tags yet.")
         opacity: 0.7
@@ -57,30 +54,30 @@ ExactColumn {
     // Renamed and removed as with a right-click in the sidebar (D-063).
     Repeater {
         model: tagsPage.unlocked ? tagsPage.tagList : []
-        delegate: ExactRow {
+        delegate: CExactRow {
             id: tagRow
             required property var modelData
             objectName: "tagRow_" + modelData.tag
             Layout.fillWidth: true
-            gap: 6 * Appearance.factor
-            Label {
+            gap: 6 * CScale.factor
+            CText {
                 text: tagRow.modelData.name
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
                 // A nested tag stands under the one above it.
-                leftPadding: 16 * tagRow.modelData.depth * Appearance.factor
+                leftPadding: 16 * tagRow.modelData.depth * CScale.factor
                 Layout.fillWidth: true
             }
-            Label {
+            CText {
                 text: qsTr("%n item(s)", "", tagRow.modelData.count)
                 opacity: 0.7
             }
-            Button {
+            CButton {
                 objectName: "tagRename_" + tagRow.modelData.tag
                 text: qsTr("Rename…")
                 onClicked: tagDialog.ask(tagRow.modelData.tag)
             }
-            Button {
+            CButton {
                 objectName: "tagRemove_" + tagRow.modelData.tag
                 text: qsTr("Remove")
                 onClicked: VaultController.removeTag(tagRow.modelData.tag)

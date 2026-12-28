@@ -16,13 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// TagDialog.qml 0.8.120
+// TagDialog.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.120: The one width of every dialog (D-082)
 // v0.6.92: Exact sizes (D-069)
 // v0.5.83: Initial release, out of VaultPage.qml (D-063)
@@ -34,7 +35,7 @@ DialogWindow {
     memoryName: "renameTag"
     property string tag: ""
     title: qsTr("Rename tag")
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    standardButtons: CStandardButton.Ok | CStandardButton.Cancel
     function ask(chosenTag) {
         tag = chosenTag
         tagName.text = chosenTag
@@ -42,13 +43,13 @@ DialogWindow {
         tagName.forceActiveFocus()
         tagName.selectAll()
     }
-    ExactColumn {
-        Label {
+    CExactColumn {
+        CText {
             text: qsTr("A slash nests a tag under another, as in “Work/Servers”.")
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
-        TextField {
+        CTextField {
             id: tagName
             objectName: "tagNameField"
             Layout.fillWidth: true

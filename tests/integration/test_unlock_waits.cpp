@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 #include "app_setup.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 
 #include <QFile>
@@ -28,9 +29,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_unlock_waits.cpp 0.0.38
+// test_unlock_waits.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v0.0.38: The settings in chrono-vault.ini, the vaults in chrono-vault.conf (D-026)
 // v0.0.26: Initial release (D-041)
 
@@ -68,7 +70,7 @@ void TestUnlockWaits::initTestCase()
     QStandardPaths::setTestModeEnabled(true);
     QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
     QCoreApplication::setApplicationName(QStringLiteral("test_unlock_waits"));
-    applyStyle();
+    startForTests();
 }
 
 void TestUnlockWaits::cleanupTestCase()

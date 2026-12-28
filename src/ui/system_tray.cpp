@@ -21,14 +21,20 @@
 
 #include <QAction>
 #include <QIcon>
-#include <QMenu>
-#include <QSystemTrayIcon>
 #include <QWindow>
+#include <private/qguiapplication_p.h>
+#include <qpa/qplatformmenu.h>
+#include <qpa/qplatformsystemtrayicon.h>
+#include <qpa/qplatformtheme.h>
+#if defined(Q_OS_LINUX)
+#include <private/qgenericunixtheme_p.h>
+#endif
 
 // --- Version ------------------------------------------------------------
-// system_tray.cpp 0.8.124
+// system_tray.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The icon and its menu straight from Qt's platform part, without Qt Widgets
 // v0.8.124: The icon only while Keep Chrono Vault running in the system tray is on (D-019)
 // v0.6.106: Lock while the key store is open (D-075)
 // v0.6.96: One tray icon, the owner's, on every tray (D-064)
@@ -37,14 +43,28 @@
 
 namespace chrono_vault {
 
+namespace {
+
+QPlatformSystemTrayIcon* newTrayIcon()
+{
+#if defined(Q_OS_LINUX)
+    // Qt's own, on every desktop: the one KDE's plugin gives makes its menu with Qt Widgets, and ends a program without them.
+    static const QGenericUnixTheme system;
+    return system.createPlatformSystemTrayIcon();
+#else
+    QPlatformTheme* system = QGuiApplicationPrivate::platformTheme();
+    return system ? system->createPlatformSystemTrayIcon() : nullptr;
+#endif
+}
+
+} // namespace
+
 SystemTray::SystemTray(VaultController* vaultController, QWindow* mainWindow, QObject* parent)
     : QObject(parent), controller(vaultController), window(mainWindow)
 {
-    menu = new QMenu;
-    show = menu->addAction(tr("Show Chrono Vault"));
-    lock = menu->addAction(tr("Lock"));
-    menu->addSeparator();
-    leave = menu->addAction(tr("Quit"));
+    show = new QAction(tr("Show Chrono Vault"), this);
+    lock = new QAction(tr("Lock"), this);
+    leave = new QAction(tr("Quit"), this);
     connect(show, &QAction::triggered, this, &SystemTray::showWindow);
     connect(lock, &QAction::triggered, this, &SystemTray::lockVault);
     connect(leave, &QAction::triggered, this, &SystemTray::quit);
@@ -53,44 +73,96 @@ SystemTray::SystemTray(VaultController* vaultController, QWindow* mainWindow, QO
         connect(controller, &VaultController::keptChanged, this, &SystemTray::updateLockAction);
     }
     updateLockAction();
-
-    if (isAvailable()) {
-        icon = new QSystemTrayIcon(this);
-        icon->setToolTip(tr("Chrono Vault %1").arg(controller ? controller->version() : QString()));
-        icon->setContextMenu(menu);
-        connect(icon, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason) {
-            if (reason == QSystemTrayIcon::Trigger || reason == QSystemTrayIcon::DoubleClick) {
-                showWindow();
-            }
-        });
+    if (!isAvailable()) {
+        return;
     }
-    if (icon) {
-        icon->setIcon(QIcon(iconFile()));
-    }
+    icon.reset(newTrayIcon());
+    makeMenu();
+    connect(icon.get(), &QPlatformSystemTrayIcon::activated, this, [this](QPlatformSystemTrayIcon::ActivationReason reason) {
+        if (reason == QPlatformSystemTrayIcon::Trigger || reason == QPlatformSystemTrayIcon::DoubleClick) {
+            showWindow();
+        }
+    });
     // Only while "Keep Chrono Vault running in the system tray" is on (the
     // owner, D-019), following it at once.
-    if (icon) {
-        icon->setVisible(!controller || controller->keepInTray());
-        if (controller) {
-            connect(controller, &VaultController::keepInTrayChanged, icon,
-                    [this]() { icon->setVisible(controller && controller->keepInTray()); });
-        }
+    if (controller) {
+        connect(controller, &VaultController::keepInTrayChanged, this, &SystemTray::followSetting);
     }
-}
-
-bool SystemTray::iconShown() const
-{
-    return icon && icon->isVisible();
+    followSetting();
 }
 
 SystemTray::~SystemTray()
 {
-    delete menu;
+    if (shown) {
+        icon->cleanup();
+    }
+}
+
+void SystemTray::makeMenu()
+{
+    menu.reset(icon->createMenu());
+    if (!menu) {
+        menu.reset(QGuiApplicationPrivate::platformTheme()->createPlatformMenu());
+    }
+    if (!menu) {
+        return;
+    }
+    const auto add = [this](QAction* action) {
+        QPlatformMenuItem* entry = menu->createMenuItem();
+        if (!entry) {
+            entry = QGuiApplicationPrivate::platformTheme()->createPlatformMenuItem();
+        }
+        if (!entry) {
+            return;
+        }
+        entries.emplace_back(entry);
+        entry->setVisible(true);
+        entry->setIsSeparator(action == nullptr);
+        if (action) {
+            const auto follow = [this, action, entry]() {
+                entry->setText(action->text());
+                entry->setEnabled(action->isEnabled());
+                menu->syncMenuItem(entry);
+            };
+            entry->setText(action->text());
+            entry->setEnabled(action->isEnabled());
+            connect(entry, &QPlatformMenuItem::activated, action, &QAction::trigger);
+            connect(action, &QAction::changed, entry, follow);
+        }
+        menu->insertMenuItem(entry, nullptr);
+    };
+    add(show);
+    add(lock);
+    add(nullptr);
+    add(leave);
+}
+
+void SystemTray::followSetting()
+{
+    const bool wanted = !controller || controller->keepInTray();
+    if (wanted == shown) {
+        return;
+    }
+    shown = wanted;
+    if (!wanted) {
+        icon->cleanup();
+        return;
+    }
+    icon->init();
+    icon->updateIcon(QIcon(iconFile()));
+    icon->updateToolTip(tr("Chrono Vault %1").arg(controller ? controller->version() : QString()));
+    icon->updateMenu(menu.get());
+}
+
+bool SystemTray::iconShown() const
+{
+    return shown;
 }
 
 bool SystemTray::isAvailable()
 {
-    return QSystemTrayIcon::isSystemTrayAvailable();
+    const std::unique_ptr<QPlatformSystemTrayIcon> one(newTrayIcon());
+    return one && one->isSystemTrayAvailable();
 }
 
 void SystemTray::showWindow()
@@ -99,9 +171,7 @@ void SystemTray::showWindow()
         return;
     }
     window->setWindowStates(window->windowStates() & ~Qt::WindowMinimized);
-    window->show();
-    window->raise();
-    window->requestActivate();
+    QMetaObject::invokeMethod(window, "showAgain");
 }
 
 void SystemTray::lockVault()

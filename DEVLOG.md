@@ -1247,3 +1247,15 @@ from before 1.2.148 back (D-039). Tests: test_deleting, test_menus.
 A field's label in an item's view was cut with "…" at the width of its column. It now wraps onto a second line, and
 only a label too long for two lines is cut; the row grows with it (D-033). The editor keeps its labels on one line.
 Test: test_item_pages, inside the first test, because a window more took the file past its 20 seconds.
+
+## 28 December 2026: 2.0.151, on the Chrono Quick Library
+
+All windows moved to the Chrono Quick Library (D-090); our own style, scaling, updater, window memory, file windows,
+About box and update windows are gone from here. `src/core` is as it was. What it taught: a scrolling page whose
+width follows the window, in a window whose least width follows its page, never comes to rest; a question must be closed
+before what follows it opens a window; Esc must be named for a question with only Yes and No, or it answers No; and a
+restart that was asked for must be taken back when the quit is cancelled. The first start copied the shipped icons with a
+wait for the disk after each file, also in 1.2.150: many seconds on a busy disk; it no longer waits. Tests:
+test_library_windows, test_closing and test_theme_colours, new; the others
+use the library's windows; the tests of what is now the library's own went with it (test_about_box, test_appearance,
+test_exact_scaling, test_updater, test_update_windows).

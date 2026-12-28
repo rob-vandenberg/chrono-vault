@@ -17,25 +17,26 @@
 
 
 import QtQuick
-import QtQuick.Controls
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// BigButton.qml 0.6.92
+// BigButton.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
 // v0.3.66: Initial release (D-058)
 
 // A button with the weight of the start page's fields: as tall, the same
 // large text, rounded (the owner, D-058).
-Button {
+CButton {
     id: bigButton
-    implicitHeight: 58 * Appearance.factor
-    font.pointSize: Appearance.fontPointSize * 1.4
+    implicitHeight: 58 * CScale.factor
+    font.pointSize: Application.font.pointSize * 1.4
     background: Rectangle {
-        radius: Math.round(8 * Appearance.factor)
-        color: bigButton.down ? Qt.darker(bigButton.palette.button, 1.15)
-             : bigButton.hovered ? Qt.lighter(bigButton.palette.button, 1.15) : bigButton.palette.button
-        border.color: bigButton.activeFocus ? bigButton.palette.highlight : bigButton.palette.mid
+        radius: Math.round(8 * CScale.factor)
+        color: bigButton.down ? Qt.darker(CStyle.colours.buttonTop, 1.15)
+             : bigButton.hovered ? Qt.lighter(CStyle.colours.buttonTop, 1.15) : CStyle.colours.buttonTop
+        border.color: bigButton.activeFocus ? CStyle.colours.selectionBackground : CStyle.colours.fieldBorder
     }
 }

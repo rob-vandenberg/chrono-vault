@@ -16,13 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// TemplateEditor.qml 0.8.121
+// TemplateEditor.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.121: The list of fields grows, Add a field right under it (D-082)
 // v0.8.120: Resized by the person, its own size kept (D-082)
 // v0.6.100: Padlocks and Open in Settings > Vaults; round picture buttons (D-071)
@@ -39,7 +40,7 @@ DialogWindow {
     // Resized by the person, who finds it at that size again (D-082).
     fitsContent: false
     title: templateId === "" ? qsTr("New template") : qsTr("Edit template")
-    standardButtons: Dialog.Save | Dialog.Cancel
+    standardButtons: CStandardButton.Save | CStandardButton.Cancel
 
     property string templateId: ""
     readonly property var kinds: [
@@ -102,25 +103,25 @@ DialogWindow {
 
     // Name and Category at the top; the list of fields takes all extra room,
     // "Add a field" right under it (the owner, D-082).
-    ExactColumn {
-        gap: 16 * Appearance.factor
-        Layout.preferredWidth: 520 * Appearance.factor
+    CExactColumn {
+        gap: 16 * CScale.factor
+        Layout.preferredWidth: 520 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
         GridLayout {
             columns: 2
-            columnSpacing: 12 * Appearance.factor
-            rowSpacing: 8 * Appearance.factor
+            columnSpacing: 12 * CScale.factor
+            rowSpacing: 8 * CScale.factor
             Layout.fillWidth: true
-            Label { text: qsTr("Name:") }
-            TextField {
+            CText { text: qsTr("Name:") }
+            CTextField {
                 id: nameField
                 objectName: "templateNameField"
                 Layout.fillWidth: true
             }
-            Label { text: qsTr("Category:") }
-            ComboBox {
+            CText { text: qsTr("Category:") }
+            CDropDown {
                 id: categoryBox
                 objectName: "templateCategoryBox"
                 model: templateEditor.categoryList
@@ -129,52 +130,53 @@ DialogWindow {
             }
         }
 
-        ExactColumn {
-        gap: 8 * Appearance.factor
+        CExactColumn {
+        gap: 8 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
-        Label {
+        CText {
             text: qsTr("Fields")
             font.bold: true
         }
-        ScrollView {
+        CScrollView {
             id: fieldScroll
             Layout.fillWidth: true
             Layout.fillHeight: true
             // Opens as tall as its fields, within reason (D-082).
-            Layout.preferredHeight: Math.min(Math.max(fieldColumn.implicitHeight + topPadding + bottomPadding, 80 * Appearance.factor),
-                                             360 * Appearance.factor)
+            Layout.preferredHeight: Math.min(Math.max(fieldColumn.implicitHeight + topPadding + bottomPadding, 80 * CScale.factor),
+                                             360 * CScale.factor)
+            Layout.preferredWidth: fieldColumn.implicitWidth + leftPadding + rightPadding // never its own width, which the window would follow
             contentWidth: availableWidth
             clip: true
-            padding: 4 * Appearance.factor
+            edge: 4 * CScale.factor
             background: Rectangle {
-                color: templateEditor.palette.base
-                border.color: templateEditor.palette.mid
+                color: CStyle.colours.fieldBackground
+                border.color: CStyle.colours.fieldBorder
             }
-            ExactColumn {
+            CExactColumn {
                 id: fieldColumn
                 width: fieldScroll.availableWidth
                 Repeater {
                     model: fieldsModel
-                    delegate: ExactRow {
+                    delegate: CExactRow {
                         id: fieldRow
                         required property int index
                         required property var model
                         Layout.fillWidth: true
-                        gap: 4 * Appearance.factor
-                        TextField {
+                        gap: 4 * CScale.factor
+                        CTextField {
                             visible: fieldRow.model.role === ""
                             text: fieldRow.model.label
                             placeholderText: qsTr("Name of the field")
                             Layout.fillWidth: true
                             onTextEdited: fieldsModel.setProperty(fieldRow.index, "label", text)
                         }
-                        Label {
+                        CText {
                             visible: fieldRow.model.role !== ""
                             text: fieldRow.model.name
                             Layout.fillWidth: true
                         }
-                        ComboBox {
+                        CDropDown {
                             model: templateEditor.kinds
                             textRole: "name"
                             enabled: fieldRow.model.role === ""
@@ -196,18 +198,17 @@ DialogWindow {
                         PictureButton {
                             text: "×"
                             onClicked: fieldsModel.remove(fieldRow.index)
-                            ToolTip.visible: hovered
-                            ToolTip.text: qsTr("Remove field")
+                            CToolTip { visible: parent.hovered; text: qsTr("Remove field") }
                         }
                     }
                 }
             }
         }
-        Button {
+        CButton {
             objectName: "templateAddFieldButton"
             text: qsTr("Add a field")
             flat: true
-            palette.buttonText: templateEditor.palette.link
+            textColor: CStyle.colours.textLink
             onClicked: fieldsModel.append({ role: "", label: qsTr("New field"), name: qsTr("New field"), kind: "text" })
         }
         }

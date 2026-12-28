@@ -16,14 +16,15 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// IconPicker.qml 0.8.120
+// IconPicker.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.120: Resized by the person; the question in the one width (D-082)
 // v0.7.111: Question dialogs fit their text (D-079)
 // v0.6.94: The main window keeps its size, the others scale along (D-070)
@@ -46,9 +47,9 @@ DialogWindow {
     memoryName: "iconPicker"
     // Resized by the person, who finds it at that size again (D-082).
     fitsContent: false
-    firstWidth: 480 * Appearance.factor
-    firstHeight: 680 * Appearance.factor
-    standardButtons: Dialog.Ok | Dialog.Cancel
+    firstWidth: 480 * CScale.factor
+    firstHeight: 680 * CScale.factor
+    standardButtons: CStandardButton.Ok | CStandardButton.Cancel
 
     // The chosen icon: "" none yet, "default" the category's own, "custom:"
     // and the PNG in base64, or "file:" and a shipped icon's address.
@@ -67,7 +68,7 @@ DialogWindow {
     }).filter(function(section) { return section.icons.length > 0 })
     // The icon a right-click was made on.
     property string menuIcon: ""
-    readonly property int tileSize: Math.round(44 * Appearance.factor)
+    readonly property int tileSize: Math.round(44 * CScale.factor)
 
     // The icon to keep: PNG in base64, or "" for the category's own.
     signal iconChosen(string icon)
@@ -91,8 +92,8 @@ DialogWindow {
         sections = VaultController.iconSections()
     }
     Component.onCompleted: {
-        standardButton(Dialog.Ok).objectName = "okButton"
-        standardButton(Dialog.Ok).enabled = Qt.binding(function() { return picker.chosen !== "" })
+        standardButton(CStandardButton.Ok).objectName = "okButton"
+        standardButton(CStandardButton.Ok).enabled = Qt.binding(function() { return picker.chosen !== "" })
     }
     onAccepted: {
         if (chosen === "default") {
@@ -121,17 +122,17 @@ DialogWindow {
             objectName: "tileOutline"
             visible: grid.activeFocus && grid.outlined === tile
             anchors.fill: parent
-            anchors.margins: -3 * Appearance.factor
+            anchors.margins: -3 * CScale.factor
             color: "transparent"
-            radius: Math.round(6 * Appearance.factor)
-            border.width: Math.max(2, Math.round(2 * Appearance.factor))
-            border.color: picker.palette.highlight
+            radius: Math.round(6 * CScale.factor)
+            border.width: Math.max(2, Math.round(2 * CScale.factor))
+            border.color: CStyle.colours.selectionBackground
         }
         width: picker.tileSize
         height: picker.tileSize
         Image {
             anchors.fill: parent
-            anchors.margins: Math.round(2 * Appearance.factor)
+            anchors.margins: Math.round(2 * CScale.factor)
             source: tile.source
             sourceSize: Qt.size(width * 2, height * 2)
             fillMode: Image.PreserveAspectFit
@@ -141,19 +142,19 @@ DialogWindow {
         Rectangle {
             objectName: "checkMark"
             visible: picker.chosen === tile.key
-            width: 18 * Appearance.factor
+            width: 18 * CScale.factor
             height: width
             radius: width / 2
-            color: "#2f80ed"
-            border.color: "white"
-            border.width: Math.max(1, Math.round(1.5 * Appearance.factor))
+            color: CStyle.colours.selectionBackground
+            border.color: CStyle.colours.selectionText
+            border.width: Math.max(1, Math.round(1.5 * CScale.factor))
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: -2 * Appearance.factor
-            Label {
+            anchors.margins: -2 * CScale.factor
+            CText {
                 anchors.centerIn: parent
                 text: "✓"
-                color: "white"
+                color: CStyle.colours.selectionText
                 font.bold: true
                 font.pixelSize: 12
             }
@@ -180,34 +181,34 @@ DialogWindow {
                 }
             }
         }
-        ToolTip.visible: tileArea.containsMouse && tip !== ""
-        ToolTip.text: tip
+        CToolTip { visible: tileArea.containsMouse && tip !== ""; text: tip }
     }
 
-    component Heading: Label {
+    component Heading: CText {
         font.bold: true
         opacity: 0.7
-        Layout.topMargin: 8 * Appearance.factor
+        Layout.topMargin: 8 * CScale.factor
     }
 
     // As the search field above the item list (the owner).
-    TextField {
+    CTextField {
         id: searchField
         objectName: "iconSearchField"
         placeholderText: qsTr("Search")
         Layout.fillWidth: true
     }
 
-    ScrollView {
+    CScrollView {
         id: scroll
         objectName: "iconScroll"
         Layout.fillWidth: true
         Layout.fillHeight: true
-        implicitHeight: 200 * Appearance.factor
+        implicitHeight: 200 * CScale.factor
+        Layout.preferredWidth: 300 * CScale.factor // never its own width, which the window would follow
         contentWidth: availableWidth
         clip: true
-        rightPadding: scrollBar.width + 6 * Appearance.factor
-        ScrollBar.vertical: ScrollBar {
+        rightPadding: scrollBar.width + 6 * CScale.factor
+        T.ScrollBar.vertical: CScrollBar {
             id: scrollBar
             parent: scroll
             x: scroll.mirrored ? 0 : scroll.width - width
@@ -219,7 +220,7 @@ DialogWindow {
         // The icons by keyboard (the owner, D-068): Tab comes here from Search
         // and outlines the first one; the keys move the outline, over the
         // headings; Enter takes that icon.
-        ExactColumn {
+        CExactColumn {
             id: grid
             objectName: "iconGrid"
             activeFocusOnTab: true
@@ -249,7 +250,7 @@ DialogWindow {
                     return
                 // In view, the first row with its heading.
                 const view = scroll.contentItem
-                const margin = 6 * Appearance.factor
+                const margin = 6 * CScale.factor
                 const top = placeOf(outlined).y - margin
                 const bottom = top + outlined.height + 2 * margin
                 if (outlined === tiles()[0])
@@ -318,9 +319,9 @@ DialogWindow {
                     outline(to)
             }
             // Room for the outline of the first column.
-            x: 4 * Appearance.factor
+            x: 4 * CScale.factor
             width: scroll.availableWidth - x
-            gap: 8 * Appearance.factor
+            gap: 8 * CScale.factor
 
             // The vault's own icons have no names: not shown while searching.
             Heading {
@@ -331,7 +332,7 @@ DialogWindow {
                 objectName: "customIcons"
                 visible: picker.searchText === ""
                 Layout.fillWidth: true
-                spacing: 10 * Appearance.factor
+                spacing: 10 * CScale.factor
                 Tile {
                     objectName: "defaultIconTile"
                     key: "default"
@@ -351,15 +352,15 @@ DialogWindow {
 
             Repeater {
                 model: picker.shownSections
-                delegate: ExactColumn {
+                delegate: CExactColumn {
                     id: section
                     required property var modelData
                     Layout.fillWidth: true
-                    gap: 8 * Appearance.factor
+                    gap: 8 * CScale.factor
                     Heading { text: section.modelData.heading }
                     Flow {
                         Layout.fillWidth: true
-                        spacing: 10 * Appearance.factor
+                        spacing: 10 * CScale.factor
                         Repeater {
                             model: section.modelData.icons
                             delegate: Tile {
@@ -375,17 +376,17 @@ DialogWindow {
         }
     }
 
-    leftButtons: [
-        Button {
+    ownAtLeft: [
+        CButton {
             objectName: "addCustomIconButton"
             text: qsTr("Add Custom Icon")
             onClicked: addDialog.open()
         }
     ]
 
-    Menu {
+    CMenu {
         id: iconMenu
-        Action {
+        T.Action {
             text: qsTr("Delete icon")
             onTriggered: {
                 const uses = VaultController.customIconUses(picker.menuIcon)
@@ -412,7 +413,6 @@ DialogWindow {
         memoryName: "IconPicker.addDialog"
         parentWindow: picker
         title: qsTr("Add Custom Icon")
-        fileMode: FileDialog.OpenFile
         nameFilters: [qsTr("Pictures (*.jpg *.jpeg *.png *.bmp *.ico *.svg)")]
         onAccepted: {
             const added = VaultController.addCustomIcon(selectedFile)
@@ -431,9 +431,9 @@ DialogWindow {
         property int uses: 0
         title: qsTr("Delete icon")
         transientParent: picker
-        standardButtons: Dialog.Yes | Dialog.No
-        defaultButton: Dialog.No
-        Label {
+        standardButtons: CStandardButton.Yes | CStandardButton.No
+        defaultButton: CStandardButton.No
+        CText {
             text: qsTr("This icon is used by %n item(s). They will get their category's icon instead. Delete it?", "", deleteQuestion.uses)
             wrapMode: Text.Wrap
             Layout.fillWidth: true

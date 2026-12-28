@@ -40,6 +40,7 @@
 #include <QHash>
 #include <QMutex>
 #include <QObject>
+#include <QPointF>
 #include <QThreadPool>
 #include <QTimer>
 #include <QUrl>
@@ -52,9 +53,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 1.2.148
+// vault_controller.h 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The folder a new vault goes to, from the file pickers; the shortcuts are in program_shortcuts
 // v1.2.148: Items deleted for good past the Trash, when asked so (D-089); fullFileNameOf (D-084)
 // v1.1.142: A vault on a server is in the list once per account and address; doubles removed at start (D-088)
 // v1.1.138: Lock, Close and Quit sync first; the open vault gone from the server asks at once (D-085, D-086)
@@ -179,7 +181,6 @@ class VaultController : public QObject
     Q_PROPERTY(bool showSubtitles READ showSubtitles WRITE setShowSubtitles NOTIFY showSubtitlesChanged)
     // The View menu's choices, kept in the settings (D-039).
     // Changes whenever a key is set, so bindings read the keys again.
-    Q_PROPERTY(int shortcutsRevision READ shortcutsRevision NOTIFY shortcutsChanged)
     Q_PROPERTY(bool showItemCounts READ showItemCounts WRITE setShowItemCounts NOTIFY viewChanged)
     Q_PROPERTY(bool sidebarHidden READ sidebarHidden WRITE setSidebarHidden NOTIFY viewChanged)
     Q_PROPERTY(bool showCategories READ showCategories WRITE setShowCategories NOTIFY viewChanged)
@@ -602,6 +603,10 @@ public:
     [[nodiscard]] Q_INVOKABLE int lastImportConflicts() const { return lastConflicts; }
     // A vault's place as the file windows take it, and back.
     [[nodiscard]] Q_INVOKABLE QUrl fileUrl(const QString& file) const { return QUrl::fromLocalFile(file); }
+    // Where the pointer is in an item, also outside its window.
+    [[nodiscard]] Q_INVOKABLE static QPointF pointerIn(QObject* item);
+    // Documents/chrono-vault, made when it is not there: where a new vault goes.
+    [[nodiscard]] Q_INVOKABLE static QUrl vaultsFolder();
     [[nodiscard]] Q_INVOKABLE QString localPath(const QUrl& file) const
     {
         return file.isLocalFile() ? file.toLocalFile() : file.toString();
@@ -810,14 +815,6 @@ public:
     Q_INVOKABLE void usedItem(const QString& itemId);
     // Tools > Clear Clipboard: empties it at once, whatever is on it (D-039).
     Q_INVOKABLE void clearClipboard();
-    // The keyboard shortcuts, each action's keys as the person set them, or
-    // the ones Chrono Vault starts with (D-045). An empty list: no key.
-    [[nodiscard]] Q_INVOKABLE QStringList keysOf(const QString& action) const;
-    [[nodiscard]] Q_INVOKABLE QStringList defaultKeysOf(const QString& action) const;
-    Q_INVOKABLE void setKeys(const QString& action, const QStringList& keys);
-    // A pressed key in words, modifiers first as the menus write them:
-    // "Shift+Ctrl+B"; empty for a modifier alone.
-    [[nodiscard]] Q_INVOKABLE QString keyName(int keyCode, int modifiers) const;
     [[nodiscard]] Q_INVOKABLE QString generatePassword(int length, bool uppercase, bool lowercase, bool digits,
                                                        bool symbols) const;
     // The current one-time code for a secret, or empty when it is not one.
@@ -837,6 +834,9 @@ public:
     [[nodiscard]] bool isIdle() const;
 
 signals:
+    // The person is logging out or shutting down, also while the main window is
+    // hidden in the tray and so gets no close (D-019).
+    void sessionEnding();
     void stateChanged();
     void switchingChanged();
     // The vault being switched to did not open; the one shown stays (D-078).
@@ -875,7 +875,6 @@ signals:
     void hideSensitiveChanged();
     void showSubtitlesChanged();
     void viewChanged();
-    void shortcutsChanged();
     void useWebsiteIconsChanged();
     void auditChanged();
     void quickUnlockChanged();
@@ -1167,8 +1166,6 @@ private:
     bool hideSecrets = true;
     bool subtitlesShown = true;
     [[nodiscard]] bool viewOption(const QString& name, bool fallback) const;
-    int keysRevision = 0;
-    [[nodiscard]] int shortcutsRevision() const { return keysRevision; }
     void setViewOption(const QString& name, bool on);
     bool websiteIconsOn = false;
     std::unique_ptr<QuickUnlock> quick;

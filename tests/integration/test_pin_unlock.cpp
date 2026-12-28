@@ -16,9 +16,10 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 // --- Version ------------------------------------------------------------
-// test_pin_unlock.cpp 0.8.128
+// test_pin_unlock.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v0.8.128: The open vault's PIN set without its password (D-076)
 // v0.7.107: A PIN per vault; the lock as a screen lock (D-076)
 // v0.6.103: One standard dialog for a master password, a PIN or a finger (D-073)
@@ -28,6 +29,7 @@
 #include "app_setup.h"
 #include "crypto.h"
 #include "settings_files.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 
 #include <QDataStream>
@@ -85,7 +87,7 @@ void TestPinUnlock::initTestCase()
     QStandardPaths::setTestModeEnabled(true);
     QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
     QCoreApplication::setApplicationName(QStringLiteral("test_pin_unlock"));
-    applyStyle();
+    startForTests();
 }
 
 void TestPinUnlock::cleanupTestCase()
@@ -427,7 +429,7 @@ void TestPinUnlock::the_settings_and_the_unlock_page_offer_the_pin()
     QObject* settings = window->findChild<QObject*>(QStringLiteral("settingsWindow"));
     QVERIFY(settings);
     QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
-    settings->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 1);
+    settings->setProperty("currentSection", 1);
     QVERIFY(!settings->findChild<QQuickItem*>(QStringLiteral("pinBox")));
     const QStringList order{QStringLiteral("changeMasterPasswordButton"), QStringLiteral("reminderBox"),
                             QStringLiteral("autolockGroup"), QStringLiteral("quickUnlockToggle"),
@@ -443,7 +445,7 @@ void TestPinUnlock::the_settings_and_the_unlock_page_offer_the_pin()
 
     // Set PIN… in the vault's menu: its master password and the PIN; OK waits
     // for 4 characters.
-    settings->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+    settings->setProperty("currentSection", 2);
     QQuickItem* dots = nullptr;
     // Rows are delegates: looked for in the tree of items.
     const std::function<QQuickItem*(QQuickItem*)> find = [&find](QQuickItem* in) -> QQuickItem* {

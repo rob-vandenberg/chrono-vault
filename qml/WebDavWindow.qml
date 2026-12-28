@@ -17,13 +17,14 @@
 
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// WebDavWindow.qml 1.1.138
+// WebDavWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vault's name follows a rename (D-084)
@@ -90,7 +91,7 @@ DialogWindow {
          : mode === "open" ? qsTr("Open a vault on a WebDAV server")
          : mode === "find" ? qsTr("Find a vault")
          : qsTr("Move the vault to a WebDAV server")
-    standardButtons: Dialog.Cancel
+    standardButtons: CStandardButton.Cancel
 
     function reset() {
         connecting = false
@@ -169,13 +170,14 @@ DialogWindow {
     }
     onRejected: passwordField.clear()
 
-    rightButtons: Button {
+    defaultItem: goButton
+    ownAtRight: CButton {
+        id: goButton
         objectName: "webDavGoButton"
         // Connected: the file dialog again, after a choice that failed (D-082).
         text: webDavWindow.connecting ? qsTr("Connecting…") : !webDavWindow.connected ? qsTr("Connect")
             : qsTr("Browse…")
         enabled: webDavWindow.connected ? !webDavWindow.busy : addressField.text.trim() !== "" && !webDavWindow.busy
-        highlighted: true
         onClicked: webDavWindow.connected ? webDavWindow.browse() : webDavWindow.go()
     }
 
@@ -236,10 +238,10 @@ DialogWindow {
         }
     }
 
-    ExactColumn {
-        gap: 8 * Appearance.factor
+    CExactColumn {
+        gap: 8 * CScale.factor
 
-        Label {
+        CText {
             visible: webDavWindow.mode === "move"
             text: qsTr("“%1” moves to the WebDAV folder you choose. Where it is now, it is deleted once its copy there is checked.").arg(VaultController.vaultNameOf(webDavWindow.moveVault, VaultController.vaultNamesRevision))
             wrapMode: Text.Wrap
@@ -249,13 +251,13 @@ DialogWindow {
         // Q21, D-082).
         GridLayout {
             columns: 2
-            columnSpacing: 12 * Appearance.factor
-            rowSpacing: 8 * Appearance.factor
+            columnSpacing: 12 * CScale.factor
+            rowSpacing: 8 * CScale.factor
             Layout.fillWidth: true
-        Label { text: qsTr("Server") }
+        CText { text: qsTr("Server") }
         // pCloud's addresses are filled in only when chosen, and may be
         // changed: they may change one day (the owner).
-        ComboBox {
+        CDropDown {
             id: serverBox
             objectName: "webDavServerBox"
             model: [qsTr("pCloud (Europe)"), qsTr("pCloud (US)"), qsTr("Other WebDAV server")]
@@ -272,8 +274,8 @@ DialogWindow {
                     userField.forceActiveFocus()
             }
         }
-        Label { text: qsTr("Address") }
-        TextField {
+        CText { text: qsTr("Address") }
+        CTextField {
             id: addressField
             objectName: "webDavAddressField"
             placeholderText: qsTr("https://example.org/remote.php/webdav")
@@ -281,24 +283,24 @@ DialogWindow {
             Layout.fillWidth: true
             onTextChanged: { webDavWindow.connected = false; webDavWindow.certificate = ""; webDavWindow.trusted = "" }
         }
-        Label {
+        CText {
             objectName: "plainHttpWarning"
             visible: VaultController.isPlainHttp(addressField.text)
             text: qsTr("This address is not encrypted (http). The vault itself stays encrypted, but your WebDAV user name and password cross the network readable by anyone on it.")
-            color: "#e53e3e"
+            color: CStyle.colours.textAlarm
             wrapMode: Text.Wrap
             Layout.fillWidth: true
             Layout.columnSpan: 2
         }
-        Label { text: qsTr("User name") }
-        TextField {
+        CText { text: qsTr("User name") }
+        CTextField {
             id: userField
             objectName: "webDavUserField"
             enabled: !webDavWindow.busy
             Layout.fillWidth: true
             onTextChanged: webDavWindow.connected = false
         }
-        Label { text: qsTr("Password") }
+        CText { text: qsTr("Password") }
         PasswordField {
             id: passwordField
             objectName: "webDavPasswordField"
@@ -308,32 +310,32 @@ DialogWindow {
             onAccepted: webDavWindow.go()
         }
         }
-        Label {
+        CText {
             objectName: "webDavProblem"
             visible: webDavWindow.problem !== ""
             text: webDavWindow.problem
-            color: "#e53e3e"
+            color: CStyle.colours.textAlarm
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
 
         // A certificate the system does not trust (D-057).
-        ExactColumn {
+        CExactColumn {
             visible: webDavWindow.certificate !== ""
-            gap: 6 * Appearance.factor
-            Label {
+            gap: 6 * CScale.factor
+            CText {
                 text: qsTr("Trust this certificate only when it is your server's. Its SHA-256 fingerprint:")
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
-            Label {
+            CText {
                 objectName: "webDavFingerprint"
                 text: webDavWindow.certificate
                 font.family: "Noto Sans Mono"
                 wrapMode: Text.WrapAnywhere
                 Layout.fillWidth: true
             }
-            Button {
+            CButton {
                 objectName: "trustCertificateButton"
                 text: qsTr("Trust this certificate and connect")
                 onClicked: {

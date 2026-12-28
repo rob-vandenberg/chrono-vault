@@ -18,9 +18,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_vault_card_drag.cpp 1.1.141
+// test_vault_card_drag.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The Chrono Quick Library's test helpers
 // v1.1.141: Initial release: the vault cards' order by dragging, from the grip or anywhere on the card but its
 //           three dots (the owner, D-087); moved from test_delete_vault_windows
 
@@ -46,7 +47,7 @@ private slots:
         QCOMPARE(controller->vaults(), (QStringList{first, second}));
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         const QString name = QFileInfo(first).completeBaseName();
         QTRY_VERIFY(there(QStringLiteral("vaultGrip_") + name) && there(QStringLiteral("vaultGrip_Second")));
         auto* view = qobject_cast<QQuickWindow*>(settings());
@@ -86,7 +87,7 @@ private slots:
         QCOMPARE(controller->vaults(), (QStringList{first, second}));
         QMetaObject::invokeMethod(settings(), "showWindow");
         QTRY_VERIFY(settings()->isExposed());
-        settings()->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 2);
+        settings()->setProperty("currentSection", 2);
         const QString name = QFileInfo(first).completeBaseName();
         QTRY_VERIFY(there(QStringLiteral("vaultGrip_") + name) && there(QStringLiteral("vaultGrip_Card")));
         auto* view = qobject_cast<QQuickWindow*>(settings());

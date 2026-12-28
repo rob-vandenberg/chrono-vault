@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 1.2.150 LANGUAGES CXX)
+project(chrono-vault VERSION 2.0.151 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.150
+# CMakeLists.txt 2.0.151
 
 # --- Version history ----------------------------------------------------
+# v2.0.151: Version 2.0.151; the windows from the Chrono Quick Library, without Qt Widgets
 # v1.2.150: Version 1.2.150; a long label of a field on two lines
 # v1.2.149: Version 1.2.149; the copy button next to the three dots
 # v1.2.148: Version 1.2.148; Empty Trash, Delete Permanently, a copy button on every field
@@ -175,7 +176,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(CHRONO_VAULT_BUILD_TESTS "Build the tests (a release build leaves them out)" ON)
 option(CHRONO_VAULT_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
-find_package(Qt6 6.9 REQUIRED COMPONENTS Core Gui Widgets Svg Network NetworkAuth Qml Quick QuickControls2 Concurrent Test LinguistTools)
+find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui GuiPrivate Svg Network NetworkAuth Qml Quick QuickControls2 Concurrent Test LinguistTools)
 # The program's Google client for Google Drive (D-080), given by the build
 # scripts from a private file; empty means no Google Drive in this build.
 set(CHRONO_VAULT_GOOGLE_CLIENT_ID "" CACHE STRING "The Google client ID for Google Drive")
@@ -192,7 +193,9 @@ include(cmake/ChronoVaultTranslations.cmake)
 
 add_subdirectory(src/tools)
 add_subdirectory(src/core)
-add_subdirectory(style)
+# The windows, their look, the settings windows, the About box and the updates.
+set(CHRONO_VAULT_QUICK_LIBRARY "${PROJECT_SOURCE_DIR}/../chrono-quick-library" CACHE PATH "The folder of the Chrono Quick Library")
+add_subdirectory("${CHRONO_VAULT_QUICK_LIBRARY}" chrono-quick-library EXCLUDE_FROM_ALL)
 add_subdirectory(qml)
 add_subdirectory(src/app)
 

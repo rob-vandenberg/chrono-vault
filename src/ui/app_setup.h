@@ -19,12 +19,14 @@
 
 #include <QIcon>
 
+class QSettings;
 class QWindow;
 
 // --- Version ------------------------------------------------------------
-// app_setup.h 0.2.55
+// app_setup.h 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The windows and their look from the Chrono Quick Library
 // v0.2.55: 10 points, between Windows' 9 and the owner's Linux 11 (the owner, D-017)
 // v0.2.54: The font size of our own, 11 points (the owner, D-017)
 // v0.0.38: --reset and the carry-over moved out (D-026)
@@ -32,15 +34,11 @@ class QWindow;
 
 namespace chrono_vault {
 
-// Chrono Vault's own look, the same on every platform (D-017): Qt's Fusion
-// style and the Noto fonts carried inside the program, Noto Sans for all
-// text. Called before any window loads, by the program and by the tests
+// Starts the library the windows are made with: the look, the UI scaling,
+// the updates and what General keeps, in `settings`, which outlives every
+// window. Called before any window loads, by the program and by the tests
 // alike, so the tests check what people see.
-void applyStyle();
-
-// The size of every text before the scalings, the same on every system
-// (the owner, D-017).
-inline constexpr double programFontPoints = 10.0;
+void startProgram(QSettings& settings);
 
 // The monospaced font, for passwords and one-time codes.
 inline constexpr char monospacedFontFamily[] = "Noto Sans Mono";

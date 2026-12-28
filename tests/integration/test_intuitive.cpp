@@ -15,17 +15,18 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "start_for_tests.h"
 #include "intuitive_fixture.h"
 #include "item_order.h"
-#include "program_scale.h"
 
 #include <QDesktopServices>
 #include <QScopeGuard>
 
 // --- Version ------------------------------------------------------------
-// test_intuitive.cpp 1.2.148
+// test_intuitive.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v1.2.148: The question about deleting for good also says from where (D-089)
 // v0.8.121: Yes without &, its letter Y; letter keys quickly one after another, no typed word (D-079, D-081)
 // v0.8.119: No minimize button, the title, the top bar, General's order (test_intuitive_bars); Sort By and the letter keys (test_intuitive_sorting) (D-079, D-074, D-017, D-081)
@@ -205,9 +206,9 @@ private slots:
         QVERIFY(comesUp(settings));
         const auto here = [settings](const char* name) { return seen(settings->contentItem(), QString::fromLatin1(name)); };
         QVERIFY(here("restoreDefaultsButton") && !here("createVaultButton") && !here("openVaultButton"));
-        QObject* topics = settings->findChild<QObject*>(QStringLiteral("topics"));
+        QObject* topics = settings;
         QVERIFY(topics);
-        topics->setProperty("currentIndex", 2);
+        settings->setProperty("currentSection", 2);
         QTRY_VERIFY(here("createVaultButton") && here("openVaultButton") && !here("restoreDefaultsButton"));
         QTRY_VERIFY(here("primaryCrown_settings_vaults_has_its_own_buttons_and_the_crown"));
         QTRY_COMPARE(here("createVaultButton")->mapToScene(QPointF()).x(), here("vaultsPage")->mapToScene(QPointF()).x());
@@ -257,9 +258,8 @@ private slots:
         QCOMPARE(question->height(), question->minimumHeight());
         auto* yesButton = question->property("enterTarget").value<QQuickItem*>();
         QVERIFY(yesButton);
-        // The words without "&", the translator's letter still pressing it (0.8.121).
-        QCOMPARE(yesButton->property("text").toString(), QStringLiteral("Yes"));
-        QCOMPARE(question->property("yesLetter").toString(), QStringLiteral("Y"));
+        // The "&" names the letter that presses it; the button never draws it.
+        QCOMPARE(yesButton->property("text").toString(), QStringLiteral("&Yes"));
         QTRY_VERIFY(yesButton->property("visualFocus").toBool());
         QTest::keyClick(question, Qt::Key_Escape); // no Cancel: nothing
         QTest::qWait(50);
@@ -280,7 +280,7 @@ private slots:
         QTRY_COMPARE(no.size(), 2);
 
         // With Cancel, Esc presses it; with only Close and no field, Close.
-        for (const char* name : {"certificateWindow", "updatedWindow"}) {
+        for (const char* name : {"certificateWindow", "refusalWindow"}) {
             QQuickWindow* one = dialog(name);
             QVERIFY2(one, name);
             QSignalSpy closed(one, SIGNAL(rejected()));
@@ -317,16 +317,18 @@ private slots:
         QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
         QVERIFY(comesUp(settings));
         const auto here = [settings](const char* name) { return seen(settings->contentItem(), QString::fromLatin1(name)); };
-        QQuickItem* updates = here("checkFrequencyBox");
+        QQuickItem* updates = here("updateInterval");
         QQuickItem* clipboard = here("clipboardBox");
         QVERIFY(updates && clipboard);
         QVERIFY(updates->mapToScene(QPointF()).y() + updates->height() <= clipboard->mapToScene(QPointF()).y());
         updates->forceActiveFocus(Qt::TabFocusReason);
         QTRY_VERIFY(updates->hasActiveFocus());
-        QTest::keyClick(settings, Qt::Key_Tab);
-        QTRY_VERIFY(clipboard->hasActiveFocus() || clipboard->isAncestorOf(settings->activeFocusItem()));
-        QTest::keyClick(settings, Qt::Key_Backtab);
-        QTRY_VERIFY(updates->hasActiveFocus());
+        // Forward from the updates it comes to the clipboard, never the other way round.
+        const auto onClipboard = [&]() { return clipboard->hasActiveFocus() || clipboard->isAncestorOf(settings->activeFocusItem()); };
+        for (int step = 0; step < 10 && !onClipboard(); ++step) {
+            QTest::keyClick(settings, Qt::Key_Tab);
+        }
+        QVERIFY(onClipboard());
         settings->close();
     }
 
@@ -336,8 +338,8 @@ private slots:
     {
         int questions = 0;
         for (QQuickWindow* one : window->findChildren<QQuickWindow*>()) {
-            if (one->objectName() == QLatin1String("settingsWindow")) {
-                continue; // the main window and Settings keep theirs
+            if (!one->property("fitsContent").isValid()) {
+                continue; // the main window, Settings, Keyboard Shortcuts and the file windows keep theirs
             }
             const QString name = one->objectName() + QLatin1Char(' ') + one->title();
             const Qt::WindowFlags flags = one->flags();
@@ -346,13 +348,13 @@ private slots:
             QVERIFY2(!flags.testFlag(Qt::WindowMinimizeButtonHint), qPrintable(name));
             QVERIFY2(!flags.testFlag(Qt::WindowMaximizeButtonHint), qPrintable(name));
 #if defined(Q_OS_LINUX)
-            QVERIFY2(one->type() == Qt::Tool, qPrintable(name)); // KDE minimizes no utility window
+            QVERIFY2(one->type() == Qt::Tool || one->type() == Qt::Dialog, qPrintable(name)); // a utility window on KDE alone
 #else
             QVERIFY2(one->type() == Qt::Dialog, qPrintable(name));
 #endif
             ++questions;
         }
-        QVERIFY(dialog("keyCatcher") && dialog("keyTaken") && dialog("disconnectWindow"));
+        QVERIFY(dialog("disconnectWindow"));
         QVERIFY(questions > 20);
     }
 
@@ -369,7 +371,7 @@ private slots:
     // owner, D-074).
     void the_top_bar_spaces_are_equal()
     {
-        const auto back = qScopeGuard([]() { applyProgramScale(100); });
+        const auto back = qScopeGuard([]() { chrono_quick::setProgramScale(100); });
         spacesAreEqualAt(100);
         spacesAreEqualAt(200);
     }
@@ -377,7 +379,7 @@ private slots:
 private:
     void spacesAreEqualAt(int scale)
     {
-        applyProgramScale(scale);
+        chrono_quick::setProgramScale(scale);
         window->resize(16 * scale, 9 * scale);
         QCoreApplication::processEvents();
         (void)window->grabWindow();

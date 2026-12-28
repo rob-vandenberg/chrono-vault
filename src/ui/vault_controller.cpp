@@ -28,6 +28,10 @@
 #include "totp.h"
 #include "version.h"
 
+#include <QDir>
+#include <QQuickItem>
+#include <QCursor>
+#include <QStandardPaths>
 #include <QClipboard>
 #include <QDataStream>
 #include <QCollator>
@@ -55,9 +59,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 1.2.148
+// vault_controller.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The folder a new vault goes to, from the file pickers; the shortcuts are in program_shortcuts
 // v1.2.148: Delete Permanently on any item, Shift+Del; a default key another action was given stays with it (D-089); fullFileNameOf (D-084)
 // v1.1.142: The doubles of a vault on a server removed at start (D-088)
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
@@ -370,6 +375,12 @@ VaultController::VaultController(QObject* parent) : QObject(parent)
     unlockPool.setMaxThreadCount(1);
     filePool.setMaxThreadCount(1);
     connect(this, &VaultController::vaultPathChanged, this, &VaultController::vaultNameChanged);
+    if (auto* application = qobject_cast<QGuiApplication*>(QCoreApplication::instance())) {
+        connect(application, &QGuiApplication::commitDataRequest, this, [this]() {
+            emit sessionEnding();
+            savePool.waitForDone(5000); // the system can end the program right after this
+        }, Qt::DirectConnection);
+    }
 
     // WebDAV (D-057): synced every 10 minutes and within 5 seconds of a save.
     secrets = makeSecretStore();
@@ -3982,87 +3993,6 @@ void VaultController::copyToClipboard(const QString& text)
     }
 }
 
-QStringList VaultController::defaultKeysOf(const QString& action) const
-{
-    // The keys Chrono Vault starts with: the reference program's (D-039),
-    // Ctrl+B for the sidebar and Shift+Ctrl+B to clear the clipboard (D-045).
-    static const QHash<QString, QStringList> defaults{
-        {QStringLiteral("quit"), {QStringLiteral("Ctrl+Q")}},
-        {QStringLiteral("archive"), {QStringLiteral("Shift+Backspace")}},
-        {QStringLiteral("moveToTrash"), {QStringLiteral("Backspace"), QStringLiteral("Del")}},
-        {QStringLiteral("deletePermanently"), {QStringLiteral("Shift+Del")}},
-        {QStringLiteral("copyUsername"), {QStringLiteral("Shift+Ctrl+U")}},
-        {QStringLiteral("copyEmail"), {QStringLiteral("Shift+Ctrl+E")}},
-        {QStringLiteral("copyPassword"), {QStringLiteral("Shift+Ctrl+P")}},
-        {QStringLiteral("showPasswords"), {QStringLiteral("Shift+Ctrl+H")}},
-        {QStringLiteral("copyUrl"), {QStringLiteral("Shift+Ctrl+R")}},
-        {QStringLiteral("copyOtp"), {QStringLiteral("Shift+Ctrl+T")}},
-        {QStringLiteral("launchUrl"), {QStringLiteral("Shift+Ctrl+L")}},
-        {QStringLiteral("lock"), {QStringLiteral("Ctrl+L")}},
-        {QStringLiteral("syncNow"), {QStringLiteral("Ctrl+J")}},
-        {QStringLiteral("clearClipboard"), {QStringLiteral("Shift+Ctrl+B")}},
-        {QStringLiteral("generatePassword"), {QStringLiteral("Ctrl+G")}},
-        {QStringLiteral("about"), {QStringLiteral("F1")}},
-        {QStringLiteral("sidebar"), {QStringLiteral("Ctrl+B")}},
-    };
-    return defaults.value(action);
-}
-
-QStringList VaultController::keysOf(const QString& action) const
-{
-    SettingsFile settings;
-    const QString settingName = QStringLiteral("shortcuts/") + action;
-    if (settings.contains(settingName)) {
-        return settings.value(settingName).toStringList();
-    }
-    // A key the person gave to another action before this one had it by default
-    // stays with that action: two shortcuts on one key would both do nothing.
-    QStringList keys = defaultKeysOf(action);
-    settings.beginGroup(QStringLiteral("shortcuts"));
-    const QStringList changed = settings.childKeys();
-    for (const QString& other : changed) {
-        const QStringList taken = settings.value(other).toStringList();
-        keys.removeIf([&taken](const QString& key) { return taken.contains(key); });
-    }
-    return keys;
-}
-
-void VaultController::setKeys(const QString& action, const QStringList& keys)
-{
-    SettingsFile settings;
-    const QString settingName = QStringLiteral("shortcuts/") + action;
-    if (keys == defaultKeysOf(action)) {
-        settings.remove(settingName);
-    } else {
-        // An empty list is kept as a list, so "no key" is remembered.
-        settings.setValue(settingName, keys.isEmpty() ? QVariant(QStringList{}) : QVariant(keys));
-    }
-    ++keysRevision;
-    emit shortcutsChanged();
-}
-
-QString VaultController::keyName(int keyCode, int modifiers) const
-{
-    if (keyCode == Qt::Key_Shift || keyCode == Qt::Key_Control || keyCode == Qt::Key_Alt || keyCode == Qt::Key_Meta ||
-        keyCode == Qt::Key_unknown || keyCode == 0) {
-        return {};
-    }
-    QString name;
-    if (modifiers & Qt::ShiftModifier) {
-        name += QStringLiteral("Shift+");
-    }
-    if (modifiers & Qt::ControlModifier) {
-        name += QStringLiteral("Ctrl+");
-    }
-    if (modifiers & Qt::AltModifier) {
-        name += QStringLiteral("Alt+");
-    }
-    if (modifiers & Qt::MetaModifier) {
-        name += QStringLiteral("Meta+");
-    }
-    return name + QKeySequence(keyCode).toString(QKeySequence::PortableText);
-}
-
 void VaultController::clearClipboard()
 {
     clipboardTimer.stop();
@@ -4713,6 +4643,22 @@ void VaultController::forgetDeletedVault(const QString& vaultFile)
     emit vaultsFoundChanged();
     emit syncChanged();
     checkVaults();
+}
+
+QPointF VaultController::pointerIn(QObject* item)
+{
+    const auto* shown = qobject_cast<QQuickItem*>(item);
+    return shown ? shown->mapFromGlobal(QCursor::pos()) : QPointF();
+}
+
+QUrl VaultController::vaultsFolder()
+{
+    const QString documents = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+    const QString folder = documents + QStringLiteral("/chrono-vault");
+    if (documents.isEmpty() || !QDir().mkpath(folder)) {
+        return QUrl::fromLocalFile(QDir::homePath());
+    }
+    return QUrl::fromLocalFile(folder);
 }
 
 } // namespace chrono_vault

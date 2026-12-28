@@ -16,28 +16,29 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// CategoryMenu.qml 0.5.83
+// CategoryMenu.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.5.83: Initial release (D-063)
 
 // Change Category: the categories the left column shows, for the selected
 // items; in the Item menu and in an item's right-click menu.
-Menu {
+CMenu {
     id: categoryMenu
     title: qsTr("Change Category")
     signal chosen(string categoryId)
     Instantiator {
         model: VaultController.revision >= 0
                ? VaultController.categories().filter(function(category) { return !category.hidden }) : []
-        delegate: MenuItem {
+        delegate: CMenuItem {
             required property var modelData
             objectName: "toCategory_" + modelData.id
-            text: modelData.name
+            text: CMnemonics.escaped(modelData.name)
             icon.source: modelData.icon
             icon.color: "transparent"
             onTriggered: categoryMenu.chosen(modelData.id)

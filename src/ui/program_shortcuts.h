@@ -15,27 +15,27 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-import QtQuick
-import QtQuick.Controls
+#pragma once
+
+#include "chrono_quick/sections_window/c_command_keys.h"
 
 // --- Version ------------------------------------------------------------
-// TickBox.qml 0.5.78
+// program_shortcuts.h 2.0.151
 
 // --- Version history ----------------------------------------------------
-// v0.5.78: Initial release (D-061)
+// v2.0.151: Initial release: the commands and their first keys, from the vault controller, for the library's Keyboard Shortcuts
 
-// A tick box whose empty box is seen on any background, a list's included:
-// the style's box with an outline of its own, as Chrono Mail draws it.
-CheckBox {
-    id: tickBox
+namespace chrono_vault {
 
-    Rectangle {
-        parent: tickBox.indicator
-        anchors.fill: parent
-        color: "transparent"
-        radius: Math.round(2 * Appearance.factor)
-        border.width: Math.max(1, Math.round(Appearance.factor))
-        border.color: Qt.rgba(tickBox.palette.windowText.r, tickBox.palette.windowText.g,
-                              tickBox.palette.windowText.b, 0.55)
-    }
-}
+// Every command of the menus that can have keys, for the library's window
+// Keyboard Shortcuts (D-045).
+class ProgramShortcuts : public chrono_quick::CCommandKeys
+{
+public:
+    explicit ProgramShortcuts(QSettings* settings);
+
+    // Every key but Esc can be given, as in version 1 (D-039): a key someone chose there, such as Ctrl+C, keeps working.
+    bool isReserved(const QString& id, const QKeySequence& key) const override;
+};
+
+} // namespace chrono_vault

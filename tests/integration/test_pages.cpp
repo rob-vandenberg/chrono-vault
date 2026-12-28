@@ -17,7 +17,7 @@
 
 #include "app_setup.h"
 #include "item_list_model.h"
-#include "updater.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 
 #include <QQmlApplicationEngine>
@@ -35,9 +35,10 @@
 #include <QSignalSpy>
 
 // --- Version ------------------------------------------------------------
-// test_pages.cpp 0.8.119
+// test_pages.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v0.8.119: Four tests in test_pages_second, so each binary stays under 20 seconds (OR-11)
 // v0.6.88: The settings' topics in their new order (D-066)
 // v0.5.82: Move to Trash asked first (D-062)
@@ -130,7 +131,7 @@ void TestPages::initTestCase()
     QStandardPaths::setTestModeEnabled(true);
     QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
     QCoreApplication::setApplicationName(QStringLiteral("test_pages"));
-    applyStyle();
+    startForTests();
     SettingsFile().clear();
     VaultsFile().clear();
 }
@@ -233,13 +234,13 @@ void TestPages::unsaved_changes_are_asked_about_and_kept_through_a_lock()
     QVERIFY(QMetaObject::invokeMethod(vaultPage, "newLogin"));
     QVERIFY(!editor->property("changed").toBool());
     QVERIFY(QMetaObject::invokeMethod(vaultPage, "newLogin"));
-    QVERIFY(!unsavedDialog->property("opened").toBool());
+    QVERIFY(!unsavedDialog->property("visible").toBool());
 
     // Once typed in, making a note asks first.
     const QString loginId = editor->property("itemId").toString();
     editor->setProperty("changed", true);
     QVERIFY(QMetaObject::invokeMethod(vaultPage, "newSecureNote"));
-    QTRY_VERIFY(unsavedDialog->property("opened").toBool());
+    QTRY_VERIFY(unsavedDialog->property("visible").toBool());
     QCOMPARE(editor->property("itemId").toString(), loginId);
 
     // Save: the login is stored, then the note is opened.
@@ -251,10 +252,10 @@ void TestPages::unsaved_changes_are_asked_about_and_kept_through_a_lock()
     // Closing the window while the note is being typed asks first.
     editor->setProperty("changed", true);
     QVERIFY(QMetaObject::invokeMethod(window, "close"));
-    QTRY_VERIFY(unsavedDialog->property("opened").toBool());
+    QTRY_VERIFY(unsavedDialog->property("visible").toBool());
     QVERIFY(window->property("visible").toBool());
     QVERIFY(QMetaObject::invokeMethod(unsavedDialog, "reject"));
-    QTRY_VERIFY(!unsavedDialog->property("opened").toBool());
+    QTRY_VERIFY(!unsavedDialog->property("visible").toBool());
 
     // Locking while the note is being typed keeps it.
     controller->lock();
@@ -287,8 +288,8 @@ void TestPages::a_quit_for_an_update_waits_for_the_editor_and_goes_on()
     QObject* window = engine.rootObjects().constFirst();
     showMainWindow(qobject_cast<QWindow*>(window), false, false);
     auto* controller = engine.singletonInstance<VaultController*>("ChronoVault", "VaultController");
-    auto* updater = engine.singletonInstance<Updater*>("ChronoVault", "Updater");
-    QVERIFY(controller && updater);
+    QVERIFY(controller);
+    QSignalSpy abandoned(window, SIGNAL(quitAbandoned()));
     controller->setKdfParameters(crypto::KdfParameters{1024, 1, 1});
     controller->createVault(QUrl::fromLocalFile(folder.filePath(QStringLiteral("update.chronovault"))),
                             QStringLiteral("master"), QStringLiteral("master"));
@@ -303,30 +304,27 @@ void TestPages::a_quit_for_an_update_waits_for_the_editor_and_goes_on()
 
     // The update is installed and asks to quit while a login is being typed:
     // the quit asks about the login first, and the update stays armed.
-    updater->armRestartForTests();
     QSignalSpy quit(&engine, &QQmlEngine::quit);
-    emit updater->quitRequested();
-    QTRY_VERIFY(unsavedDialog->property("opened").toBool());
-    QVERIFY(updater->armedForTests());
+    QVERIFY(QMetaObject::invokeMethod(window, "requestQuit"));
+    QTRY_VERIFY(unsavedDialog->property("visible").toBool());
+    QCOMPARE(abandoned.count(), 0);
 
     // Saved: the quit goes on, with the update still armed.
     QVERIFY(QMetaObject::invokeMethod(unsavedDialog, "accept"));
     QTRY_COMPARE(quit.count(), 1);
-    QVERIFY(updater->armedForTests());
+    QCOMPARE(abandoned.count(), 0);
     QTRY_VERIFY(controller->isIdle());
     QCOMPARE(controller->items()->rowCount(), 1);
-    updater->quitHeldUp();
 
     // Cancel abandons the quit: nothing quits, and the update is not set off
     // at a later, ordinary quit.
     QVERIFY(QMetaObject::invokeMethod(vaultPage, "newLogin"));
     editor->setProperty("changed", true);
-    updater->armRestartForTests();
-    emit updater->quitRequested();
-    QTRY_VERIFY(unsavedDialog->property("opened").toBool());
+    QVERIFY(QMetaObject::invokeMethod(window, "requestQuit"));
+    QTRY_VERIFY(unsavedDialog->property("visible").toBool());
     QVERIFY(QMetaObject::invokeMethod(unsavedDialog, "reject"));
-    QTRY_VERIFY(!unsavedDialog->property("opened").toBool());
-    QVERIFY(!updater->armedForTests());
+    QTRY_VERIFY(!unsavedDialog->property("visible").toBool());
+    QCOMPARE(abandoned.count(), 1);
     QCOMPARE(quit.count(), 1);
     QVERIFY(window->property("visible").toBool());
 }
@@ -350,7 +348,7 @@ void TestPages::the_main_window_has_one_bar_and_three_columns()
     auto* bar = qobject_cast<QQuickItem*>(menuBar);
     QVERIFY(bar);
     QTRY_VERIFY(newItem->width() > 0);
-    QVERIFY(bar->mapToScene(QPointF(0, 0)).x() < newItem->mapToScene(QPointF(0, 0)).x());
+    QTRY_VERIFY(bar->mapToScene(QPointF(0, 0)).x() < newItem->mapToScene(QPointF(0, 0)).x());
     QVERIFY(qAbs(bar->mapToScene(QPointF(0, bar->height() / 2)).y()
                  - newItem->mapToScene(QPointF(0, newItem->height() / 2)).y()) <= 4);
     // Without an unlocked vault, New Item is greyed (never hidden).
@@ -469,22 +467,22 @@ void TestPages::categories_tags_favourites_and_templates_work_from_the_windows()
     QObject* settings = window->findChild<QObject*>(QStringLiteral("settingsWindow"));
     QVERIFY(settings);
     QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
-    QObject* topics = settings->findChild<QObject*>(QStringLiteral("topics"));
+    QObject* topics = settings;
     QVERIFY(topics);
-    topics->setProperty("currentIndex", 5);
+    settings->setProperty("currentSection", 5);
     QObject* newTemplate = settings->findChild<QObject*>(QStringLiteral("newTemplateButton"));
     QObject* templateEditor = settings->findChild<QObject*>(QStringLiteral("templateEditor"));
     QVERIFY(newTemplate && templateEditor);
     QVERIFY(QMetaObject::invokeMethod(newTemplate, "clicked"));
-    QTRY_VERIFY(templateEditor->property("opened").toBool());
+    QTRY_VERIFY(templateEditor->property("visible").toBool());
     QObject* nameField = templateEditor->findChild<QObject*>(QStringLiteral("templateNameField"));
     QVERIFY(nameField);
     // Without a name it stays open, nothing typed lost.
     QVERIFY(QMetaObject::invokeMethod(templateEditor, "accept"));
-    QTRY_VERIFY(templateEditor->property("opened").toBool());
+    QTRY_VERIFY(templateEditor->property("visible").toBool());
     nameField->setProperty("text", QStringLiteral("Car"));
     QVERIFY(QMetaObject::invokeMethod(templateEditor, "accept"));
-    QTRY_VERIFY(!templateEditor->property("opened").toBool());
+    QTRY_VERIFY(!templateEditor->property("visible").toBool());
     QTRY_VERIFY(controller->isIdle());
     QCOMPARE(controller->templates().size(), 14);
     QVERIFY(QMetaObject::invokeMethod(settings, "close"));
@@ -532,7 +530,7 @@ void TestPages::a_file_still_being_read_is_never_lost_by_leaving_the_editor()
     // Leaving while the file is read is held up and said; the item stays open.
     QVERIFY(QMetaObject::invokeMethod(editor, "addAttachment", Q_ARG(QVariant, QUrl::fromLocalFile(source))));
     QVERIFY(QMetaObject::invokeMethod(vaultPage, "newLogin"));
-    QTRY_VERIFY(readingDialog->property("opened").toBool());
+    QTRY_VERIFY(readingDialog->property("visible").toBool());
     QCOMPARE(editor->property("itemId").toString(), itemId);
     QVERIFY(QMetaObject::invokeMethod(readingDialog, "accept"));
 
@@ -588,7 +586,7 @@ void TestPages::vaults_are_chosen_and_the_master_password_changed_from_the_windo
     QObject* passwordWindow = window->findChild<QObject*>(QStringLiteral("masterPasswordWindow"));
     QVERIFY(passwordWindow);
     QVERIFY(QMetaObject::invokeMethod(passwordWindow, "ask"));
-    QTRY_VERIFY(passwordWindow->property("opened").toBool());
+    QTRY_VERIFY(passwordWindow->property("visible").toBool());
     passwordWindow->findChild<QObject*>(QStringLiteral("currentPasswordField"))->setProperty("text", QStringLiteral("a"));
     passwordWindow->findChild<QObject*>(QStringLiteral("newPasswordField"))->setProperty("text", QStringLiteral("c"));
     passwordWindow->findChild<QObject*>(QStringLiteral("repeatedPasswordField"))->setProperty("text", QStringLiteral("c"));
@@ -688,6 +686,23 @@ void TestPages::a_change_kept_through_a_lock_is_asked_about_before_another_vault
     QTRY_COMPARE(controller->state(), State::Locked);
     QCOMPARE(controller->vaultPath(), home);
 
+    // A factory reset asks about it before a setting is deleted; Cancel keeps everything.
+    {
+        SettingsFile().setValue(QStringLiteral("security/autoLockMinutes"), 23);
+        QObject* general = window->findChild<QObject*>(QStringLiteral("settingsWindow"))->property("general").value<QObject*>();
+        QObject* quitDialog = window->findChild<QObject*>(QStringLiteral("quitDialog"));
+        QVERIFY(general && quitDialog);
+        QVERIFY(QMetaObject::invokeMethod(general, "askFactoryReset"));
+        QVERIFY(pressIn(QStringLiteral("Factory reset"), QStringLiteral("Reset")));
+        QTRY_VERIFY(quitDialog->property("visible").toBool());
+        QVERIFY(QMetaObject::invokeMethod(quitDialog, "reject"));
+        QTRY_VERIFY(!quitDialog->property("visible").toBool());
+        QCOMPARE(SettingsFile().value(QStringLiteral("security/autoLockMinutes")).toInt(), 23);
+        QVERIFY(controller->hasKeptChanges());
+        QVERIFY(!window->property("settingsGone").toBool());
+        SettingsFile().remove(QStringLiteral("security/autoLockMinutes"));
+    }
+
     // Another vault in the list, or Create a new vault…: asked first, and
     // Cancel keeps the change and the vault.
     QObject* leaveDialog = window->findChild<QObject*>(QStringLiteral("leaveVaultDialog"));
@@ -705,22 +720,22 @@ void TestPages::a_change_kept_through_a_lock_is_asked_about_before_another_vault
     QTRY_VERIFY(vaultBox->property("listed").toStringList().contains(work));
     const int workIndex = int(vaultBox->property("listed").toStringList().indexOf(work));
     QVERIFY(QMetaObject::invokeMethod(vaultBox, "activated", Q_ARG(int, workIndex)));
-    QTRY_VERIFY(leaveDialog->property("opened").toBool());
+    QTRY_VERIFY(leaveDialog->property("visible").toBool());
     QCOMPARE(controller->vaultPath(), home);
     QVERIFY(QMetaObject::invokeMethod(leaveDialog, "reject"));
-    QTRY_VERIFY(!leaveDialog->property("opened").toBool());
+    QTRY_VERIFY(!leaveDialog->property("visible").toBool());
     QVERIFY(controller->hasKeptChanges());
     QCOMPARE(controller->vaultPath(), home);
     QVERIFY(QMetaObject::invokeMethod(createNew, "clicked"));
-    QTRY_VERIFY(leaveDialog->property("opened").toBool());
+    QTRY_VERIFY(leaveDialog->property("visible").toBool());
     QVERIFY(QMetaObject::invokeMethod(leaveDialog, "reject"));
-    QTRY_VERIFY(!leaveDialog->property("opened").toBool());
+    QTRY_VERIFY(!leaveDialog->property("visible").toBool());
     QVERIFY(controller->hasKeptChanges());
 
     // Discard, then Cancel where the new vault would be kept: no other vault
     // was opened, so the change stays.
     QVERIFY(QMetaObject::invokeMethod(createNew, "clicked"));
-    QTRY_VERIFY(leaveDialog->property("opened").toBool());
+    QTRY_VERIFY(leaveDialog->property("visible").toBool());
     QVERIFY(QMetaObject::invokeMethod(leaveDialog, "discard"));
     QObject* storage = window->findChild<QObject*>(QStringLiteral("storageWindow"));
     QVERIFY(storage);
@@ -736,12 +751,12 @@ void TestPages::a_change_kept_through_a_lock_is_asked_about_before_another_vault
     QVERIFY(masterField);
     masterField->setProperty("text", QStringLiteral("a"));
     QVERIFY(QMetaObject::invokeMethod(vaultBox, "activated", Q_ARG(int, workIndex)));
-    QTRY_VERIFY(leaveDialog->property("opened").toBool());
+    QTRY_VERIFY(leaveDialog->property("visible").toBool());
     QVERIFY(QMetaObject::invokeMethod(leaveDialog, "discard"));
     QTRY_COMPARE(controller->vaultPath(), work);
     QCOMPARE(masterField->property("text").toString(), QString());
     QVERIFY(!controller->hasKeptChanges());
-    QVERIFY(!leaveDialog->property("opened").toBool());
+    QVERIFY(!leaveDialog->property("visible").toBool());
 
     QString warningText;
     for (const QQmlError& warning : std::as_const(qmlWarnings)) {

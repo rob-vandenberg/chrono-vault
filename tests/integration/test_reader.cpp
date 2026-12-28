@@ -16,6 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 #include "app_setup.h"
 #include "quick_unlock.h"
+#include "chrono_quick/look/c_colours.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 
 #include <QColor>
@@ -32,9 +34,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_reader.cpp 0.8.130
+// test_reader.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v0.8.130: Forget and Disconnect: the warning first, then the password dialog (D-060)
 // v0.8.129: Forget and Disconnect: the password dialog first, then the warning; the words of forget, disconnect and delete (D-060)
 // v0.8.128: Only the primary's key at an unlock; the fingerprint dialog's own words (D-043, D-073)
@@ -173,7 +176,7 @@ void TestReader::initTestCase()
     QStandardPaths::setTestModeEnabled(true);
     QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
     QCoreApplication::setApplicationName(QStringLiteral("test_reader"));
-    applyStyle();
+    startForTests();
 }
 
 void TestReader::cleanupTestCase()
@@ -465,7 +468,7 @@ void TestReader::ticking_the_box_asks_the_master_password_before_the_touch()
     QObject* settings = window->findChild<QObject*>(QStringLiteral("settingsWindow"));
     QVERIFY(settings);
     QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
-    settings->findChild<QObject*>(QStringLiteral("topics"))->setProperty("currentIndex", 1);
+    settings->setProperty("currentSection", 1);
     QObject* box = nullptr;
     QTRY_VERIFY((box = settings->findChild<QObject*>(QStringLiteral("quickUnlockToggle"))));
     auto* asked = settings->findChild<QQuickWindow*>(QStringLiteral("fingerPasswordWindow"));
@@ -630,7 +633,8 @@ void TestReader::every_action_has_its_own_words_and_forget_asks_only_for_another
     auto* action = qobject_cast<QQuickItem*>(ok);
     QVERIFY(action->isVisible());
     QCOMPARE(action->property("text").toString(), QStringLiteral("Forget"));
-    QCOMPARE(action->property("palette").value<QObject*>()->property("buttonText").value<QColor>(), QColor("#ff6b6b"));
+    QCOMPARE(action->property("contentItem").value<QObject*>()->property("color").value<QColor>(),
+                 action->isEnabled() ? chrono_quick::CColours::ofProgram()->textAlarm() : chrono_quick::CColours::ofProgram()->buttonTextDisabled());
     QVERIFY(action->mapToScene(QPointF(0, 0)).x() < forgetAsk->width() / 2);
     field->setProperty("text", QStringLiteral("two"));
     QVERIFY(QTest::qWaitForWindowActive(forgetAsk));
@@ -657,7 +661,9 @@ void TestReader::every_action_has_its_own_words_and_forget_asks_only_for_another
     QCOMPARE(disconnectAsk->title(), QStringLiteral("Disconnect the vault"));
     auto* disconnectAction = disconnectAsk->findChild<QQuickItem*>(QStringLiteral("askAction"));
     QVERIFY(disconnectAction && disconnectAction->isVisible());
-    QCOMPARE(disconnectAction->property("palette").value<QObject*>()->property("buttonText").value<QColor>(), QColor("#ff6b6b"));
+    QCOMPARE(disconnectAction->property("contentItem").value<QObject*>()->property("color").value<QColor>(),
+             disconnectAction->isEnabled() ? chrono_quick::CColours::ofProgram()->textAlarm()
+                                           : chrono_quick::CColours::ofProgram()->buttonTextDisabled());
     QVERIFY(QMetaObject::invokeMethod(disconnectAsk, "reject"));
     QTRY_VERIFY(!disconnectAsk->isVisible());
     // A wrong password: the dialog stays and says so; the right one forgets.

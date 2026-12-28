@@ -19,6 +19,7 @@
 # src/app/CMakeLists.txt 0.0.40
 
 # --- Version history ----------------------------------------------------
+# v2.0.151: Without Qt Widgets
 # v0.0.40: The icons folder installed and copied beside the program (D-050)
 # v0.0.4: The UI library itself, for the style and the icon; a window program with its icon; install
 # v0.0.2: The translations are carried inside the program (D-008)
@@ -31,7 +32,6 @@ target_link_libraries(chrono-vault PRIVATE
     chrono_vault_core
     chrono_vault_ui
     chrono_vault_uiplugin
-    Qt6::Widgets
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick

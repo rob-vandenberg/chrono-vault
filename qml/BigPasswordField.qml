@@ -16,26 +16,27 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// BigPasswordField.qml 0.6.103
+// BigPasswordField.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.6.103: Initial release (D-073)
 
 // The large rounded password field of the start-up page and of the standard
 // dialog (the owner).
 PasswordField {
     id: bigField
-    font.pointSize: Appearance.fontPointSize * 1.4
+    font.pointSize: Application.font.pointSize * 1.4
     // The placeholder in the normal font, the password in the monospaced one.
-    font.family: text === "" ? Appearance.font.family : "Noto Sans Mono"
-    leftPadding: 14 * Appearance.factor
+    font.family: text === "" ? Application.font.family : "Noto Sans Mono"
+    leftPadding: 14 * CScale.factor
     // Rounded, as the owner's design.
     background: Rectangle {
-        radius: Math.round(8 * Appearance.factor)
-        color: bigField.palette.base
-        border.color: bigField.activeFocus ? bigField.palette.highlight : bigField.palette.mid
+        radius: Math.round(8 * CScale.factor)
+        color: CStyle.colours.fieldBackground
+        border.color: bigField.activeFocus ? CStyle.colours.selectionBackground : CStyle.colours.fieldBorder
     }
 }

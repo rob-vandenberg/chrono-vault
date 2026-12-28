@@ -17,14 +17,16 @@
 
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Controls.impl
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import QtQuick.Controls.impl
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SyncConflictsWindow.qml 0.8.128
+// SyncConflictsWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.128: The password dialog's action: retry (D-073)
 // v0.8.121: Three groups of buttons, alike only inside a group (D-082)
 // v0.8.120: Resized by the person, its own size kept (D-082)
@@ -48,7 +50,8 @@ DialogWindow {
     memoryName: "syncConflicts"
     // Resized by the person, who finds it at that size again (D-082).
     fitsContent: false
-    modality: Qt.NonModal
+    // The program stays in use beside it.
+    isBlocking: false
 
     property var rows: []
     // The ticked rows, by item id.
@@ -88,14 +91,14 @@ DialogWindow {
     property var shares: [0.12, 0.38, 0.2, 0.3]
     property bool whatDragged: false
     property var columnWidths: [80, 200, 120, 160]
-    readonly property real cellPad: 6 * Appearance.factor
-    readonly property real tickWidth: 34 * Appearance.factor
-    readonly property real whyWidth: Math.ceil(metrics.advanceWidth(qsTr("Why")) * Appearance.factor) + 28 * Appearance.factor
-    readonly property real barRoom: list.contentHeight > list.height ? 16 * Appearance.factor : 0
+    readonly property real cellPad: 6 * CScale.factor
+    readonly property real tickWidth: 34 * CScale.factor
+    readonly property real whyWidth: Math.ceil(metrics.advanceWidth(qsTr("Why")) * CScale.factor) + 28 * CScale.factor
+    readonly property real barRoom: list.contentHeight > list.height ? 16 * CScale.factor : 0
     readonly property int freeWidth: Math.max(0, table.width - tickWidth - whyWidth - barRoom)
     onFreeWidthChanged: fitColumns()
     function smallestOf(column) {
-        return Math.ceil(metrics.advanceWidth(columnNames[column]) * Appearance.factor) + 2 * cellPad + 4
+        return Math.ceil(metrics.advanceWidth(columnNames[column]) * CScale.factor) + 2 * cellPad + 4
     }
     function fitColumns() {
         if (freeWidth <= 0)
@@ -107,7 +110,7 @@ DialogWindow {
         if (!whatDragged) {
             let what = smallest[0]
             for (let i = 0; i < rows.length; ++i)
-                what = Math.max(what, Math.ceil(metrics.advanceWidth(rows[i].what || "") * Appearance.factor) + 2 * cellPad + 2)
+                what = Math.max(what, Math.ceil(metrics.advanceWidth(rows[i].what || "") * CScale.factor) + 2 * cellPad + 2)
             widths[0] = Math.max(smallest[0], Math.min(what, freeWidth - smallest[1] - smallest[2] - smallest[3]))
             rest = [1, 2, 3]
             room -= widths[0]
@@ -198,9 +201,9 @@ DialogWindow {
     }
 
     title: qsTr("Sync conflicts")
-    standardButtons: Dialog.Close
-    firstWidth: 1000 * Appearance.factor
-    firstHeight: 520 * Appearance.factor
+    standardButtons: CStandardButton.Close
+    firstWidth: 1000 * CScale.factor
+    firstHeight: 520 * CScale.factor
 
     Component.onCompleted: readColumns()
     onShown: {
@@ -230,24 +233,24 @@ DialogWindow {
         }
     }
 
-    FontMetrics { id: metrics; font: conflictsWindow.font }
+    FontMetrics { id: metrics; font: Application.font }
 
     component Why: IconLabel {
         property string kind: "both"
-        display: AbstractButton.IconOnly
+        display: T.AbstractButton.IconOnly
         icon.source: "qrc:/icons/conflict-" + (kind === "deletedThere" ? "deleted-there"
                                                : kind === "deletedHere" ? "deleted-here"
                                                : kind === "imported" ? "import" : "both") + ".svg"
-        icon.width: Math.round(18 * Appearance.factor)
-        icon.height: Math.round(18 * Appearance.factor)
-        icon.color: conflictsWindow.palette.text
+        icon.width: Math.round(18 * CScale.factor)
+        icon.height: Math.round(18 * CScale.factor)
+        icon.color: CStyle.colours.text
     }
     component Line: Rectangle {
         width: 1
-        color: conflictsWindow.palette.mid
+        color: CStyle.colours.fieldBorder
     }
     // A cell's text; cut off, it shows whole on hovering.
-    component CellText: Label {
+    component CellText: CText {
         id: cellText
         textFormat: Text.PlainText
         elide: Text.ElideRight
@@ -255,17 +258,15 @@ DialogWindow {
         leftPadding: conflictsWindow.cellPad
         rightPadding: conflictsWindow.cellPad
         HoverHandler { id: over }
-        ToolTip.visible: over.hovered && truncated
-        ToolTip.text: text
-        ToolTip.delay: 500
+        CToolTip { visible: over.hovered && parent.truncated; text: parent.text }
     }
 
-    ExactColumn {
-        gap: 8 * Appearance.factor
+    CExactColumn {
+        gap: 8 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        TickBox {
+        CTickBox {
             objectName: "conflictsCheckAll"
             text: qsTr("Check all")
             enabled: conflictsWindow.rows.length > 0
@@ -279,15 +280,15 @@ DialogWindow {
             id: table
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.minimumHeight: 160 * Appearance.factor
-            color: conflictsWindow.palette.base
+            Layout.minimumHeight: 160 * CScale.factor
+            color: CStyle.colours.fieldBackground
 
             // The header bar.
             Rectangle {
                 id: header
                 width: parent.width
-                height: metrics.height * Appearance.factor + 8 * Appearance.factor
-                color: conflictsWindow.palette.button
+                height: metrics.height * CScale.factor + 8 * CScale.factor
+                color: CStyle.colours.buttonTop
                 Row {
                     height: parent.height
                     Item {
@@ -303,7 +304,7 @@ DialogWindow {
                             objectName: "conflictsHeader_" + index
                             width: conflictsWindow.columnWidths[index]
                             height: header.height
-                            Label {
+                            CText {
                                 anchors.fill: parent
                                 leftPadding: conflictsWindow.cellPad
                                 verticalAlignment: Text.AlignVCenter
@@ -314,8 +315,8 @@ DialogWindow {
                             MouseArea {
                                 property real from: 0
                                 anchors.right: parent.right
-                                anchors.rightMargin: -4 * Appearance.factor
-                                width: 8 * Appearance.factor
+                                anchors.rightMargin: -4 * CScale.factor
+                                width: 8 * CScale.factor
                                 height: parent.height
                                 enabled: headerCell.index < 3
                                 z: 1
@@ -331,7 +332,7 @@ DialogWindow {
                             }
                         }
                     }
-                    Label {
+                    CText {
                         width: conflictsWindow.whyWidth
                         height: parent.height
                         text: qsTr("Why")
@@ -354,7 +355,7 @@ DialogWindow {
                 activeFocusOnTab: true
                 keyNavigationEnabled: false
                 highlightMoveDuration: 0
-                ScrollBar.vertical: ScrollBar {}
+                T.ScrollBar.vertical: CScrollBar {}
                 // Where a range of ticks begins.
                 property int anchorRow: 0
                 function tickRange(row) {
@@ -412,11 +413,11 @@ DialogWindow {
                     required property var modelData
                     required property int index
                     readonly property bool selected: ListView.isCurrentItem
-                    readonly property color ink: selected ? conflictsWindow.palette.highlightedText : conflictsWindow.palette.text
+                    readonly property color ink: selected ? CStyle.colours.selectionText : CStyle.colours.text
                     objectName: "conflictRow_" + index
                     width: list.width
-                    height: metrics.height * Appearance.factor + 8 * Appearance.factor
-                    color: selected ? conflictsWindow.palette.highlight : "transparent"
+                    height: metrics.height * CScale.factor + 8 * CScale.factor
+                    color: selected ? CStyle.colours.selectionBackground : "transparent"
                     signal doubleClicked()
                     onDoubleClicked: conflictWindow.showItem(modelData.itemId)
                     MouseArea {
@@ -439,7 +440,7 @@ DialogWindow {
                         Item {
                             width: conflictsWindow.tickWidth
                             height: parent.height
-                            TickBox {
+                            CTickBox {
                                 objectName: "conflictTick_" + row.index
                                 anchors.centerIn: parent
                                 padding: 0
@@ -462,18 +463,16 @@ DialogWindow {
                                 icon.color: row.ink
                             }
                             HoverHandler { id: overWhy }
-                            ToolTip.visible: overWhy.hovered
-                            ToolTip.text: conflictsWindow.whyWords[row.modelData.kind] || ""
-                            ToolTip.delay: 500
+                            CToolTip { visible: overWhy.hovered; text: conflictsWindow.whyWords[row.modelData.kind] || "" }
                         }
                     }
                 }
             }
-            Label {
+            CText {
                 visible: conflictsWindow.rows.length === 0
                 anchors.top: header.bottom
                 anchors.left: parent.left
-                anchors.margins: 8 * Appearance.factor
+                anchors.margins: 8 * CScale.factor
                 text: qsTr("No conflicts to settle.")
                 opacity: 0.7
             }
@@ -483,13 +482,13 @@ DialogWindow {
         // Three groups of buttons, alike only inside a group (the owner,
         // D-082): which side to use; how to settle; Invert selection at the
         // right.
-        ExactRow {
+        CExactRow {
             id: settleRow
-            gap: 8 * Appearance.factor
+            gap: 8 * CScale.factor
             Layout.fillWidth: true
             readonly property real useWidth: Math.ceil(Math.max(useLeft.implicitWidth, useRight.implicitWidth))
             readonly property real settleWidth: Math.ceil(Math.max(retry.implicitWidth, keepHere.implicitWidth, keepBoth.implicitWidth))
-            Button {
+            CButton {
                 id: useLeft
                 Layout.preferredWidth: settleRow.useWidth
                 objectName: "useLeftButton"
@@ -497,7 +496,7 @@ DialogWindow {
                 enabled: conflictsWindow.tickedCount > 0
                 onClicked: conflictsWindow.settle("left")
             }
-            Button {
+            CButton {
                 id: useRight
                 Layout.preferredWidth: settleRow.useWidth
                 objectName: "useRightButton"
@@ -505,8 +504,8 @@ DialogWindow {
                 enabled: conflictsWindow.tickedCount > 0
                 onClicked: conflictsWindow.settle("right")
             }
-            Item { Layout.preferredWidth: 16 * Appearance.factor }
-            Button {
+            Item { Layout.preferredWidth: 16 * CScale.factor }
+            CButton {
                 id: retry
                 Layout.preferredWidth: settleRow.settleWidth
                 objectName: "retryButton"
@@ -517,7 +516,7 @@ DialogWindow {
                     VaultController.retryConflicts(conflictsWindow.tickedIds())
                 }
             }
-            Button {
+            CButton {
                 id: keepHere
                 Layout.preferredWidth: settleRow.settleWidth
                 objectName: "keepHereButton"
@@ -525,7 +524,7 @@ DialogWindow {
                 enabled: conflictsWindow.everyTicked("canKeepHere")
                 onClicked: conflictsWindow.settle("keep")
             }
-            Button {
+            CButton {
                 id: keepBoth
                 Layout.preferredWidth: settleRow.settleWidth
                 objectName: "keepBothButton"
@@ -534,18 +533,18 @@ DialogWindow {
                 onClicked: conflictsWindow.settle("both")
             }
             Item { Layout.fillWidth: true }
-            Button {
+            CButton {
                 objectName: "invertSelectionButton"
                 text: qsTr("Invert selection")
                 enabled: conflictsWindow.rows.length > 0
                 onClicked: conflictsWindow.setAll(null)
             }
         }
-        Label {
+        CText {
             objectName: "conflictsSaid"
             visible: text !== ""
             text: conflictsWindow.said
-            color: conflictsWindow.saidTrouble ? "#e53e3e" : conflictsWindow.palette.windowText
+            color: conflictsWindow.saidTrouble ? CStyle.colours.textAlarm : CStyle.colours.text
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
             Layout.fillWidth: true
@@ -554,12 +553,12 @@ DialogWindow {
         // What the Why icons mean, in the same words as their hover texts.
         Repeater {
             model: ["both", "deletedThere", "deletedHere", "imported"]
-            delegate: ExactRow {
+            delegate: CExactRow {
                 id: legend
                 required property string modelData
-                gap: 6 * Appearance.factor
-                Why { kind: legend.modelData; icon.color: conflictsWindow.palette.windowText }
-                Label { text: conflictsWindow.whyWords[legend.modelData] }
+                gap: 6 * CScale.factor
+                Why { kind: legend.modelData; icon.color: CStyle.colours.text }
+                CText { text: conflictsWindow.whyWords[legend.modelData] }
             }
         }
     }

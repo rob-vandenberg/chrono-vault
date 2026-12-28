@@ -15,8 +15,9 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono_quick/dialog/c_standard_button.h"
+#include "start_for_tests.h"
 #include "intuitive_fixture.h"
-#include "program_scale.h"
 
 #include <QQuickItem>
 #include <QScreen>
@@ -24,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// test_dialog_design.cpp 1.2.144
+// test_dialog_design.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v1.2.144: The About box left to test_about_box (section 6, D-021)
 // v0.8.121: 16 edge, 8 in a group, 28 high, groups, Discard left, Yes and No words, growth at the top (D-082)
 // v0.8.120: Initial release: every dialog in the one design, at 100% and 200% (D-082)
@@ -148,8 +150,10 @@ class TestDialogDesign : public IntuitiveFixture
             if (std::abs(button->height() - high) > 0.5 || button->width() < std::round(88 * factor) - 0.5) {
                 faults << QStringLiteral("a button %1 by %2").arg(button->width()).arg(button->height());
             }
-            if (button->property("text").toString().contains(QLatin1Char('&'))) {
-                faults << QStringLiteral("an & shown");
+            for (QQuickItem* drawn : button->property("contentItem").value<QQuickItem*>()->childItems()) {
+                if (drawn->property("text").toString().contains(QLatin1Char('&'))) {
+                    faults << QStringLiteral("an & shown");
+                }
             }
             // 8 between the buttons of a group, alike in width; more between
             // groups.
@@ -226,8 +230,8 @@ class TestDialogDesign : public IntuitiveFixture
 private slots:
     void every_dialog_has_the_one_design()
     {
-        applyProgramScale(scale);
-        const auto back = qScopeGuard([]() { applyProgramScale(100); });
+        chrono_quick::setProgramScale(scale);
+        const auto back = qScopeGuard([]() { chrono_quick::setProgramScale(100); });
         QObject* settings = window->findChild<QObject*>(QStringLiteral("settingsWindow"));
         QVERIFY(QMetaObject::invokeMethod(settings, "showWindow"));
         // The settings window itself, in the same edge and buttons.
@@ -237,7 +241,7 @@ private slots:
         QVERIFY2(settingsFaults.isEmpty(), qPrintable(settingsFaults));
         QMetaObject::invokeMethod(settings, "close");
         QTRY_VERIFY(!settingsWindow->isVisible());
-        applyProgramScale(scale); // Cancel shows the kept scale again
+        chrono_quick::setProgramScale(scale); // Cancel shows the kept scale again
         QStringList wrong;
         int checked = 0;
         const QList<QQuickWindow*> windows = window->findChildren<QQuickWindow*>();
@@ -265,9 +269,9 @@ private slots:
             // left them empty).
             if (faults.isEmpty() && one->property("asksYesNo").toBool()) {
                 const QImage picture = one->grabWindow();
-                for (const char* name : {"buttonBox_yes", "buttonBox_no"}) {
+                for (const int which : {int(chrono_quick::CStandardButton::Yes), int(chrono_quick::CStandardButton::No)}) {
                     QVariant answer;
-                    QMetaObject::invokeMethod(one, name, Q_RETURN_ARG(QVariant, answer));
+                    QMetaObject::invokeMethod(one, "standardButton", Q_RETURN_ARG(QVariant, answer), Q_ARG(QVariant, which));
                     QQuickItem* button = answer.value<QQuickItem*>();
                     if (!button) {
                         faults = QStringLiteral("no Yes or No");

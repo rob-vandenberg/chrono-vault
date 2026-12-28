@@ -16,14 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// AskWindow.qml 1.1.138
+// AskWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v0.8.131: Forget, Disconnect and Delete: the action red at the left, Cancel the default, Enter cancels (the owner, D-060)
@@ -197,24 +197,25 @@ DialogWindow {
     }
 
     title: words[0]
-    standardButtons: Dialog.Cancel
-    defaultButton: destroys ? Dialog.Cancel : Dialog.NoButton
-    leftButtons: Button {
+    standardButtons: CStandardButton.Cancel
+    defaultButton: destroys ? CStandardButton.Cancel : CStandardButton.NoButton
+    ownAtLeft: CButton {
         objectName: "askAction"
         visible: askWindow.destroys
         text: askWindow.okText
-        palette.buttonText: "#ff6b6b" // every button with red text (the owner, D-082)
+        textColor: enabled ? CStyle.colours.textAlarm : CStyle.colours.buttonTextDisabled // red (the owner, D-082)
         enabled: field.text !== "" && !askWindow.busy && askWindow.waitSeconds === 0
         // Enter never acts here (the owner, D-083).
-        property bool enterNeverPresses: true
+        takesEnter: false
         onClicked: askWindow.go()
     }
-    rightButtons: Button {
+    defaultItem: destroys ? null : okOwn
+    ownAtRight: CButton {
+        id: okOwn
         objectName: "askOk"
         visible: !askWindow.destroys
         text: askWindow.okText
         enabled: (field.text !== "" || askWindow.ownerSetsPin) && !askWindow.busy && askWindow.waitSeconds === 0 && askWindow.pinReady
-        highlighted: true
         onClicked: askWindow.go()
     }
     // Nothing typed or proven is left behind.
@@ -237,10 +238,10 @@ DialogWindow {
     }
 
     // The design of every dialog: its text, then the fields (the owner, D-082).
-    ExactColumn {
-        gap: 8 * Appearance.factor
+    CExactColumn {
+        gap: 8 * CScale.factor
         Layout.fillWidth: true
-        Label {
+        CText {
             objectName: "askHeading"
             visible: !askWindow.ownerSetsPin
             text: askWindow.heading
@@ -258,7 +259,7 @@ DialogWindow {
             otherPicture: askWindow.picture
             Layout.fillWidth: true
             large: false
-            Layout.preferredHeight: 28 * Appearance.factor
+            Layout.preferredHeight: 28 * CScale.factor
             onActivated: function(index) {
                 const chosen = model[index]
                 currentIndex = Qt.binding(function() { return vaultBox.listed.indexOf(vaultBox.shown) })
@@ -284,9 +285,8 @@ DialogWindow {
             Layout.preferredHeight: implicitHeight
             HoverHandler { id: overRemember }
             // Gray, it says why.
-            ToolTip.visible: overRemember.hovered && !rememberBox.enabled
-            ToolTip.text: qsTr("Your primary vault is locked. Open it first.")
-            CheckBox {
+            CToolTip { visible: overRemember.hovered && !rememberBox.enabled; text: qsTr("Your primary vault is locked. Open it first.") }
+            CTickBox {
                 id: rememberBox
                 objectName: "askRemember"
                 readonly property bool wanted: askWindow.mayRemember && askWindow.proving
@@ -303,10 +303,10 @@ DialogWindow {
             placeholderText: qsTr("New PIN (at least %1 characters)").arg(VaultController.pinShortest)
             Layout.fillWidth: true
             // The new PIN apart from the password (the owner, D-082).
-            Layout.topMargin: 8 * Appearance.factor
+            Layout.topMargin: 8 * CScale.factor
             onAccepted: askWindow.go()
         }
-        Label {
+        CText {
             objectName: "askWaitText"
             visible: askWindow.waitSeconds > 0
             text: qsTr("Try again in %1").arg(Math.floor(askWindow.waitSeconds / 60) + ":"
@@ -314,34 +314,34 @@ DialogWindow {
             Layout.fillWidth: true
         }
         // The keyfile, when this vault needs one (D-031).
-        ExactRow {
+        CExactRow {
             visible: askWindow.proving && VaultController.askKeyfileNeeded
             Layout.fillWidth: true
-            Label {
+            CText {
                 objectName: "askKeyfileLabel"
                 text: VaultController.askKeyfile === "" ? qsTr("This vault requires its keyfile.")
                       : qsTr("Keyfile: %1").arg(VaultController.askKeyfile)
                 elide: Text.ElideMiddle
                 Layout.fillWidth: true
             }
-            Button {
+            CButton {
                 text: qsTr("Choose keyfile…")
                 onClicked: keyfileDialog.open()
             }
         }
-        Button {
+        CButton {
             objectName: "askFinger"
             visible: askWindow.proving && VaultController.askFingerOn && !askWindow.typedOnly && !askWindow.ownerSetsPin
             text: qsTr("Unlock with %1").arg(VaultController.quickUnlockName)
             flat: true
             onClicked: VaultController.proveWithFinger()
         }
-        Label {
+        CText {
             objectName: "askProblem"
             visible: text !== ""
             text: askWindow.said
             textFormat: Text.PlainText
-            color: askWindow.problem !== "" || VaultController.askTrouble ? "#e53e3e" : askWindow.palette.windowText
+            color: askWindow.problem !== "" || VaultController.askTrouble ? CStyle.colours.textAlarm : CStyle.colours.text
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
@@ -352,7 +352,6 @@ DialogWindow {
         memoryName: "UnlockPage.unlockKeyfileDialog"
         parentWindow: askWindow
         title: qsTr("Choose the vault's keyfile")
-        fileMode: FileDialog.OpenFile
         onAccepted: {
             VaultController.setAskKeyfile(selectedFile)
             field.forceActiveFocus()

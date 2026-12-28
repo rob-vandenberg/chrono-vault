@@ -16,14 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// WelcomePage.qml 1.0.134
+// WelcomePage.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: The two tick boxes close together (D-082)
 // v0.8.120: Choose the master password in the one width; no text bold as a whole (D-082)
@@ -66,42 +66,41 @@ Item {
     }
     signal knownVaultChosen(string vaultFile)
 
-    ExactColumn {
+    CExactColumn {
         anchors.centerIn: parent
-        gap: 12 * Appearance.factor
-        width: Math.min(parent.width - 32 * Appearance.factor, 500 * Appearance.factor)
+        gap: 12 * CScale.factor
+        width: Math.min(parent.width - 32 * CScale.factor, 500 * CScale.factor)
 
         // As the unlock page: no vault found, so only open and create (the owner, D-058).
         Image {
             source: "qrc:/icons/chrono-vault.svg"
-            sourceSize: Qt.size(Math.round(160 * Appearance.factor), Math.round(160 * Appearance.factor))
-            Layout.preferredWidth: Math.round(160 * Appearance.factor)
-            Layout.preferredHeight: Math.round(160 * Appearance.factor)
+            sourceSize: Qt.size(Math.round(160 * CScale.factor), Math.round(160 * CScale.factor))
+            Layout.preferredWidth: Math.round(160 * CScale.factor)
+            Layout.preferredHeight: Math.round(160 * CScale.factor)
             Layout.alignment: Qt.AlignHCenter
         }
-        Label {
+        CText {
             text: qsTr("Welcome to Chrono Vault")
-            font.pointSize: Appearance.fontPointSize * 2.2
+            font.pointSize: Application.font.pointSize * 2.2
             Layout.alignment: Qt.AlignHCenter
-            Layout.bottomMargin: 24 * Appearance.factor
+            Layout.bottomMargin: 24 * CScale.factor
         }
         // No vault found: said, and looked for again now and then (the owner, D-058).
-        ExactRow {
+        CExactRow {
             visible: VaultController.noVaultFound
-            gap: 6 * Appearance.factor
+            gap: 6 * CScale.factor
             Layout.alignment: Qt.AlignHCenter
-            Label {
+            CText {
                 objectName: "primaryNotFound"
                 text: qsTr("Your primary vault “%1” was not found.").arg(VaultController.vaultNameOf(VaultController.primaryVault, VaultController.vaultNamesRevision))
                 textFormat: Text.PlainText
-                color: "#e53e3e"
+                color: CStyle.colours.textAlarm
             }
             PictureButton {
                 objectName: "retryVaultsButton"
                 text: "↻"
                 Accessible.name: qsTr("Look again")
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("Look again")
+                CToolTip { visible: parent.hovered; text: qsTr("Look again") }
                 onClicked: VaultController.checkVaults()
             }
         }
@@ -129,7 +128,7 @@ Item {
                 if (storageChoice.mode === "new") {
                     // Documents/chrono-vault until another folder was used (the owner, D-058).
                     if (!createFileDialog.folderUsed)
-                        createFileDialog.currentFolder = FilePickers.vaultsFolder()
+                        createFileDialog.currentFolder = VaultController.vaultsFolder()
                     createFileDialog.open()
                 }
                 else
@@ -184,7 +183,7 @@ Item {
         memoryName: "WelcomePage.createFileDialog"
         parentWindow: welcomePage.overWindow || welcomePage
         title: qsTr("Where should the new vault be kept?")
-        fileMode: FileDialog.SaveFile
+        saves: true
         defaultSuffix: "chronovault"
         nameFilters: [qsTr("Chrono Vault vaults (*.chronovault)")]
         onAccepted: {
@@ -202,7 +201,6 @@ Item {
         memoryName: "WelcomePage.openFileDialog"
         parentWindow: welcomePage.overWindow || welcomePage
         title: qsTr("Open a vault")
-        fileMode: FileDialog.OpenFile
         nameFilters: [qsTr("Chrono Vault vaults (*.chronovault)"), qsTr("All files (*)")]
         onAccepted: VaultController.chooseVault(selectedFile)
     }
@@ -228,12 +226,12 @@ Item {
         readonly property bool ready: passwordsAgree && (!useKeyfile.checked || keyfile.toString() !== "")
 
         title: qsTr("Choose the master password")
-        standardButtons: Dialog.Ok | Dialog.Cancel
+        standardButtons: CStandardButton.Ok | CStandardButton.Cancel
 
         // OK only when both fields hold the same password, so a typing slip
         // never sends the person back to the start.
         // Set once the button exists; a binding to it made earlier never took hold.
-        Component.onCompleted: newVaultDialog.standardButton(Dialog.Ok).enabled = Qt.binding(function() { return newVaultDialog.ready })
+        Component.onCompleted: newVaultDialog.standardButton(CStandardButton.Ok).enabled = Qt.binding(function() { return newVaultDialog.ready })
 
         onShown: {
             offerSave = VaultController.canSaveInPrimary()
@@ -260,9 +258,9 @@ Item {
             secondPassword.clear()
         }
 
-        ExactColumn {
-            gap: 8 * Appearance.factor
-            Label {
+        CExactColumn {
+            gap: 8 * CScale.factor
+            CText {
                 text: qsTr("This password opens the vault. Nobody can open it without it, not even you, so choose one you will remember.")
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -280,28 +278,28 @@ Item {
                 Layout.fillWidth: true
                 onAccepted: if (newVaultDialog.ready) newVaultDialog.accept()
             }
-            Label {
+            CText {
                 visible: secondPassword.text !== "" && !newVaultDialog.passwordsAgree
                 text: qsTr("The two passwords are not the same yet.")
             }
             // The two tick boxes close together, 16 below the fields (the
             // owner, D-082).
-            ExactColumn {
-                gap: 4 * Appearance.factor
-                Layout.topMargin: 8 * Appearance.factor
+            CExactColumn {
+                gap: 4 * CScale.factor
+                Layout.topMargin: 8 * CScale.factor
             // First the saved password, then the keyfile (the owner).
-            CheckBox {
+            CTickBox {
                 id: saveInPrimary
                 objectName: "saveInPrimaryBox"
                 // 22 high, at the left edge, as in the mockup (D-082).
-                topPadding: 2 * Appearance.factor
-                bottomPadding: 2 * Appearance.factor
+                topPadding: 2 * CScale.factor
+                bottomPadding: 2 * CScale.factor
                 leftPadding: 0
                 visible: newVaultDialog.offerSave
                 // What the primary vault is for, said where it matters (the owner, D-058).
                 // Its text wraps with the window, as every text does (the owner).
                 Layout.fillWidth: true
-                contentItem: Label {
+                contentItem: CText {
                     leftPadding: saveInPrimary.indicator.width + saveInPrimary.spacing
                     text: saveInPrimary.text
                     wrapMode: Text.Wrap
@@ -310,25 +308,25 @@ Item {
                 text: qsTr("Remember my credentials")
             }
             // A keyfile beside the password (D-031).
-            CheckBox {
+            CTickBox {
                 id: useKeyfile
                 objectName: "useKeyfileBox"
                 // 22 high, at the left edge, as in the mockup (D-082).
-                topPadding: 2 * Appearance.factor
-                bottomPadding: 2 * Appearance.factor
+                topPadding: 2 * CScale.factor
+                bottomPadding: 2 * CScale.factor
                 leftPadding: 0
                 text: qsTr("Also lock the vault with a keyfile")
             }
             }
-            ExactColumn {
+            CExactColumn {
                 visible: useKeyfile.checked
-                gap: 8 * Appearance.factor
-                Label {
+                gap: 8 * CScale.factor
+                CText {
                     text: qsTr("Without its keyfile the vault cannot be opened, not even with the right password. Keep a copy of the keyfile somewhere safe, apart from the vault.")
                     wrapMode: Text.Wrap
                     Layout.fillWidth: true
                 }
-                Label {
+                CText {
                     objectName: "chosenKeyfileLabel"
                     text: newVaultDialog.keyfile.toString() === "" ? qsTr("No keyfile chosen yet.")
                           : qsTr("Keyfile: %1").arg(decodeURIComponent(newVaultDialog.keyfile.toString().replace(/^.*\//, "")))
@@ -336,12 +334,12 @@ Item {
                     opacity: 0.8
                     Layout.fillWidth: true
                 }
-                ExactRow {
-                    Button {
+                CExactRow {
+                    CButton {
                         text: qsTr("Choose a keyfile…")
                         onClicked: keyfileOpenDialog.open()
                     }
-                    Button {
+                    CButton {
                         text: qsTr("Make a new keyfile…")
                         onClicked: keyfileSaveDialog.open()
                     }
@@ -355,7 +353,6 @@ Item {
         memoryName: "WelcomePage.keyfileOpenDialog"
         parentWindow: welcomePage.overWindow || welcomePage
         title: qsTr("Choose a keyfile")
-        fileMode: FileDialog.OpenFile
         onAccepted: newVaultDialog.keyfile = selectedFile
     }
 
@@ -364,7 +361,7 @@ Item {
         memoryName: "WelcomePage.keyfileSaveDialog"
         parentWindow: welcomePage.overWindow || welcomePage
         title: qsTr("Where should the new keyfile be kept?")
-        fileMode: FileDialog.SaveFile
+        saves: true
         defaultSuffix: "chronovaultkey"
         nameFilters: [qsTr("Chrono Vault keyfiles (*.chronovaultkey)")]
         onAccepted: VaultController.makeKeyfile(selectedFile)

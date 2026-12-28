@@ -1,0 +1,14 @@
+{
+    "ui-theme": {
+        "theme": "light",
+        "applications": {
+            "chrono-vault": {
+                "good": "#00451a",
+                "fair": "#5c3000",
+                "poor": "#7d0f05",
+                "missing": "warning",
+                "difference": "critical"
+            }
+        }
+    }
+}

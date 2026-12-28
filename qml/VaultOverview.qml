@@ -16,13 +16,15 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultOverview.qml 0.6.92
+// VaultOverview.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
 // v0.6.88: Settings > Categories and Settings > Tags (D-066)
 // v0.6.86: The audit above the counts (D-065)
@@ -30,7 +32,7 @@ import QtQuick.Layouts
 
 // The right side while no item is focused: the vault's name and its counts,
 // each a way to what it counts, under what the audit found.
-ScrollView {
+CScrollView {
     id: overview
     signal filterChosen(string filter)
     signal categoriesRequested()
@@ -39,39 +41,41 @@ ScrollView {
     readonly property var audit: VaultController.audit
     contentWidth: availableWidth
 
-    component Count: AbstractButton {
+    component Count: T.AbstractButton {
         id: card
         property int count: 0
         // Words in place of the number, and a colour of its own.
         property string instead: ""
-        property color numberColour: palette.text
+        property color numberColour: CStyle.colours.text
         Layout.fillWidth: true
-        Layout.preferredWidth: 160 * Appearance.factor
-        padding: 14 * Appearance.factor
+        Layout.preferredWidth: 160 * CScale.factor
+        padding: 14 * CScale.factor
+        implicitWidth: implicitContentWidth + leftPadding + rightPadding
+        implicitHeight: implicitContentHeight + topPadding + bottomPadding
         hoverEnabled: true
         Accessible.name: text + " " + (instead !== "" ? instead : count)
         Keys.onReturnPressed: clicked()
         Keys.onEnterPressed: clicked()
-        readonly property color ink: palette.text
+        readonly property color ink: CStyle.colours.text
         background: Rectangle {
-            radius: Math.round(6 * Appearance.factor)
+            radius: Math.round(6 * CScale.factor)
             color: Qt.rgba(card.ink.r, card.ink.g, card.ink.b, card.down ? 0.14 : card.hovered ? 0.10 : 0.06)
-            border.width: card.visualFocus ? Math.max(1, Math.round(2 * Appearance.factor)) : 0
-            border.color: card.palette.highlight
+            border.width: card.visualFocus ? Math.max(1, Math.round(2 * CScale.factor)) : 0
+            border.color: CStyle.colours.selectionBackground
         }
-        contentItem: ExactColumn {
-            gap: 2 * Appearance.factor
-            Label {
+        contentItem: CExactColumn {
+            gap: 2 * CScale.factor
+            CText {
                 text: card.text
                 opacity: 0.7
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }
-            Label {
+            CText {
                 text: card.instead !== "" ? card.instead : card.count
                 color: card.numberColour
                 elide: Text.ElideRight
-                font.pointSize: Appearance.fontPointSize * 1.8
+                font.pointSize: Application.font.pointSize * 1.8
                 Layout.fillWidth: true
             }
         }
@@ -87,7 +91,7 @@ ScrollView {
                  : state === "failed" ? qsTr("Not checked")
                  : state === "off" && !VaultController.checkLeaks ? qsTr("Off")
                  : !known ? qsTr("Checking…") : ""
-        numberColour: instead !== "" ? palette.text : count > 0 ? overview.red : overview.green
+        numberColour: instead !== "" ? CStyle.colours.text : count > 0 ? overview.poor : overview.good
         onClicked: {
             if (instead !== "" && state === "failed")
                 VaultController.checkLeaksNow()
@@ -97,50 +101,47 @@ ScrollView {
                 overview.filterChosen("audit:" + list)
         }
     }
-    // Seen on a light and a dark page alike.
-    readonly property bool darkPage: palette.window.hslLightness < 0.5
-    readonly property color red: darkPage ? "#ff6b6b" : "#c62828"
-    readonly property color green: darkPage ? "#66bb6a" : "#2e7d32"
-    readonly property color amber: darkPage ? "#ffb74d" : "#b26a00"
-    readonly property color scoreColour: audit.score >= 90 ? green : audit.score >= 60 ? amber : red
+    readonly property color poor: OwnColours.poor(CStyle.colours)
+    readonly property color good: OwnColours.good(CStyle.colours)
+    readonly property color scoreColour: audit.score >= 90 ? good : audit.score >= 60 ? OwnColours.fair(CStyle.colours) : poor
 
     function countOf(filter) {
         return VaultController.revision >= 0 ? VaultController.items.countOf(filter) : 0
     }
 
-    ExactColumn {
+    CExactColumn {
         width: overview.availableWidth
-        gap: 16 * Appearance.factor
-        Label {
+        gap: 16 * CScale.factor
+        CText {
             objectName: "overviewName"
             text: VaultController.vaultName
             textFormat: Text.PlainText
-            font.pointSize: Appearance.fontPointSize * 1.6
+            font.pointSize: Application.font.pointSize * 1.6
             elide: Text.ElideRight
             Layout.fillWidth: true
-            Layout.margins: 20 * Appearance.factor
+            Layout.margins: 20 * CScale.factor
             Layout.bottomMargin: 0
         }
         // The audit (D-065): the part of the passwords in none of its lists.
-        ExactColumn {
+        CExactColumn {
             objectName: "auditBlock"
-            gap: 8 * Appearance.factor
+            gap: 8 * CScale.factor
             Layout.fillWidth: true
-            Layout.maximumWidth: 640 * Appearance.factor
-            Layout.leftMargin: 20 * Appearance.factor
-            Layout.rightMargin: 20 * Appearance.factor
-            ExactRow {
+            Layout.maximumWidth: 640 * CScale.factor
+            Layout.leftMargin: 20 * CScale.factor
+            Layout.rightMargin: 20 * CScale.factor
+            CExactRow {
                 visible: overview.audit.score >= 0
-                gap: 12 * Appearance.factor
-                Label {
+                gap: 12 * CScale.factor
+                CText {
                     text: qsTr("Score")
                     font.bold: true
                 }
                 Rectangle {
                     Layout.fillWidth: true
-                    implicitHeight: 10 * Appearance.factor
+                    implicitHeight: 10 * CScale.factor
                     radius: height / 2
-                    color: Qt.rgba(overview.palette.text.r, overview.palette.text.g, overview.palette.text.b, 0.12)
+                    color: Qt.rgba(CStyle.colours.text.r, CStyle.colours.text.g, CStyle.colours.text.b, 0.12)
                     Rectangle {
                         width: parent.width * Math.max(0, overview.audit.score) / 100
                         height: parent.height
@@ -148,19 +149,19 @@ ScrollView {
                         color: overview.scoreColour
                     }
                 }
-                Label {
+                CText {
                     objectName: "auditScore"
                     text: qsTr("%1%").arg(overview.audit.score)
                     color: overview.scoreColour
                     font.bold: true
-                    font.pointSize: Appearance.fontPointSize * 1.4
+                    font.pointSize: Application.font.pointSize * 1.4
                 }
             }
             GridLayout {
                 columns: 2
                 uniformCellWidths: true
-                columnSpacing: 12 * Appearance.factor
-                rowSpacing: 12 * Appearance.factor
+                columnSpacing: 12 * CScale.factor
+                rowSpacing: 12 * CScale.factor
                 Layout.fillWidth: true
                 AuditCard { text: qsTr("Leaked"); list: "leaked"; state: overview.audit.leakState }
                 AuditCard { text: qsTr("Reused"); list: "reused" }
@@ -170,21 +171,21 @@ ScrollView {
             }
             AuditSource { visible: VaultController.checkLeaks }
         }
-        Label {
+        CText {
             text: qsTr("Vault")
             font.bold: true
-            Layout.leftMargin: 20 * Appearance.factor
+            Layout.leftMargin: 20 * CScale.factor
         }
         GridLayout {
             columns: 2
             uniformCellWidths: true
-            columnSpacing: 12 * Appearance.factor
-            rowSpacing: 12 * Appearance.factor
+            columnSpacing: 12 * CScale.factor
+            rowSpacing: 12 * CScale.factor
             Layout.fillWidth: true
-            Layout.maximumWidth: 640 * Appearance.factor
-            Layout.leftMargin: 20 * Appearance.factor
-            Layout.rightMargin: 20 * Appearance.factor
-            Layout.bottomMargin: 20 * Appearance.factor
+            Layout.maximumWidth: 640 * CScale.factor
+            Layout.leftMargin: 20 * CScale.factor
+            Layout.rightMargin: 20 * CScale.factor
+            Layout.bottomMargin: 20 * CScale.factor
             Count {
                 objectName: "countItems"
                 text: qsTr("Items")

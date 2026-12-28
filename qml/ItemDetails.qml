@@ -16,14 +16,15 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Dialogs
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ItemDetails.qml 0.8.120
+// ItemDetails.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.120: The history resized by the person (D-082)
 // v0.8.119: A copy from a field's history is a use of the item (D-081)
 // v0.6.100: Padlocks and Open in Settings > Vaults; round picture buttons (D-071)
@@ -79,11 +80,11 @@ Item {
         }
         return result.filter(function(card) { return card.rows.length > 0 })
     }
-    readonly property real labelWidth: 170 * Appearance.factor // 50 to the left (the owner, 23 November 2026)
-    readonly property real rowHeight: 54 * Appearance.factor
+    readonly property real labelWidth: 170 * CScale.factor // 50 to the left (the owner, 23 November 2026)
+    readonly property real rowHeight: 54 * CScale.factor
     // Card borders and the lines between rows: a faint shade of the text,
     // seen on a light and a dark page alike.
-    readonly property color lineColour: Qt.rgba(palette.text.r, palette.text.g, palette.text.b, 0.14)
+    readonly property color lineColour: Qt.rgba(CStyle.colours.text.r, CStyle.colours.text.g, CStyle.colours.text.b, 0.14)
 
     signal editRequested()
     signal trashRequested()
@@ -106,30 +107,30 @@ Item {
         onTriggered: itemDetails.tick++
     }
 
-    ExactColumn {
+    CExactColumn {
         anchors.fill: parent
         gap: 0
 
         // The header: icon, title, and the pencil, the star and "…".
-        ExactRow {
-            gap: 16 * Appearance.factor
+        CExactRow {
+            gap: 16 * CScale.factor
             Layout.fillWidth: true
-            Layout.margins: 24 * Appearance.factor
-            Layout.bottomMargin: 16 * Appearance.factor
+            Layout.margins: 24 * CScale.factor
+            Layout.bottomMargin: 16 * CScale.factor
             Image {
                 source: itemDetails.item.icon ? "data:image/png;base64," + itemDetails.item.icon
                         : (itemDetails.item.defaultIcon || "")
-                sourceSize: Qt.size(Math.round(40 * Appearance.factor), Math.round(40 * Appearance.factor))
-                Layout.preferredWidth: Math.round(40 * Appearance.factor)
-                Layout.preferredHeight: Math.round(40 * Appearance.factor)
+                sourceSize: Qt.size(Math.round(40 * CScale.factor), Math.round(40 * CScale.factor))
+                Layout.preferredWidth: Math.round(40 * CScale.factor)
+                Layout.preferredHeight: Math.round(40 * CScale.factor)
                 Layout.alignment: Qt.AlignTop
             }
-            Label {
+            CText {
                 objectName: "itemTitle"
                 text: itemDetails.item.title || ""
                 textFormat: Text.PlainText
                 font.bold: true
-                font.pointSize: Appearance.fontPointSize * 1.3
+                font.pointSize: Application.font.pointSize * 1.3
                 elide: Text.ElideRight
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignTop
@@ -138,19 +139,17 @@ Item {
                 objectName: "editButton"
                 visible: !itemDetails.item.trashed
                 icon.source: "qrc:/icons/edit.svg"
-                icon.color: itemDetails.palette.buttonText
+                icon.color: CStyle.colours.buttonText
                 onClicked: itemDetails.editRequested()
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("Edit")
+                CToolTip { visible: parent.hovered; text: qsTr("Edit") }
                 Layout.alignment: Qt.AlignTop
             }
             PictureButton {
                 objectName: "favouriteButton"
                 icon.source: itemDetails.item.favourite ? "qrc:/icons/star-filled.svg" : "qrc:/icons/star.svg"
-                icon.color: itemDetails.palette.buttonText
+                icon.color: CStyle.colours.buttonText
                 onClicked: VaultController.setFavourite(itemDetails.itemId, !itemDetails.item.favourite)
-                ToolTip.visible: hovered
-                ToolTip.text: itemDetails.item.favourite ? qsTr("Remove from Favorites") : qsTr("Add to Favorites")
+                CToolTip { visible: parent.hovered; text: itemDetails.item.favourite ? qsTr("Remove from Favorites") : qsTr("Add to Favorites") }
                 Layout.alignment: Qt.AlignTop
             }
             PictureButton {
@@ -159,14 +158,14 @@ Item {
                 menuOpen: itemMenu.visible
                 onClicked: itemMenu.popup(this, 0, height)
                 Layout.alignment: Qt.AlignTop
-                Menu {
+                CMenu {
                     id: itemMenu
-                    Action {
+                    T.Action {
                         text: itemDetails.item.archived ? qsTr("Unarchive") : qsTr("Archive")
                         enabled: !itemDetails.item.trashed
                         onTriggered: itemDetails.archiveRequested()
                     }
-                    Action {
+                    T.Action {
                         text: itemDetails.item.trashed ? qsTr("Restore") : qsTr("Move to Trash")
                         onTriggered: itemDetails.item.trashed ? itemDetails.restoreRequested() : itemDetails.trashRequested()
                     }
@@ -176,38 +175,38 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: itemDetails.palette.mid
+            color: CStyle.colours.fieldBorder
         }
 
-        ScrollView {
+        CScrollView {
             id: fieldsScroll
             Layout.fillWidth: true
             Layout.fillHeight: true
             contentWidth: availableWidth
             clip: true
 
-            ExactColumn {
-                width: fieldsScroll.availableWidth - 2 * 24 * Appearance.factor
-                x: 24 * Appearance.factor
-                gap: 12 * Appearance.factor
+            CExactColumn {
+                width: fieldsScroll.availableWidth - 2 * 24 * CScale.factor
+                x: 24 * CScale.factor
+                gap: 12 * CScale.factor
 
-                Item { Layout.preferredHeight: 12 * Appearance.factor }
+                Item { Layout.preferredHeight: 12 * CScale.factor }
 
                 // In the Trash or the Archive: said, with the way out.
-                ExactRow {
+                CExactRow {
                     visible: itemDetails.item.trashed === true || itemDetails.item.archived === true
                     Layout.fillWidth: true
-                    Label {
+                    CText {
                         text: itemDetails.item.trashed ? qsTr("This item is in the Trash.") : qsTr("This item is archived.")
                         font.bold: true
                         Layout.fillWidth: true
                     }
-                    Button {
+                    CButton {
                         objectName: "restoreButton"
                         text: itemDetails.item.trashed ? qsTr("Restore") : qsTr("Unarchive")
                         onClicked: itemDetails.item.trashed ? itemDetails.restoreRequested() : itemDetails.archiveRequested()
                     }
-                    Button {
+                    CButton {
                         objectName: "deleteForeverButton"
                         visible: itemDetails.item.trashed === true
                         text: qsTr("Delete Permanently…")
@@ -222,22 +221,22 @@ Item {
                     objectName: "mergeNote"
                     visible: itemDetails.mergeNotes.length > 0
                     Layout.fillWidth: true
-                    implicitHeight: noteLayout.implicitHeight + 2 * 10 * Appearance.factor
-                    radius: Math.round(6 * Appearance.factor)
+                    implicitHeight: noteLayout.implicitHeight + 2 * 10 * CScale.factor
+                    radius: Math.round(6 * CScale.factor)
                     color: "transparent"
-                    border.color: "#d32f2f"
-                    border.width: Math.max(1, Math.round(Appearance.factor))
-                    ExactRow {
+                    border.color: CStyle.colours.textAlarm
+                    border.width: Math.max(1, Math.round(CScale.factor))
+                    CExactRow {
                         id: noteLayout
                         anchors.fill: parent
-                        anchors.margins: 10 * Appearance.factor
-                        gap: 8 * Appearance.factor
-                        Label {
+                        anchors.margins: 10 * CScale.factor
+                        gap: 8 * CScale.factor
+                        CText {
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                             text: qsTr("This item has a sync conflict.")
                         }
-                        Button {
+                        CButton {
                             objectName: "settleConflictButton"
                             text: qsTr("Settle…")
                             onClicked: itemDetails.conflictRequested(itemDetails.itemId)
@@ -248,16 +247,16 @@ Item {
                 // The tags, each a way to the items that carry it (D-028).
                 Flow {
                     Layout.fillWidth: true
-                    spacing: 6 * Appearance.factor
+                    spacing: 6 * CScale.factor
                     visible: (itemDetails.item.tags || []).length > 0
                     Repeater {
                         model: itemDetails.item.tags || []
-                        delegate: Button {
+                        delegate: CButton {
                             required property string modelData
                             objectName: "detailsTag"
-                            text: modelData
+                            text: CMnemonics.escaped(modelData)
                             icon.source: "qrc:/icons/tag.svg"
-                            icon.color: itemDetails.palette.buttonText
+                            icon.color: CStyle.colours.buttonText
                             flat: true
                             onClicked: VaultController.filter = "tag:" + modelData
                         }
@@ -267,28 +266,28 @@ Item {
                 // One card per section, its heading above it at the value column.
                 Repeater {
                     model: itemDetails.cards
-                    delegate: ExactColumn {
+                    delegate: CExactColumn {
                         id: cardBlock
                         required property var modelData
-                        gap: 8 * Appearance.factor
+                        gap: 8 * CScale.factor
                         Layout.fillWidth: true
-                        Label {
+                        CText {
                             objectName: "sectionHeading"
                             visible: cardBlock.modelData.heading !== ""
                             text: cardBlock.modelData.heading
                             textFormat: Text.PlainText
                             font.bold: true
                             opacity: 0.7
-                            leftPadding: itemDetails.labelWidth + 24 * Appearance.factor
-                            Layout.topMargin: 6 * Appearance.factor
+                            leftPadding: itemDetails.labelWidth + 24 * CScale.factor
+                            Layout.topMargin: 6 * CScale.factor
                         }
                         Rectangle {
                             objectName: "fieldCard"
                             Layout.fillWidth: true
                             implicitHeight: rows.implicitHeight
-                            color: itemDetails.palette.base // the theme's Base (the owner, D-051)
+                            color: CStyle.colours.fieldBackground // the theme's Base (the owner, D-051)
                             border.color: itemDetails.lineColour
-                            radius: Math.round(6 * Appearance.factor)
+                            radius: Math.round(6 * CScale.factor)
                             Column {
                                 id: rows
                                 width: parent.width
@@ -306,9 +305,9 @@ Item {
                     visible: (itemDetails.item.note || "") !== ""
                     Layout.fillWidth: true
                     implicitHeight: noteRow.implicitHeight
-                    color: itemDetails.palette.base // the theme's Base (the owner, D-051)
+                    color: CStyle.colours.fieldBackground // the theme's Base (the owner, D-051)
                     border.color: itemDetails.lineColour
-                    radius: Math.round(6 * Appearance.factor)
+                    radius: Math.round(6 * CScale.factor)
                     FieldRow {
                         id: noteRow
                         details: itemDetails
@@ -323,9 +322,9 @@ Item {
                     Layout.fillWidth: true
                     implicitHeight: attachmentRows.implicitHeight
                     visible: (itemDetails.item.attachments || []).length > 0
-                    color: itemDetails.palette.base // the theme's Base (the owner, D-051)
+                    color: CStyle.colours.fieldBackground // the theme's Base (the owner, D-051)
                     border.color: itemDetails.lineColour
-                    radius: Math.round(6 * Appearance.factor)
+                    radius: Math.round(6 * CScale.factor)
                     Column {
                         id: attachmentRows
                         width: parent.width
@@ -343,26 +342,26 @@ Item {
                                     height: 1
                                     color: itemDetails.lineColour
                                 }
-                                ExactRow {
+                                CExactRow {
                                     anchors.fill: parent
-                                    anchors.leftMargin: 16 * Appearance.factor
-                                    anchors.rightMargin: 8 * Appearance.factor
-                                    gap: 10 * Appearance.factor
+                                    anchors.leftMargin: 16 * CScale.factor
+                                    anchors.rightMargin: 8 * CScale.factor
+                                    gap: 10 * CScale.factor
                                     Image {
                                         source: "qrc:/icons/attachment.svg"
-                                        sourceSize: Qt.size(Math.round(16 * Appearance.factor), Math.round(16 * Appearance.factor))
+                                        sourceSize: Qt.size(Math.round(16 * CScale.factor), Math.round(16 * CScale.factor))
                                     }
-                                    Label {
+                                    CText {
                                         text: attachmentRow.modelData.name
                                         textFormat: Text.PlainText
                                         elide: Text.ElideMiddle
                                         Layout.fillWidth: true
                                     }
-                                    Label {
+                                    CText {
                                         text: VaultController.sizeText(attachmentRow.modelData.size)
                                         opacity: 0.7
                                     }
-                                    Button {
+                                    CButton {
                                         objectName: "saveAttachmentButton"
                                         text: qsTr("Save as…")
                                         onClicked: itemDetails.askWhereToSave(attachmentRow.modelData)
@@ -377,36 +376,36 @@ Item {
                 GridLayout {
                     columns: 2
                     Layout.fillWidth: true
-                    columnSpacing: 24 * Appearance.factor
-                    rowSpacing: 8 * Appearance.factor
-                    Layout.topMargin: 16 * Appearance.factor
-                    Label {
+                    columnSpacing: 24 * CScale.factor
+                    rowSpacing: 8 * CScale.factor
+                    Layout.topMargin: 16 * CScale.factor
+                    CText {
                         text: qsTr("Last Modified:")
                         opacity: 0.7
                         horizontalAlignment: Text.AlignRight
                         Layout.preferredWidth: itemDetails.labelWidth
                     }
-                    Label {
+                    CText {
                         objectName: "lastModified"
                         text: itemDetails.item.modified || ""
                         opacity: 0.85
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
-                    Label {
+                    CText {
                         text: qsTr("Created:")
                         opacity: 0.7
                         horizontalAlignment: Text.AlignRight
                         Layout.preferredWidth: itemDetails.labelWidth
                     }
-                    Label {
+                    CText {
                         text: itemDetails.item.created || ""
                         opacity: 0.85
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
                     Item { Layout.preferredWidth: itemDetails.labelWidth; visible: autoSubmitBox.visible }
-                    CheckBox {
+                    CTickBox {
                         id: autoSubmitBox
                         objectName: "autoSubmitBox"
                         visible: itemDetails.item.categoryId === "login" && !itemDetails.item.trashed
@@ -420,7 +419,7 @@ Item {
                     }
                 }
 
-                Item { Layout.preferredHeight: 24 * Appearance.factor }
+                Item { Layout.preferredHeight: 24 * CScale.factor }
             }
         }
     }
@@ -439,38 +438,38 @@ Item {
         property var field: ({})
         property bool revealed: false
         title: qsTr("History of “%1”").arg(field.name || "")
-        standardButtons: Dialog.Close
+        standardButtons: CStandardButton.Close
         function showFor(chosen) {
             field = chosen
             revealed = false
             open()
         }
-        leftButtons: Button {
+        ownAtLeft: CButton {
             visible: historyWindow.field.sensitive === true
             text: historyWindow.revealed ? qsTr("Hide") : qsTr("Show")
             onClicked: historyWindow.revealed = !historyWindow.revealed
         }
-        ExactColumn {
-            gap: 6 * Appearance.factor
-            Layout.preferredWidth: 460 * Appearance.factor
+        CExactColumn {
+            gap: 6 * CScale.factor
+            Layout.preferredWidth: 460 * CScale.factor
             Layout.fillWidth: true
             Repeater {
                 model: historyWindow.field.history || []
-                delegate: ExactRow {
+                delegate: CExactRow {
                     required property var modelData
                     Layout.fillWidth: true
-                    Label {
+                    CText {
                         text: historyWindow.field.sensitive && !historyWindow.revealed ? "••••••••" : modelData.value
                         textFormat: Text.PlainText
                         font.family: "Noto Sans Mono"
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
-                    Label {
+                    CText {
                         text: modelData.changed
                         opacity: 0.7
                     }
-                    Button {
+                    CButton {
                         text: qsTr("Copy")
                         onClicked: {
                             VaultController.copyToClipboard(modelData.value)
@@ -493,7 +492,7 @@ Item {
     property var savingAttachment: ({})
     function askWhereToSave(attachment) {
         savingAttachment = attachment
-        saveDialog.selectedFile = saveDialog.currentFolder + "/" + encodeURIComponent(attachment.name)
+        saveDialog.propose(attachment.name)
         saveDialog.open()
     }
 
@@ -502,7 +501,7 @@ Item {
         memoryName: "ItemDetails.saveDialog"
         parentWindow: itemDetails
         title: qsTr("Save the attachment")
-        fileMode: FileDialog.SaveFile
+        saves: true
         onAccepted: VaultController.saveAttachment(itemDetails.itemId, itemDetails.savingAttachment.id, selectedFile)
     }
 }

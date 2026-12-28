@@ -16,13 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Controls.impl
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Padlock.qml 1.1.136
+// Padlock.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.1.136: A vault not found: an amber broken chain, "Not found" (the owner, D-086)
 // v0.7.113: The padlock pictures renamed padlock-locked, -closed, -open
 // v0.6.105: Another primary vault; Remember my credentials; Open, Closed, Locked (D-074)
@@ -40,15 +41,13 @@ ColorImage {
     // Not found: no padlock but an amber broken chain (the owner, D-086).
     readonly property bool missing: VaultController.vaults.length >= 0
                                     && VaultController.foundVaults.indexOf(vaultFile) < 0
-    property color paper: "black" // what it is drawn on
-    property color ink: "white"
-    readonly property real wide: (open ? 22.5 : 18) * Appearance.factor
+    property color paper: CStyle.colours.windowBackground // what it is drawn on
+    property color ink: CStyle.colours.text
+    readonly property real wide: (open ? 22.5 : 18) * CScale.factor
     source: missing ? "qrc:/icons/vault-not-found.svg" : open ? "qrc:/icons/padlock-open.svg"
             : vaultState === 1 ? "qrc:/icons/padlock-closed.svg" : "qrc:/icons/padlock-locked.svg"
-    color: missing ? (paper.hslLightness < 0.5 ? "#fbbf24" : "#d97706")
-           : open ? (paper.hslLightness < 0.5 ? "#66bb6a" : "#2e7d32") : Qt.tint(paper, Qt.alpha(ink, 0.6))
-    sourceSize: Qt.size(Math.round(wide), Math.round(18 * Appearance.factor))
+    color: missing ? OwnColours.missing(CStyle.colours) : open ? OwnColours.good(CStyle.colours) : Qt.tint(paper, Qt.alpha(ink, 0.6))
+    sourceSize: Qt.size(Math.round(wide), Math.round(18 * CScale.factor))
     HoverHandler { id: overPadlock }
-    ToolTip.visible: overPadlock.hovered
-    ToolTip.text: missing ? qsTr("Not found") : open ? qsTr("Open") : vaultState === 1 ? qsTr("Closed") : qsTr("Locked")
+    CToolTip { visible: overPadlock.hovered; text: missing ? qsTr("Not found") : open ? qsTr("Open") : vaultState === 1 ? qsTr("Closed") : qsTr("Locked") }
 }

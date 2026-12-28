@@ -17,45 +17,140 @@
 
 #include "app_setup.h"
 
-#include <QFont>
+#include "program_shortcuts.h"
+#include "settings_files.h"
+#include "version.h"
+
+#include "chrono_quick/look/ui_theme_file.h"
+#include "chrono_quick/program/c_program.h"
+#include "chrono_quick/program/program_settings.h"
+#include "chrono_quick/sections_window/c_shortcuts.h"
+
+#include <QDataStream>
 #include <QFontDatabase>
 #include <QGuiApplication>
-#include "window_memory.h"
-
-#include <QQuickStyle>
-#include <QtQml/QQmlExtensionPlugin>
+#include <QIcon>
+#include <QRect>
+#include <QSettings>
 #include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// app_setup.cpp 0.2.55
+// app_setup.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The windows and their look from the Chrono Quick Library; the settings of version 1 taken over
 // v0.2.55: 10 points on every system (the owner, D-017)
 // v0.2.54: The font 11 points on every system, not the system's size (the owner, D-017)
 // v0.0.38: --reset and the carry-over moved out (D-026)
 // v0.0.10: Chrono Vault's own style over Fusion, for the UI scaling (D-023)
 // v0.0.4: Initial release
 
-// Chrono Vault's style is part of the program itself (D-023).
-Q_IMPORT_QML_PLUGIN(ChronoVault_StylePlugin)
-
 namespace chrono_vault {
 
-void applyStyle()
+namespace {
+
+// The size and place, not maximized, in what QWidget::saveGeometry() wrote; not valid for anything else.
+QRect normalPlaceIn(const QByteArray& kept)
 {
-    // Fusion with its sizes following the UI scaling (D-017, D-023).
-    QQuickStyle::setStyle(QStringLiteral("ChronoVault.Style"));
-    for (const char* file : {":/fonts/NotoSans-Regular.ttf", ":/fonts/NotoSans-Bold.ttf",
-                             ":/fonts/NotoSansMono-Regular.ttf"}) {
-        QFontDatabase::addApplicationFont(QString::fromLatin1(file));
+    constexpr quint32 itsMark = 0x1D9D0CB;
+    QDataStream stream(kept);
+    stream.setVersion(QDataStream::Qt_4_0);
+    quint32 mark = 0;
+    quint16 major = 0;
+    quint16 minor = 0;
+    QRect framed;
+    QRect normal;
+    stream >> mark >> major >> minor >> framed >> normal;
+    return stream.status() == QDataStream::Ok && mark == itsMark ? normal : QRect();
+}
+
+// The settings version 1 kept under names of its own, under those of the
+// library. The old ones stay as they are: a version 1 on the same computer
+// goes on with them.
+void takeOverSettingsOfVersion1(QSettings& settings)
+{
+    const QString doneKey = QStringLiteral("program/took-over-version-1");
+    if (settings.value(doneKey).toBool()) {
+        return;
     }
-    // Chrono Vault's own font at its own size, 10 points on every system, so
-    // that it looks the same on each; the scalings enlarge it from there
-    // (the owner, D-017).
-    QFont font = QGuiApplication::font();
-    font.setFamily(QStringLiteral("Noto Sans"));
-    font.setPointSizeF(programFontPoints);
-    QGuiApplication::setFont(font);
+    const auto carry = [&settings](const QString& from, const QString& to, const auto& changed) {
+        const QVariant old = settings.value(from);
+        if (old.isValid() && !settings.contains(to)) {
+            settings.setValue(to, changed(old));
+        }
+    };
+    carry(QStringLiteral("view/theme"), QStringLiteral("program/theme"), [](const QVariant& old) {
+        const QString name = old.toString();
+        return static_cast<int>(name == QLatin1String("light")  ? chrono_quick::CProgram::Light
+                                : name == QLatin1String("dark") ? chrono_quick::CProgram::Dark
+                                                                : chrono_quick::CProgram::System);
+    });
+    carry(QStringLiteral("view/scale"), QStringLiteral("program/scale"), [](const QVariant& old) { return old; });
+    carry(QStringLiteral("updates/frequency"), QStringLiteral("update/how_often_to_check"), [](const QVariant& old) {
+        const QStringList names{QStringLiteral("daily"), QStringLiteral("weekly"), QStringLiteral("monthly"), QStringLiteral("never")};
+        return names.value(old.toInt(), names.constFirst());
+    });
+    carry(QStringLiteral("updates/skipped"), QStringLiteral("update/the_skipped_version"), [](const QVariant& old) { return old; });
+    settings.beginGroup(QStringLiteral("windows"));
+    const QStringList windows = settings.childGroups();
+    settings.endGroup();
+    for (const QString& name : windows) {
+        const QString key = QStringLiteral("windows/") + name;
+        const QRect place = settings.value(key + QStringLiteral("/geometry")).toRect();
+        if (place.isEmpty() || settings.contains(key + QStringLiteral("-size"))) {
+            continue;
+        }
+        // The main window keeps its size at every scaling, the others grow along.
+        const double scale = name == QLatin1String("main") ? 1.0 : qMax(10, settings.value(key + QStringLiteral("/scale"), 100).toInt()) / 100.0;
+        settings.setValue(key + QStringLiteral("-size"), QSizeF(place.size()) / scale);
+        settings.setValue(key + QStringLiteral("-position"), place.topLeft());
+        settings.setValue(key + QStringLiteral("-maximized"),
+                          settings.value(key + QStringLiteral("/state")).toInt() == static_cast<int>(Qt::WindowMaximized));
+        if (settings.value(key + QStringLiteral("/state")).toInt() == static_cast<int>(Qt::WindowMinimized)) {
+            settings.setValue(key + QStringLiteral("-minimized"), true);
+        }
+    }
+    // The windows for files, kept in the form of QWidget::saveGeometry().
+    settings.beginGroup(QStringLiteral("fileDialogs"));
+    const QStringList fileWindows = settings.childKeys();
+    settings.endGroup();
+    for (const QString& name : fileWindows) {
+        const QRect place = normalPlaceIn(settings.value(QStringLiteral("fileDialogs/") + name).toByteArray());
+        const QString key = QStringLiteral("windows/") + name;
+        if (!place.isValid() || settings.contains(key + QStringLiteral("-size"))) {
+            continue;
+        }
+        const double scale = qMax(10, settings.value(QStringLiteral("fileDialogScales/") + name, 100).toInt()) / 100.0;
+        settings.setValue(key + QStringLiteral("-size"), QSizeF(place.size()) / scale);
+        settings.setValue(key + QStringLiteral("-position"), place.topLeft());
+    }
+    settings.setValue(doneKey, true);
+}
+
+} // namespace
+
+void startProgram(QSettings& settings)
+{
+    takeOverSettingsOfVersion1(settings);
+    // The colours that only Chrono Vault has, for each kind of theme; a theme can give its own.
+    chrono_quick::useApplicationColours(QStringLiteral(":/ui-themes/chrono-vault-dark.json"), QStringLiteral(":/ui-themes/chrono-vault-light.json"),
+                                        QStringLiteral(":/ui-themes/chrono-vault-high-contrast-dark.json"),
+                                        QStringLiteral(":/ui-themes/chrono-vault-high-contrast-light.json"));
+    chrono_quick::CProgram::start({.name = QStringLiteral("Chrono Vault"),
+                                   .version = programVersion(),
+                                   .repository = QStringLiteral("rob-vandenberg/chrono-vault"),
+                                   .firstReleaseYear = 2026,
+                                   .icon = QStringLiteral(":/icons/chrono-vault.svg"),
+                                   .licenseFile = QStringLiteral(":/licences/AGPL-3.0.txt"),
+                                   .settings = &settings,
+                                   .translations = {},
+                                   .settingsGroup = QStringLiteral("program"),
+                                   .hasUpdater = true,
+                                   .isThemeOfAll = true,
+                                   .hasLanguages = false});
+    static ProgramShortcuts shortcuts(&settings);
+    chrono_quick::CShortcuts::setProgram(&shortcuts);
+    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/NotoSansMono-Regular.ttf"));
 }
 
 void showMainWindow(QWindow* window, bool startMinimized, bool trayAvailable)
@@ -63,19 +158,24 @@ void showMainWindow(QWindow* window, bool startMinimized, bool trayAvailable)
     if (!window) {
         return;
     }
+    // Left minimized, it comes back minimized (D-020); its size, its place and whether it was maximized are the library's.
+    const QString key = QStringLiteral("windows/main-minimized");
+    const bool wasMinimized = SettingsFile().value(key).toBool();
+    const auto keep = [window, key]() {
+        if (window->isVisible() && !chrono_quick::areSettingsDeleted()) {
+            SettingsFile().setValue(key, window->windowStates().testFlag(Qt::WindowMinimized));
+        }
+    };
+    QObject::connect(window, &QWindow::windowStateChanged, window, keep);
+    QObject::connect(window, &QWindow::visibleChanged, window, keep); // brought back from the tray
     if (startMinimized && trayAvailable) {
         return; // it waits in the tray
     }
-    if (startMinimized) {
-        window->showMinimized();
-        return;
-    }
-    // As it was left: maximized, minimized or normal (D-020).
-    switch (WindowMemory::savedState(QStringLiteral("main"))) {
-    case Qt::WindowMaximized: window->showMaximized(); break;
-    case Qt::WindowMinimized: window->showMinimized(); break;
-    case Qt::WindowFullScreen: window->showFullScreen(); break;
-    default: window->show(); break;
+    if (startMinimized || wasMinimized) {
+        window->setWindowStates(window->windowStates() | Qt::WindowMinimized); // maximized again afterwards, if it was
+        window->setVisible(true);
+    } else {
+        QMetaObject::invokeMethod(window, "open"); // as it was left (D-020)
     }
 }
 

@@ -29,9 +29,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// icon_library.cpp 0.2.56
+// icon_library.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The icons are copied without a wait for the disk after each one, which held up the first start
 // v0.2.56: Folders inside folders; "-" lines; shipped lines added to the person's icons.md (the owner, D-050)
 // v0.0.40: Initial release (D-050)
 
@@ -166,6 +167,27 @@ void setIconsFoldersForTests(const QString& installed, const QString& personal)
     personalForTests() = personal;
 }
 
+namespace {
+// Copies one shipped file without a wait until it stands on the disk: QFile::copy() waits after every file, which held up
+// the first start for many seconds on a busy disk. A computer that fails before the file stands on the disk can leave it
+// empty; a later start then copies it again.
+bool copyShipped(const QString& source, const QString& target)
+{
+    QFile from(source);
+    QFile to(target);
+    if (!from.open(QIODevice::ReadOnly) || !to.open(QIODevice::WriteOnly)) {
+        return false;
+    }
+    const QByteArray content = from.readAll();
+    const bool isWritten = from.error() == QFileDevice::NoError && to.write(content) == content.size() && to.flush();
+    to.close();
+    if (!isWritten) {
+        to.remove(); // half a file would stay for ever
+    }
+    return isWritten;
+}
+} // namespace
+
 bool copyMissingIcons()
 {
     const QDir from(installedIconsFolder());
@@ -178,10 +200,12 @@ bool copyMissingIcons()
     while (files.hasNext()) {
         const QString source = files.next();
         const QString target = to + QLatin1Char('/') + from.relativeFilePath(source);
-        if (QFileInfo::exists(target)) {
+        const QFileInfo there(target);
+        const bool isLeftEmpty = there.isFile() && !there.isSymLink() && there.size() == 0 && QFileInfo(source).size() > 0;
+        if ((there.exists() || there.isSymLink()) && !isLeftEmpty) {
             continue; // never written over: the person's own stays
         }
-        if (!QDir().mkpath(QFileInfo(target).absolutePath()) || !QFile::copy(source, target)) {
+        if (!QDir().mkpath(there.absolutePath()) || !copyShipped(source, target)) {
             allCopied = false;
             continue;
         }

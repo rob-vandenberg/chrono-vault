@@ -14,30 +14,25 @@
 //
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
-#include "licences.h"
 
-#include <QFile>
+import QtQuick
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// licences.cpp 1.2.143
+// Framed.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
-// v1.2.143: Only the text of LICENSE, no heading, no other licence (the owner, D-021)
-// v0.0.8: Initial release (D-021)
+// v2.0.151: Initial release
 
-namespace chrono_vault {
-
-QString Licences::text()
-{
-    // The text of LICENSE as it is, one line per paragraph, so the text area
-    // wraps it to its own width (the owner).
-    QFile file(QStringLiteral(":/licences/AGPL-3.0.txt"));
-    if (!file.open(QIODevice::ReadOnly)) {
-        return {};
+// A thin line around its contents.
+T.Frame {
+    padding: 9 * CScale.factor
+    implicitWidth: contentWidth + leftPadding + rightPadding
+    implicitHeight: contentHeight + topPadding + bottomPadding
+    background: Rectangle {
+        color: "transparent"
+        border.color: CStyle.colours.groupBorder
+        radius: Math.round(2 * CScale.factor)
     }
-    QString text = QString::fromUtf8(file.readAll());
-    text.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
-    return text;
 }
-
-} // namespace chrono_vault

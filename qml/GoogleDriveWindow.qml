@@ -17,13 +17,14 @@
 
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// GoogleDriveWindow.qml 1.1.138
+// GoogleDriveWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: Find vault… and a vault not found (D-086)
 // v1.0.134: The vault's name follows a rename (D-084)
@@ -74,7 +75,7 @@ DialogWindow {
          : mode === "open" ? qsTr("Open a vault on Google Drive")
          : mode === "find" ? qsTr("Find a vault")
          : qsTr("Move the vault to Google Drive")
-    standardButtons: Dialog.Cancel
+    standardButtons: CStandardButton.Cancel
 
     function reset() {
         connecting = false
@@ -161,12 +162,12 @@ DialogWindow {
 
     // Shown only while sign-in is needed: once signed in this window closes
     // and only the file dialog is on screen (the owner, D-082).
-    rightButtons: Button {
+    defaultItem: goButton
+    ownAtRight: CButton {
         id: goButton
         objectName: "googleDriveGoButton"
         text: driveWindow.connecting ? qsTr("Waiting for Google…") : qsTr("Sign in with Google")
         enabled: !driveWindow.busy
-        highlighted: true
         onClicked: driveWindow.go()
     }
 
@@ -230,16 +231,16 @@ DialogWindow {
         }
     }
 
-    ExactColumn {
-        gap: 8 * Appearance.factor
+    CExactColumn {
+        gap: 8 * CScale.factor
 
-        Label {
+        CText {
             visible: driveWindow.mode === "move"
             text: qsTr("“%1” moves to the Google Drive folder you choose. Where it is now, it is deleted once its copy there is checked.").arg(VaultController.vaultNameOf(driveWindow.moveVault, VaultController.vaultNamesRevision))
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
-        Label {
+        CText {
             visible: !driveWindow.connected
             text: driveWindow.connecting
                   ? qsTr("Sign in to Google in your web browser, then come back here.")
@@ -247,11 +248,11 @@ DialogWindow {
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
-        Label {
+        CText {
             objectName: "googleDriveProblem"
             visible: driveWindow.problem !== ""
             text: driveWindow.problem
-            color: "#e53e3e"
+            color: CStyle.colours.textAlarm
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }

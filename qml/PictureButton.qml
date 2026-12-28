@@ -16,37 +16,24 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// PictureButton.qml 0.6.100
+// PictureButton.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The library's round button
 // v0.6.100: Initial release (D-071)
 
-// A button that is only a picture or a sign: no frame, a gray circle under the
-// mouse, a darker one when pressed or while its menu is open, with a blue edge
-// when the keyboard is on it (the owner).
-ToolButton {
+// A round button that is only a picture or a sign, 32 pixels, lit while its
+// menu is open.
+CIconButton {
     id: pictureButton
     property bool menuOpen: false
     // Its menu's own button: the vertical dots, the same everywhere.
     property bool dots: false
-    implicitWidth: 32 * Appearance.factor
-    implicitHeight: 32 * Appearance.factor
-    padding: 0
+    size: 32
+    down: pressed || menuOpen
     text: dots ? "⋮" : ""
-    font.pointSize: Appearance.fontPointSize * (dots ? 1.5 : 1)
-    background: Rectangle {
-        objectName: "pictureCircle"
-        implicitWidth: 32 * Appearance.factor
-        implicitHeight: 32 * Appearance.factor
-        radius: width / 2
-        readonly property real strength: pictureButton.down || pictureButton.menuOpen ? 0.24
-                                         : pictureButton.enabled && pictureButton.hovered ? 0.14 : 0
-        color: Qt.rgba(pictureButton.palette.windowText.r, pictureButton.palette.windowText.g,
-                       pictureButton.palette.windowText.b, strength)
-        border.width: pictureButton.visualFocus ? Math.max(2, Math.round(2 * Appearance.factor)) : 0
-        border.color: pictureButton.palette.highlight
-    }
+    font.pointSize: Application.font.pointSize * (dots ? 1.5 : 1)
 }

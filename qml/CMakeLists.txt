@@ -19,6 +19,7 @@
 # qml/CMakeLists.txt 1.2.143
 
 # --- Version history ----------------------------------------------------
+# v2.0.151: The Chrono Quick Library in place of our own style, look, About box and update windows
 # v1.2.143: Only our LICENSE inside the program, for the About box (D-021)
 # v0.8.119: The item list's order and each item's use (D-081)
 # v0.8.115: Google Drive: its storage, the Google client from the build, Qt Network Authorization (D-080)
@@ -63,16 +64,17 @@
 # The windows, in Qt Quick (D-003), as one QML module that the program and
 # the integration tests both load (D-012).
 qt_add_library(chrono_vault_ui STATIC)
+set_source_files_properties(OwnColours.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(chrono_vault_ui
     URI ChronoVault
     VERSION 1.0
     OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/ChronoVault"
     QML_FILES
-        AboutWindow.qml
         AuditSource.qml
         ExportWindow.qml
         FieldRow.qml
         FilePicker.qml
+        Framed.qml
         GeneratorDialog.qml
         IconPicker.qml
         CategoryEditor.qml
@@ -93,9 +95,6 @@ qt_add_qml_module(chrono_vault_ui
         SettingsWindow.qml
         TemplateEditor.qml
         UnlockPage.qml
-        UpdateAvailableWindow.qml
-        UpdateDownloadedWindow.qml
-        UpdatedWindow.qml
         VaultPage.qml
         WelcomePage.qml
         WebDavWindow.qml
@@ -106,8 +105,8 @@ qt_add_qml_module(chrono_vault_ui
         AskWindow.qml
         DeleteVaultWindow.qml
         BigPasswordField.qml
+        OwnColours.qml
         Padlock.qml
-        TickBox.qml
         VaultBox.qml
         ConflictWindow.qml
         BigButton.qml
@@ -115,13 +114,7 @@ qt_add_qml_module(chrono_vault_ui
     SOURCES
         ../src/ui/app_setup.cpp
         ../src/ui/app_setup.h
-        ../src/ui/appearance.cpp
-        ../src/ui/appearance.h
         ../src/ui/autostart.cpp
-        ../src/ui/file_pickers.cpp
-        ../src/ui/file_pickers.h
-        ../src/ui/places_here.cpp
-        ../src/ui/places_here.h
         ../src/ui/autostart.h
         ../src/ui/icon_library.cpp
         ../src/ui/icon_library.h
@@ -132,23 +125,17 @@ qt_add_qml_module(chrono_vault_ui
         ../src/ui/item_list_model.h
         ../src/ui/item_order.cpp
         ../src/ui/item_order.h
-        ../src/ui/licences.cpp
-        ../src/ui/licences.h
-        ../src/ui/program_scale.cpp
+        ../src/ui/program_shortcuts.cpp
+        ../src/ui/program_shortcuts.h
         ../src/ui/quick_unlock.cpp
         ../src/ui/quick_unlock.h
         ../src/ui/system_activity.h
-        ../src/ui/program_scale.h
         ../src/ui/settings_files.cpp
         ../src/ui/settings_files.h
         ../src/ui/single_instance.cpp
         ../src/ui/single_instance.h
         ../src/ui/system_tray.cpp
         ../src/ui/system_tray.h
-        ../src/ui/theme.cpp
-        ../src/ui/theme.h
-        ../src/ui/updater.cpp
-        ../src/ui/updater.h
         ../src/ui/vault_controller.cpp
         ../src/ui/vault_controller.h
         ../src/ui/vault_controller_audit.cpp
@@ -175,8 +162,6 @@ qt_add_qml_module(chrono_vault_ui
         ../src/ui/webdav_storage.h
         ../src/ui/webdav_sync.cpp
         ../src/ui/webdav_sync.h
-        ../src/ui/window_memory.cpp
-        ../src/ui/window_memory.h
 )
 # The images the windows show come straight from art/ (only those are in git).
 qt_add_resources(chrono_vault_ui chrono_vault_icons
@@ -248,6 +233,16 @@ qt_add_resources(chrono_vault_ui chrono_vault_licences
     FILES
         "${PROJECT_SOURCE_DIR}/LICENSE"
 )
+# The colours that only Chrono Vault has, for each kind of theme.
+qt_add_resources(chrono_vault_ui chrono_vault_ui_themes
+    PREFIX "/ui-themes"
+    BASE "${PROJECT_SOURCE_DIR}/ui-themes"
+    FILES
+        "${PROJECT_SOURCE_DIR}/ui-themes/chrono-vault-dark.json"
+        "${PROJECT_SOURCE_DIR}/ui-themes/chrono-vault-light.json"
+        "${PROJECT_SOURCE_DIR}/ui-themes/chrono-vault-high-contrast-dark.json"
+        "${PROJECT_SOURCE_DIR}/ui-themes/chrono-vault-high-contrast-light.json"
+)
 # The fonts, Google's Noto under the SIL Open Font License (OR-2, the owner's
 # exception), carried inside the program so every system shows the same.
 qt_add_resources(chrono_vault_ui chrono_vault_fonts
@@ -264,8 +259,8 @@ configure_file("${PROJECT_SOURCE_DIR}/src/ui/google_drive_client.h.in"
                "${CMAKE_CURRENT_BINARY_DIR}/generated/google_drive_client.h" @ONLY)
 target_include_directories(chrono_vault_ui PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(chrono_vault_ui
-    PUBLIC chrono_vault_core chrono_vault_style chrono_vault_styleplugin Qt6::Gui Qt6::Qml Qt6::Widgets Qt6::Svg Qt6::Network Qt6::NetworkAuth
-    PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::Concurrent
+    PUBLIC chrono_vault_core chrono_quick chrono_quickplugin Qt6::Gui Qt6::Qml Qt6::Svg Qt6::Network Qt6::NetworkAuth
+    PRIVATE Qt6::GuiPrivate Qt6::Quick Qt6::Concurrent
 )
 # Strict for our own sources; Qt's generated QML cache is Qt's code.
 if(LINUX)
@@ -304,21 +299,14 @@ else()
 endif()
 chrono_vault_strict_warnings_for_sources(
     ../src/ui/app_setup.cpp
-    ../src/ui/file_pickers.cpp
-    ../src/ui/places_here.cpp
-    ../src/ui/appearance.cpp
-    ../src/ui/licences.cpp
-    ../src/ui/program_scale.cpp
     ../src/ui/quick_unlock.cpp
     ../src/ui/settings_files.cpp
-    ../src/ui/theme.cpp
     ../src/ui/autostart.cpp
     ../src/ui/icon_library.cpp
     ../src/ui/item_icons.cpp
     ../src/ui/item_list_model.cpp
     ../src/ui/single_instance.cpp
     ../src/ui/system_tray.cpp
-    ../src/ui/updater.cpp
     ../src/ui/vault_controller.cpp
     ../src/ui/vault_controller_audit.cpp
     ../src/ui/vault_controller_ask.cpp
@@ -335,5 +323,4 @@ chrono_vault_strict_warnings_for_sources(
     ../src/ui/webdav_client.cpp
     ../src/ui/webdav_storage.cpp
     ../src/ui/webdav_sync.cpp
-    ../src/ui/window_memory.cpp
 )

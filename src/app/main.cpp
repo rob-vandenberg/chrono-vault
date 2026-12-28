@@ -17,16 +17,17 @@
 
 #include "app_setup.h"
 #include "quick_unlock.h"
-#include "appearance.h"
 #include "icon_library.h"
 #include "settings_files.h"
 #include "single_instance.h"
 #include "system_tray.h"
-#include "updater.h"
 #include "vault_controller.h"
 #include "version.h"
 
-#include <QApplication>
+#include "chrono_quick/program/c_program.h"
+#include "chrono_quick/program/qt_arguments.h"
+#include "chrono_quick/program_restart/c_program_restart.h"
+#include "chrono_quick/updates/c_updater.h"
 
 #include <cstdio>
 
@@ -39,9 +40,10 @@
 #include <QtQml/QQmlExtensionPlugin>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.8.124
+// main.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The windows, the look and the updates from the Chrono Quick Library, without Qt Widgets
 // v0.8.124: A minimized start goes to the taskbar while the tray icon is off (D-019)
 // v0.0.40: The shipped icons copied into the person's folder at start (D-050)
 // v0.0.38: --reset deletes chrono-vault.ini; no carry-over (D-026)
@@ -58,10 +60,12 @@ Q_IMPORT_QML_PLUGIN(ChronoVaultPlugin)
 
 int main(int argc, char* argv[])
 {
-    QApplication application(argc, argv);
+    // Qt gets its own arguments with "-nograb", so no menu takes the keyboard of the desktop.
+    chrono_quick::QtArguments given(argc, argv);
+    QGuiApplication application(given.count(), given.values());
     // The window decides when the program ends (Main.qml): closing it may keep
     // Chrono Vault running in the tray (D-019).
-    QApplication::setQuitOnLastWindowClosed(false);
+    QGuiApplication::setQuitOnLastWindowClosed(false);
     // The identifier, not the name people read (D-044).
     QGuiApplication::setOrganizationName(QStringLiteral("chrono-vault"));
     QGuiApplication::setApplicationName(QStringLiteral("chrono-vault"));
@@ -74,23 +78,22 @@ int main(int argc, char* argv[])
     chrono_vault::setFingerLogOn(QCoreApplication::arguments().contains(QStringLiteral("--debug")));
     QGuiApplication::setApplicationVersion(chrono_vault::programVersion());
     QGuiApplication::setWindowIcon(chrono_vault::programIcon());
-    chrono_vault::applyStyle();
-    // The kept theme and UI scaling, before any window shows (D-023).
-    chrono_vault::Appearance::applyAtStart();
+    chrono_vault::SettingsFile settings;
+    chrono_vault::startProgram(settings);
+    chrono_quick::CUpdater* updater = chrono_quick::CProgram::instance()->updater();
 
     // The packages' own check: one look on GitHub, its answer printed, then
-    // the program ends (build-release.sh tries HTTPS with it, D-021).
+    // the program ends (the build script tries HTTPS with it, D-021).
     if (QCoreApplication::arguments().contains(QStringLiteral("--check-for-update"))) {
-        chrono_vault::Updater updater;
-        QObject::connect(&updater, &chrono_vault::Updater::stateChanged, &application, [&updater]() {
-            using State = chrono_vault::Updater::State;
-            if (updater.state() != State::Checking) {
-                std::printf("%s\n", qPrintable(updater.message()));
-                QCoreApplication::exit(updater.state() == State::Unreachable ? 1 : 0);
+        using State = chrono_quick::CUpdater::State;
+        QObject::connect(updater, &chrono_quick::CUpdater::stateChanged, &application, [updater]() {
+            if (updater->state() != State::Checking) {
+                std::printf("%s\n", qPrintable(updater->message()));
+                QCoreApplication::exit(updater->state() == State::Unreachable ? 1 : 0);
             }
         });
-        updater.checkNow();
-        return updater.state() == chrono_vault::Updater::State::Checking ? QApplication::exec() : 0;
+        updater->checkNow();
+        return updater->state() == State::Checking ? QGuiApplication::exec() : 0;
     }
 
     // One Chrono Vault per person: a later start brings the running one to
@@ -130,7 +133,20 @@ int main(int argc, char* argv[])
                      &chrono_vault::SystemTray::showWindow);
     // Without the tray icon a minimized start goes to the taskbar (D-019).
     chrono_vault::showMainWindow(window, controller->startMinimized(), trayAvailable && controller->keepInTray());
-    engine.singletonInstance<chrono_vault::Updater*>("ChronoVault", "Updater")->startAutomaticChecks();
+    // Every way to end asks about unsaved work first.
+    const auto quit = [window]() { QMetaObject::invokeMethod(window, "requestQuit"); };
+    QObject::connect(updater, &chrono_quick::CUpdater::quitRequested, window, quit);
+    QObject::connect(updater, &chrono_quick::CUpdater::restartRequested, window, [updater, quit]() {
+        chrono_quick::CProgramRestart::ask({}, updater->installedProgramFile());
+        quit();
+    });
+    QObject::connect(chrono_quick::CProgram::instance(), &chrono_quick::CProgram::restartRequested, window, [quit]() {
+        chrono_quick::CProgramRestart::ask();
+        quit();
+    });
+    updater->startAutomaticChecks();
 
-    return QGuiApplication::exec();
+    const int result = QGuiApplication::exec();
+    chrono_quick::CProgramRestart::run();
+    return result;
 }

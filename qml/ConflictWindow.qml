@@ -17,13 +17,15 @@
 
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ConflictWindow.qml 0.8.121
+// ConflictWindow.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: On the Chrono Quick Library
 // v0.8.121: Enter applies once Apply can be used and the keyboard is on no button (D-082)
 // v0.8.120: Resized by the person; its buttons alike (D-082)
 // v0.6.100: Padlocks and Open in Settings > Vaults; round picture buttons (D-071)
@@ -48,6 +50,10 @@ DialogWindow {
     memoryName: "conflict"
     // Resized by the person, who finds it at that size again (D-082).
     fitsContent: false
+    // It keeps its size itself, only when the person changed it.
+    isForgetting: true
+    firstWidth: 720 * CScale.factor
+    firstHeight: 440 * CScale.factor
 
     property string itemId: ""
     property var conflict: ({})
@@ -71,12 +77,12 @@ DialogWindow {
     readonly property int openRows: 11
 
     // Chrono Mail's second accent: what differs in a sync conflict.
-    readonly property color accent: palette.window.hslLightness < 0.5 ? "#c86400" : "#c62828"
-    readonly property int line: Math.max(2, Math.round(2 * Appearance.factor))
-    readonly property real innerSide: 4 * Appearance.factor
-    readonly property real innerTop: 2 * Appearance.factor
-    readonly property int circleSize: Math.round(14 * Appearance.factor)
-    readonly property real circleGap: 6 * Appearance.factor
+    readonly property color accent: OwnColours.difference(CStyle.colours)
+    readonly property int line: Math.max(2, Math.round(2 * CScale.factor))
+    readonly property real innerSide: 4 * CScale.factor
+    readonly property real innerTop: 2 * CScale.factor
+    readonly property int circleSize: Math.round(14 * CScale.factor)
+    readonly property real circleGap: 6 * CScale.factor
     // Where the text beside a circle begins.
     readonly property int textLeft: line + innerSide + circleSize + circleGap
 
@@ -178,19 +184,19 @@ DialogWindow {
     function given() {
         const parts = VaultController.windowValue("conflict/given").split(",")
         // Given at the UI scaling of that time, the third part (D-070).
-        const by = parts.length === 3 ? Appearance.factor / parseFloat(parts[2]) : 1
+        const by = parts.length === 3 ? CScale.factor / parseFloat(parts[2]) : 1
         const size = parts.length >= 2 ? Qt.size(parseInt(parts[0]) * by, parseInt(parts[1]) * by) : Qt.size(0, 0)
         return size.width > 0 && size.height > 0 ? size : null
     }
     function fitWidth() {
-        const room = Appearance.screenRoom(conflictWindow)
+        const room = CWindowTools.roomFor(conflictWindow)
         const kept = given()
-        const wanted = kept ? kept.width : 720 * Appearance.factor
+        const wanted = kept ? kept.width : 720 * CScale.factor
         width = Math.max(minimumWidth, Math.min(wanted, room.width))
     }
     function fitHeight() {
         choices.ensurePolished()
-        const room = Appearance.screenRoom(conflictWindow).height - Appearance.frameOf(conflictWindow).height
+        const room = CWindowTools.roomFor(conflictWindow).height
         const kept = given()
         const wanted = kept ? kept.height : minimumHeight - fields.smallest + Math.max(fields.smallest, heightOf(openRows))
         height = Math.max(Math.min(minimumHeight, room), Math.min(wanted, room))
@@ -235,64 +241,54 @@ DialogWindow {
     }
 
     title: qsTr("Sync conflict: %1").arg(conflict.name || "")
-    standardButtons: Dialog.NoButton
+    standardButtons: CStandardButton.Cancel
     defaultItem: applyButton
     // Enter applies once Apply can be used, the keyboard on no button (P1, D-082).
-    enterWithoutButton: true
-    minimumWidth: Math.max(Math.round(560 * Appearance.factor), contentLayout.implicitWidth + 2 * edge)
+    enterNeedsButton: false
+    minimumWidth: Math.max(Math.round(560 * CScale.factor), contentLayout.implicitWidth + 2 * edge)
 
     onVisibleChanged: {
         if (!visible && openedSize.width > 0 && (width !== openedSize.width || height !== openedSize.height))
-            VaultController.keepWindowValue("conflict/given", width + "," + height + "," + Appearance.factor)
+            VaultController.keepWindowValue("conflict/given", width + "," + height + "," + CScale.factor)
     }
 
-    leftButtons: [
-        Button {
+    ownAtLeft: [
+        CButton {
             objectName: "conflictRetryButton"
             text: qsTr("Retry sync")
             enabled: conflictWindow.conflict.canRetry === true
             onClicked: conflictWindow.chooseWay("retry")
         },
-        Button {
+        CButton {
             objectName: "conflictKeepHereButton"
             text: qsTr("Keep here only")
             enabled: conflictWindow.conflict.canKeepHere === true
             onClicked: conflictWindow.chooseWay("keep")
         },
-        Button {
+        CButton {
             objectName: "conflictKeepBothButton"
             text: qsTr("Keep both")
             enabled: conflictWindow.conflict.canKeepBoth === true
             icon.source: "qrc:/icons/keep-both.svg"
-            icon.width: Math.round(16 * Appearance.factor)
-            icon.height: Math.round(16 * Appearance.factor)
-            icon.color: enabled ? conflictWindow.palette.buttonText : conflictWindow.palette.disabled.buttonText
+            icon.width: Math.round(16 * CScale.factor)
+            icon.height: Math.round(16 * CScale.factor)
+            icon.color: enabled ? CStyle.colours.buttonText : CStyle.colours.buttonTextDisabled
             onClicked: conflictWindow.chooseWay("both")
         }
     ]
-    rightButtons: [
-        Button {
+    ownAtRight: [
+        CButton {
             id: applyButton
             objectName: "conflictApplyButton"
             text: qsTr("Apply")
             enabled: conflictWindow.ready
-            highlighted: enabled
             onClicked: conflictWindow.apply()
-        },
-        Button {
-            objectName: "conflictCancelButton"
-            text: qsTr("Cancel")
-            icon.source: "qrc:/icons/cancel.svg"
-            icon.width: Math.round(16 * Appearance.factor)
-            icon.height: Math.round(16 * Appearance.factor)
-            icon.color: conflictWindow.palette.buttonText
-            onClicked: conflictWindow.reject()
         }
     ]
 
     Shortcut {
         sequences: [StandardKey.Undo]
-        enabled: Appearance.focusWindow === conflictWindow
+        enabled: CScale.focusWindow === conflictWindow
         onActivated: conflictWindow.joinLast()
     }
 
@@ -314,7 +310,7 @@ DialogWindow {
     }
 
     // A choice with its circle in the second accent; its text whole.
-    component Choice: RadioButton {
+    component Choice: CRadioButton {
         id: choice
         autoExclusive: false
         // Shown as the window's choice only: a click never ticks it itself.
@@ -324,7 +320,7 @@ DialogWindow {
         indicator: Rectangle {
             x: choice.leftPadding
             // In the middle of the text's first line.
-            y: choice.topPadding + Math.round((lineHeight.height * Appearance.factor - height) / 2)
+            y: choice.topPadding + Math.round((lineHeight.height * CScale.factor - height) / 2)
             implicitWidth: conflictWindow.circleSize
             implicitHeight: implicitWidth
             radius: width / 2
@@ -345,10 +341,10 @@ DialogWindow {
                 radius: width / 2
                 color: "transparent"
                 border.width: choice.visualFocus ? 1 : 0
-                border.color: conflictWindow.palette.highlight
+                border.color: CStyle.colours.selectionBackground
             }
         }
-        contentItem: Label {
+        contentItem: CText {
             leftPadding: conflictWindow.circleSize + choice.spacing
             text: choice.text
             font: choice.font
@@ -365,7 +361,7 @@ DialogWindow {
         required property string side
         readonly property bool isSplit: conflictWindow.split.indexOf(row.index) >= 0
         readonly property bool choosing: row.differs && !isSplit
-        implicitWidth: 120 * Appearance.factor
+        implicitWidth: 120 * CScale.factor
         implicitHeight: choosing ? outline.height : texts.height
         Rectangle {
             id: outline
@@ -373,7 +369,7 @@ DialogWindow {
             width: cell.width
             height: option.implicitHeight + 2 * (conflictWindow.line + conflictWindow.innerTop)
             color: "transparent"
-            radius: Math.round(4 * Appearance.factor)
+            radius: Math.round(4 * CScale.factor)
             border.width: conflictWindow.line
             border.color: conflictWindow.accent
             Choice {
@@ -399,7 +395,7 @@ DialogWindow {
                           { text: cell.row.second, hidden: cell.row.rightHidden }]
                        : [{ text: cell.side === "left" ? cell.row.left : cell.row.right,
                             hidden: cell.side === "left" ? cell.row.leftHidden : cell.row.rightHidden }]
-                delegate: Label {
+                delegate: CText {
                     required property var modelData
                     width: texts.width
                     leftPadding: conflictWindow.textLeft
@@ -414,23 +410,23 @@ DialogWindow {
         }
     }
 
-    ExactColumn {
+    CExactColumn {
         id: contentLayout
-        gap: 8 * Appearance.factor
+        gap: 8 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
         GridLayout {
             columns: 2
-            columnSpacing: 12 * Appearance.factor
-            rowSpacing: 4 * Appearance.factor
+            columnSpacing: 12 * CScale.factor
+            rowSpacing: 4 * CScale.factor
             Layout.fillWidth: true
-            Label { text: qsTr("What") }
-            Label { text: conflictWindow.conflict.what || ""; textFormat: Text.PlainText; wrapMode: Text.Wrap; Layout.fillWidth: true }
-            Label { text: qsTr("Where") }
-            Label { text: conflictWindow.conflict.where || ""; textFormat: Text.PlainText; wrapMode: Text.Wrap; Layout.fillWidth: true }
-            Label { text: qsTr("Why") }
-            Label {
+            CText { text: qsTr("What") }
+            CText { text: conflictWindow.conflict.what || ""; textFormat: Text.PlainText; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            CText { text: qsTr("Where") }
+            CText { text: conflictWindow.conflict.where || ""; textFormat: Text.PlainText; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            CText { text: qsTr("Why") }
+            CText {
                 objectName: "conflictWhy"
                 text: conflictWindow.kind === "deletedThere" ? qsTr("Deleted on the other device, changed here")
                       : conflictWindow.kind === "deletedHere" ? qsTr("Deleted here, changed on the other device")
@@ -441,11 +437,11 @@ DialogWindow {
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
-            Label { text: qsTr("Found") }
-            Label { objectName: "conflictFound"; text: conflictWindow.conflict.found || "" }
+            CText { text: qsTr("Found") }
+            CText { objectName: "conflictFound"; text: conflictWindow.conflict.found || "" }
         }
 
-        TickBox {
+        CTickBox {
             objectName: "conflictRevealBox"
             visible: conflictWindow.anyHidden
             text: qsTr("Show hidden values")
@@ -453,21 +449,23 @@ DialogWindow {
             onToggled: conflictWindow.reveal = checked
         }
 
-        ScrollView {
+        CScrollView {
             id: fields
             objectName: "conflictFields"
             // The header and about three rows.
-            readonly property real smallest: 130 * Appearance.factor
+            readonly property real smallest: 130 * CScale.factor
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredHeight: smallest
+            // What its fields need, never what it has: the window would follow itself.
+            Layout.preferredWidth: choices.implicitWidth + rightPadding
             contentWidth: availableWidth
             contentHeight: choices.implicitHeight
             clip: true
             // The normal scroll bar (D-049), in room of its own beside the
             // rows, so no outline lies under it.
-            rightPadding: fieldsBar.width + 6 * Appearance.factor
-            ScrollBar.vertical: ScrollBar {
+            rightPadding: fieldsBar.width + 6 * CScale.factor
+            T.ScrollBar.vertical: CScrollBar {
                 id: fieldsBar
                 objectName: "conflictScrollBar"
                 parent: fields
@@ -481,10 +479,10 @@ DialogWindow {
                 id: choices
                 width: fields.availableWidth
                 columns: 4
-                columnSpacing: 10 * Appearance.factor
-                rowSpacing: 4 * Appearance.factor
+                columnSpacing: 10 * CScale.factor
+                rowSpacing: 4 * CScale.factor
 
-                Label {
+                CText {
                     text: qsTr("Field")
                     font.bold: true
                     Layout.row: 0
@@ -526,12 +524,12 @@ DialogWindow {
                         Layout.row: index + 1
                         Layout.column: 0
                         Layout.alignment: Qt.AlignTop
-                        Layout.maximumWidth: 200 * Appearance.factor
+                        Layout.maximumWidth: 200 * CScale.factor
                         spacing: choices.rowSpacing
                         Repeater {
                             model: conflictWindow.split.indexOf(nameCell.modelData.index) >= 0 ? 2 : 1
-                            delegate: Label {
-                                width: Math.min(implicitWidth, 200 * Appearance.factor)
+                            delegate: CText {
+                                width: Math.min(implicitWidth, 200 * CScale.factor)
                                 topPadding: conflictWindow.line + conflictWindow.innerTop
                                 bottomPadding: topPadding
                                 text: nameCell.modelData.label
@@ -583,12 +581,11 @@ DialogWindow {
                         Layout.column: 3
                         Layout.alignment: Qt.AlignTop
                         icon.source: "qrc:/icons/split.svg"
-                        icon.width: Math.round(20 * Appearance.factor)
-                        icon.height: Math.round(20 * Appearance.factor)
-                        icon.color: enabled ? conflictWindow.palette.buttonText : conflictWindow.palette.disabled.buttonText
+                        icon.width: Math.round(20 * CScale.factor)
+                        icon.height: Math.round(20 * CScale.factor)
+                        icon.color: enabled ? CStyle.colours.buttonText : CStyle.colours.buttonTextDisabled
                         Accessible.name: qsTr("Keep both")
-                        ToolTip.visible: hovered
-                        ToolTip.text: qsTr("Keep both")
+                        CToolTip { visible: parent.hovered; text: qsTr("Keep both") }
                         onClicked: conflictWindow.splitRow(modelData.index)
                     }
                 }

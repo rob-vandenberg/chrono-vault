@@ -16,13 +16,15 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Main.qml 1.2.148
+// Main.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: The library's window, About box and update steps
 // v1.2.148: Delete Permanently… on any item, with a key of its own (D-089)
 // v1.1.138: Quit syncs first; a vault gone from the server while open asks at once (the owner, D-085, D-086)
 // v1.1.136: A vault not found asks: Forget, Find vault…, Retry, Cancel (the owner, D-086)
@@ -78,16 +80,21 @@ import QtQuick.Layouts
 // v0.0.3: The start, unlock and vault pages, the tool bar, the message line with Try saving again
 // v0.0.1: Initial release
 
-ApplicationWindow {
+CWindow {
     id: mainWindow
-    // The program's font, so the UI scaling reaches every control (D-023).
-    font: Appearance.font
-    // The program's colours, never the desktop theme's (D-023).
-    Component.onCompleted: Appearance.dress(this)
-
     // Its size stays when the UI scaling changes: only its contents scale (D-070).
-    width: mainMemory.wide(960 * Appearance.factor, 0, mainMemory.own)
-    height: mainMemory.high(640 * Appearance.factor, 0, mainMemory.own)
+    placeKey: "windows/main"
+    closesOthersFirst: false // onClosing below settles it
+    property real scaleAtStart: 1
+    firstSize: Qt.size(960 * scaleAtStart, 640 * scaleAtStart)
+    Component.onCompleted: scaleAtStart = CScale.factor
+    // A Quit that was held up and then given up: no restart follows it.
+    signal quitAbandoned()
+    onQuitAbandoned: {
+        settingsGone = false
+        CProgram.stay()
+    }
+
     // Shown by the program as it starts: normally, minimized, or not at all
     // when "Start Chrono Vault minimized" keeps it in the tray (D-019).
     visible: false
@@ -112,7 +119,8 @@ ApplicationWindow {
     // A key a text field uses itself (D-039): typing, moving and deleting,
     // and its own Ctrl combinations. Only those stand aside while a text
     // field has the keyboard; every other key is a command (the owner).
-    function editsText(key) {
+    function editsText(sequence) {
+        const key = sequence.split(", ")[0] // of two in a row the first
         const plus = key.endsWith("++")
         const parts = plus ? key.slice(0, -2).split("+").concat(["+"]) : key.split("+")
         const name = parts[parts.length - 1]
@@ -132,12 +140,11 @@ ApplicationWindow {
     // The keys of every action, as the person set them (D-045): the menus
     // show the first; each action answers to all of them.
     function firstKey(actionId) {
-        VaultController.shortcutsRevision
-        const keys = VaultController.keysOf(actionId)
-        return keys.length > 0 ? keys[0] : ""
+        CShortcuts.revision
+        return CShortcuts.shown(actionId)
     }
     // The sidebar's collapse and expand, an action of its own with a key.
-    Action {
+    T.Action {
         id: action_sidebar
         property string actionId: "sidebar"
         text: qsTr("Collapse or expand the sidebar")
@@ -153,20 +160,20 @@ ApplicationWindow {
         action_generatePassword, action_preferences, action_checkUpdates, action_supportWebsite, action_shortcuts, action_about
     ]
     // One shortcut per action, from its keys as they are now. Keys a text
-    // field uses stand aside while one is typed in, and all of them, Quit too, while the
-    // settings wait for a new key (P29: a window's shortcuts still answer
-    // while a window opened over it has the keyboard); Quit answers in every
+    // field uses stand aside while one is typed in; Quit answers in every
     // window.
     Instantiator {
         model: mainWindow.keyedActions
         delegate: Shortcut {
             required property var modelData
             readonly property bool quit: modelData.actionId === "quit"
+            // Also with a dialog in front; not while the window of the shortcuts can be asking for a key.
+            readonly property bool worksBehind: quit && !shortcutsWindow.visible
             sequences: {
-                VaultController.shortcutsRevision
-                if (settingsWindow.catchingAKey || (!quit && !mainWindow.holdsKeyboard))
+                CShortcuts.revision
+                if (!quit && !mainWindow.holdsKeyboard)
                     return []
-                const keys = VaultController.keysOf(modelData.actionId)
+                const keys = CShortcuts.keys(modelData.actionId)
                 return mainWindow.typing && !quit
                        ? keys.filter(function(key) { return !mainWindow.editsText(key) }) : keys
             }
@@ -294,505 +301,12 @@ ApplicationWindow {
 
     // A menu of the bar: the style's own entries, with the shortcut at the
     // right (D-039).
-    component MainMenu: Menu {
-        delegate: MenuItem {}
+    component MainMenu: CMenu {
+        delegate: CMenuItem {}
     }
 
     // One bar at the top (D-025): the menus on the left, the buttons on the
     // right. What needs an unlocked vault is greyed until then.
-    header: ToolBar {
-        objectName: "topBar"
-        // 5 pixels more above and below (the owner, 23 November 2026).
-        topPadding: SafeArea.margins.top + 5 * Appearance.factor
-        bottomPadding: SafeArea.margins.bottom + 5 * Appearance.factor
-        ExactRow {
-            anchors.fill: parent
-            anchors.rightMargin: 8 * Appearance.factor
-            gap: 6 * Appearance.factor
-
-            // The menus after the reference program's, with only what Chrono
-            // Vault does (D-039). A shortcut never acts while a text field is
-            // being typed in.
-            MenuBar {
-                id: topMenuBar
-                objectName: "menuBar"
-                background: Item {}
-                // The menus take the free room, so the buttons stand at the right.
-                Layout.fillWidth: true
-                MainMenu {
-                    objectName: "fileMenu"
-                    title: qsTr("&File")
-                    Action {
-                        id: action_newVault
-                        property string actionId: "newVault"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("New vault")
-                        enabled: !mainWindow.busy
-                        onTriggered: mainWindow.newVault()
-                    }
-                    Action {
-                        id: action_openVault
-                        property string actionId: "openVault"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("Open vault")
-                        enabled: !mainWindow.busy
-                        onTriggered: mainWindow.openVault()
-                    }
-                    Action {
-                        id: action_lock
-                        property string actionId: "lock"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "lockAction"
-                        text: qsTr("Lock vault")
-                        enabled: mainWindow.lockable
-                        onTriggered: VaultController.lock()
-                    }
-                    Action {
-                        id: action_changeMasterPassword
-                        property string actionId: "changeMasterPassword"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("Change Master Password")
-                        enabled: mainWindow.free
-                        onTriggered: mainWindow.changeMasterPassword()
-                    }
-                    MenuSeparator {}
-                    // Not built yet.
-                    Action {
-                        id: action_backup
-                        property string actionId: "backup"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("Backup")
-                        enabled: false
-                    }
-                    Action {
-                        id: action_restore
-                        property string actionId: "restore"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("Restore")
-                        enabled: false
-                    }
-                    MenuSeparator {}
-                    Action {
-                        id: action_import
-                        property string actionId: "import"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("Import")
-                        enabled: mainWindow.free
-                        onTriggered: vaultPage.whenEditorFree(function() { importWindow.start() })
-                    }
-                    Action {
-                        id: action_export
-                        property string actionId: "export"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("Export")
-                        enabled: mainWindow.free
-                        onTriggered: vaultPage.whenEditorFree(function() { exportWindow.ask() })
-                    }
-                    MenuSeparator {}
-                    Action {
-                        id: action_quit
-                        property string actionId: "quit"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "quitAction"
-                        text: qsTr("Quit")
-                        onTriggered: mainWindow.requestQuit()
-                    }
-                }
-                MainMenu {
-                    objectName: "viewMenu"
-                    title: qsTr("&View")
-                    Action {
-                        id: action_showItemCounts
-                        property string actionId: "showItemCounts"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "showItemCountsAction"
-                        text: qsTr("Show Item Counts")
-                        checkable: true
-                        checked: VaultController.showItemCounts
-                        onToggled: {
-                            VaultController.showItemCounts = checked
-                            checked = Qt.binding(function() { return VaultController.showItemCounts })
-                        }
-                    }
-                    Action {
-                        id: action_hideSidebar
-                        property string actionId: "hideSidebar"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "hideSidebarAction"
-                        text: qsTr("Hide Sidebar")
-                        checkable: true
-                        checked: VaultController.sidebarHidden
-                        onToggled: {
-                            VaultController.sidebarHidden = checked
-                            checked = Qt.binding(function() { return VaultController.sidebarHidden })
-                        }
-                    }
-                    Action {
-                        id: action_hideSensitive
-                        property string actionId: "hideSensitive"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "hideSensitiveAction"
-                        text: qsTr("Hide Sensitive")
-                        checkable: true
-                        checked: VaultController.hideSensitive
-                        onToggled: {
-                            VaultController.hideSensitive = checked
-                            checked = Qt.binding(function() { return VaultController.hideSensitive })
-                        }
-                    }
-                    MenuSeparator {}
-                    Action {
-                        id: action_showCategories
-                        property string actionId: "showCategories"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "showCategoriesAction"
-                        text: qsTr("Categories")
-                        checkable: true
-                        checked: VaultController.showCategories
-                        onToggled: {
-                            VaultController.showCategories = checked
-                            checked = Qt.binding(function() { return VaultController.showCategories })
-                        }
-                    }
-                    Action {
-                        id: action_showTags
-                        property string actionId: "showTags"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "showTagsAction"
-                        text: qsTr("Tags")
-                        checkable: true
-                        checked: VaultController.showTags
-                        onToggled: {
-                            VaultController.showTags = checked
-                            checked = Qt.binding(function() { return VaultController.showTags })
-                        }
-                    }
-                    Action {
-                        id: action_showAudit
-                        property string actionId: "showAudit"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "showAuditAction"
-                        text: qsTr("Audit")
-                        checkable: true
-                        checked: VaultController.showAudit
-                        onToggled: {
-                            VaultController.showAudit = checked
-                            checked = Qt.binding(function() { return VaultController.showAudit })
-                        }
-                    }
-                    Action {
-                        id: action_showOthers
-                        property string actionId: "showOthers"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "showOthersAction"
-                        text: qsTr("Others")
-                        checkable: true
-                        checked: VaultController.showOthers
-                        onToggled: {
-                            VaultController.showOthers = checked
-                            checked = Qt.binding(function() { return VaultController.showOthers })
-                        }
-                    }
-                }
-                MainMenu {
-                    objectName: "itemMenu"
-                    title: qsTr("&Item")
-                    // On the selected items, never on an entry of the
-                    // sidebar (D-063).
-                    Action {
-                        objectName: "favoriteAction"
-                        text: vaultPage.allFavourite ? qsTr("Remove from Favorites") : qsTr("Add to Favorites")
-                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
-                        onTriggered: vaultPage.favouriteChosen()
-                    }
-                    Action {
-                        id: action_archive
-                        property string actionId: "archive"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "archiveAction"
-                        text: vaultPage.allArchived ? qsTr("Unarchive") : qsTr("Archive")
-                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
-                        onTriggered: vaultPage.archiveChosen()
-                    }
-                    CategoryMenu {
-                        objectName: "categoryAction"
-                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
-                        onChosen: function(categoryId) { vaultPage.changeCategory(categoryId) }
-                    }
-                    Action {
-                        objectName: "auditAction"
-                        text: vaultPage.allExcluded ? qsTr("Include in Audit") : qsTr("Exclude from Audit")
-                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
-                        onTriggered: vaultPage.excludeChosen()
-                    }
-                    Action {
-                        id: action_moveToTrash
-                        property string actionId: "moveToTrash"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        // In the Trash its keys delete for good (D-062).
-                        readonly property Action inTheTrash: action_deletePermanently
-                        objectName: "moveToTrashAction"
-                        text: qsTr("Move to Trash")
-                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
-                        onTriggered: vaultPage.deleteChosen()
-                    }
-                    Action {
-                        objectName: "restoreAction"
-                        text: qsTr("Restore")
-                        enabled: mainWindow.itemsFree && vaultPage.anyTrashed
-                        onTriggered: vaultPage.restoreChosen()
-                    }
-                    Action {
-                        id: action_deletePermanently
-                        property string actionId: "deletePermanently"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "deletePermanentlyAction"
-                        text: qsTr("Delete Permanently…")
-                        enabled: mainWindow.itemsFree
-                        onTriggered: vaultPage.deletePermanentlyChosen()
-                    }
-                    MenuSeparator {}
-                    Action {
-                        id: action_copyUsername
-                        property string actionId: "copyUsername"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "copyUsernameAction"
-                        text: qsTr("Copy Username")
-                        enabled: mainWindow.itemFree && mainWindow.fieldValue("username") !== ""
-                        onTriggered: mainWindow.copyOfItem(mainWindow.fieldValue("username"))
-                    }
-                    Action {
-                        id: action_copyEmail
-                        property string actionId: "copyEmail"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "copyEmailAction"
-                        text: qsTr("Copy E-mail")
-                        enabled: mainWindow.itemFree && mainWindow.fieldValue("email") !== ""
-                        onTriggered: mainWindow.copyOfItem(mainWindow.fieldValue("email"))
-                    }
-                    Action {
-                        id: action_copyPassword
-                        property string actionId: "copyPassword"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "copyPasswordAction"
-                        text: qsTr("Copy Password")
-                        enabled: mainWindow.itemFree && mainWindow.fieldValue("password") !== ""
-                        onTriggered: mainWindow.copyOfItem(mainWindow.fieldValue("password"))
-                    }
-                    Action {
-                        id: action_showPasswords
-                        property string actionId: "showPasswords"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "showPasswordsAction"
-                        text: qsTr("Show Passwords")
-                        // Shows them, and hides them again when chosen once more.
-                        enabled: mainWindow.itemFree && VaultController.hideSensitive && mainWindow.hasSensitive
-                        onTriggered: vaultPage.revealAll = !vaultPage.revealAll
-                    }
-                    Action {
-                        id: action_copyUrl
-                        property string actionId: "copyUrl"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "copyUrlAction"
-                        text: qsTr("Copy URL")
-                        enabled: mainWindow.itemFree && mainWindow.fieldValue("url") !== ""
-                        onTriggered: mainWindow.copyOfItem(mainWindow.fieldValue("url"))
-                    }
-                    Action {
-                        id: action_copyOtp
-                        property string actionId: "copyOtp"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "copyOtpAction"
-                        text: qsTr("Copy OTP")
-                        // Greyed too when the secret makes no code (a damaged import).
-                        enabled: mainWindow.itemFree && mainWindow.fieldValue("totp") !== ""
-                                 && VaultController.oneTimeCode(mainWindow.fieldValue("totp")) !== ""
-                        onTriggered: mainWindow.copyOfItem(VaultController.oneTimeCode(mainWindow.fieldValue("totp")))
-                    }
-                    Action {
-                        id: action_launchUrl
-                        property string actionId: "launchUrl"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "launchUrlAction"
-                        text: qsTr("Launch URL")
-                        enabled: mainWindow.itemFree && mainWindow.fieldValue("url") !== ""
-                        onTriggered: {
-                            mainWindow.launch(mainWindow.fieldValue("url"))
-                            VaultController.usedItem(vaultPage.chosenItemId) // its website opened (D-081)
-                        }
-                    }
-                }
-                MainMenu {
-                    objectName: "toolsMenu"
-                    title: qsTr("&Tools")
-                    Action {
-                        id: action_syncNow
-                        property string actionId: "syncNow"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "syncNowAction"
-                        text: qsTr("Sync Now")
-                        enabled: mainWindow.free && VaultController.inCloud
-                        onTriggered: VaultController.syncNow()
-                    }
-                    Action {
-                        objectName: "syncConflictsAction"
-                        text: qsTr("Sync Conflicts…")
-                        enabled: mainWindow.free && VaultController.conflictCount > 0
-                        onTriggered: syncConflicts.open()
-                    }
-                    Action {
-                        id: action_clearClipboard
-                        property string actionId: "clearClipboard"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "clearClipboardAction"
-                        text: qsTr("Clear Clipboard")
-                        onTriggered: VaultController.clearClipboard()
-                    }
-                    Action {
-                        id: action_generatePassword
-                        property string actionId: "generatePassword"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "generatePasswordAction"
-                        text: qsTr("Generate Password")
-                        onTriggered: toolsGenerator.open()
-                    }
-                    MenuSeparator {}
-                    Action {
-                        id: action_preferences
-                        property string actionId: "preferences"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("Options")
-                        onTriggered: settingsWindow.showWindow()
-                    }
-                }
-                MainMenu {
-                    objectName: "helpMenu"
-                    title: qsTr("&Help")
-                    Action {
-                        id: action_checkUpdates
-                        property string actionId: "checkUpdates"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("Check for updates")
-                        onTriggered: {
-                            aboutWindow.open()
-                            aboutWindow.checkNow()
-                        }
-                    }
-                    Action {
-                        id: action_supportWebsite
-                        property string actionId: "supportWebsite"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "supportWebsiteAction"
-                        text: qsTr("Support website")
-                        onTriggered: Qt.openUrlExternally(mainWindow.supportWebsite)
-                    }
-                    Action {
-                        id: action_shortcuts
-                        property string actionId: "shortcuts"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        objectName: "shortcutsAction"
-                        text: qsTr("Keyboard shortcuts…")
-                        onTriggered: settingsWindow.showShortcuts()
-                    }
-                    Action {
-                        id: action_about
-                        property string actionId: "about"
-                        property string shownKeys: mainWindow.firstKey(actionId)
-                        text: qsTr("About")
-                        onTriggered: aboutWindow.open()
-                    }
-                }
-            }
-
-            Button {
-                objectName: "newItemButton"
-                text: qsTr("New Item")
-                icon.source: "qrc:/icons/plus.svg"
-                icon.color: mainWindow.palette.highlightedText
-                // A flat fill in the program's blue, as the main action: darker
-                // under the mouse and when pressed, greyed without a vault.
-                palette.buttonText: mainWindow.palette.highlightedText
-                background: Rectangle {
-                    objectName: "newItemFill"
-                    implicitWidth: 80 * Appearance.factor
-                    implicitHeight: 28 * Appearance.factor
-                    radius: Math.round(3 * Appearance.factor)
-                    color: !parent.enabled ? mainWindow.palette.mid
-                           : parent.down ? Qt.darker(mainWindow.palette.highlight, 1.3)
-                           : parent.hovered ? Qt.darker(mainWindow.palette.highlight, 1.15)
-                           : mainWindow.palette.highlight
-                    // The keyboard focus, seen as a ring in the text's colour (P12).
-                    border.width: parent.visualFocus ? Math.max(2, Math.round(2 * Appearance.factor)) : 0
-                    border.color: mainWindow.palette.highlightedText
-                }
-                enabled: mainWindow.free
-                onClicked: newItemMenu.popup(this, 0, height)
-                // Every category shown in the left column, with its templates
-                // (D-027).
-                Menu {
-                    id: newItemMenu
-                    objectName: "newItemMenu"
-                    Instantiator {
-                        model: mainWindow.newItemGroups
-                        delegate: Menu {
-                            id: categoryMenu
-                            required property var modelData
-                            title: modelData.name
-                            Instantiator {
-                                model: categoryMenu.modelData.templates
-                                delegate: MenuItem {
-                                    required property var modelData
-                                    text: modelData.name
-                                    onTriggered: vaultPage.newItem(modelData.id)
-                                }
-                                onObjectAdded: function(index, object) { categoryMenu.insertItem(index, object) }
-                                onObjectRemoved: function(index, object) { categoryMenu.removeItem(object) }
-                            }
-                        }
-                        onObjectAdded: function(index, object) { newItemMenu.insertMenu(index, object) }
-                        onObjectRemoved: function(index, object) { newItemMenu.removeMenu(object) }
-                    }
-                }
-            }
-            ToolSeparator {}
-            Button {
-                objectName: "generateButton"
-                text: qsTr("Generate Password")
-                icon.source: "qrc:/icons/generate.svg"
-                icon.color: mainWindow.palette.buttonText
-                onClicked: toolsGenerator.open()
-            }
-            PictureButton {
-                objectName: "lockButton"
-                // The space from Generate Password to the padlock as seen equals
-                // the space from the padlock to the gear as seen (the owner,
-                // D-074): the padlock fills 4 to 20 of its 24 on both sides, so
-                // what differs is the gear's empty edge in its circle: the
-                // circle's room around the picture and the gear's own edge,
-                // 3.3 of 24 less half its 1.8 line.
-                Layout.leftMargin: (32 * Appearance.factor - icon.width) / 2 + 2.4 * icon.width / 24
-                icon.width: Math.round(24 * UiScale.factor) // the top bar's two pictures (the owner)
-                icon.height: Math.round(24 * UiScale.factor)
-                icon.source: "qrc:/icons/padlock-locked.svg"
-                icon.color: mainWindow.palette.buttonText
-                enabled: mainWindow.lockable
-                onClicked: VaultController.lock()
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("Lock the vault")
-            }
-            PictureButton {
-                objectName: "preferencesButton"
-                icon.width: Math.round(24 * UiScale.factor) // the top bar's two pictures (the owner)
-                icon.height: Math.round(24 * UiScale.factor)
-                icon.source: "qrc:/icons/settings.svg"
-                icon.color: mainWindow.palette.buttonText
-                onClicked: settingsWindow.showWindow()
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("Options")
-            }
-        }
-    }
-
     // A new or another vault: with a vault unlocked, an edit not saved yet is
     // asked about first (D-030).
     // In front of this window, or of another one that asked (Settings).
@@ -834,31 +348,31 @@ ApplicationWindow {
         }
         onPicked: function(file) { ask(file) }
         // Right: opened with it; the window stays until it is open, or says why not.
-        property string opened: ""
+        property string openedFile: ""
         onRight: function(file) {
-            opened = file
+            openedFile = file
             if (!VaultController.openProven(remembers))
-                opened = ""
+                openedFile = ""
             else if (ready(file))
-                finish()
+                openedIt()
         }
-        function finish() {
-            opened = ""
+        function openedIt() {
+            openedFile = ""
             if (visible)
                 accept()
         }
         Connections {
             target: VaultController
-            enabled: openKnownAsk.opened !== ""
+            enabled: openKnownAsk.openedFile !== ""
             function onStateChanged() {
-                if (openKnownAsk.ready(openKnownAsk.opened))
-                    openKnownAsk.finish()
+                if (openKnownAsk.ready(openKnownAsk.openedFile))
+                    openKnownAsk.openedIt()
             }
             function onMessageChanged() {
-                if (openKnownAsk.opened !== "" && VaultController.state === VaultController.Locked
+                if (openKnownAsk.openedFile !== "" && VaultController.state === VaultController.Locked
                         && VaultController.message !== "") {
                     openKnownAsk.problem = VaultController.message
-                    openKnownAsk.opened = ""
+                    openKnownAsk.openedFile = ""
                 }
             }
         }
@@ -890,14 +404,514 @@ ApplicationWindow {
     // The generator on its own (Tools, the bar): its password is copied.
     GeneratorDialog {
         id: toolsGenerator
-        Component.onCompleted: standardButton(Dialog.Ok).text = qsTr("Copy")
+        Component.onCompleted: standardButton(CStandardButton.Ok).text = qsTr("Copy")
         onUsePassword: function(password) { VaultController.copyToClipboard(password) }
+    }
+
+    Rectangle {
+        id: topBar
+        objectName: "topBar"
+        width: parent.width
+        // 5 pixels more above and below (the owner, 23 November 2026).
+        height: barRow.implicitHeight + 10 * CScale.factor
+        color: CStyle.colours.menuBarBackground
+        CExactRow {
+            id: barRow
+            anchors.fill: parent
+            anchors.topMargin: 5 * CScale.factor
+            anchors.bottomMargin: 5 * CScale.factor
+            anchors.rightMargin: 8 * CScale.factor
+            gap: 6 * CScale.factor
+
+            // The menus after the reference program's, with only what Chrono
+            // Vault does (D-039). A shortcut never acts while a text field is
+            // being typed in.
+            CMenuBar {
+                id: topMenuBar
+                objectName: "menuBar"
+                background: Item {}
+                // The menus take the free room, so the buttons stand at the right.
+                Layout.fillWidth: true
+                MainMenu {
+                    objectName: "fileMenu"
+                    title: qsTr("&File")
+                    T.Action {
+                        id: action_newVault
+                        property string actionId: "newVault"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("New vault")
+                        enabled: !mainWindow.busy
+                        onTriggered: mainWindow.newVault()
+                    }
+                    T.Action {
+                        id: action_openVault
+                        property string actionId: "openVault"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("Open vault")
+                        enabled: !mainWindow.busy
+                        onTriggered: mainWindow.openVault()
+                    }
+                    T.Action {
+                        id: action_lock
+                        property string actionId: "lock"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "lockAction"
+                        text: qsTr("Lock vault")
+                        enabled: mainWindow.lockable
+                        onTriggered: VaultController.lock()
+                    }
+                    T.Action {
+                        id: action_changeMasterPassword
+                        property string actionId: "changeMasterPassword"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("Change Master Password")
+                        enabled: mainWindow.free
+                        onTriggered: mainWindow.changeMasterPassword()
+                    }
+                    CMenuSeparator {}
+                    // Not built yet.
+                    T.Action {
+                        id: action_backup
+                        property string actionId: "backup"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("Backup")
+                        enabled: false
+                    }
+                    T.Action {
+                        id: action_restore
+                        property string actionId: "restore"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("Restore")
+                        enabled: false
+                    }
+                    CMenuSeparator {}
+                    T.Action {
+                        id: action_import
+                        property string actionId: "import"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("Import")
+                        enabled: mainWindow.free
+                        onTriggered: vaultPage.whenEditorFree(function() { importWindow.start() })
+                    }
+                    T.Action {
+                        id: action_export
+                        property string actionId: "export"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("Export")
+                        enabled: mainWindow.free
+                        onTriggered: vaultPage.whenEditorFree(function() { exportWindow.ask() })
+                    }
+                    CMenuSeparator {}
+                    T.Action {
+                        id: action_quit
+                        property string actionId: "quit"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "quitAction"
+                        text: qsTr("Quit")
+                        onTriggered: mainWindow.requestQuit()
+                    }
+                }
+                MainMenu {
+                    objectName: "viewMenu"
+                    title: qsTr("&View")
+                    T.Action {
+                        id: action_showItemCounts
+                        property string actionId: "showItemCounts"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "showItemCountsAction"
+                        text: qsTr("Show Item Counts")
+                        checkable: true
+                        checked: VaultController.showItemCounts
+                        onToggled: {
+                            VaultController.showItemCounts = checked
+                            checked = Qt.binding(function() { return VaultController.showItemCounts })
+                        }
+                    }
+                    T.Action {
+                        id: action_hideSidebar
+                        property string actionId: "hideSidebar"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "hideSidebarAction"
+                        text: qsTr("Hide Sidebar")
+                        checkable: true
+                        checked: VaultController.sidebarHidden
+                        onToggled: {
+                            VaultController.sidebarHidden = checked
+                            checked = Qt.binding(function() { return VaultController.sidebarHidden })
+                        }
+                    }
+                    T.Action {
+                        id: action_hideSensitive
+                        property string actionId: "hideSensitive"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "hideSensitiveAction"
+                        text: qsTr("Hide Sensitive")
+                        checkable: true
+                        checked: VaultController.hideSensitive
+                        onToggled: {
+                            VaultController.hideSensitive = checked
+                            checked = Qt.binding(function() { return VaultController.hideSensitive })
+                        }
+                    }
+                    CMenuSeparator {}
+                    T.Action {
+                        id: action_showCategories
+                        property string actionId: "showCategories"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "showCategoriesAction"
+                        text: qsTr("Categories")
+                        checkable: true
+                        checked: VaultController.showCategories
+                        onToggled: {
+                            VaultController.showCategories = checked
+                            checked = Qt.binding(function() { return VaultController.showCategories })
+                        }
+                    }
+                    T.Action {
+                        id: action_showTags
+                        property string actionId: "showTags"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "showTagsAction"
+                        text: qsTr("Tags")
+                        checkable: true
+                        checked: VaultController.showTags
+                        onToggled: {
+                            VaultController.showTags = checked
+                            checked = Qt.binding(function() { return VaultController.showTags })
+                        }
+                    }
+                    T.Action {
+                        id: action_showAudit
+                        property string actionId: "showAudit"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "showAuditAction"
+                        text: qsTr("Audit")
+                        checkable: true
+                        checked: VaultController.showAudit
+                        onToggled: {
+                            VaultController.showAudit = checked
+                            checked = Qt.binding(function() { return VaultController.showAudit })
+                        }
+                    }
+                    T.Action {
+                        id: action_showOthers
+                        property string actionId: "showOthers"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "showOthersAction"
+                        text: qsTr("Others")
+                        checkable: true
+                        checked: VaultController.showOthers
+                        onToggled: {
+                            VaultController.showOthers = checked
+                            checked = Qt.binding(function() { return VaultController.showOthers })
+                        }
+                    }
+                }
+                MainMenu {
+                    objectName: "itemMenu"
+                    title: qsTr("&Item")
+                    // On the selected items, never on an entry of the
+                    // sidebar (D-063).
+                    T.Action {
+                        objectName: "favoriteAction"
+                        text: vaultPage.allFavourite ? qsTr("Remove from Favorites") : qsTr("Add to Favorites")
+                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
+                        onTriggered: vaultPage.favouriteChosen()
+                    }
+                    T.Action {
+                        id: action_archive
+                        property string actionId: "archive"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "archiveAction"
+                        text: vaultPage.allArchived ? qsTr("Unarchive") : qsTr("Archive")
+                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
+                        onTriggered: vaultPage.archiveChosen()
+                    }
+                    CategoryMenu {
+                        objectName: "categoryAction"
+                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
+                        onChosen: function(categoryId) { vaultPage.changeCategory(categoryId) }
+                    }
+                    T.Action {
+                        objectName: "auditAction"
+                        text: vaultPage.allExcluded ? qsTr("Include in Audit") : qsTr("Exclude from Audit")
+                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
+                        onTriggered: vaultPage.excludeChosen()
+                    }
+                    T.Action {
+                        id: action_moveToTrash
+                        property string actionId: "moveToTrash"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        // In the Trash its keys delete for good (D-062).
+                        readonly property T.Action inTheTrash: action_deletePermanently
+                        objectName: "moveToTrashAction"
+                        text: qsTr("Move to Trash")
+                        enabled: mainWindow.itemsFree && !vaultPage.anyTrashed
+                        onTriggered: vaultPage.deleteChosen()
+                    }
+                    T.Action {
+                        objectName: "restoreAction"
+                        text: qsTr("Restore")
+                        enabled: mainWindow.itemsFree && vaultPage.anyTrashed
+                        onTriggered: vaultPage.restoreChosen()
+                    }
+                    T.Action {
+                        id: action_deletePermanently
+                        property string actionId: "deletePermanently"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "deletePermanentlyAction"
+                        text: qsTr("Delete Permanently…")
+                        enabled: mainWindow.itemsFree
+                        onTriggered: vaultPage.deletePermanentlyChosen()
+                    }
+                    CMenuSeparator {}
+                    T.Action {
+                        id: action_copyUsername
+                        property string actionId: "copyUsername"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "copyUsernameAction"
+                        text: qsTr("Copy Username")
+                        enabled: mainWindow.itemFree && mainWindow.fieldValue("username") !== ""
+                        onTriggered: mainWindow.copyOfItem(mainWindow.fieldValue("username"))
+                    }
+                    T.Action {
+                        id: action_copyEmail
+                        property string actionId: "copyEmail"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "copyEmailAction"
+                        text: qsTr("Copy E-mail")
+                        enabled: mainWindow.itemFree && mainWindow.fieldValue("email") !== ""
+                        onTriggered: mainWindow.copyOfItem(mainWindow.fieldValue("email"))
+                    }
+                    T.Action {
+                        id: action_copyPassword
+                        property string actionId: "copyPassword"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "copyPasswordAction"
+                        text: qsTr("Copy Password")
+                        enabled: mainWindow.itemFree && mainWindow.fieldValue("password") !== ""
+                        onTriggered: mainWindow.copyOfItem(mainWindow.fieldValue("password"))
+                    }
+                    T.Action {
+                        id: action_showPasswords
+                        property string actionId: "showPasswords"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "showPasswordsAction"
+                        text: qsTr("Show Passwords")
+                        // Shows them, and hides them again when chosen once more.
+                        enabled: mainWindow.itemFree && VaultController.hideSensitive && mainWindow.hasSensitive
+                        onTriggered: vaultPage.revealAll = !vaultPage.revealAll
+                    }
+                    T.Action {
+                        id: action_copyUrl
+                        property string actionId: "copyUrl"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "copyUrlAction"
+                        text: qsTr("Copy URL")
+                        enabled: mainWindow.itemFree && mainWindow.fieldValue("url") !== ""
+                        onTriggered: mainWindow.copyOfItem(mainWindow.fieldValue("url"))
+                    }
+                    T.Action {
+                        id: action_copyOtp
+                        property string actionId: "copyOtp"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "copyOtpAction"
+                        text: qsTr("Copy OTP")
+                        // Greyed too when the secret makes no code (a damaged import).
+                        enabled: mainWindow.itemFree && mainWindow.fieldValue("totp") !== ""
+                                 && VaultController.oneTimeCode(mainWindow.fieldValue("totp")) !== ""
+                        onTriggered: mainWindow.copyOfItem(VaultController.oneTimeCode(mainWindow.fieldValue("totp")))
+                    }
+                    T.Action {
+                        id: action_launchUrl
+                        property string actionId: "launchUrl"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "launchUrlAction"
+                        text: qsTr("Launch URL")
+                        enabled: mainWindow.itemFree && mainWindow.fieldValue("url") !== ""
+                        onTriggered: {
+                            mainWindow.launch(mainWindow.fieldValue("url"))
+                            VaultController.usedItem(vaultPage.chosenItemId) // its website opened (D-081)
+                        }
+                    }
+                }
+                MainMenu {
+                    objectName: "toolsMenu"
+                    title: qsTr("&Tools")
+                    T.Action {
+                        id: action_syncNow
+                        property string actionId: "syncNow"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "syncNowAction"
+                        text: qsTr("Sync Now")
+                        enabled: mainWindow.free && VaultController.inCloud
+                        onTriggered: VaultController.syncNow()
+                    }
+                    T.Action {
+                        objectName: "syncConflictsAction"
+                        text: qsTr("Sync Conflicts…")
+                        enabled: mainWindow.free && VaultController.conflictCount > 0
+                        onTriggered: syncConflicts.open()
+                    }
+                    T.Action {
+                        id: action_clearClipboard
+                        property string actionId: "clearClipboard"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "clearClipboardAction"
+                        text: qsTr("Clear Clipboard")
+                        onTriggered: VaultController.clearClipboard()
+                    }
+                    T.Action {
+                        id: action_generatePassword
+                        property string actionId: "generatePassword"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "generatePasswordAction"
+                        text: qsTr("Generate Password")
+                        onTriggered: toolsGenerator.open()
+                    }
+                    CMenuSeparator {}
+                    T.Action {
+                        id: action_preferences
+                        property string actionId: "preferences"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("Options")
+                        onTriggered: settingsWindow.showWindow()
+                    }
+                }
+                MainMenu {
+                    objectName: "helpMenu"
+                    title: qsTr("&Help")
+                    T.Action {
+                        id: action_checkUpdates
+                        property string actionId: "checkUpdates"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("Check for updates")
+                        onTriggered: {
+                            aboutWindow.open()
+                            CProgram.updater.checkNow()
+                        }
+                    }
+                    T.Action {
+                        id: action_supportWebsite
+                        property string actionId: "supportWebsite"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "supportWebsiteAction"
+                        text: qsTr("Support website")
+                        onTriggered: Qt.openUrlExternally(mainWindow.supportWebsite)
+                    }
+                    T.Action {
+                        id: action_shortcuts
+                        property string actionId: "shortcuts"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        objectName: "shortcutsAction"
+                        text: qsTr("Keyboard shortcuts…")
+                        onTriggered: shortcutsWindow.open()
+                    }
+                    T.Action {
+                        id: action_about
+                        property string actionId: "about"
+                        property string shownKeys: mainWindow.firstKey(actionId)
+                        text: qsTr("About")
+                        onTriggered: aboutWindow.open()
+                    }
+                }
+            }
+
+            CButton {
+                objectName: "newItemButton"
+                text: qsTr("New Item")
+                icon.source: "qrc:/icons/plus.svg"
+                icon.color: textColor
+                textColor: enabled ? CStyle.colours.selectionText : Qt.alpha(CStyle.colours.selectionText, 0.6)
+                // A flat fill in the program's blue, as the main action: darker
+                // under the mouse and when pressed, greyed without a vault.
+                background: Rectangle {
+                    objectName: "newItemFill"
+                    implicitWidth: 80 * CScale.factor
+                    implicitHeight: 28 * CScale.factor
+                    radius: Math.round(3 * CScale.factor)
+                    color: !parent.enabled ? CStyle.colours.fieldBorder
+                           : parent.down ? Qt.darker(CStyle.colours.selectionBackground, 1.3)
+                           : parent.hovered ? Qt.darker(CStyle.colours.selectionBackground, 1.15)
+                           : CStyle.colours.selectionBackground
+                    // The keyboard focus, seen as a ring in the text's colour (P12).
+                    border.width: parent.visualFocus ? Math.max(2, Math.round(2 * CScale.factor)) : 0
+                    border.color: CStyle.colours.selectionText
+                }
+                enabled: mainWindow.free
+                onClicked: newItemMenu.popup(this, 0, height)
+                // Every category shown in the left column, with its templates
+                // (D-027).
+                CMenu {
+                    id: newItemMenu
+                    objectName: "newItemMenu"
+                    Instantiator {
+                        model: mainWindow.newItemGroups
+                        delegate: CMenu {
+                            id: categoryMenu
+                            required property var modelData
+                            title: CMnemonics.escaped(modelData.name)
+                            Instantiator {
+                                model: categoryMenu.modelData.templates
+                                delegate: CMenuItem {
+                                    required property var modelData
+                                    text: CMnemonics.escaped(modelData.name)
+                                    onTriggered: vaultPage.newItem(modelData.id)
+                                }
+                                onObjectAdded: function(index, object) { categoryMenu.insertItem(index, object) }
+                                onObjectRemoved: function(index, object) { categoryMenu.removeItem(object) }
+                            }
+                        }
+                        onObjectAdded: function(index, object) { newItemMenu.insertMenu(index, object) }
+                        onObjectRemoved: function(index, object) { newItemMenu.removeMenu(object) }
+                    }
+                }
+            }
+            Rectangle {
+                Layout.preferredWidth: Math.max(1, Math.round(CScale.factor))
+                Layout.preferredHeight: 20 * CScale.factor
+                color: CStyle.colours.fieldBorder
+            }
+            CButton {
+                objectName: "generateButton"
+                text: qsTr("Generate Password")
+                icon.source: "qrc:/icons/generate.svg"
+                icon.color: CStyle.colours.buttonText
+                onClicked: toolsGenerator.open()
+            }
+            PictureButton {
+                objectName: "lockButton"
+                // The space from Generate Password to the padlock as seen equals
+                // the space from the padlock to the gear as seen (the owner,
+                // D-074): the padlock fills 4 to 20 of its 24 on both sides, so
+                // what differs is the gear's empty edge in its circle: the
+                // circle's room around the picture and the gear's own edge,
+                // 3.3 of 24 less half its 1.8 line.
+                Layout.leftMargin: (32 * CScale.factor - icon.width) / 2 + 2.4 * icon.width / 24
+                icon.width: Math.round(24 * CScale.factor) // the top bar's two pictures (the owner)
+                icon.height: Math.round(24 * CScale.factor)
+                icon.source: "qrc:/icons/padlock-locked.svg"
+                icon.color: CStyle.colours.buttonText
+                enabled: mainWindow.lockable
+                onClicked: VaultController.lock()
+                CToolTip { visible: parent.hovered; text: qsTr("Lock the vault") }
+            }
+            PictureButton {
+                objectName: "preferencesButton"
+                icon.width: Math.round(24 * CScale.factor) // the top bar's two pictures (the owner)
+                icon.height: Math.round(24 * CScale.factor)
+                icon.source: "qrc:/icons/settings.svg"
+                icon.color: CStyle.colours.buttonText
+                onClicked: settingsWindow.showWindow()
+                CToolTip { visible: parent.hovered; text: qsTr("Options") }
+            }
+        }
     }
 
     StackLayout {
         id: pages
         objectName: "pages"
-        anchors.fill: parent
+        anchors { left: parent.left; right: parent.right; top: topBar.bottom; bottom: messages.top }
         focus: true
         enabled: !mainWindow.busy
         // "Use the Esc key to exit the program" (D-048): Esc is not a
@@ -910,7 +924,7 @@ ApplicationWindow {
             if (event.key === Qt.Key_Escape && event.modifiers === Qt.NoModifier && !event.isAutoRepeat
                     && VaultController.escapeExits && !vaultPage.editing) {
                 event.accepted = true
-                mainWindow.close()
+                mainWindow.closeItself()
             }
         }
         currentIndex: VaultController.state === VaultController.Unlocked ? 2
@@ -952,7 +966,7 @@ ApplicationWindow {
         onVisibleChanged: if (visible) forceActiveFocus()
     }
 
-    BusyIndicator {
+    CBusyIndicator {
         anchors.centerIn: parent
         running: mainWindow.busy
         visible: running
@@ -961,15 +975,34 @@ ApplicationWindow {
     // Quit, from the tray or with Ctrl+Q: asks about unsaved work like every
     // close (D-016), then ends the program.
     property bool quitting: false
+    // Closes also while a dialog waits for an answer, which refuses the close of a person.
+    function closeItself() { CWindowBlocker.close(mainWindow) }
     function requestQuit() {
         quitting = true
         if (!visible)
-            show()
-        close()
+            showAgain()
+        closeItself()
     }
 
 
 
+    // Settings and Keyboard Shortcuts go with the main window; nothing is asked any more.
+    function dropSettings() {
+        settingsWindow.drop()
+        if (shortcutsWindow.visible) {
+            shortcutsWindow.revert()
+            shortcutsWindow.closeWithoutAsking()
+        }
+    }
+    // Everything has been asked: also a box that can't be closed now, such as that of a download, holds nothing up.
+    function endProgram() {
+        if (CWindowBlocker.closeFrom(null))
+            Qt.quit()
+        else
+            Qt.exit(0)
+    }
+    // After a factory reset there is nothing left to save.
+    property bool settingsGone: false
     // Closing never drops work without asking (OR-15).
     property bool quitAnyway: false
     property bool closeWhenSaved: false
@@ -983,14 +1016,37 @@ ApplicationWindow {
         if (VaultController.isSessionEnding()) {
             if (vaultPage.hasUnsavedEdit())
                 vaultPage.storeEdit()
-            settingsWindow.close()
-            Qt.quit()
+            dropSettings()
+            endProgram()
+            return
+        }
+        // An installation that runs is not cut off: its box comes to the front.
+        if (CProgram.updater && CProgram.updater.state === CUpdater.Installing) {
+            quitting = false
+            close.accepted = false
+            if (CWindowBlocker.current) {
+                CWindowBlocker.current.raise()
+                CWindowBlocker.current.requestActivate()
+            }
+            return
+        }
+        // Changes in Settings or Keyboard Shortcuts that are not saved yet: asked about first (D-090).
+        const waiting = quitAnyway || settingsGone ? undefined
+                        : [settingsWindow, shortcutsWindow].find(one => one.visible && one.hasChanges)
+        if (waiting) {
+            const wasQuitting = quitting
+            quitting = false
+            close.accepted = false
+            waiting.settleChanges(function() {
+                waiting.closeWithoutAsking()
+                wasQuitting ? mainWindow.requestQuit() : mainWindow.closeItself()
+            }, function() { if (wasQuitting) mainWindow.quitAbandoned() })
             return
         }
         // Closing the window keeps Chrono Vault running in the tray (D-019).
         if (!quitting && !quitAnyway && VaultController.keepInTray && VaultController.trayAvailable) {
             close.accepted = false
-            settingsWindow.close()
+            dropSettings()
             hide()
             // Autolock when the main window is closed (D-040); a finger still
             // asked for is no longer asked: the reader is given back (D-042).
@@ -1010,8 +1066,8 @@ ApplicationWindow {
             // the quit dialog) disarms it.
             if (vaultPage.hasUnsavedEdit()) {
                 close.accepted = false
-                vaultPage.whenEditorFree(function() { wasQuit ? mainWindow.requestQuit() : mainWindow.close() },
-                                         function() { if (wasQuit) Updater.quitHeldUp() })
+                vaultPage.whenEditorFree(function() { wasQuit ? mainWindow.requestQuit() : mainWindow.closeItself() },
+                                         function() { if (wasQuit) mainWindow.quitAbandoned() })
                 return
             }
             if (VaultController.saveFailed || VaultController.hasKeptChanges) {
@@ -1037,22 +1093,27 @@ ApplicationWindow {
         }
         // The close is accepted: the program ends (it never ends by itself when
         // its last window goes, D-019).
-        settingsWindow.close()
-        Qt.quit()
+        dropSettings()
+        endProgram()
     }
 
     Connections {
         target: VaultController
+        // What was being typed when the window went to the tray is stored too.
+        function onSessionEnding() {
+            if (vaultPage.hasUnsavedEdit())
+                vaultPage.storeEdit()
+        }
         function onReadyToQuit() {
             if (mainWindow.closeWhenSyncedQuits)
                 mainWindow.requestQuit()
             else
-                mainWindow.close()
+                mainWindow.closeItself()
         }
         function onUnsavedChangesChanged() {
             if (mainWindow.closeWhenSaved && !VaultController.unsavedChanges) {
                 mainWindow.closeWhenSaved = false
-                mainWindow.closeWhenSavedQuits ? mainWindow.requestQuit() : mainWindow.close()
+                mainWindow.closeWhenSavedQuits ? mainWindow.requestQuit() : mainWindow.closeItself()
             }
         }
         function onSaveFailedChanged() {
@@ -1073,10 +1134,10 @@ ApplicationWindow {
         objectName: "quitDialog"
         title: qsTr("A change is not saved")
         standardButtons: VaultController.state === VaultController.Unlocked
-                         ? Dialog.Retry | Dialog.Discard | Dialog.Cancel
-                         : Dialog.Discard | Dialog.Cancel
-        ExactColumn {
-            Label {
+                         ? CStandardButton.Retry | CStandardButton.Discard | CStandardButton.Cancel
+                         : CStandardButton.Discard | CStandardButton.Cancel
+        CExactColumn {
+            CText {
                 text: VaultController.state === VaultController.Unlocked
                       ? qsTr("Your last change could not be saved. If you quit now, it is lost. The vault on disk is unchanged.")
                       : qsTr("This vault holds a change that could not be saved yet; unlocking it saves it. If you quit now, it is lost.")
@@ -1086,9 +1147,12 @@ ApplicationWindow {
         }
         // Retry or Cancel abandon the Quit: an update armed by it is not set
         // off at a later, ordinary quit. Discard goes on with the Quit.
+        // A factory reset that waits for the answer; Cancel and Retry drop it.
+        property var afterDiscard: null
         function quitAbandoned() {
+            afterDiscard = null
             if (mainWindow.quitDialogFromQuit)
-                Updater.quitHeldUp()
+                mainWindow.quitAbandoned()
             mainWindow.quitDialogFromQuit = false
         }
         onAccepted: {
@@ -1099,36 +1163,41 @@ ApplicationWindow {
         onDiscarded: {
             quitDialog.close()
             mainWindow.quitAnyway = true
-            mainWindow.close()
+            const then = afterDiscard
+            afterDiscard = null
+            then ? then() : mainWindow.closeItself()
         }
     }
 
-    footer: ExactColumn {
+    CExactColumn {
+        id: messages
         gap: 0
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+        height: visible ? implicitHeight : 0
         visible: VaultController.message !== ""
                  || (VaultController.saveFailed && VaultController.state === VaultController.Unlocked)
-        Label {
+        CText {
             visible: VaultController.message !== ""
             text: VaultController.message
             font.bold: VaultController.messageIsTrouble
             wrapMode: Text.Wrap
-            padding: 8 * Appearance.factor
+            padding: 8 * CScale.factor
             Layout.fillWidth: true
         }
-        ExactRow {
+        CExactRow {
             visible: VaultController.saveFailed && VaultController.state === VaultController.Unlocked
             Layout.fillWidth: true
-            Label {
+            CText {
                 text: qsTr("A change is not saved yet. The vault on disk is unchanged.")
                 font.bold: true
                 wrapMode: Text.Wrap
-                padding: 8 * Appearance.factor
+                padding: 8 * CScale.factor
                 Layout.fillWidth: true
             }
-            Button {
+            CButton {
                 text: qsTr("Try saving again")
                 onClicked: VaultController.retrySave()
-                Layout.rightMargin: 8 * Appearance.factor
+                Layout.rightMargin: 8 * CScale.factor
             }
         }
     }
@@ -1153,9 +1222,10 @@ ApplicationWindow {
             else
                 VaultController.lockVault(vaultFile)
         }
-        standardButtons: Dialog.NoButton
-        rightButtons: [
-            Button {
+        standardButtons: CStandardButton.NoButton
+        defaultItem: notFoundFindButton
+        ownAtRight: [
+            CButton {
                 objectName: "notFoundForget"
                 text: qsTr("Forget")
                 visible: !notFoundWindow.gone && notFoundWindow.vaultFile !== VaultController.primaryVault
@@ -1164,10 +1234,10 @@ ApplicationWindow {
                     settingsWindow.askForget(notFoundWindow.vaultFile)
                 }
             },
-            Button {
+            CButton {
+                id: notFoundFindButton
                 objectName: "notFoundFind"
                 text: qsTr("Find vault…")
-                highlighted: true
                 onClicked: {
                     notFoundWindow.accept()
                     if (notFoundWindow.gone)
@@ -1175,7 +1245,7 @@ ApplicationWindow {
                     settingsWindow.findVault(notFoundWindow.vaultFile, true)
                 }
             },
-            Button {
+            CButton {
                 objectName: "notFoundRetry"
                 text: qsTr("Retry")
                 onClicked: {
@@ -1183,7 +1253,7 @@ ApplicationWindow {
                     VaultController.retryNotFound(notFoundWindow.vaultFile)
                 }
             },
-            Button {
+            CButton {
                 objectName: "notFoundClose"
                 text: qsTr("Close")
                 visible: notFoundWindow.gone
@@ -1192,14 +1262,14 @@ ApplicationWindow {
                     notFoundWindow.closeIt()
                 }
             },
-            Button {
+            CButton {
                 objectName: "notFoundCancel"
                 text: qsTr("Cancel")
                 visible: !notFoundWindow.gone
                 onClicked: notFoundWindow.reject()
             }
         ]
-        Label {
+        CText {
             objectName: "dialogText"
             Layout.fillWidth: true
             textFormat: Text.PlainText
@@ -1225,7 +1295,23 @@ ApplicationWindow {
 
     SettingsWindow {
         id: settingsWindow
-        keyedActions: mainWindow.keyedActions
+        importExport: importExport
+        // An item being edited, and a change that could not be saved, are asked about before the settings are deleted, not after.
+        mayReset: go => {
+            const reset = function() {
+                if (!mainWindow.quitAnyway && (VaultController.saveFailed || VaultController.hasKeptChanges)) {
+                    quitDialog.afterDiscard = reset
+                    quitDialog.open()
+                    return
+                }
+                mainWindow.settingsGone = true
+                go()
+            }
+            if (mainWindow.unlocked)
+                vaultPage.whenEditorFree(function() { vaultPage.closeEditor(); reset() })
+            else
+                reset()
+        }
         onChangeMasterPasswordRequested: mainWindow.changeMasterPassword()
         // A vault's menu in Settings > Vaults, its vault now unlocked (D-060).
         // In front of the settings, which stay open (D-062).
@@ -1253,62 +1339,25 @@ ApplicationWindow {
         onExportRequested: vaultPage.whenEditorFree(function() { exportWindow.ask() })
     }
 
-    // About, with F1 (D-021), and the update's windows as in Chrono Mail (D-024).
-    AboutWindow {
+    // About, with F1 (D-021), and the steps of an update (D-024).
+    CShortcutsWindow {
+        id: shortcutsWindow
+        objectName: "shortcutsWindow"
+        transientParent: mainWindow
+        importExport: importExport
+    }
+    CImportExport {
+        id: importExport
+        preferences: settingsWindow
+        shortcuts: shortcutsWindow
+    }
+
+    CAboutBox {
         id: aboutWindow
         objectName: "aboutWindow"
-        onCheckRequested: Updater.checkNow()
+        transientParent: mainWindow
     }
-    UpdateAvailableWindow { id: updateAvailableWindow }
-    UpdateDownloadedWindow { id: updateDownloadedWindow }
-    UpdatedWindow { id: updatedWindow }
-
-    // A found update: one asked for in About comes forward at once; one found by
-    // itself is shown without taking the keyboard, and only while the main
-    // window is on screen and the settings are not open (it waits till then).
-    property bool updateWaiting: false
-    function offerWaitingUpdate() {
-        if (updateWaiting && visible && !settingsWindow.visible && Updater.state === Updater.Available) {
-            updateWaiting = false
-            updateAvailableWindow.openQuietly()
-        }
-    }
-    onVisibleChanged: offerWaitingUpdate()
-    Connections {
-        target: settingsWindow
-        function onVisibleChanged() { mainWindow.offerWaitingUpdate() }
-    }
-    Connections {
-        target: Updater
-        function onQuitRequested() { mainWindow.requestQuit() }
-        function onOffered(byHand) {
-            if (byHand) {
-                aboutWindow.accept()
-                mainWindow.updateWaiting = false
-                updateAvailableWindow.open()
-            } else if (!updateAvailableWindow.visible) {
-                mainWindow.updateWaiting = true
-                mainWindow.offerWaitingUpdate()
-            }
-        }
-        // Downloaded: the first window closes as the next one opens.
-        function onStateChanged() {
-            if (Updater.state === Updater.Downloaded && updateAvailableWindow.visible) {
-                updateAvailableWindow.accept()
-                updateDownloadedWindow.open()
-            } else if (Updater.waitsForRestartChoice && !updatedWindow.visible) {
-                updateDownloadedWindow.accept()
-                updatedWindow.open()
-            }
-        }
-    }
-
-    WindowMemory {
-        id: mainMemory
-        window: mainWindow
-        name: "main"
-        scales: false
-    }
+    CUpdateSteps { window: mainWindow }
 
     // The questions of a WebDAV sync (D-057): a certificate the system does
     // not trust, and the server's password when the system's store lacks it.
@@ -1319,19 +1368,19 @@ ApplicationWindow {
         memoryName: "certificate2"
         transientParent: mainWindow
         title: qsTr("Trust this certificate?")
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        Component.onCompleted: certificateWindow.standardButton(Dialog.Ok).text = qsTr("Trust it")
+        standardButtons: CStandardButton.Ok | CStandardButton.Cancel
+        Component.onCompleted: certificateWindow.standardButton(CStandardButton.Ok).text = qsTr("Trust it")
         onAccepted: VaultController.trustCertificate(true)
         onRejected: VaultController.trustCertificate(false)
-        ExactColumn {
-            gap: 8 * Appearance.factor
+        CExactColumn {
+            gap: 8 * CScale.factor
             Layout.fillWidth: true
-            Label {
+            CText {
                 text: qsTr("The WebDAV server's certificate is not trusted by this system. Trust it only when it is your server's. Its SHA-256 fingerprint:")
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
-            Label {
+            CText {
                 text: VaultController.certificateAsked
                 font.family: "Noto Sans Mono"
                 wrapMode: Text.WrapAnywhere
@@ -1359,10 +1408,10 @@ ApplicationWindow {
         memoryName: "googleSignIn"
         transientParent: mainWindow
         title: qsTr("Sign in to Google Drive")
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        Component.onCompleted: googleSignInWindow.standardButton(Dialog.Ok).text = qsTr("Sign in with Google")
+        standardButtons: CStandardButton.Ok | CStandardButton.Cancel
+        Component.onCompleted: googleSignInWindow.standardButton(CStandardButton.Ok).text = qsTr("Sign in with Google")
         onAccepted: VaultController.signInToCloudAgain()
-        Label {
+        CText {
             text: qsTr("“%1” is kept on Google Drive, and Chrono Vault must sign in to Google again to synchronize it. Sign in with Google opens your web browser.").arg(VaultController.vaultName)
             wrapMode: Text.Wrap
             Layout.fillWidth: true

@@ -1,0 +1,14 @@
+{
+    "ui-theme": {
+        "theme": "dark",
+        "applications": {
+            "chrono-vault": {
+                "good": "success",
+                "fair": "warning",
+                "poor": "critical",
+                "missing": "warning",
+                "difference": "warning"
+            }
+        }
+    }
+}

@@ -18,7 +18,10 @@ decided is marked as a proposal.
 |---|---|
 | `src/core/` | The vault core: plain C++ with Qt Core only, no window code, tested without a screen |
 | `src/ui/vault_controller_ask.cpp` | The standard dialog's question: proves a master password, PIN or finger for any vault without touching the one shown (D-073) |
-| `style/` | Chrono Vault's Qt Quick Controls style: Fusion with every size times the UI scaling and every text enlarged by exactly it (D-023, D-069); rows and columns are `ExactRow` and `ExactColumn` |
+| `../chrono-quick-library` | The Chrono Quick Library beside this folder, built along (`CHRONO_VAULT_QUICK_LIBRARY`): the controls, the look and its themes, the UI scaling, dialogs, the file windows, the frame of the settings, the shortcuts window, the About box and the updates (D-090) |
+| `src/ui/app_setup.*` | Starts the library with the facts of Chrono Vault, and takes over the settings of version 1 (D-090) |
+| `src/ui/program_shortcuts.*` | The actions, their names and their first keys, for the library's shortcuts window |
+| `qml/DialogWindow.qml` | What every dialog of Chrono Vault is made of: a dialog of the library with our own rules for Enter and Esc (D-079) |
 | `qml/` | The windows, one QML module (URI `ChronoVault`) in Qt Quick; they only call the core |
 | `src/app/` | `main.cpp`, which starts the windows |
 | `tests/unit/` | Tests of one class each, Qt Test under CTest |
@@ -40,7 +43,7 @@ The version lives only in the `project(...)` line of `CMakeLists.txt` (CPP-2); t
 3. `src/ui/vault_controller.*`: what the windows call; it reads files for attachments, writes them where the person
    chooses, and puts the contents into JSON for a save, all off the window's thread (OR-5).
 4. `src/ui/item_list_model.*`: the item list, narrowed to Home, Favorites, a category or a tag.
-5. `qml/CustomizePage.qml` and `qml/TemplateEditor.qml`: Settings > Customize.
+5. The sections Categories, Tags and Templates of `qml/SettingsWindow.qml`, and `qml/TemplateEditor.qml`: Settings > Customize.
 
 ## 5. Merging (D-054)
 

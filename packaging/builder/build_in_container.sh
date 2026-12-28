@@ -6,16 +6,18 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.8.115
+# build_in_container.sh 2.0.151
 #
 # --- Version history ----------------------------------------------------
+# v2.0.151: The Chrono Quick Library from /chrono-quick-library; the style folder is gone (D-090)
 # v0.8.115: The Google client for Google Drive, from the environment the private script gives (D-080)
 # v0.0.40: The icons for the icon picker copied in too (D-050)
 # v0.0.10: The style folder, Chrono Vault's own Qt Quick style (D-023)
 # v0.0.5: Qt's TLS plugins and OpenSSL's libssl, for HTTPS to GitHub (D-021)
 # v0.0.4: Initial release, modelled on Chrono Viewer's
 #
-# Runs inside the builder image, started by build-release.sh. /src is the project, read only; /out receives the
+# Runs inside the builder image, started by build-release.sh. /src is the project, read only, and
+# /chrono-quick-library the Chrono Quick Library, read only; /out receives the
 # program folder; /cache keeps the compiler's cache between builds.
 #
 # It builds the program in Release against our own Qt and OpenSSL and makes the program folder: the program,
@@ -36,14 +38,16 @@ stop() {
     exit 1
 }
 
+[[ -f /chrono-quick-library/CMakeLists.txt ]] || stop "the Chrono Quick Library is not in /chrono-quick-library."
+
 # Only what a build needs is copied in, never the whole folder.
 rm -rf /work
 mkdir -p /work
-tar -C /src -cf - CMakeLists.txt LICENSE cmake src qml style art fonts icons packaging translations | tar -C /work -xf -
+tar -C /src -cf - CMakeLists.txt LICENSE cmake src qml art fonts icons packaging translations | tar -C /work -xf -
 
 cmake -S /work -B /work/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCHRONO_VAULT_BUILD_TESTS=OFF \
     -DCMAKE_PREFIX_PATH="$QT" -DOPENSSL_ROOT_DIR="$SSL" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-    -DCMAKE_INSTALL_PREFIX="$OUT" \
+    -DCMAKE_INSTALL_PREFIX="$OUT" -DCHRONO_VAULT_QUICK_LIBRARY=/chrono-quick-library \
     -DCHRONO_VAULT_GOOGLE_CLIENT_ID="${CHRONO_VAULT_GOOGLE_CLIENT_ID:-}" \
     -DCHRONO_VAULT_GOOGLE_CLIENT_SECRET="${CHRONO_VAULT_GOOGLE_CLIENT_SECRET:-}" >/dev/null
 cmake --build /work/build

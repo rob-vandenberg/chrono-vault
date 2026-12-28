@@ -16,32 +16,29 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
+import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// TemplatesPage.qml 0.6.92
+// TemplatesPage.qml 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: Without a heading of its own: the settings window names the page
 // v0.6.92: Exact sizes (D-069)
 // v0.6.88: Initial release, out of CustomizePage.qml (D-066)
 
 // Settings > Templates (D-027, D-066): those of the unlocked vault; the
 // built-in ones can be copied, the person's own also changed and deleted.
 // Kept in the vault at once.
-ExactColumn {
+CExactColumn {
     id: templatesPage
     objectName: "templatesPage"
-    gap: 8 * Appearance.factor
+    gap: 8 * CScale.factor
 
     readonly property bool unlocked: VaultController.state === VaultController.Unlocked
     readonly property var templateList: VaultController.revision >= 0 ? VaultController.templates() : []
 
-    Label {
-        text: qsTr("Templates")
-        font.pointSize: Appearance.fontPointSize * 1.4
-    }
-    Label {
+    CText {
         text: templatesPage.unlocked
               ? qsTr("The templates belong to the vault that is open. Changes here are kept in it at once.")
               : qsTr("Unlock a vault to change its templates.")
@@ -52,39 +49,39 @@ ExactColumn {
 
     Repeater {
         model: templatesPage.unlocked ? templatesPage.templateList : []
-        delegate: ExactRow {
+        delegate: CExactRow {
             id: templateRow
             required property var modelData
             Layout.fillWidth: true
-            gap: 6 * Appearance.factor
-            Label {
+            gap: 6 * CScale.factor
+            CText {
                 text: templateRow.modelData.name
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }
-            Label {
+            CText {
                 text: templateRow.modelData.categoryName
                 textFormat: Text.PlainText
                 opacity: 0.7
             }
-            Button {
+            CButton {
                 text: qsTr("Copy…")
                 onClicked: templateEditor.edit(VaultController.copyOfTemplate(templateRow.modelData.id))
             }
-            Button {
+            CButton {
                 visible: !templateRow.modelData.builtIn
                 text: qsTr("Edit…")
                 onClicked: templateEditor.edit(templateRow.modelData)
             }
-            Button {
+            CButton {
                 visible: !templateRow.modelData.builtIn
                 text: qsTr("Delete")
                 onClicked: VaultController.deleteTemplate(templateRow.modelData.id)
             }
         }
     }
-    Button {
+    CButton {
         objectName: "newTemplateButton"
         visible: templatesPage.unlocked
         text: qsTr("New template…")

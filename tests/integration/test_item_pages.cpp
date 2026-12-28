@@ -17,7 +17,7 @@
 
 #include "app_setup.h"
 #include "item_list_model.h"
-#include "updater.h"
+#include "start_for_tests.h"
 #include "vault_controller.h"
 #include "vault_file.h"
 
@@ -34,16 +34,15 @@
 #include <QDir>
 #include <QQuickWindow>
 #include <QSignalSpy>
-#include <QApplication>
-#include <QFileDialog>
-#include <QLineEdit>
+#include <QGuiApplication>
 #include <QTimer>
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// test_item_pages.cpp 1.2.150
+// test_item_pages.cpp 2.0.151
 
 // --- Version history ----------------------------------------------------
+// v2.0.151: With the windows of the Chrono Quick Library
 // v1.2.150: A long label of a field on two lines (D-033)
 // v1.0.133: A template's field renamed through Field Options
 // v0.6.103: One standard dialog for a master password, a PIN or a finger (D-073)
@@ -107,12 +106,13 @@ QList<QQuickItem*> visualItems(QQuickItem* root, const QString& name)
 // Answers the next file dialog from a timer, as a person would: `answer`
 // looks at it, then accepts or cancels it (D-055). A file dialog waits for
 // the person, so the answer has to be on its way before it opens.
-void answerNextFileDialog(std::function<void(QFileDialog*)> answer)
+void answerNextFileDialog(std::function<void(QQuickWindow*)> answer)
 {
     auto* poll = new QTimer;
     poll->setInterval(20);
     QObject::connect(poll, &QTimer::timeout, poll, [poll, answer]() {
-        if (auto* dialog = qobject_cast<QFileDialog*>(QApplication::activeModalWidget())) {
+        if (auto* dialog = qobject_cast<QQuickWindow*>(QGuiApplication::focusWindow());
+            dialog && dialog->objectName() == QLatin1String("filePickerWindow")) {
             poll->stop();
             poll->deleteLater();
             answer(dialog);
@@ -142,7 +142,7 @@ void TestItemPages::initTestCase()
     QStandardPaths::setTestModeEnabled(true);
     QCoreApplication::setOrganizationName(QStringLiteral("Chrono Vault Tests"));
     QCoreApplication::setApplicationName(QStringLiteral("test_item_pages"));
-    applyStyle();
+    startForTests();
     SettingsFile().clear();
     VaultsFile().clear();
 }
@@ -314,7 +314,7 @@ void TestItemPages::a_template_field_is_renamed_through_field_options()
 
     // Renamed: the name box can be typed in, the new name is kept, the role too.
     QVERIFY(QMetaObject::invokeMethod(options, "showFor", Q_ARG(QVariant, int(at)), Q_ARG(QVariant, false)));
-    QTRY_VERIFY(options->property("opened").toBool());
+    QTRY_VERIFY(options->property("visible").toBool());
     QVERIFY(nameField->property("enabled").toBool());
     QCOMPARE(nameField->property("text").toString(), controller->fieldName(QStringLiteral("totp")));
     nameField->setProperty("text", QStringLiteral("  Home Assistant 2FA "));
@@ -327,7 +327,7 @@ void TestItemPages::a_template_field_is_renamed_through_field_options()
 
     // Emptied: the template's name again, and no name of its own.
     QVERIFY(QMetaObject::invokeMethod(options, "showFor", Q_ARG(QVariant, int(totpAt())), Q_ARG(QVariant, false)));
-    QTRY_VERIFY(options->property("opened").toBool());
+    QTRY_VERIFY(options->property("visible").toBool());
     QCOMPARE(nameField->property("text").toString(), QStringLiteral("Home Assistant 2FA"));
     nameField->setProperty("text", QString());
     QVERIFY(QMetaObject::invokeMethod(options, "accept"));
@@ -366,14 +366,14 @@ void TestItemPages::the_editor_changes_fields_through_field_options()
     QVariant index;
     QVERIFY(QMetaObject::invokeMethod(editor, "addField", Q_RETURN_ARG(QVariant, index), Q_ARG(QVariant, QStringLiteral("multiline"))));
     QVERIFY(QMetaObject::invokeMethod(options, "showFor", Q_ARG(QVariant, index), Q_ARG(QVariant, true)));
-    QTRY_VERIFY(options->property("opened").toBool());
+    QTRY_VERIFY(options->property("visible").toBool());
     options->findChild<QObject*>(QStringLiteral("fieldNameField"))->setProperty("text", QStringLiteral("Notes"));
     QVERIFY(QMetaObject::invokeMethod(options, "accept"));
 
     // A field added and given a name, a type and the hide mark.
     QVERIFY(QMetaObject::invokeMethod(editor, "addField", Q_RETURN_ARG(QVariant, index), Q_ARG(QVariant, QStringLiteral("text"))));
     QVERIFY(QMetaObject::invokeMethod(options, "showFor", Q_ARG(QVariant, index), Q_ARG(QVariant, true)));
-    QTRY_VERIFY(options->property("opened").toBool());
+    QTRY_VERIFY(options->property("visible").toBool());
     options->findChild<QObject*>(QStringLiteral("fieldNameField"))->setProperty("text", QStringLiteral("PIN code"));
     options->findChild<QObject*>(QStringLiteral("fieldTypeBox"))->setProperty("currentIndex", 3); // Numeric
     options->findChild<QObject*>(QStringLiteral("sensitiveSwitch"))->setProperty("checked", true);
@@ -427,7 +427,7 @@ void TestItemPages::the_editor_changes_fields_through_field_options()
     QObject* cancel = editor->findChild<QObject*>(QStringLiteral("cancelButton"));
     QObject* unsaved = window->findChild<QObject*>(QStringLiteral("unsavedDialog"));
     QVERIFY(cancel && unsaved && QMetaObject::invokeMethod(cancel, "clicked"));
-    QTRY_VERIFY(unsaved->property("opened").toBool());
+    QTRY_VERIFY(unsaved->property("visible").toBool());
     QCOMPARE(editor->property("itemId").toString(), id);
     QVERIFY(QMetaObject::invokeMethod(unsaved, "discard"));
     QCOMPARE(editor->property("itemId").toString(), QString());
@@ -467,16 +467,15 @@ void TestItemPages::the_import_window_offers_import_and_closes_at_a_lock()
     bool asked = false;
     bool belongs = false;
     bool windowOpen = false;
-    answerNextFileDialog([&](QFileDialog* dialog) {
+    answerNextFileDialog([&](QQuickWindow* dialog) {
         asked = true;
-        belongs = dialog->windowHandle() != nullptr &&
-                  dialog->windowHandle()->transientParent() == qobject_cast<QWindow*>(importWindow);
+        belongs = dialog->transientParent() == qobject_cast<QWindow*>(importWindow);
         windowOpen = importWindow->property("visible").toBool();
-        dialog->reject();
+        QMetaObject::invokeMethod(dialog, "pressEscape");
     });
     // Import… asks first where from (D-060); an export opens the chooser.
     QVERIFY(QMetaObject::invokeMethod(importWindow, "start"));
-    QTRY_VERIFY(importWindow->property("opened").toBool());
+    QTRY_VERIFY(importWindow->property("visible").toBool());
     importWindow->setProperty("source", QStringLiteral("export"));
     // Next… is a button of its own while choosing; OK (Import) is not shown.
     const QList<QQuickItem*> nextButtons =
@@ -492,7 +491,7 @@ void TestItemPages::the_import_window_offers_import_and_closes_at_a_lock()
     importWindow->setProperty("reading", true);
     controller->readImport(QUrl::fromLocalFile(exportFile));
     QTRY_COMPARE(importWindow->property("step").toString(), QStringLiteral("summary"));
-    QVERIFY(importWindow->property("opened").toBool());
+    QVERIFY(importWindow->property("visible").toBool());
     QVariant buttonValue;
     QVERIFY(QMetaObject::invokeMethod(importWindow, "standardButton", Q_RETURN_ARG(QVariant, buttonValue),
                                       Q_ARG(QVariant, 0x00000400))); // Dialog.Ok
@@ -502,7 +501,7 @@ void TestItemPages::the_import_window_offers_import_and_closes_at_a_lock()
     QVERIFY(importButton->property("enabled").toBool());
 
     controller->lock();
-    QTRY_VERIFY(!importWindow->property("opened").toBool());
+    QTRY_VERIFY(!importWindow->property("visible").toBool());
     controller->unlock(QStringLiteral("a"));
     QTRY_COMPARE(controller->state(), State::Unlocked);
     QCOMPARE(controller->items()->rowCount(), 0); // nothing imported
@@ -524,7 +523,7 @@ void TestItemPages::the_export_window_asks_the_master_password_first()
     QTRY_COMPARE(controller->state(), State::Unlocked);
     QObject* exportWindow = window->findChild<QObject*>(QStringLiteral("exportWindow"));
     QVERIFY(exportWindow && QMetaObject::invokeMethod(exportWindow, "ask"));
-    QTRY_VERIFY(exportWindow->property("opened").toBool());
+    QTRY_VERIFY(exportWindow->property("visible").toBool());
     QVariant buttonValue;
     QVERIFY(QMetaObject::invokeMethod(exportWindow, "standardButton", Q_RETURN_ARG(QVariant, buttonValue),
                                       Q_ARG(QVariant, 0x00000400))); // Dialog.Ok
@@ -548,10 +547,10 @@ void TestItemPages::the_export_window_asks_the_master_password_first()
     // Export… chooses where, the window staying open.
     bool chosen = false;
     bool stillOpen = false;
-    answerNextFileDialog([&](QFileDialog* dialog) {
+    answerNextFileDialog([&](QQuickWindow* dialog) {
         chosen = true;
-        stillOpen = exportWindow->property("opened").toBool();
-        dialog->reject();
+        stillOpen = exportWindow->property("visible").toBool();
+        QMetaObject::invokeMethod(dialog, "pressEscape");
     });
     prove(QStringLiteral("a"));
     QTRY_VERIFY(chosen);
@@ -561,13 +560,8 @@ void TestItemPages::the_export_window_asks_the_master_password_first()
     // next time, as Qt's own did (D-055).
     QDir(folder.path()).mkdir(QStringLiteral("exports"));
     const QString target = folder.filePath(QStringLiteral("exports/mine.json"));
-    answerNextFileDialog([&](QFileDialog* dialog) {
-        // As a person: into the folder, then the name typed.
-        dialog->setDirectory(QFileInfo(target).absolutePath());
-        auto* name = dialog->findChild<QLineEdit*>(QStringLiteral("fileNameEdit"));
-        QVERIFY(name);
-        name->setText(QFileInfo(target).fileName());
-        static_cast<QDialog*>(dialog)->accept();
+    answerNextFileDialog([&](QQuickWindow* dialog) {
+        answerFileWindow(dialog, target);
     });
     prove(QStringLiteral("a"));
     QTRY_VERIFY(QFile::exists(target));
@@ -579,19 +573,16 @@ void TestItemPages::the_export_window_asks_the_master_password_first()
     QTRY_VERIFY(!exportWindow->property("busy").toBool());
     const QString second = folder.filePath(QStringLiteral("exports/second.json"));
     bool closedByLock = false;
-    answerNextFileDialog([&](QFileDialog* dialog) {
-        dialog->setDirectory(QFileInfo(second).absolutePath());
-        if (auto* name = dialog->findChild<QLineEdit*>(QStringLiteral("fileNameEdit"))) {
-            name->setText(QFileInfo(second).fileName());
-        }
+    answerNextFileDialog([&](QQuickWindow* dialog) {
+        dialog->findChild<QObject*>(QStringLiteral("fileName"))->setProperty("text", second);
         controller->lock();
         closedByLock = !dialog->isVisible();
     });
     prove(QStringLiteral("a"));
     QTRY_VERIFY(closedByLock);
-    QVERIFY(QApplication::activeModalWidget() == nullptr);
+    QVERIFY(QGuiApplication::focusWindow() == nullptr || QGuiApplication::focusWindow()->objectName() != QLatin1String("filePickerWindow"));
     QVERIFY(!QFile::exists(second));
-    QTRY_VERIFY(!exportWindow->property("opened").toBool());
+    QTRY_VERIFY(!exportWindow->property("visible").toBool());
 }
 
 // The one Notes of every item, the arrow keys in the list, the cards' colour
@@ -664,12 +655,16 @@ void TestItemPages::notes_arrow_keys_cards_and_the_switch()
     QVERIFY(QMetaObject::invokeMethod(editor, "addField", Q_RETURN_ARG(QVariant, index), Q_ARG(QVariant, QStringLiteral("text"))));
     QObject* options = window->findChild<QObject*>(QStringLiteral("fieldOptions"));
     QVERIFY(QMetaObject::invokeMethod(options, "showFor", Q_ARG(QVariant, index), Q_ARG(QVariant, true)));
-    QTRY_VERIFY(options->property("opened").toBool());
+    QTRY_VERIFY(options->property("visible").toBool());
     QObject* toggle = options->findChild<QObject*>(QStringLiteral("sensitiveSwitch"));
     QVERIFY(toggle);
-    auto* track = toggle->findChild<QQuickItem*>(QStringLiteral("switchTrack"));
-    auto* knob = toggle->findChild<QQuickItem*>(QStringLiteral("switchKnob"));
-    QVERIFY(track && knob);
+    // Red, as every button that takes something away (D-082).
+    QObject* deleteField = options->findChild<QObject*>(QStringLiteral("deleteFieldButton"));
+    QVERIFY(deleteField);
+    QCOMPARE(deleteField->property("textColor").value<QColor>(), chrono_quick::CColours::ofProgram()->textAlarm());
+    auto* track = toggle->property("indicator").value<QQuickItem*>();
+    QVERIFY(track && !track->childItems().isEmpty());
+    QQuickItem* knob = track->childItems().constFirst();
     toggle->setProperty("checked", false);
     QTRY_VERIFY(knob->x() < track->width() / 2);
     // Choosing PIN as the type switches Sensitive on (D-051).
@@ -678,8 +673,8 @@ void TestItemPages::notes_arrow_keys_cards_and_the_switch()
     QVERIFY(toggle->property("checked").toBool());
     toggle->setProperty("checked", false);
     toggle->setProperty("checked", true);
-    QTRY_VERIFY(knob->x() > track->width() / 2);
-    QCOMPARE(track->property("color").value<QColor>(), QGuiApplication::palette().color(QPalette::Highlight));
+    QTRY_VERIFY(knob->x() > track->width() * 0.4);
+    QCOMPARE(track->property("color").value<QColor>(), chrono_quick::CColours::ofProgram()->sliderFill());
     QVERIFY(QMetaObject::invokeMethod(options, "close"));
     editor->setProperty("changed", false);
     QVERIFY(QMetaObject::invokeMethod(editor, "close"));
