@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ConflictWindow.qml 2.0.151
+// ConflictWindow.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: Wide enough for its buttons in every language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v0.8.121: Enter applies once Apply can be used and the keyboard is on no button (D-082)
 // v0.8.120: Resized by the person; its buttons alike (D-082)
@@ -245,7 +246,7 @@ DialogWindow {
     defaultItem: applyButton
     // Enter applies once Apply can be used, the keyboard on no button (P1, D-082).
     enterNeedsButton: false
-    minimumWidth: Math.max(Math.round(560 * CScale.factor), contentLayout.implicitWidth + 2 * edge)
+    minimumWidth: Math.max(Math.round(560 * CScale.factor), contentLayout.implicitWidth + 2 * edge, buttonsWidth)
 
     onVisibleChanged: {
         if (!visible && openedSize.width > 0 && (width !== openedSize.width || height !== openedSize.height))

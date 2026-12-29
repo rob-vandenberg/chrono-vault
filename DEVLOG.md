@@ -1248,6 +1248,15 @@ A field's label in an item's view was cut with "…" at the width of its column.
 only a label too long for two lines is cut; the row grows with it (D-033). The editor keeps its labels on one line.
 Test: test_item_pages, inside the first test, because a window more took the file past its 20 seconds.
 
+## 29 December 2026: 2.0.154, thirteen languages
+
+1. Every text is translated in twelve languages, each in a `.po` file; a language without a text fails a test (D-091). Qt's own words
+   (Cancel, Apply, the names of the keys) are put into the same catalogs, for the packages have no translations of Qt.
+2. A window that only asks was 440 wide in every case; it is wider where the buttons of a language need it. Every window was looked at in
+   all languages by a program that measures each text.
+3. An edit that was not saved in a window in the tray was lost at a logout on Wayland: Qt ends the program with `_exit` when the
+   compositor goes, so nothing can run at that moment. A sealed copy on the disk brings it back (D-092).
+
 ## 29 December 2026: 2.0.153, shortcuts with Shift and a sign
 
 With the Chrono Quick Library 0.0.8 a shortcut such as Ctrl+Shift+8 works; before, it was kept as Ctrl+Shift+* and never ran. Such a

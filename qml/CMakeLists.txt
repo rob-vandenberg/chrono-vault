@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# qml/CMakeLists.txt 1.2.143
+# qml/CMakeLists.txt 2.0.154
 
 # --- Version history ----------------------------------------------------
+# v2.0.154: The translations are in this library, so the tests have them too (D-091)
 # v2.0.151: The Chrono Quick Library in place of our own style, look, About box and update windows
 # v1.2.143: Only our LICENSE inside the program, for the About box (D-021)
 # v0.8.119: The item list's order and each item's use (D-081)
@@ -64,6 +65,7 @@
 # The windows, in Qt Quick (D-003), as one QML module that the program and
 # the integration tests both load (D-012).
 qt_add_library(chrono_vault_ui STATIC)
+chrono_vault_add_translations(chrono_vault_ui)
 set_source_files_properties(OwnColours.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(chrono_vault_ui
     URI ChronoVault
@@ -141,6 +143,7 @@ qt_add_qml_module(chrono_vault_ui
         ../src/ui/vault_controller_audit.cpp
         ../src/ui/vault_controller_ask.cpp
         ../src/ui/vault_controller_pin.cpp
+        ../src/ui/vault_controller_aside.cpp
         ../src/ui/vault_controller_webdav.cpp
         ../src/ui/vault_controller_googledrive.cpp
         ../src/ui/vault_controller_vaults.cpp
@@ -311,6 +314,7 @@ chrono_vault_strict_warnings_for_sources(
     ../src/ui/vault_controller_audit.cpp
     ../src/ui/vault_controller_ask.cpp
     ../src/ui/vault_controller_pin.cpp
+    ../src/ui/vault_controller_aside.cpp
     ../src/ui/vault_controller_webdav.cpp
     ../src/ui/vault_controller_googledrive.cpp
     ../src/ui/vault_controller_vaults.cpp

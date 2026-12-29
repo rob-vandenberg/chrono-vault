@@ -2,32 +2,9 @@
 <!DOCTYPE TS>
 <TS version="2.1">
 <context>
-    <name>AboutWindow</name>
-    <message>
-        <location filename="../qml/AboutWindow.qml" line="+65"/>
-        <source>About Chrono Vault</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+28"/>
-        <source>Chrono Vault %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+23"/>
-        <source>Copyright © 2026 Rob Vandenberg</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+74"/>
-        <source>Check for update</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>AskWindow</name>
     <message>
-        <location filename="../qml/AskWindow.qml" line="+108"/>
+        <location filename="../qml/AskWindow.qml" line="+109"/>
         <source>Enter the Master Password to unlock</source>
         <translation type="unfinished"></translation>
     </message>
@@ -360,7 +337,7 @@
 <context>
     <name>AuditSource</name>
     <message>
-        <location filename="../qml/AuditSource.qml" line="+37"/>
+        <location filename="../qml/AuditSource.qml" line="+38"/>
         <source>From %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -368,12 +345,7 @@
 <context>
     <name>CategoriesPage</name>
     <message>
-        <location filename="../qml/CategoriesPage.qml" line="+40"/>
-        <source>Categories</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+5"/>
+        <location filename="../qml/CategoriesPage.qml" line="+42"/>
         <source>The categories belong to the vault that is open. Changes here are kept in it at once.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -383,7 +355,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+22"/>
         <source>Shown in the left column</source>
         <translation type="unfinished"></translation>
     </message>
@@ -471,7 +443,7 @@
 <context>
     <name>CategoryEditor</name>
     <message>
-        <location filename="../qml/CategoryEditor.qml" line="+38"/>
+        <location filename="../qml/CategoryEditor.qml" line="+39"/>
         <source>Edit category</source>
         <translation type="unfinished"></translation>
     </message>
@@ -494,7 +466,7 @@
 <context>
     <name>CategoryMenu</name>
     <message>
-        <location filename="../qml/CategoryMenu.qml" line="+32"/>
+        <location filename="../qml/CategoryMenu.qml" line="+33"/>
         <source>Change Category</source>
         <translation type="unfinished"></translation>
     </message>
@@ -502,7 +474,7 @@
 <context>
     <name>CloudStorage</name>
     <message>
-        <location filename="../src/ui/cloud_storage.cpp" line="+212"/>
+        <location filename="../src/ui/cloud_storage.cpp" line="+228"/>
         <source>%1 on %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -520,7 +492,7 @@
 <context>
     <name>ConflictWindow</name>
     <message>
-        <location filename="../qml/ConflictWindow.qml" line="+237"/>
+        <location filename="../qml/ConflictWindow.qml" line="+244"/>
         <source>Sync conflict: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -536,23 +508,18 @@
     </message>
     <message>
         <location line="+6"/>
-        <location line="+325"/>
-        <location line="+2"/>
+        <location line="+317"/>
+        <location line="+1"/>
         <source>Keep both</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-314"/>
+        <location line="-305"/>
         <source>Apply</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+144"/>
+        <location line="+141"/>
         <source>What</source>
         <translation type="unfinished"></translation>
     </message>
@@ -602,7 +569,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+39"/>
         <source>Field</source>
         <translation type="unfinished"></translation>
     </message>
@@ -615,7 +582,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+38"/>
         <source>Continue</source>
         <translation type="unfinished"></translation>
     </message>
@@ -630,7 +597,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-66"/>
         <source>This action cannot be undone. Are you sure you want to delete the vault?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -638,25 +605,20 @@
 <context>
     <name>DialogWindow</name>
     <message>
-        <location filename="../qml/DialogWindow.qml" line="+145"/>
+        <location filename="../qml/DialogWindow.qml" line="+129"/>
         <source>&amp;Yes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+334"/>
-        <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>EmptyList</name>
     <message>
-        <location filename="../qml/EmptyList.qml" line="+48"/>
+        <location filename="../qml/EmptyList.qml" line="+49"/>
         <source>Nothing found for “%1”</source>
         <translation type="unfinished"></translation>
     </message>
@@ -731,7 +693,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
         <source>Use “New Item” to add the first one.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -749,7 +711,7 @@
 <context>
     <name>ExportWindow</name>
     <message>
-        <location filename="../qml/ExportWindow.qml" line="+45"/>
+        <location filename="../qml/ExportWindow.qml" line="+46"/>
         <source>Export the vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -759,7 +721,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+47"/>
         <source>The export holds every password of “%1” unencrypted: anyone who gets the file can read them all. Keep it safe, and delete it when you no longer need it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -945,8 +907,8 @@
 <context>
     <name>FieldRow</name>
     <message>
-        <location filename="../qml/FieldRow.qml" line="+180"/>
-        <location line="+47"/>
+        <location filename="../qml/FieldRow.qml" line="+192"/>
+        <location line="+49"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
@@ -967,14 +929,22 @@
     </message>
 </context>
 <context>
+    <name>FilePicker</name>
+    <message>
+        <location filename="../qml/FilePicker.qml" line="+54"/>
+        <source>All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>GeneratorDialog</name>
     <message>
-        <location filename="../qml/GeneratorDialog.qml" line="+51"/>
+        <location filename="../qml/GeneratorDialog.qml" line="+52"/>
         <source>Generate a password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+20"/>
         <source>Length: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1007,7 +977,7 @@
 <context>
     <name>GoogleDriveWindow</name>
     <message>
-        <location filename="../qml/GoogleDriveWindow.qml" line="+72"/>
+        <location filename="../qml/GoogleDriveWindow.qml" line="+74"/>
         <source>New vault on Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1027,7 +997,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+91"/>
+        <location line="+92"/>
         <source>Waiting for Google…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1037,7 +1007,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+70"/>
         <source>“%1” moves to the Google Drive folder you choose. Where it is now, it is deleted once its copy there is checked.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1055,7 +1025,7 @@
 <context>
     <name>IconNames</name>
     <message>
-        <location filename="../build/icon_headings/icon_headings.cpp" line="+4"/>
+        <location filename="../../chrono-quick-library/scratchpad/cvnew/icon_headings/icon_headings.cpp" line="+4"/>
         <source>pcloud</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1629,17 +1599,17 @@
 <context>
     <name>IconPicker</name>
     <message>
-        <location filename="../qml/IconPicker.qml" line="+45"/>
+        <location filename="../qml/IconPicker.qml" line="+46"/>
         <source>Choose Icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+152"/>
+        <location line="+151"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+130"/>
+        <location line="+131"/>
         <source>Custom Icons</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1656,7 +1626,7 @@
     </message>
     <message>
         <location line="-25"/>
-        <location line="+43"/>
+        <location line="+42"/>
         <source>Delete icon</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1676,7 +1646,7 @@
 <context>
     <name>IconSections</name>
     <message>
-        <location filename="../build/icon_headings/icon_headings.cpp" line="-119"/>
+        <location filename="../../chrono-quick-library/scratchpad/cvnew/icon_headings/icon_headings.cpp" line="-119"/>
         <source>Web</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1714,18 +1684,18 @@
 <context>
     <name>ImportWindow</name>
     <message>
-        <location filename="../qml/ImportWindow.qml" line="+68"/>
-        <location line="+66"/>
+        <location filename="../qml/ImportWindow.qml" line="+69"/>
+        <location line="+65"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-11"/>
+        <location line="-9"/>
         <source>Next…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+60"/>
         <source>Import into “%1” from:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1760,23 +1730,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>JSON exports (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-1"/>
         <source>Choose the vault to import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Chrono Vault vaults (*.chronovault)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1794,12 +1764,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-9"/>
+        <location line="-8"/>
         <source>Edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+20"/>
         <location line="+42"/>
         <source>Unarchive</source>
         <translation type="unfinished"></translation>
@@ -1899,13 +1869,13 @@
 <context>
     <name>ItemEditor</name>
     <message>
-        <location filename="../qml/ItemEditor.qml" line="+208"/>
+        <location filename="../qml/ItemEditor.qml" line="+219"/>
         <location line="+1"/>
         <source>New field</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+174"/>
+        <location line="+186"/>
         <source>Title of the note</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1915,12 +1885,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+188"/>
+        <location line="+189"/>
         <source>Tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+17"/>
         <source>Remove this tag</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1950,7 +1920,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-225"/>
+        <location line="-245"/>
         <source>Text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1980,14 +1950,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+119"/>
+        <location line="+127"/>
         <location line="+1"/>
         <source>New section</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+48"/>
-        <location line="+42"/>
+        <location line="+54"/>
         <location line="+406"/>
         <source>Section</source>
         <translation type="unfinished"></translation>
@@ -2003,7 +1973,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+38"/>
         <source>Save your changes?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2018,7 +1988,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-735"/>
+        <location line="-754"/>
         <source>Numeric</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2088,7 +2058,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+184"/>
+        <location line="+204"/>
         <source>Add</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2159,7 +2129,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+62"/>
         <source>The file you added is still being read. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2190,12 +2160,12 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="+94"/>
+        <location filename="../qml/Main.qml" line="+104"/>
         <source>Chrono Vault %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+229"/>
+        <location line="+335"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2220,7 +2190,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+91"/>
+        <location line="+92"/>
         <source>&amp;Tools</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2236,22 +2206,22 @@
     </message>
     <message>
         <location line="-53"/>
-        <location line="+104"/>
+        <location line="+108"/>
         <source>Generate Password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+20"/>
         <source>Lock the vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-637"/>
+        <location line="-747"/>
         <source>Collapse or expand the sidebar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+292"/>
         <source>New vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2352,7 +2322,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Delete Permanently…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2392,22 +2362,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+531"/>
+        <location line="+488"/>
         <source>Vault not found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Forget</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Find vault…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Retry</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2432,7 +2402,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+152"/>
+        <location line="+131"/>
         <source>Sign in to Google Drive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2447,12 +2417,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1019"/>
+        <location line="-957"/>
         <source>Lock vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+286"/>
+        <location line="+287"/>
         <source>Sync Now</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2468,12 +2438,12 @@
     </message>
     <message>
         <location line="+16"/>
-        <location line="+127"/>
+        <location line="+129"/>
         <source>Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-116"/>
+        <location line="-118"/>
         <source>Check for updates</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2493,12 +2463,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="-407"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+181"/>
+        <location line="+729"/>
         <source>A change is not saved</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2513,7 +2483,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+48"/>
         <source>A change is not saved yet. The vault on disk is unchanged.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2523,7 +2493,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+172"/>
         <source>Trust this certificate?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2601,7 +2571,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>Where should the new keyfile be kept?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2637,13 +2607,234 @@
 <context>
     <name>PasswordField</name>
     <message>
-        <location filename="../qml/PasswordField.qml" line="+63"/>
+        <location filename="../qml/PasswordField.qml" line="+64"/>
         <source>Hide the password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Show the password</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ProgramShortcuts</name>
+    <message>
+        <location filename="../src/ui/program_shortcuts.cpp" line="+43"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <source>New vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Open vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lock vault</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Change Master Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Import</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Quit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <source>Show Item Counts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hide Sidebar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Collapse or expand the sidebar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hide Sensitive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Categories</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Audit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Others</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>Item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-9"/>
+        <source>Archive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to Trash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Delete Permanently…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy Username</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy E-mail</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show Passwords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy OTP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Launch URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>Tools</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <source>Sync Now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Clear Clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Generate Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>Help</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <source>Check for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Support website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keyboard shortcuts…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>About</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2719,55 +2910,17 @@
 <context>
     <name>SettingsWindow</name>
     <message>
-        <location filename="../qml/SettingsWindow.qml" line="+402"/>
-        <location line="+384"/>
-        <source>%1%</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-334"/>
+        <location filename="../qml/SettingsWindow.qml" line="+322"/>
         <source>Chrono Vault could not be set to start at startup. The other settings are kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+190"/>
-        <location line="+248"/>
+        <location line="+247"/>
         <source>Security</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-248"/>
-        <location line="+64"/>
-        <source>General</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Theme</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Light</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Dark</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Follow the system</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>UI scaling</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+64"/>
+        <location line="-88"/>
         <source>Keep Chrono Vault running in the system tray</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2777,19 +2930,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-150"/>
-        <location line="+1534"/>
-        <source>Keyboard shortcuts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-1535"/>
-        <location line="+450"/>
+        <location line="+260"/>
         <source>Vaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-293"/>
+        <location line="-254"/>
         <source>Start Chrono Vault minimized</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2799,61 +2945,35 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+29"/>
-        <source>Check for updates</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Daily</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Weekly</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Monthly</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <location line="+17"/>
+        <location line="+60"/>
         <location line="+3"/>
         <location line="+6"/>
-        <location line="+45"/>
+        <location line="+37"/>
         <source>Never</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-369"/>
-        <source>Chrono Vault - Settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+95"/>
+        <location line="+1079"/>
         <source>Categories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+6"/>
         <source>Tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Templates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+236"/>
+        <location line="-1190"/>
         <source>This desktop has no system tray, so closing the window ends Chrono Vault.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+83"/>
         <source>Change the Master Password</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2868,7 +2988,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+13"/>
         <source>Autolock when</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2888,7 +3008,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+166"/>
+        <location line="+168"/>
         <source>Primary vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2903,12 +3023,32 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-452"/>
+        <source>All settings are deleted, and Chrono Vault starts again. Your vaults stay, and so does the list of them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Starting and closing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>Items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+316"/>
         <source>Drag to change the order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+97"/>
+        <location line="+64"/>
         <source>Last synchronized: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3005,12 +3145,12 @@
     </message>
     <message>
         <location line="+92"/>
-        <location line="+203"/>
+        <location line="+202"/>
         <source>Rename the vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-168"/>
+        <location line="-167"/>
         <source>Synchronizing “%1”…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3025,7 +3165,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+57"/>
         <source>Find vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3101,22 +3241,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+161"/>
-        <source>Press the new key</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+32"/>
-        <source>Press a key for “%1”</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+36"/>
-        <source>%1 is assigned to “%2”. Reassign it to “%3”?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-1270"/>
+        <location line="-1007"/>
         <source>Day</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3136,7 +3261,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-63"/>
+        <location line="-55"/>
         <source>Clear the clipboard after</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3146,7 +3271,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+99"/>
+        <location line="+56"/>
         <source>System sleeps</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3187,7 +3312,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-221"/>
+        <location line="-173"/>
         <source>Show subtitles in the item list</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3202,22 +3327,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1212"/>
-        <source>Cancel, close a window</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Esc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+34"/>
-        <source>no key</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-807"/>
+        <location line="+397"/>
         <source>Not found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3253,23 +3363,23 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+113"/>
+        <location line="+112"/>
         <source>Chrono Vault vaults (*.chronovault)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-96"/>
-        <location line="+202"/>
+        <location line="-95"/>
+        <location line="+201"/>
         <source>Move the vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-165"/>
+        <location line="-164"/>
         <source>Moving “%1”…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="+138"/>
         <source>Checking the vault...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3301,39 +3411,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+186"/>
-        <source>This key has already been assigned</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+39"/>
+        <location line="-1224"/>
         <source>Create vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+6"/>
         <source>Open vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-52"/>
         <source>Waiting for Windows Hello fingerprint...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+18"/>
-        <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-1789"/>
-        <location line="+1802"/>
+        <location line="+33"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1802"/>
-        <location line="+1815"/>
+        <location line="+0"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3341,7 +3439,7 @@
 <context>
     <name>StorageWindow</name>
     <message>
-        <location filename="../qml/StorageWindow.qml" line="+69"/>
+        <location filename="../qml/StorageWindow.qml" line="+71"/>
         <source>Open a vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3361,12 +3459,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="+72"/>
         <source>Your vaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3406,17 +3504,17 @@
 <context>
     <name>SyncConflictsWindow</name>
     <message>
-        <location filename="../qml/SyncConflictsWindow.qml" line="+200"/>
+        <location filename="../qml/SyncConflictsWindow.qml" line="+203"/>
         <source>Sync conflicts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+67"/>
         <source>Check all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-183"/>
+        <location line="-180"/>
         <source>What</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3447,12 +3545,12 @@
     </message>
     <message>
         <location line="+6"/>
-        <location line="+244"/>
+        <location line="+241"/>
         <source>Why</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+140"/>
+        <location line="+138"/>
         <source>No conflicts to settle.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3473,12 +3571,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-449"/>
+        <location line="-444"/>
         <source>Changed on two devices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+457"/>
+        <location line="+452"/>
         <source>Keep both</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3488,7 +3586,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-461"/>
+        <location line="-456"/>
         <source>Differs from an import</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3496,7 +3594,7 @@
 <context>
     <name>TagDialog</name>
     <message>
-        <location filename="../qml/TagDialog.qml" line="+36"/>
+        <location filename="../qml/TagDialog.qml" line="+37"/>
         <source>Rename tag</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3509,12 +3607,7 @@
 <context>
     <name>TagsPage</name>
     <message>
-        <location filename="../qml/TagsPage.qml" line="+40"/>
-        <source>Tags</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+5"/>
+        <location filename="../qml/TagsPage.qml" line="+42"/>
         <source>The tags belong to the vault that is open. Changes here are kept in it at once.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3617,7 +3710,7 @@
 <context>
     <name>TemplateEditor</name>
     <message>
-        <location filename="../qml/TemplateEditor.qml" line="+41"/>
+        <location filename="../qml/TemplateEditor.qml" line="+42"/>
         <source>New template</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3667,12 +3760,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+32"/>
         <source>Name of the field</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+31"/>
         <source>Remove field</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3690,12 +3783,7 @@
 <context>
     <name>TemplatesPage</name>
     <message>
-        <location filename="../qml/TemplatesPage.qml" line="+41"/>
-        <source>Templates</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+5"/>
+        <location filename="../qml/TemplatesPage.qml" line="+43"/>
         <source>The templates belong to the vault that is open. Changes here are kept in it at once.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3727,29 +3815,6 @@
     <message>
         <location line="+2"/>
         <source>New field</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>TextMenu</name>
-    <message>
-        <location filename="../style/TextMenu.qml" line="+27"/>
-        <source>Cut</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Copy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Paste</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Select All</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3887,73 +3952,9 @@
     </message>
 </context>
 <context>
-    <name>UpdateAvailableWindow</name>
-    <message>
-        <location filename="../qml/UpdateAvailableWindow.qml" line="+41"/>
-        <source>Update available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Chrono Vault %1 is available. You have %2.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>What is new in Chrono Vault %1 (on GitHub)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>Download</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-9"/>
-        <source>Skip this update</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>UpdateDownloadedWindow</name>
-    <message>
-        <location filename="../qml/UpdateDownloadedWindow.qml" line="+43"/>
-        <source>Update downloaded</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>The update to Chrono Vault %1 was downloaded and checked: it is complete and unchanged.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Saved in %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+19"/>
-        <source>Install</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>UpdatedWindow</name>
-    <message>
-        <location filename="../qml/UpdatedWindow.qml" line="+40"/>
-        <source>Chrono Vault was updated</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>Restart</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>VaultBox</name>
     <message>
-        <location filename="../qml/VaultBox.qml" line="+64"/>
+        <location filename="../qml/VaultBox.qml" line="+66"/>
         <source>this computer</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3963,7 +3964,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+119"/>
+        <location line="+125"/>
         <source>Open another vault…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3981,7 +3982,7 @@
 <context>
     <name>VaultController</name>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+272"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+283"/>
         <source>Field</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3991,7 +3992,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+331"/>
+        <location line="+345"/>
         <source>The vault file is no longer where it was.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4031,7 +4032,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-291"/>
         <source>Your change could not be saved: the folder cannot be written to, or the disk is full. The vault on disk is unchanged.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4044,7 +4045,7 @@
 <context>
     <name>VaultOverview</name>
     <message>
-        <location filename="../qml/VaultOverview.qml" line="+87"/>
+        <location filename="../qml/VaultOverview.qml" line="+92"/>
         <source>Not checked</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4059,7 +4060,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+44"/>
         <source>Score</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4121,6 +4122,7 @@
     <message>
         <location line="+6"/>
         <source>Archive</source>
+        <comment>the place</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4132,7 +4134,7 @@
 <context>
     <name>VaultPage</name>
     <message>
-        <location filename="../qml/VaultPage.qml" line="+748"/>
+        <location filename="../qml/VaultPage.qml" line="+778"/>
         <source>Local file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4142,7 +4144,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>New vault…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4152,33 +4154,33 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-581"/>
-        <location line="+589"/>
+        <location line="-605"/>
+        <location line="+613"/>
         <source>Home</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location line="-391"/>
-        <location line="+699"/>
-        <location line="+12"/>
+        <location line="-415"/>
+        <location line="+94"/>
+        <location line="+644"/>
         <source>%n item(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <location line="-710"/>
+        <location line="-737"/>
         <source>“%1”</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+48"/>
-        <location line="+650"/>
+        <location line="+689"/>
         <source>Restore %1?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-635"/>
+        <location line="-674"/>
         <source>Archive %1?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4193,7 +4195,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+324"/>
+        <location line="+348"/>
         <source>Favorites</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4264,17 +4266,22 @@
     </message>
     <message>
         <location line="+8"/>
-        <location line="+414"/>
+        <source>Archive</source>
+        <comment>the place</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+426"/>
         <source>Archive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-403"/>
+        <location line="-415"/>
         <source>Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+48"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4284,7 +4291,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Title</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4329,12 +4336,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="-111"/>
+        <location line="+123"/>
         <source>Empty Trash…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+270"/>
         <source>Remove from Favorites</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4369,32 +4377,32 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Delete Permanently…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-47"/>
+        <location line="-48"/>
         <source>Edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+61"/>
         <source>Chrono Vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+33"/>
         <source>Delete permanently?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>%1 will be removed from the vault for good. This cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-777"/>
+        <location line="-791"/>
         <source>Expand the sidebar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4407,7 +4415,7 @@
 <context>
     <name>WebDavFileDialog</name>
     <message>
-        <location filename="../qml/WebDavFileDialog.qml" line="+67"/>
+        <location filename="../qml/WebDavFileDialog.qml" line="+69"/>
         <source>Open a vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4422,7 +4430,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+66"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4437,7 +4445,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+42"/>
         <source>Only vaults created or moved here by Chrono Vault are shown. To bring in another vault, open it from this computer and use Move to Google Drive…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4598,7 +4606,7 @@
 <context>
     <name>WebDavWindow</name>
     <message>
-        <location filename="../qml/WebDavWindow.qml" line="+88"/>
+        <location filename="../qml/WebDavWindow.qml" line="+90"/>
         <source>New vault on a WebDAV server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4613,7 +4621,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+164"/>
         <source>Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4663,17 +4671,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-125"/>
+        <location line="-124"/>
         <source>Browse…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-85"/>
+        <location line="-87"/>
         <source>Find a vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+86"/>
         <source>Connecting…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4683,7 +4691,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+68"/>
         <source>“%1” moves to the WebDAV folder you choose. Where it is now, it is deleted once its copy there is checked.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4712,7 +4720,7 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Look again</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4733,17 +4741,17 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+17"/>
+        <location line="+16"/>
         <source>Chrono Vault vaults (*.chronovault)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="-1"/>
         <source>Open a vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4813,7 +4821,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+8"/>
         <source>Where should the new keyfile be kept?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4872,213 +4880,60 @@
     </message>
 </context>
 <context>
-    <name>chrono_vault::Licences</name>
-    <message>
-        <location filename="../src/ui/licences.cpp" line="+51"/>
-        <source>Chrono Vault %1: GNU Affero General Public License, version 3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Qt %1: GNU Lesser General Public License, version 3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Qt %1: GNU General Public License, version 3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Qt %1: GNU General Public License, version 2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>OpenSSL %1: Apache License, version 2.0</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Noto Sans and Noto Sans Mono: SIL Open Font License, version 1.1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Microsoft Visual C++ runtime, redistributed under Microsoft&apos;s terms</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>chrono_vault::SystemTray</name>
     <message>
-        <location filename="../src/ui/system_tray.cpp" line="+44"/>
+        <location filename="../src/ui/system_tray.cpp" line="+66"/>
+        <location line="+10"/>
         <source>Show Chrono Vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-9"/>
+        <location line="+10"/>
         <source>Lock</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-9"/>
+        <location line="+10"/>
         <source>Quit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+81"/>
         <source>Chrono Vault %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>chrono_vault::Updater</name>
-    <message>
-        <location filename="../src/ui/updater.cpp" line="+159"/>
-        <source>This copy of Chrono Vault was not installed with an installer, so it cannot be updated through one. It is version %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Looking for a newer version…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>GitHub could not be reached. Try again later.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+15"/>
-        <source>Chrono Vault %1 is available. You have version %2.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>You have the newest version, %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+30"/>
-        <source>The update could not be saved in %1. Choose Download to try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Downloading Chrono Vault %1…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+43"/>
-        <source>The download was stopped. Chrono Vault %1 is available.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+21"/>
-        <source>The update to Chrono Vault %1 was downloaded and checked: it is complete and unchanged.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+39"/>
-        <source>Installing the update… your system may ask for its password.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+52"/>
-        <source>The update was not installed. It is still in its folder; choose Install to try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The update was not installed: %1. It is still in its folder; choose Install to try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Chrono Vault was updated to %1. Restart it to use the new version.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-124"/>
-        <source>The download did not complete: the update could not be written, so check the free space in your Downloads folder. Nothing was installed. Choose Download to try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>The download did not complete. Nothing was installed. Choose Download to try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>The downloaded file does not match GitHub&apos;s fingerprint, so it was not kept and nothing was installed. Choose Download to try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>The update could not be saved. Nothing was installed. Choose Download to try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+17"/>
-        <source>The update has changed since it was checked, so it was not installed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>The setup of Chrono Vault %1 starts as soon as Chrono Vault has closed, and starts the new version when it is done.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>This system&apos;s software installer could not be reached: %1. Choose Install to try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+24"/>
-        <source>This system cannot install the update.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+75"/>
-        <source>The update was not installed, because Chrono Vault did not close. Choose Install again when you are ready.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Chrono Vault %1 is installed and runs the next time you start Chrono Vault.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>chrono_vault::VaultController</name>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+475"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+489"/>
         <source>Choose where to keep the new vault.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+2839"/>
-        <location filename="../src/ui/vault_controller_webdav.cpp" line="+571"/>
+        <location line="+2890"/>
+        <location filename="../src/ui/vault_controller_webdav.cpp" line="+573"/>
         <source>Choose a master password.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2835"/>
-        <location line="+2840"/>
+        <location line="-2886"/>
+        <location line="+2891"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+4"/>
         <source>The two passwords are not the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2740"/>
-        <location line="+2704"/>
+        <location line="-2791"/>
+        <location line="+2755"/>
         <source>A file with that name already exists. Choose another name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2796"/>
+        <location line="-2847"/>
         <source>Creating the vault…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5090,7 +4945,7 @@
     <message>
         <location line="+37"/>
         <location line="+133"/>
-        <location line="+2259"/>
+        <location line="+2310"/>
         <location line="+467"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="+338"/>
         <location filename="../src/ui/vault_controller_vaults.cpp" line="+105"/>
@@ -5103,7 +4958,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2802"/>
+        <location line="-2853"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="-65"/>
         <source>The keyfile could not be read. The vault was not created.</source>
         <translation type="unfinished"></translation>
@@ -5115,17 +4970,17 @@
     </message>
     <message>
         <location line="+26"/>
-        <location line="+2672"/>
+        <location line="+2723"/>
         <source>%1 vault</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1409"/>
+        <location line="-1436"/>
         <source>%1 can no longer open this vault, so it was turned off. Unlock with the master password, then turn it on again in Settings &gt; Security.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+834"/>
+        <location line="+854"/>
         <source>The vault was changed elsewhere and now has another master password. Unlock it with that one.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5135,12 +4990,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+165"/>
+        <location line="+172"/>
         <source>Your new vault is ready.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2098"/>
+        <location line="-2149"/>
         <location line="+91"/>
         <location filename="../src/ui/vault_controller_pin.cpp" line="+340"/>
         <source>Unlocking…</source>
@@ -5159,12 +5014,12 @@
     </message>
     <message>
         <location line="+21"/>
-        <location line="+2229"/>
+        <location line="+2280"/>
         <source>The vault opened, but what it holds is damaged. It was not changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2163"/>
+        <location line="-2214"/>
         <source>The master password of this vault was changed on another computer. Type it, then turn %1 on again in Settings &gt; Security.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5174,12 +5029,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+166"/>
         <source>Syncing changes...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="+155"/>
         <source>Untitled note</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5194,8 +5049,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+76"/>
-        <location line="+1228"/>
+        <location line="+77"/>
+        <location line="+1229"/>
         <source>The attachments of this vault together may hold at most %1. Remove an attachment first.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5543,12 +5398,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+96"/>
         <source>The vault was changed elsewhere and was read again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+312"/>
+        <location line="+319"/>
         <source>Opening “%1”…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5593,7 +5448,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2446"/>
+        <location line="-2497"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="+63"/>
         <source>The master password of this vault was changed on another computer. Type it.</source>
         <translation type="unfinished"></translation>
@@ -5614,7 +5469,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+2488"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+2539"/>
         <source>Changing the master password…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5656,12 +5511,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+11"/>
         <source>The clipboard is cleared.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+246"/>
+        <location line="+247"/>
         <source>“%1” was changed elsewhere. Your version was kept as “%2”; the vault now shows the other version.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5710,7 +5565,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller_googledrive.cpp" line="+58"/>
+        <location filename="../src/ui/vault_controller_googledrive.cpp" line="+59"/>
         <source>Google Drive cannot be reached. Check the network.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5752,7 +5607,7 @@
     <message>
         <location line="+42"/>
         <location line="+17"/>
-        <location filename="../src/ui/vault_controller_relink.cpp" line="+502"/>
+        <location filename="../src/ui/vault_controller_relink.cpp" line="+601"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+459"/>
         <source>Sign in to Google Drive first.</source>
         <translation type="unfinished"></translation>
@@ -5821,7 +5676,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="-1071"/>
+        <location filename="../src/ui/vault_controller.cpp" line="-1004"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="-66"/>
         <location filename="../src/ui/vault_controller_vaults.cpp" line="+16"/>
         <source>This vault is being moved. Unlock it once the move is done.</source>
@@ -6061,7 +5916,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+52"/>
+        <source>That vault is already in your list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
         <source>That file is not a Chrono Vault vault, or this device cannot write its copy.</source>
         <translation type="unfinished"></translation>
     </message>

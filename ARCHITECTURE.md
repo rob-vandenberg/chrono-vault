@@ -55,6 +55,12 @@ atomic, verified save.
 **Open, Closed, Locked (D-075).** `VaultController::lock` locks the open vault and the key store (the primary's key and the
 kept passwords, in memory); `closeOpenVault` and `lockVault` (`src/ui/vault_controller_vaults.cpp`) work on one vault.
 `returnTo` is the vault that opens by itself once the primary is unlocked after a lock (`goBackThroughPrimary`).
+**An edit in the tray (D-092)**, `src/ui/vault_controller_aside.cpp`: `setEditAside` writes the item being edited, sealed, to
+`unsaved-edits/<vault id>.edit` when the window goes to the tray; `takeEditAside` hands it to `takeBackUnsaved` at the unlock.
+
+**The languages (D-091)**: `cmake/ChronoVaultTranslations.cmake` makes one catalog of `translations/chrono-vault_<language>.po` and
+Qt's own words; `startProgram` chooses the first language; `VaultController::showLanguage` asks for every name again.
+
 **The screen lock (D-076)**, `src/ui/vault_controller_pin.cpp`: `sealSession` puts what is open away under the vault logged in
 with, sealed with its key and its PIN's; `takeBackSession` and `openTakenBack` give it back. A PIN per vault in `pins/`.
 **Open a vault (D-077)**: `qml/StorageWindow.qml` in its "open" mode lists the known vaults; a chosen one goes to

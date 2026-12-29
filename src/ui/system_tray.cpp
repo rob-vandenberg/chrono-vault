@@ -31,9 +31,10 @@
 #endif
 
 // --- Version ------------------------------------------------------------
-// system_tray.cpp 2.0.151
+// system_tray.cpp 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: Its menu follows a change of language (D-091)
 // v2.0.151: The icon and its menu straight from Qt's platform part, without Qt Widgets
 // v0.8.124: The icon only while Keep Chrono Vault running in the system tray is on (D-019)
 // v0.6.106: Lock while the key store is open (D-075)
@@ -71,6 +72,11 @@ SystemTray::SystemTray(VaultController* vaultController, QWindow* mainWindow, QO
     if (controller) {
         connect(controller, &VaultController::stateChanged, this, &SystemTray::updateLockAction);
         connect(controller, &VaultController::keptChanged, this, &SystemTray::updateLockAction);
+        connect(controller, &VaultController::languageChanged, this, [this]() {
+            show->setText(tr("Show Chrono Vault"));
+            lock->setText(tr("Lock"));
+            leave->setText(tr("Quit"));
+        });
     }
     updateLockAction();
     if (!isAvailable()) {

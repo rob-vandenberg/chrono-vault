@@ -30,15 +30,19 @@
 #include <QVariant>
 
 // --- Version ------------------------------------------------------------
-// start_for_tests.h 2.0.151
+// start_for_tests.h 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: In US English, whatever the language of the computer
 // v2.0.151: Initial release: what the tests need of the library
 
 // The program's own look, theme, shortcuts and updater, as at its start.
 inline void startForTests()
 {
     static chrono_vault::SettingsFile settings;
+    if (!settings.contains(QStringLiteral("program/language"))) {
+        settings.setValue(QStringLiteral("program/language"), QStringLiteral("en_US")); // never that of the computer
+    }
     chrono_vault::startProgram(settings);
 }
 

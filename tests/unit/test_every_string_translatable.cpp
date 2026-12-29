@@ -21,9 +21,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_every_string_translatable.cpp 0.7.111
+// test_every_string_translatable.cpp 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: What a text means, said to the translator, is no text on the screen (D-091)
 // v0.7.111: An escape such as a line break is no visible letter (P81)
 // v0.4.72: Also texts inside ? : choices, on their continuation lines and in lists
 // v0.0.2: Initial release
@@ -39,7 +40,7 @@ bool bareTextIn(const QString& line)
 {
     static const QRegularExpression visible(QStringLiteral(
         "^(text|title|placeholderText|label|description|ToolTip\\.text|Accessible\\.name|Accessible\\.description)\\s*:"));
-    static const QRegularExpression translated(QStringLiteral("qsTr\\(\"(?:[^\"\\\\]|\\\\.)*\""));
+    static const QRegularExpression translated(QStringLiteral("qsTr\\(\"(?:[^\"\\\\]|\\\\.)*\"(?:, \"(?:[^\"\\\\]|\\\\.)*\")?"));
     static const QRegularExpression compared(QStringLiteral("(===|!==|==|!=)\\s*\"(?:[^\"\\\\]|\\\\.)*\""));
     static const QRegularExpression literal(QStringLiteral("\"((?:[^\"\\\\]|\\\\.)*)\""));
     static const QRegularExpression letter(QStringLiteral("[A-Za-z]"));
@@ -113,6 +114,7 @@ void TestEveryStringTranslatable::the_rule_for_choices_and_lists_finds_bare_text
     QVERIFY(!bareTextIn(QStringLiteral("sequences: [\"Return\", \"Enter\"]")));
     QVERIFY(!bareTextIn(QStringLiteral("text: qsTr(\"One.\") + \"\\n\"")));
     QVERIFY(bareTextIn(QStringLiteral("text: qsTr(\"One.\") + \"\\nTwo\"")));
+    QVERIFY(!bareTextIn(QStringLiteral("text: qsTr(\"Archive\", \"the place\")")));
 }
 
 void TestEveryStringTranslatable::texts_in_choices_and_lists_go_through_qsTr_too()

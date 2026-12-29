@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# src/app/CMakeLists.txt 0.0.40
+# src/app/CMakeLists.txt 2.0.154
 
 # --- Version history ----------------------------------------------------
+# v2.0.154: The Japanese font beside the program; the translations are in the UI library (D-091)
 # v2.0.151: Without Qt Widgets
 # v0.0.40: The icons folder installed and copied beside the program (D-050)
 # v0.0.4: The UI library itself, for the style and the icon; a window program with its icon; install
@@ -57,4 +58,11 @@ add_custom_command(TARGET chrono-vault POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${PROJECT_SOURCE_DIR}/icons" "$<TARGET_FILE_DIR:chrono-vault>/icons"
     VERBATIM
 )
-chrono_vault_add_translations(chrono-vault)
+# The Japanese font (Noto Sans JP, OFL) beside the program, read only on a computer without a Japanese font (D-091).
+set(CHRONO_VAULT_JAPANESE_FONTS "${PROJECT_SOURCE_DIR}/fonts/NotoSansJP-Regular.otf" "${PROJECT_SOURCE_DIR}/fonts/NotoSansJP-Bold.otf")
+install(FILES ${CHRONO_VAULT_JAPANESE_FONTS} DESTINATION fonts)
+add_custom_command(TARGET chrono-vault POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:chrono-vault>/fonts"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CHRONO_VAULT_JAPANESE_FONTS} "$<TARGET_FILE_DIR:chrono-vault>/fonts"
+    VERBATIM
+)

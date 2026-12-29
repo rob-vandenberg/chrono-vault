@@ -53,9 +53,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.h 2.0.151
+// vault_controller.h 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: languageChanged()
 // v2.0.151: The folder a new vault goes to, from the file pickers; the shortcuts are in program_shortcuts
 // v1.2.148: Items deleted for good past the Trash, when asked so (D-089); fullFileNameOf (D-084)
 // v1.1.142: A vault on a server is in the list once per account and address; doubles removed at start (D-088)
@@ -209,7 +210,7 @@ class VaultController : public QObject
     Q_PROPERTY(bool quickUnlockBusy READ quickUnlockBusy NOTIFY quickUnlockChanged)
     Q_PROPERTY(QString quickUnlockMessage READ quickUnlockMessage NOTIFY quickUnlockChanged)
     Q_PROPERTY(bool quickUnlockTrouble READ quickUnlockTrouble NOTIFY quickUnlockChanged)
-    Q_PROPERTY(QString quickUnlockName READ quickUnlockName CONSTANT)
+    Q_PROPERTY(QString quickUnlockName READ quickUnlockName NOTIFY languageChanged)
     Q_PROPERTY(bool reminderDue READ reminderDue NOTIFY quickUnlockChanged)
     // A PIN per vault (D-076): being set, and able to open the vault shown.
     Q_PROPERTY(int pinRevision READ pinRevision NOTIFY pinChanged)
@@ -235,7 +236,7 @@ class VaultController : public QObject
     // build has, for every window that names one: kind, name, tile, place.
     Q_PROPERTY(bool inCloud READ inCloud NOTIFY syncChanged)
     Q_PROPERTY(QString storageName READ storageName NOTIFY syncChanged)
-    Q_PROPERTY(QVariantList storages READ storages CONSTANT)
+    Q_PROPERTY(QVariantList storages READ storages NOTIFY languageChanged)
     // Google's sign-in of the vault shown must be renewed (taken away, or
     // not on this device): signInToCloudAgain opens the browser (D-080).
     Q_PROPERTY(bool cloudSignInNeeded READ cloudSignInNeeded NOTIFY syncChanged)
@@ -616,6 +617,12 @@ public:
     [[nodiscard]] Q_INVOKABLE QString referenceName() const;
     // Stores the item (new or changed) and saves the vault.
     Q_INVOKABLE bool saveItem(const QVariantMap& item);
+    // The main window went to the tray with this item edited and not saved: a sealed copy on the disk, for a logout that
+    // nothing tells of (Wayland). It goes once the window is shown again, or the edit is saved (D-092).
+    Q_INVOKABLE void setEditAside(const QVariantMap& item);
+    Q_INVOKABLE void dropEditAside();
+    // The person chose Discard: it must not come back at the next unlock.
+    Q_INVOKABLE void discardEditAside();
     // Deletes an item for good (from the Trash, after asking).
     Q_INVOKABLE void deleteItem(const QString& id);
     // What a merge left on an item (D-054): each a map with "kind" ("both" or
@@ -837,6 +844,8 @@ signals:
     // The person is logging out or shutting down, also while the main window is
     // hidden in the tray and so gets no close (D-019).
     void sessionEnding();
+    // Another language is in use: what this gives by name is named anew (D-091).
+    void languageChanged();
     void stateChanged();
     void switchingChanged();
     // The vault being switched to did not open; the one shown stays (D-078).
@@ -947,6 +956,11 @@ private:
     void setFailed(bool hasFailed);
     void keepUnsavedWhileLocked();
     void takeBackUnsaved();
+    void takeEditAside();
+    static void removeEditsAsideOf(const QString& vaultFile);
+    // The item as the editor gives it, put in the contents; nothing is saved yet. Not taking the files that were added
+    // leaves them with the editor, and says nothing.
+    bool putItem(const QVariantMap& map, bool isStored);
     void discardKeptChanges();
     // Called as the person goes to another vault.
     void leavingFor(const QString& vaultFile);
@@ -1161,6 +1175,8 @@ private:
     QString search;
     QString chosenFilter;
     int contentsRevision = 0;
+    void showLanguage();
+    QString shownLanguage;
     int lockMinutes = 5;
     int clearSeconds = 30;
     bool hideSecrets = true;
@@ -1327,6 +1343,8 @@ private:
     QByteArray unsavedSealed;
     QByteArray unsavedBaseSealed; // the base of that change, for a merge at the unlock (D-054)
     QString unsavedPath;
+    QString asideFile; // the file of the edit set aside, while there is one
+    QString asideItem; // its item; empty once the edit is stored in the vault
     quint64 unlockAttempt = 0;
     QString switchingTo;
     quint64 switchAttempt = 0;

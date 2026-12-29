@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 2.0.152
+# build_in_container.sh 2.0.154
 #
 # --- Version history ----------------------------------------------------
+# v2.0.154: The license of the Japanese font goes along (D-091)
 # v2.0.152: The Chrono Quick Library is fetched by CMake; its license goes along
 # v2.0.151: The Chrono Quick Library from /chrono-quick-library; the style folder is gone (D-090)
 # v0.8.115: The Google client for Google Drive, from the environment the private script gives (D-080)
@@ -136,7 +137,7 @@ licence() {
 licence qt /work/packaging/licences/LGPL-3.0.txt /work/packaging/licences/GPL-3.0.txt \
     /work/packaging/licences/GPL-2.0.txt "$QT"/sbom/*.spdx*
 licence openssl "$SSL/licences/LICENSE.txt"
-licence noto-fonts /work/fonts/OFL.txt
+licence noto-fonts /work/fonts/OFL.txt /work/fonts/NotoSansCJK-OFL.txt
 licence chrono-quick-library "$LIBRARY/LICENSE"
 find "$LICENCES" -type f -exec chmod 0644 {} +
 

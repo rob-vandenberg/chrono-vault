@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ExportWindow.qml 2.0.151
+// ExportWindow.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: The word on its button follows a change of language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v0.8.128: The password dialog's action: export (D-073)
 // v0.8.120: Its text in normal weight, the one width (D-082)
@@ -53,7 +54,7 @@ DialogWindow {
 
     // Set once the button exists; a binding to it made earlier never took hold.
     Component.onCompleted: {
-        exportWindow.standardButton(CStandardButton.Ok).text = qsTr("Export…")
+        exportWindow.standardButton(CStandardButton.Ok).text = Qt.binding(() => qsTr("Export…"))
         exportWindow.standardButton(CStandardButton.Ok).enabled = Qt.binding(function() { return !exportWindow.busy })
     }
 

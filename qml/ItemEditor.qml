@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ItemEditor.qml 2.0.151
+// ItemEditor.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: The names of fields follow a change of language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v1.0.133: Every field's name can be changed in Field Options, a template's field too (D-015 point 3)
 // v0.8.121: Field Options as its mockup: the switch at the start of its column; Delete Field in the new red (D-082)
@@ -179,7 +180,8 @@ Item {
         closed(wasOpen)
     }
 
-    function store() {
+    // The item as it stands in the editor, for saveItem and setEditAside.
+    function asItem() {
         let fields = []
         for (let index = 0; index < fieldsModel.count; ++index) {
             const field = fieldsModel.get(index)
@@ -188,17 +190,23 @@ Item {
                           uid: field.uid })
         }
         // A tag typed but not yet added with Enter counts too.
-        addTag()
         let tags = []
         for (let index = 0; index < tagsModel.count; ++index)
             tags.push(tagsModel.get(index).tag)
+        if (tagField.text.trim() !== "")
+            tags.push(tagField.text)
         let attachments = []
         for (let index = 0; index < attachmentsModel.count; ++index)
             attachments.push({ id: attachmentsModel.get(index).attachmentId })
-        if (VaultController.saveItem({ id: itemId, templateId: templateId, categoryId: categoryId,
-                                       title: titleField.text, fields: fields, icon: icon, tags: tags,
-                                       favourite: favourite, attachments: attachments, subtitle: kept.subtitle,
-                                       note: noteArea.text, autoSubmit: kept.autoSubmit, website: kept.website })) {
+        return { id: itemId, templateId: templateId, categoryId: categoryId,
+                 title: titleField.text, fields: fields, icon: icon, tags: tags,
+                 favourite: favourite, attachments: attachments, subtitle: kept.subtitle,
+                 note: noteArea.text, autoSubmit: kept.autoSubmit, website: kept.website }
+    }
+
+    function store() {
+        addTag()
+        if (VaultController.saveItem(asItem())) {
             isNew = false
             changed = false
             titleField.text = VaultController.item(itemId).title
@@ -274,6 +282,18 @@ Item {
     }
 
     ListModel { id: fieldsModel }
+
+    // The name of a template's field without a name of its own follows the language, also while the item is edited (D-091).
+    Connections {
+        target: VaultController
+        function onLanguageChanged() {
+            for (let index = 0; index < fieldsModel.count; ++index) {
+                const field = fieldsModel.get(index)
+                if (field.role !== "" && field.label === "")
+                    fieldsModel.setProperty(index, "name", VaultController.fieldName(field.role))
+            }
+        }
+    }
     ListModel { id: tagsModel }
     ListModel { id: attachmentsModel }
 

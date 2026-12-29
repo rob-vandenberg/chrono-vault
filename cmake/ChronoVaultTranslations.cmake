@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# ChronoVaultTranslations.cmake 2.0.151
+# ChronoVaultTranslations.cmake 2.0.154
 
 # --- Version history ----------------------------------------------------
+# v2.0.154: Qt's own words in every catalog, for the packages have none (D-091)
 # v2.0.151: On the Chrono Quick Library
 # v0.0.40: The icon picker's headings from icons/icons.md (D-050)
 # v0.0.2: Initial release
@@ -59,10 +60,31 @@ function(chrono_vault_add_translations target)
     foreach(po_file IN LISTS po_files)
         get_filename_component(name "${po_file}" NAME_WE)
         set(qm_file "${CMAKE_CURRENT_BINARY_DIR}/i18n/${name}.qm")
+        # Qt's own words with them: those of the buttons (Cancel, Apply) and of the keys (Strg, Entf), which the packages
+        # bring along in no other way. Where Qt lacks the language, ours; where its words are others than ours, ours.
+        string(REGEX REPLACE "^chrono-vault_" "" code "${name}")
+        set(qt_words "")
+        set(own_ts "${CHRONO_VAULT_TRANSLATIONS_DIR}/qt/qtbase_${code}.ts")
+        set(own_words "${CHRONO_VAULT_TRANSLATIONS_DIR}/qt/words_${code}.ts")
+        set(qt_shipped "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_TRANSLATIONS}/qtbase_${code}.qm")
+        if(EXISTS "${own_ts}")
+            list(APPEND qt_words "${own_ts}")
+        elseif(EXISTS "${qt_shipped}")
+            list(APPEND qt_words "${qt_shipped}")
+        elseif(NOT code MATCHES "^en")
+            message(FATAL_ERROR "Qt's own texts in '${code}' are missing: ${qt_shipped}")
+        endif()
+        if(EXISTS "${own_words}")
+            list(APPEND qt_words "${own_words}")
+        endif()
+        set(inputs "")
+        foreach(file IN LISTS qt_words)
+            list(APPEND inputs -i "${file}")
+        endforeach()
         add_custom_command(
             OUTPUT "${qm_file}"
-            COMMAND Qt6::lconvert -i "${po_file}" -o "${qm_file}" -of qm
-            DEPENDS "${po_file}"
+            COMMAND Qt6::lconvert ${inputs} -i "${po_file}" -o "${qm_file}" -of qm -target-language ${code}
+            DEPENDS "${po_file}" ${qt_words}
             VERBATIM
         )
         list(APPEND qm_files "${qm_file}")

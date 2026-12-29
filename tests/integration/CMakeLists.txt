@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 2.0.151
+# tests/integration/CMakeLists.txt 2.0.154
 
 # --- Version history ----------------------------------------------------
+# v2.0.154: test_languages (D-091), test_edit_in_tray (D-092)
 # v2.0.152: Longer limits for the slowest tests
 # v2.0.151: The Chrono Quick Library's test helpers
 # v1.2.148: test_deleting (D-089)
@@ -103,6 +104,21 @@ target_compile_definitions(test_intuitive_sorting PRIVATE CHRONO_VAULT_INTUITIVE
 target_link_libraries(test_intuitive_sorting PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_intuitive_sorting)
 chrono_vault_add_test(test_intuitive_sorting)
+
+qt_add_executable(test_languages test_languages.cpp intuitive_fixture.h)
+target_compile_definitions(test_languages PRIVATE
+    CHRONO_VAULT_SOURCE_DIR="${PROJECT_SOURCE_DIR}"
+    CHRONO_VAULT_LUPDATE="$<TARGET_FILE:Qt6::lupdate>"
+    CHRONO_VAULT_LCONVERT="$<TARGET_FILE:Qt6::lconvert>"
+)
+target_link_libraries(test_languages PRIVATE chrono_vault_core chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_languages)
+chrono_vault_add_test(test_languages)
+
+qt_add_executable(test_edit_in_tray test_edit_in_tray.cpp intuitive_fixture.h)
+target_link_libraries(test_edit_in_tray PRIVATE chrono_vault_core chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_edit_in_tray)
+chrono_vault_add_test(test_edit_in_tray)
 
 qt_add_executable(test_selecting test_selecting.cpp intuitive_fixture.h)
 target_link_libraries(test_selecting PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)

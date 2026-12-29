@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// DialogWindow.qml 2.0.151
+// DialogWindow.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: Wide enough for its buttons in every language (D-091)
 // v2.0.151: The library's dialog, with this program's own rules
 // v1.2.144: The edge, the gaps and the standard buttons' look can be set (the About box)
 // v0.8.122: Enter never presses a button that says enterNeverPresses (Delete a vault, D-083)
@@ -142,7 +143,16 @@ CDialog {
     property bool fitsContent: true
     property real fitWidth: 440
     property bool widthResizable: false
-    readonly property real simpleWidth: Math.round(fitWidth * CScale.factor)
+    // Wider only where the buttons need it, in a language with long words (D-091).
+    readonly property Item buttonRow: {
+        const one = button(buttons.length > 0 ? buttons[0] : null) || ownAtRight[0] || ownAtLeft[0]
+        if (!one || !one.parent)
+            return null
+        // A button of the lists stands in the row itself, one of the window's own in a group of the row.
+        return one.parent instanceof CDialogButtons ? one.parent : one.parent.parent
+    }
+    readonly property real buttonsWidth: buttonRow ? Math.ceil(buttonRow.implicitWidth + 2 * edge) : 0
+    readonly property real simpleWidth: Math.max(Math.round(fitWidth * CScale.factor), buttonsWidth)
     readonly property size screenRoom: CWindowTools.roomFor(dialogWindow)
     readonly property real fittedHeight: Math.min(Math.ceil(wantedHeight), screenRoom.height)
     property real firstWidth: Math.max(400 * CScale.factor, wantedWidth)

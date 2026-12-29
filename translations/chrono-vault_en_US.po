@@ -1,0 +1,183 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Qt-Contexts: true\n"
+"Project-Id-Version: chrono-vault\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: en_US\n"
+
+#, qt-format
+msgctxt "CategoriesPage|"
+msgid "%n item(s)"
+msgid_plural "%n item(s)"
+msgstr[0] "%n item"
+msgstr[1] "%n items"
+
+#, qt-format
+msgctxt "IconPicker|"
+msgid ""
+"This icon is used by %n item(s). They will get their category's icon "
+"instead. Delete it?"
+msgid_plural ""
+"This icon is used by %n item(s). They will get their category's icon "
+"instead. Delete it?"
+msgstr[0] ""
+"This icon is used by %n item. It will get its category's icon instead. "
+"Delete it?"
+msgstr[1] ""
+"This icon is used by %n items. They will get their category's icon instead. "
+"Delete it?"
+
+#, qt-format
+msgctxt "TagsPage|"
+msgid "%n item(s)"
+msgid_plural "%n item(s)"
+msgstr[0] "%n item"
+msgstr[1] "%n items"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "%n item(s)"
+msgid_plural "%n item(s)"
+msgstr[0] "%n item"
+msgstr[1] "%n items"
+
+#, qt-format
+msgctxt "chrono_vault::ItemListModel|"
+msgid "%1. The same password in %n item(s)"
+msgid_plural "%1. The same password in %n item(s)"
+msgstr[0] "%1. The same password in %n item"
+msgstr[1] "%1. The same password in %n items"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items are left out of the Audit."
+msgid_plural "%n items are left out of the Audit."
+msgstr[0] "%n item is left out of the Audit."
+msgstr[1] "%n items are left out of the Audit."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items are in the Audit again."
+msgid_plural "%n items are in the Audit again."
+msgstr[0] "%n item is in the Audit again."
+msgstr[1] "%n items are in the Audit again."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items were moved to the Trash."
+msgid_plural "%n items were moved to the Trash."
+msgstr[0] "%n item was moved to the Trash."
+msgstr[1] "%n items were moved to the Trash."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items were restored."
+msgid_plural "%n items were restored."
+msgstr[0] "%n item was restored."
+msgstr[1] "%n items were restored."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items were archived."
+msgid_plural "%n items were archived."
+msgstr[0] "%n item was archived."
+msgstr[1] "%n items were archived."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items are no longer archived."
+msgid_plural "%n items are no longer archived."
+msgstr[0] "%n item is no longer archived."
+msgstr[1] "%n items are no longer archived."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items are now in %1."
+msgid_plural "%n items are now in %1."
+msgstr[0] "%n item is now in %1."
+msgstr[1] "%n items are now in %1."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items were deleted permanently."
+msgid_plural "%n items were deleted permanently."
+msgstr[0] "%n item was deleted permanently."
+msgstr[1] "%n items were deleted permanently."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) no longer differ."
+msgid_plural "%n item(s) no longer differ."
+msgstr[0] "%n item no longer differs."
+msgstr[1] "%n items no longer differ."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) still differ."
+msgid_plural "%n item(s) still differ."
+msgstr[0] "%n item still differs."
+msgstr[1] "%n items still differ."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) imported."
+msgid_plural "%n item(s) imported."
+msgstr[0] "%n item imported."
+msgstr[1] "%n items imported."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) differ from the vault's: settle them in Sync Conflicts."
+msgid_plural ""
+"%n item(s) differ from the vault's: settle them in Sync Conflicts."
+msgstr[0] "%n item differs from the vault's: settle it in Sync Conflicts."
+msgstr[1] "%n items differ from the vault's: settle them in Sync Conflicts."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Copied. The clipboard is cleared in %n second(s)."
+msgid_plural "Copied. The clipboard is cleared in %n second(s)."
+msgstr[0] "Copied. The clipboard is cleared in %n second."
+msgstr[1] "Copied. The clipboard is cleared in %n seconds."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"%n item(s) had a value changed on both devices: the newest change stands, "
+"the other is kept in the item."
+msgid_plural ""
+"%n item(s) had a value changed on both devices: the newest change stands, "
+"the other is kept in the item."
+msgstr[0] ""
+"%n item had a value changed on both devices: the newest change stands, the "
+"other is kept in the item."
+msgstr[1] ""
+"%n items had a value changed on both devices: the newest change stands, the "
+"other is kept in the item."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) deleted on one device and changed on the other were kept."
+msgid_plural ""
+"%n item(s) deleted on one device and changed on the other were kept."
+msgstr[0] "%n item deleted on one device and changed on the other was kept."
+msgstr[1] "%n items deleted on one device and changed on the other were kept."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Found in leaks %1 time(s)"
+msgid_plural "Found in leaks %1 time(s)"
+msgstr[0] "Found in leaks %1 time"
+msgstr[1] "Found in leaks %1 times"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Used in %n other item(s)"
+msgid_plural "Used in %n other item(s)"
+msgstr[0] "Used in %n other item"
+msgstr[1] "Used in %n other items"

@@ -2,6 +2,9 @@
 
 ## Now
 
+**Version 2.0.154**: Chrono Vault speaks 13 languages, chosen in Settings, General; the first start follows the computer
+(D-091). An edit that is not saved survives a logout on Wayland while the window is in the tray (D-092).
+
 **Version 2.0.153**: all windows are on the Chrono Quick Library, with UI themes (high contrast and one's own from a
 file), export and import of the settings, and a factory reset that leaves the vaults and their list alone. The
 settings of version 1 are taken over at the first start. The vault file, the sync and the storages are unchanged

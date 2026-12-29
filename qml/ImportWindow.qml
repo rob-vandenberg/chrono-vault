@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ImportWindow.qml 2.0.151
+// ImportWindow.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: The word on its button follows a change of language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vaults' names follow a rename (D-084)
 // v0.8.128: The password dialog's action: import (D-073)
@@ -130,7 +131,7 @@ DialogWindow {
         }
     }
     Component.onCompleted: {
-        importWindow.standardButton(CStandardButton.Ok).text = qsTr("Import")
+        importWindow.standardButton(CStandardButton.Ok).text = Qt.binding(() => qsTr("Import"))
         importWindow.standardButton(CStandardButton.Ok).visible = Qt.binding(function() {
             return importWindow.step === "summary"
         })

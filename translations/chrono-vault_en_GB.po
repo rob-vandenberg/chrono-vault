@@ -1,0 +1,5286 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Qt-Contexts: true\n"
+"Project-Id-Version: chrono-vault\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: en_GB\n"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to unlock"
+msgstr "Enter the Master Password to unlock"
+
+msgctxt "AskWindow|"
+msgid "Enter the password to unlock"
+msgstr "Enter the password to unlock"
+
+msgctxt "AskWindow|"
+msgid "Master Password"
+msgstr "Master Password"
+
+msgctxt "AskWindow|"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "AskWindow|"
+msgid "Unlock"
+msgstr "Unlock"
+
+msgctxt "AskWindow|"
+msgid "Unlock the vault"
+msgstr "Unlock the vault"
+
+#, qt-format
+msgctxt "AskWindow|"
+msgid "New PIN (at least %1 characters)"
+msgstr "New PIN (at least %1 characters)"
+
+msgctxt "AskWindow|"
+msgid "Your primary vault is locked. Open it first."
+msgstr "Your primary vault is locked. Open it first."
+
+msgctxt "AskWindow|"
+msgid "Export"
+msgstr "Export"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to export"
+msgstr "Enter the Master Password to export"
+
+msgctxt "AskWindow|"
+msgid "Enter the password to export"
+msgstr "Enter the password to export"
+
+msgctxt "AskWindow|"
+msgid "Import"
+msgstr "Import"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password of the vault to import from"
+msgstr "Enter the Master Password of the vault to import from"
+
+msgctxt "AskWindow|"
+msgid "Enter the password of the vault to import from"
+msgstr "Enter the password of the vault to import from"
+
+msgctxt "AskWindow|"
+msgid "Change PIN"
+msgstr "Change PIN"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to change the PIN"
+msgstr "Enter the Master Password to change the PIN"
+
+msgctxt "AskWindow|"
+msgid "Enter the password to change the PIN"
+msgstr "Enter the password to change the PIN"
+
+msgctxt "AskWindow|"
+msgid "Set PIN"
+msgstr "Set PIN"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to set the PIN"
+msgstr "Enter the Master Password to set the PIN"
+
+msgctxt "AskWindow|"
+msgid "Enter the password to set the PIN"
+msgstr "Enter the password to set the PIN"
+
+msgctxt "AskWindow|"
+msgid "Use Windows Hello to unlock vault"
+msgstr "Use Windows Hello to unlock vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to turn on Windows Hello"
+msgstr "Enter the Master Password to turn on Windows Hello"
+
+msgctxt "AskWindow|"
+msgid "Turn on"
+msgstr "Turn on"
+
+msgctxt "AskWindow|"
+msgid "Use fingerprint to unlock vault"
+msgstr "Use fingerprint to unlock vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to turn on the fingerprint"
+msgstr "Enter the Master Password to turn on the fingerprint"
+
+msgctxt "AskWindow|"
+msgid "Make primary vault"
+msgstr "Make primary vault"
+
+#, qt-format
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to make “%1” your primary vault"
+msgstr "Enter the Master Password to make “%1” your primary vault"
+
+msgctxt "AskWindow|"
+msgid "Make primary"
+msgstr "Make primary"
+
+msgctxt "AskWindow|"
+msgid "Retry sync"
+msgstr "Retry sync"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password of the vault the items come from"
+msgstr "Enter the Master Password of the vault the items come from"
+
+msgctxt "AskWindow|"
+msgid "Enter the password of the vault the items come from"
+msgstr "Enter the password of the vault the items come from"
+
+msgctxt "AskWindow|"
+msgid "Retry"
+msgstr "Retry"
+
+msgctxt "AskWindow|"
+msgid "Forget the vault"
+msgstr "Forget the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to forget the vault"
+msgstr "Enter the Master Password to forget the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the password to forget the vault"
+msgstr "Enter the password to forget the vault"
+
+msgctxt "AskWindow|"
+msgid "Forget"
+msgstr "Forget"
+
+msgctxt "AskWindow|"
+msgid "Disconnect the vault"
+msgstr "Disconnect the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to disconnect the vault"
+msgstr "Enter the Master Password to disconnect the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the password to disconnect the vault"
+msgstr "Enter the password to disconnect the vault"
+
+msgctxt "AskWindow|"
+msgid "Disconnect"
+msgstr "Disconnect"
+
+msgctxt "AskWindow|"
+msgid "Move the vault"
+msgstr "Move the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to move the vault"
+msgstr "Enter the Master Password to move the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the password to move the vault"
+msgstr "Enter the password to move the vault"
+
+msgctxt "AskWindow|"
+msgid "Move"
+msgstr "Move"
+
+msgctxt "AskWindow|"
+msgid "Rename the vault"
+msgstr "Rename the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the Master Password to rename the vault"
+msgstr "Enter the Master Password to rename the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the password to rename the vault"
+msgstr "Enter the password to rename the vault"
+
+msgctxt "AskWindow|"
+msgid "Rename"
+msgstr "Rename"
+
+msgctxt "AskWindow|"
+msgid "Find vault"
+msgstr "Find vault"
+
+msgctxt "AskWindow|"
+msgid "Find"
+msgstr "Find"
+
+msgctxt "AskWindow|"
+msgid "Enter the password of the vault"
+msgstr "Enter the password of the vault"
+
+msgctxt "AskWindow|"
+msgid "Delete the vault"
+msgstr "Delete the vault"
+
+msgctxt "AskWindow|"
+msgid "Enter the password of the vault you are about to delete."
+msgstr "Enter the password of the vault you are about to delete."
+
+msgctxt "AskWindow|"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "AskWindow|"
+msgid "WebDAV password"
+msgstr "WebDAV password"
+
+msgctxt "AskWindow|"
+msgid "Enter the password of the WebDAV server"
+msgstr "Enter the password of the WebDAV server"
+
+msgctxt "AskWindow|"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "AskWindow|"
+msgid "Remember my credentials"
+msgstr "Remember my credentials"
+
+#, qt-format
+msgctxt "AskWindow|"
+msgid "Try again in %1"
+msgstr "Try again in %1"
+
+msgctxt "AskWindow|"
+msgid "This vault requires its keyfile."
+msgstr "This vault requires its keyfile."
+
+#, qt-format
+msgctxt "AskWindow|"
+msgid "Keyfile: %1"
+msgstr "Keyfile: %1"
+
+msgctxt "AskWindow|"
+msgid "Choose keyfile…"
+msgstr "Choose keyfile…"
+
+#, qt-format
+msgctxt "AskWindow|"
+msgid "Unlock with %1"
+msgstr "Unlock with %1"
+
+msgctxt "AskWindow|"
+msgid "Choose the vault's keyfile"
+msgstr "Choose the vault's keyfile"
+
+#, qt-format
+msgctxt "Attachment|"
+msgid "%1 (earlier)"
+msgstr "%1 (earlier)"
+
+#, qt-format
+msgctxt "AuditSource|"
+msgid "From %1"
+msgstr "From %1"
+
+msgctxt "CategoriesPage|"
+msgid ""
+"The categories belong to the vault that is open. Changes here are kept in it "
+"at once."
+msgstr ""
+"The categories belong to the vault that is open. Changes here are kept in it "
+"at once."
+
+msgctxt "CategoriesPage|"
+msgid "Unlock a vault to change its categories."
+msgstr "Unlock a vault to change its categories."
+
+msgctxt "CategoriesPage|"
+msgid "Shown in the left column"
+msgstr "Shown in the left column"
+
+#, qt-format
+msgctxt "CategoriesPage|"
+msgid "%n item(s)"
+msgid_plural "%n item(s)"
+msgstr[0] "%n item"
+msgstr[1] "%n items"
+
+msgctxt "CategoriesPage|"
+msgid "Edit…"
+msgstr "Edit…"
+
+msgctxt "CategoriesPage|"
+msgid "Reset"
+msgstr "Reset"
+
+msgctxt "CategoriesPage|"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "CategoriesPage|"
+msgid "New category…"
+msgstr "New category…"
+
+msgctxt "CategoriesPage|"
+msgid "New category"
+msgstr "New category"
+
+msgctxt "CategoriesPage|"
+msgid "Name of the category:"
+msgstr "Name of the category:"
+
+msgctxt "Category|"
+msgid "Login"
+msgstr "Login"
+
+msgctxt "Category|"
+msgid "Credit card"
+msgstr "Credit card"
+
+msgctxt "Category|"
+msgid "Identity"
+msgstr "Identity"
+
+msgctxt "Category|"
+msgid "Secure note"
+msgstr "Secure note"
+
+msgctxt "Category|"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "Category|"
+msgid "Finance"
+msgstr "Finance"
+
+msgctxt "Category|"
+msgid "Computer"
+msgstr "Computer"
+
+msgctxt "Category|"
+msgid "Miscellaneous"
+msgstr "Miscellaneous"
+
+msgctxt "CategoryEditor|"
+msgid "Edit category"
+msgstr "Edit category"
+
+msgctxt "CategoryEditor|"
+msgid "Change the icon"
+msgstr "Change the icon"
+
+msgctxt "CategoryEditor|"
+msgid "Name:"
+msgstr "Name:"
+
+msgctxt "CategoryEditor|"
+msgid "Show in sidebar"
+msgstr "Show in sidebar"
+
+msgctxt "CategoryMenu|"
+msgid "Change Category"
+msgstr "Change Category"
+
+#, qt-format
+msgctxt "CloudStorage|"
+msgid "%1 on %2"
+msgstr "%1 on %2"
+
+msgctxt "CloudStorage|"
+msgid "WebDAV"
+msgstr "WebDAV"
+
+msgctxt "CloudStorage|"
+msgid "Google Drive"
+msgstr "Google Drive"
+
+#, qt-format
+msgctxt "ConflictWindow|"
+msgid "Sync conflict: %1"
+msgstr "Sync conflict: %1"
+
+msgctxt "ConflictWindow|"
+msgid "Retry sync"
+msgstr "Retry sync"
+
+msgctxt "ConflictWindow|"
+msgid "Keep here only"
+msgstr "Keep here only"
+
+msgctxt "ConflictWindow|"
+msgid "Keep both"
+msgstr "Keep both"
+
+msgctxt "ConflictWindow|"
+msgid "Apply"
+msgstr "Apply"
+
+msgctxt "ConflictWindow|"
+msgid "What"
+msgstr "What"
+
+msgctxt "ConflictWindow|"
+msgid "Where"
+msgstr "Where"
+
+msgctxt "ConflictWindow|"
+msgid "Why"
+msgstr "Why"
+
+msgctxt "ConflictWindow|"
+msgid "Deleted on the other device, changed here"
+msgstr "Deleted on the other device, changed here"
+
+msgctxt "ConflictWindow|"
+msgid "Deleted here, changed on the other device"
+msgstr "Deleted here, changed on the other device"
+
+msgctxt "ConflictWindow|"
+msgid "Differs from an import"
+msgstr "Differs from an import"
+
+msgctxt "ConflictWindow|"
+msgid "Changed on two devices, and differs from an import"
+msgstr "Changed on two devices, and differs from an import"
+
+msgctxt "ConflictWindow|"
+msgid "Changed on two devices"
+msgstr "Changed on two devices"
+
+msgctxt "ConflictWindow|"
+msgid "Found"
+msgstr "Found"
+
+msgctxt "ConflictWindow|"
+msgid "Show hidden values"
+msgstr "Show hidden values"
+
+msgctxt "ConflictWindow|"
+msgid "Field"
+msgstr "Field"
+
+msgctxt "DeleteVaultWindow|"
+msgid "Delete the vault"
+msgstr "Delete the vault"
+
+msgctxt "DeleteVaultWindow|"
+msgid "Continue"
+msgstr "Continue"
+
+#, qt-format
+msgctxt "DeleteVaultWindow|"
+msgid "WARNING: You are about to delete the vault “%1”."
+msgstr "WARNING: You are about to delete the vault “%1”."
+
+msgctxt "DeleteVaultWindow|"
+msgid "The vault and all information it contains will be permanently lost!"
+msgstr "The vault and all information it contains will be permanently lost!"
+
+msgctxt "DeleteVaultWindow|"
+msgid ""
+"This action cannot be undone. Are you sure you want to delete the vault?"
+msgstr ""
+"This action cannot be undone. Are you sure you want to delete the vault?"
+
+msgctxt "DialogWindow|"
+msgid "&Yes"
+msgstr "&Yes"
+
+msgctxt "DialogWindow|"
+msgid "&No"
+msgstr "&No"
+
+#, qt-format
+msgctxt "EmptyList|"
+msgid "Nothing found for “%1”"
+msgstr "Nothing found for “%1”"
+
+msgctxt "EmptyList|"
+msgid "No items yet"
+msgstr "No items yet"
+
+msgctxt "EmptyList|"
+msgid "No favorites yet"
+msgstr "No favourites yet"
+
+msgctxt "EmptyList|"
+msgid "The Archive is empty"
+msgstr "The Archive is empty"
+
+msgctxt "EmptyList|"
+msgid "The Trash is empty"
+msgstr "The Trash is empty"
+
+msgctxt "EmptyList|"
+msgid "The check for leaked passwords and breached websites is off"
+msgstr "The check for leaked passwords and breached websites is off"
+
+msgctxt "EmptyList|"
+msgid "Not checked: Have I Been Pwned could not be reached"
+msgstr "Not checked: Have I Been Pwned could not be reached"
+
+msgctxt "EmptyList|"
+msgid "Checking…"
+msgstr "Checking…"
+
+msgctxt "EmptyList|"
+msgid "No leaked passwords"
+msgstr "No leaked passwords"
+
+msgctxt "EmptyList|"
+msgid "No reused passwords"
+msgstr "No reused passwords"
+
+msgctxt "EmptyList|"
+msgid "No weak passwords"
+msgstr "No weak passwords"
+
+msgctxt "EmptyList|"
+msgid "No old passwords"
+msgstr "No old passwords"
+
+msgctxt "EmptyList|"
+msgid "No breached websites"
+msgstr "No breached websites"
+
+#, qt-format
+msgctxt "EmptyList|"
+msgid "No items with the tag “%1”"
+msgstr "No items with the tag “%1”"
+
+#, qt-format
+msgctxt "EmptyList|"
+msgid "No items in %1"
+msgstr "No items in %1"
+
+msgctxt "EmptyList|"
+msgid "Use “New Item” to add the first one."
+msgstr "Use “New Item” to add the first one."
+
+msgctxt "EmptyList|"
+msgid "Check now"
+msgstr "Check now"
+
+msgctxt "EmptyList|"
+msgid "Settings…"
+msgstr "Settings…"
+
+msgctxt "ExportWindow|"
+msgid "Export the vault"
+msgstr "Export the vault"
+
+msgctxt "ExportWindow|"
+msgid "Export…"
+msgstr "Export…"
+
+#, qt-format
+msgctxt "ExportWindow|"
+msgid ""
+"The export holds every password of “%1” unencrypted: anyone who gets the "
+"file can read them all. Keep it safe, and delete it when you no longer need "
+"it."
+msgstr ""
+"The export holds every password of “%1” unencrypted: anyone who gets the "
+"file can read them all. Keep it safe, and delete it when you no longer need "
+"it."
+
+msgctxt "ExportWindow|"
+msgid "Where should the export be saved?"
+msgstr "Where should the export be saved?"
+
+msgctxt "ExportWindow|"
+msgid "JSON exports (*.json)"
+msgstr "JSON exports (*.json)"
+
+msgctxt "Field|"
+msgid "User name"
+msgstr "User name"
+
+msgctxt "Field|"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "Field|"
+msgid "Web address"
+msgstr "Web address"
+
+msgctxt "Field|"
+msgid "One-time code"
+msgstr "One-time code"
+
+msgctxt "Field|"
+msgid "Notes"
+msgstr "Notes"
+
+msgctxt "Field|"
+msgid "Email address"
+msgstr "Email address"
+
+msgctxt "Field|"
+msgid "Server"
+msgstr "Server"
+
+msgctxt "Field|"
+msgid "Cardholder"
+msgstr "Cardholder"
+
+msgctxt "Field|"
+msgid "Card number"
+msgstr "Card number"
+
+msgctxt "Field|"
+msgid "Expiry date"
+msgstr "Expiry date"
+
+msgctxt "Field|"
+msgid "Security code"
+msgstr "Security code"
+
+msgctxt "Field|"
+msgid "PIN"
+msgstr "PIN"
+
+msgctxt "Field|"
+msgid "Full name"
+msgstr "Full name"
+
+msgctxt "Field|"
+msgid "Date of birth"
+msgstr "Date of birth"
+
+msgctxt "Field|"
+msgid "Address"
+msgstr "Address"
+
+msgctxt "Field|"
+msgid "Phone"
+msgstr "Phone"
+
+msgctxt "Field|"
+msgid "Number"
+msgstr "Number"
+
+msgctxt "Field|"
+msgid "Nationality"
+msgstr "Nationality"
+
+msgctxt "Field|"
+msgid "Issued on"
+msgstr "Issued on"
+
+msgctxt "Field|"
+msgid "Expires on"
+msgstr "Expires on"
+
+msgctxt "Field|"
+msgid "Bank"
+msgstr "Bank"
+
+msgctxt "Field|"
+msgid "Account holder"
+msgstr "Account holder"
+
+msgctxt "Field|"
+msgid "Account number"
+msgstr "Account number"
+
+msgctxt "Field|"
+msgid "IBAN"
+msgstr "IBAN"
+
+msgctxt "Field|"
+msgid "BIC"
+msgstr "BIC"
+
+msgctxt "Field|"
+msgid "Network name"
+msgstr "Network name"
+
+msgctxt "Field|"
+msgid "Security"
+msgstr "Security"
+
+msgctxt "Field|"
+msgid "Product"
+msgstr "Product"
+
+msgctxt "Field|"
+msgid "License key"
+msgstr "Licence key"
+
+msgctxt "Field|"
+msgid "Licensed to"
+msgstr "Licensed to"
+
+msgctxt "Field|"
+msgid "Organization"
+msgstr "Organisation"
+
+msgctxt "Field|"
+msgid "Member number"
+msgstr "Member number"
+
+msgctxt "Field|"
+msgid "Vault file"
+msgstr "Vault file"
+
+msgctxt "FieldRow|"
+msgid "Copy"
+msgstr "Copy"
+
+msgctxt "FieldRow|"
+msgid "Hide"
+msgstr "Hide"
+
+msgctxt "FieldRow|"
+msgid "Show"
+msgstr "Show"
+
+msgctxt "FieldRow|"
+msgid "History"
+msgstr "History"
+
+msgctxt "FilePicker|"
+msgid "All files (*)"
+msgstr "All files (*)"
+
+msgctxt "GeneratorDialog|"
+msgid "Generate a password"
+msgstr "Generate a password"
+
+#, qt-format
+msgctxt "GeneratorDialog|"
+msgid "Length: %1"
+msgstr "Length: %1"
+
+msgctxt "GeneratorDialog|"
+msgid "Capital letters (A-Z)"
+msgstr "Capital letters (A-Z)"
+
+msgctxt "GeneratorDialog|"
+msgid "Small letters (a-z)"
+msgstr "Small letters (a-z)"
+
+msgctxt "GeneratorDialog|"
+msgid "Digits (0-9)"
+msgstr "Digits (0-9)"
+
+msgctxt "GeneratorDialog|"
+msgid "Symbols (!#$%…)"
+msgstr "Symbols (!#$%…)"
+
+msgctxt "GeneratorDialog|"
+msgid "Another one"
+msgstr "Another one"
+
+msgctxt "GoogleDriveWindow|"
+msgid "New vault on Google Drive"
+msgstr "New vault on Google Drive"
+
+msgctxt "GoogleDriveWindow|"
+msgid "Open a vault on Google Drive"
+msgstr "Open a vault on Google Drive"
+
+msgctxt "GoogleDriveWindow|"
+msgid "Find a vault"
+msgstr "Find a vault"
+
+msgctxt "GoogleDriveWindow|"
+msgid "Move the vault to Google Drive"
+msgstr "Move the vault to Google Drive"
+
+msgctxt "GoogleDriveWindow|"
+msgid "Waiting for Google…"
+msgstr "Waiting for Google…"
+
+msgctxt "GoogleDriveWindow|"
+msgid "Sign in with Google"
+msgstr "Sign in with Google"
+
+#, qt-format
+msgctxt "GoogleDriveWindow|"
+msgid ""
+"“%1” moves to the Google Drive folder you choose. Where it is now, it is "
+"deleted once its copy there is checked."
+msgstr ""
+"“%1” moves to the Google Drive folder you choose. Where it is now, it is "
+"deleted once its copy there is checked."
+
+msgctxt "GoogleDriveWindow|"
+msgid "Sign in to Google in your web browser, then come back here."
+msgstr "Sign in to Google in your web browser, then come back here."
+
+msgctxt "GoogleDriveWindow|"
+msgid ""
+"Sign in with Google opens your web browser. Chrono Vault keeps its vaults in "
+"the folder “Chrono Vault” in your Google Drive."
+msgstr ""
+"Sign in with Google opens your web browser. Chrono Vault keeps its vaults in "
+"the folder “Chrono Vault” in your Google Drive."
+
+msgctxt "IconNames|"
+msgid "pcloud"
+msgstr "pcloud"
+
+msgctxt "IconNames|"
+msgid "ABN-AMRO"
+msgstr "ABN-AMRO"
+
+msgctxt "IconNames|"
+msgid "ING"
+msgstr "ING"
+
+msgctxt "IconNames|"
+msgid "Rabobank"
+msgstr "Rabobank"
+
+msgctxt "IconNames|"
+msgid "ANWB"
+msgstr "ANWB"
+
+msgctxt "IconNames|"
+msgid "Computer"
+msgstr "Computer"
+
+msgctxt "IconNames|"
+msgid "DigiD"
+msgstr "DigiD"
+
+msgctxt "IconNames|"
+msgid "EU_NL"
+msgstr "EU_NL"
+
+msgctxt "IconNames|"
+msgid "Gmail"
+msgstr "Gmail"
+
+msgctxt "IconNames|"
+msgid "Laptop"
+msgstr "Laptop"
+
+msgctxt "IconNames|"
+msgid "NL"
+msgstr "NL"
+
+msgctxt "IconNames|"
+msgid "Nederland"
+msgstr "Nederland"
+
+msgctxt "IconNames|"
+msgid "PC"
+msgstr "PC"
+
+msgctxt "IconNames|"
+msgid "Shell"
+msgstr "Shell"
+
+msgctxt "IconNames|"
+msgid "Signal"
+msgstr "Signal"
+
+msgctxt "IconNames|"
+msgid "Sligro"
+msgstr "Sligro"
+
+msgctxt "IconNames|"
+msgid "Starburst"
+msgstr "Starburst"
+
+msgctxt "IconNames|"
+msgid "Tibber"
+msgstr "Tibber"
+
+msgctxt "IconNames|"
+msgid "TransIP"
+msgstr "TransIP"
+
+msgctxt "IconNames|"
+msgid "laurel3-gold"
+msgstr "laurel3-gold"
+
+msgctxt "IconNames|"
+msgid "quintes"
+msgstr "quintes"
+
+msgctxt "IconNames|"
+msgid "signal"
+msgstr "signal"
+
+msgctxt "IconNames|"
+msgid "bank"
+msgstr "bank"
+
+msgctxt "IconNames|"
+msgid "banknote"
+msgstr "banknote"
+
+msgctxt "IconNames|"
+msgid "briefcase"
+msgstr "briefcase"
+
+msgctxt "IconNames|"
+msgid "car"
+msgstr "car"
+
+msgctxt "IconNames|"
+msgid "card"
+msgstr "card"
+
+msgctxt "IconNames|"
+msgid "cart"
+msgstr "cart"
+
+msgctxt "IconNames|"
+msgid "cloud"
+msgstr "cloud"
+
+msgctxt "IconNames|"
+msgid "computer"
+msgstr "computer"
+
+msgctxt "IconNames|"
+msgid "documents"
+msgstr "documents"
+
+msgctxt "IconNames|"
+msgid "dollar"
+msgstr "dollar"
+
+msgctxt "IconNames|"
+msgid "envelope"
+msgstr "envelope"
+
+msgctxt "IconNames|"
+msgid "euro"
+msgstr "euro"
+
+msgctxt "IconNames|"
+msgid "folder"
+msgstr "folder"
+
+msgctxt "IconNames|"
+msgid "game"
+msgstr "game"
+
+msgctxt "IconNames|"
+msgid "globe"
+msgstr "globe"
+
+msgctxt "IconNames|"
+msgid "heart"
+msgstr "heart"
+
+msgctxt "IconNames|"
+msgid "house"
+msgstr "house"
+
+msgctxt "IconNames|"
+msgid "identity"
+msgstr "identity"
+
+msgctxt "IconNames|"
+msgid "login"
+msgstr "login"
+
+msgctxt "IconNames|"
+msgid "miscellaneous"
+msgstr "miscellaneous"
+
+msgctxt "IconNames|"
+msgid "note"
+msgstr "note"
+
+msgctxt "IconNames|"
+msgid "pass"
+msgstr "pass"
+
+msgctxt "IconNames|"
+msgid "password"
+msgstr "password"
+
+msgctxt "IconNames|"
+msgid "phone"
+msgstr "phone"
+
+msgctxt "IconNames|"
+msgid "plane"
+msgstr "plane"
+
+msgctxt "IconNames|"
+msgid "school"
+msgstr "school"
+
+msgctxt "IconNames|"
+msgid "server"
+msgstr "server"
+
+msgctxt "IconNames|"
+msgid "shield"
+msgstr "shield"
+
+msgctxt "IconNames|"
+msgid "uncategorized"
+msgstr "uncategorised"
+
+msgctxt "IconNames|"
+msgid "wifi"
+msgstr "wifi"
+
+msgctxt "IconNames|"
+msgid "A"
+msgstr "A"
+
+msgctxt "IconNames|"
+msgid "B"
+msgstr "B"
+
+msgctxt "IconNames|"
+msgid "C"
+msgstr "C"
+
+msgctxt "IconNames|"
+msgid "D"
+msgstr "D"
+
+msgctxt "IconNames|"
+msgid "E"
+msgstr "E"
+
+msgctxt "IconNames|"
+msgid "F"
+msgstr "F"
+
+msgctxt "IconNames|"
+msgid "G"
+msgstr "G"
+
+msgctxt "IconNames|"
+msgid "H"
+msgstr "H"
+
+msgctxt "IconNames|"
+msgid "I"
+msgstr "I"
+
+msgctxt "IconNames|"
+msgid "J"
+msgstr "J"
+
+msgctxt "IconNames|"
+msgid "K"
+msgstr "K"
+
+msgctxt "IconNames|"
+msgid "L"
+msgstr "L"
+
+msgctxt "IconNames|"
+msgid "M"
+msgstr "M"
+
+msgctxt "IconNames|"
+msgid "N"
+msgstr "N"
+
+msgctxt "IconNames|"
+msgid "O"
+msgstr "O"
+
+msgctxt "IconNames|"
+msgid "P"
+msgstr "P"
+
+msgctxt "IconNames|"
+msgid "Q"
+msgstr "Q"
+
+msgctxt "IconNames|"
+msgid "R"
+msgstr "R"
+
+msgctxt "IconNames|"
+msgid "S"
+msgstr "S"
+
+msgctxt "IconNames|"
+msgid "T"
+msgstr "T"
+
+msgctxt "IconNames|"
+msgid "U"
+msgstr "U"
+
+msgctxt "IconNames|"
+msgid "V"
+msgstr "V"
+
+msgctxt "IconNames|"
+msgid "W"
+msgstr "W"
+
+msgctxt "IconNames|"
+msgid "X"
+msgstr "X"
+
+msgctxt "IconNames|"
+msgid "Y"
+msgstr "Y"
+
+msgctxt "IconNames|"
+msgid "Z"
+msgstr "Z"
+
+msgctxt "IconNames|"
+msgid "a"
+msgstr "a"
+
+msgctxt "IconNames|"
+msgid "b"
+msgstr "b"
+
+msgctxt "IconNames|"
+msgid "c"
+msgstr "c"
+
+msgctxt "IconNames|"
+msgid "d"
+msgstr "d"
+
+msgctxt "IconNames|"
+msgid "e"
+msgstr "e"
+
+msgctxt "IconNames|"
+msgid "f"
+msgstr "f"
+
+msgctxt "IconNames|"
+msgid "g"
+msgstr "g"
+
+msgctxt "IconNames|"
+msgid "h"
+msgstr "h"
+
+msgctxt "IconNames|"
+msgid "i"
+msgstr "i"
+
+msgctxt "IconNames|"
+msgid "j"
+msgstr "j"
+
+msgctxt "IconNames|"
+msgid "k"
+msgstr "k"
+
+msgctxt "IconNames|"
+msgid "l"
+msgstr "l"
+
+msgctxt "IconNames|"
+msgid "m"
+msgstr "m"
+
+msgctxt "IconNames|"
+msgid "n"
+msgstr "n"
+
+msgctxt "IconNames|"
+msgid "o"
+msgstr "o"
+
+msgctxt "IconNames|"
+msgid "p"
+msgstr "p"
+
+msgctxt "IconNames|"
+msgid "q"
+msgstr "q"
+
+msgctxt "IconNames|"
+msgid "r"
+msgstr "r"
+
+msgctxt "IconNames|"
+msgid "s"
+msgstr "s"
+
+msgctxt "IconNames|"
+msgid "t"
+msgstr "t"
+
+msgctxt "IconNames|"
+msgid "u"
+msgstr "u"
+
+msgctxt "IconNames|"
+msgid "v"
+msgstr "v"
+
+msgctxt "IconNames|"
+msgid "w"
+msgstr "w"
+
+msgctxt "IconNames|"
+msgid "x"
+msgstr "x"
+
+msgctxt "IconNames|"
+msgid "y"
+msgstr "y"
+
+msgctxt "IconNames|"
+msgid "z"
+msgstr "z"
+
+msgctxt "IconNames|"
+msgid "0"
+msgstr "0"
+
+msgctxt "IconNames|"
+msgid "1"
+msgstr "1"
+
+msgctxt "IconNames|"
+msgid "2"
+msgstr "2"
+
+msgctxt "IconNames|"
+msgid "3"
+msgstr "3"
+
+msgctxt "IconNames|"
+msgid "4"
+msgstr "4"
+
+msgctxt "IconNames|"
+msgid "5"
+msgstr "5"
+
+msgctxt "IconNames|"
+msgid "6"
+msgstr "6"
+
+msgctxt "IconNames|"
+msgid "7"
+msgstr "7"
+
+msgctxt "IconNames|"
+msgid "8"
+msgstr "8"
+
+msgctxt "IconNames|"
+msgid "9"
+msgstr "9"
+
+msgctxt "IconPicker|"
+msgid "Choose Icon"
+msgstr "Choose Icon"
+
+msgctxt "IconPicker|"
+msgid "Search"
+msgstr "Search"
+
+msgctxt "IconPicker|"
+msgid "Custom Icons"
+msgstr "Custom Icons"
+
+msgctxt "IconPicker|"
+msgid "Default icon"
+msgstr "Default icon"
+
+msgctxt "IconPicker|"
+msgid "Add Custom Icon"
+msgstr "Add Custom Icon"
+
+msgctxt "IconPicker|"
+msgid "Delete icon"
+msgstr "Delete icon"
+
+msgctxt "IconPicker|"
+msgid "Pictures (*.jpg *.jpeg *.png *.bmp *.ico *.svg)"
+msgstr "Pictures (*.jpg *.jpeg *.png *.bmp *.ico *.svg)"
+
+#, qt-format
+msgctxt "IconPicker|"
+msgid ""
+"This icon is used by %n item(s). They will get their category's icon "
+"instead. Delete it?"
+msgid_plural ""
+"This icon is used by %n item(s). They will get their category's icon "
+"instead. Delete it?"
+msgstr[0] ""
+"This icon is used by %n item. It will get its category's icon instead. "
+"Delete it?"
+msgstr[1] ""
+"This icon is used by %n items. They will get their category's icon instead. "
+"Delete it?"
+
+msgctxt "IconSections|"
+msgid "Web"
+msgstr "Web"
+
+msgctxt "IconSections|"
+msgid "Credit Card"
+msgstr "Credit Card"
+
+msgctxt "IconSections|"
+msgid "Miscellaneous"
+msgstr "Miscellaneous"
+
+msgctxt "IconSections|"
+msgid "Categories"
+msgstr "Categories"
+
+msgctxt "IconSections|"
+msgid "Uppercase"
+msgstr "Uppercase"
+
+msgctxt "IconSections|"
+msgid "Lowercase"
+msgstr "Lowercase"
+
+msgctxt "IconSections|"
+msgid "Digits"
+msgstr "Digits"
+
+msgctxt "ImportWindow|"
+msgid "Import"
+msgstr "Import"
+
+msgctxt "ImportWindow|"
+msgid "Next…"
+msgstr "Next…"
+
+#, qt-format
+msgctxt "ImportWindow|"
+msgid "Import into “%1” from:"
+msgstr "Import into “%1” from:"
+
+msgctxt "ImportWindow|"
+msgid "Another vault"
+msgstr "Another vault"
+
+msgctxt "ImportWindow|"
+msgid "Choose the vault…"
+msgstr "Choose the vault…"
+
+msgctxt "ImportWindow|"
+msgid "Browse…"
+msgstr "Browse…"
+
+#, qt-format
+msgctxt "ImportWindow|"
+msgid "An export of %1"
+msgstr "An export of %1"
+
+#, qt-format
+msgctxt "ImportWindow|"
+msgid ""
+"It holds %1 item(s), %2 attachment(s), %3 category(ies) and %4 template(s) "
+"of its own. They are added to “%5”. An item “%5” already has is never "
+"written over: when it differs, you choose afterwards."
+msgstr ""
+"It holds %1 item(s), %2 attachment(s), %3 category(ies) and %4 template(s) "
+"of its own. They are added to “%5”. An item “%5” already has is never "
+"written over: when it differs, you choose afterwards."
+
+#, qt-format
+msgctxt "ImportWindow|"
+msgid "Choose the export of %1"
+msgstr "Choose the export of %1"
+
+msgctxt "ImportWindow|"
+msgid "JSON exports (*.json)"
+msgstr "JSON exports (*.json)"
+
+msgctxt "ImportWindow|"
+msgid "All files (*)"
+msgstr "All files (*)"
+
+msgctxt "ImportWindow|"
+msgid "Choose the vault to import"
+msgstr "Choose the vault to import"
+
+msgctxt "ImportWindow|"
+msgid "Chrono Vault vaults (*.chronovault)"
+msgstr "Chrono Vault vaults (*.chronovault)"
+
+msgctxt "ItemDetails|"
+msgid "Remove from Favorites"
+msgstr "Remove from Favourites"
+
+msgctxt "ItemDetails|"
+msgid "Add to Favorites"
+msgstr "Add to Favourites"
+
+msgctxt "ItemDetails|"
+msgid "Edit"
+msgstr "Edit"
+
+msgctxt "ItemDetails|"
+msgid "Unarchive"
+msgstr "Unarchive"
+
+msgctxt "ItemDetails|"
+msgid "Archive"
+msgstr "Archive"
+
+msgctxt "ItemDetails|"
+msgid "Restore"
+msgstr "Restore"
+
+msgctxt "ItemDetails|"
+msgid "Move to Trash"
+msgstr "Move to Trash"
+
+msgctxt "ItemDetails|"
+msgid "This item is in the Trash."
+msgstr "This item is in the Trash."
+
+msgctxt "ItemDetails|"
+msgid "This item is archived."
+msgstr "This item is archived."
+
+msgctxt "ItemDetails|"
+msgid "Delete Permanently…"
+msgstr "Delete Permanently…"
+
+msgctxt "ItemDetails|"
+msgid "Note"
+msgstr "Note"
+
+msgctxt "ItemDetails|"
+msgid "Last Modified:"
+msgstr "Last Modified:"
+
+msgctxt "ItemDetails|"
+msgid "Created:"
+msgstr "Created:"
+
+msgctxt "ItemDetails|"
+msgid "Autosubmit Login"
+msgstr "Autosubmit Login"
+
+#, qt-format
+msgctxt "ItemDetails|"
+msgid "History of “%1”"
+msgstr "History of “%1”"
+
+msgctxt "ItemDetails|"
+msgid "Copy"
+msgstr "Copy"
+
+msgctxt "ItemDetails|"
+msgid "Hide"
+msgstr "Hide"
+
+msgctxt "ItemDetails|"
+msgid "Show"
+msgstr "Show"
+
+msgctxt "ItemDetails|"
+msgid "Save as…"
+msgstr "Save as…"
+
+msgctxt "ItemDetails|"
+msgid "This item has a sync conflict."
+msgstr "This item has a sync conflict."
+
+msgctxt "ItemDetails|"
+msgid "Settle…"
+msgstr "Settle…"
+
+msgctxt "ItemDetails|"
+msgid "Save the attachment"
+msgstr "Save the attachment"
+
+msgctxt "ItemEditor|"
+msgid "New field"
+msgstr "New field"
+
+msgctxt "ItemEditor|"
+msgid "Title of the note"
+msgstr "Title of the note"
+
+msgctxt "ItemEditor|"
+msgid "Title, for example the site's name"
+msgstr "Title, for example the site's name"
+
+msgctxt "ItemEditor|"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "ItemEditor|"
+msgid "Remove this tag"
+msgstr "Remove this tag"
+
+msgctxt "ItemEditor|"
+msgid "Add a tag, for example Work/Servers, and press Enter"
+msgstr "Add a tag, for example Work/Servers, and press Enter"
+
+msgctxt "ItemEditor|"
+msgid "Attachments"
+msgstr "Attachments"
+
+msgctxt "ItemEditor|"
+msgid "Remove"
+msgstr "Remove"
+
+msgctxt "ItemEditor|"
+msgid "Reading the file…"
+msgstr "Reading the file…"
+
+msgctxt "ItemEditor|"
+msgid "Save"
+msgstr "Save"
+
+msgctxt "ItemEditor|"
+msgid "Text"
+msgstr "Text"
+
+msgctxt "ItemEditor|"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "ItemEditor|"
+msgid "Username"
+msgstr "Username"
+
+msgctxt "ItemEditor|"
+msgid "Phone"
+msgstr "Phone"
+
+msgctxt "ItemEditor|"
+msgid "Date"
+msgstr "Date"
+
+msgctxt "ItemEditor|"
+msgid "PIN"
+msgstr "PIN"
+
+msgctxt "ItemEditor|"
+msgid "New section"
+msgstr "New section"
+
+msgctxt "ItemEditor|"
+msgid "Section"
+msgstr "Section"
+
+msgctxt "ItemEditor|"
+msgid "Cancel"
+msgstr "Cancel"
+
+msgctxt "ItemEditor|"
+msgid "Add an attachment"
+msgstr "Add an attachment"
+
+msgctxt "ItemEditor|"
+msgid "Save your changes?"
+msgstr "Save your changes?"
+
+#, qt-format
+msgctxt "ItemEditor|"
+msgid "“%1” has changes that are not saved yet."
+msgstr "“%1” has changes that are not saved yet."
+
+msgctxt "ItemEditor|"
+msgid "A file is being read"
+msgstr "A file is being read"
+
+msgctxt "ItemEditor|"
+msgid "Numeric"
+msgstr "Numeric"
+
+msgctxt "ItemEditor|"
+msgid "Email"
+msgstr "Email"
+
+msgctxt "ItemEditor|"
+msgid "URL"
+msgstr "URL"
+
+msgctxt "ItemEditor|"
+msgid "One-time Code"
+msgstr "One-time Code"
+
+msgctxt "ItemEditor|"
+msgid "Multiline"
+msgstr "Multiline"
+
+msgctxt "ItemEditor|"
+msgid "Cardholder Name"
+msgstr "Cardholder Name"
+
+msgctxt "ItemEditor|"
+msgid "Card Number"
+msgstr "Card Number"
+
+msgctxt "ItemEditor|"
+msgid "CVC"
+msgstr "CVC"
+
+msgctxt "ItemEditor|"
+msgid "Card PIN"
+msgstr "Card PIN"
+
+msgctxt "ItemEditor|"
+msgid "Expiry Date"
+msgstr "Expiry Date"
+
+msgctxt "ItemEditor|"
+msgid "Bank Name"
+msgstr "Bank Name"
+
+msgctxt "ItemEditor|"
+msgid "Transaction Password"
+msgstr "Transaction Password"
+
+msgctxt "ItemEditor|"
+msgid "Card Type"
+msgstr "Card Type"
+
+msgctxt "ItemEditor|"
+msgid "Valid From"
+msgstr "Valid From"
+
+msgctxt "ItemEditor|"
+msgid "Add"
+msgstr "Add"
+
+msgctxt "ItemEditor|"
+msgid "Attachment"
+msgstr "Attachment"
+
+msgctxt "ItemEditor|"
+msgid "Field"
+msgstr "Field"
+
+msgctxt "ItemEditor|"
+msgid "Change the icon"
+msgstr "Change the icon"
+
+msgctxt "ItemEditor|"
+msgid "Enter secret key"
+msgstr "Enter secret key"
+
+msgctxt "ItemEditor|"
+msgid "Generate"
+msgstr "Generate"
+
+msgctxt "ItemEditor|"
+msgid "Notes"
+msgstr "Notes"
+
+msgctxt "ItemEditor|"
+msgid "Add Note"
+msgstr "Add Note"
+
+msgctxt "ItemEditor|"
+msgid "Field Options"
+msgstr "Field Options"
+
+msgctxt "ItemEditor|"
+msgid "Delete Field"
+msgstr "Delete Field"
+
+msgctxt "ItemEditor|"
+msgid "Section Name"
+msgstr "Section Name"
+
+msgctxt "ItemEditor|"
+msgid "Field Name"
+msgstr "Field Name"
+
+msgctxt "ItemEditor|"
+msgid "Field Type"
+msgstr "Field Type"
+
+msgctxt "ItemEditor|"
+msgid "Sensitive"
+msgstr "Sensitive"
+
+msgctxt "ItemEditor|"
+msgid "The file you added is still being read. Try again in a moment."
+msgstr "The file you added is still being read. Try again in a moment."
+
+msgctxt "ItemIcons|"
+msgid "That picture could not be found."
+msgstr "That picture could not be found."
+
+msgctxt "ItemIcons|"
+msgid "That picture is larger than 5 MB. Choose a smaller one."
+msgstr "That picture is larger than 5 MB. Choose a smaller one."
+
+msgctxt "ItemIcons|"
+msgid "That file could not be read as a picture."
+msgstr "That file could not be read as a picture."
+
+msgctxt "ItemIcons|"
+msgid "Choose a JPG, PNG, BMP, ICO or SVG picture."
+msgstr "Choose a JPG, PNG, BMP, ICO or SVG picture."
+
+#, qt-format
+msgctxt "Main|"
+msgid "Chrono Vault %1"
+msgstr "Chrono Vault %1"
+
+msgctxt "Main|"
+msgid "&File"
+msgstr "&File"
+
+msgctxt "Main|"
+msgid "Quit"
+msgstr "Quit"
+
+msgctxt "Main|"
+msgid "&View"
+msgstr "&View"
+
+msgctxt "Main|"
+msgid "&Item"
+msgstr "&Item"
+
+msgctxt "Main|"
+msgid "Move to Trash"
+msgstr "Move to Trash"
+
+msgctxt "Main|"
+msgid "&Tools"
+msgstr "&Tools"
+
+msgctxt "Main|"
+msgid "&Help"
+msgstr "&Help"
+
+msgctxt "Main|"
+msgid "New Item"
+msgstr "New Item"
+
+msgctxt "Main|"
+msgid "Generate Password"
+msgstr "Generate Password"
+
+msgctxt "Main|"
+msgid "Lock the vault"
+msgstr "Lock the vault"
+
+msgctxt "Main|"
+msgid "Collapse or expand the sidebar"
+msgstr "Collapse or expand the sidebar"
+
+msgctxt "Main|"
+msgid "New vault"
+msgstr "New vault"
+
+msgctxt "Main|"
+msgid "Open vault"
+msgstr "Open vault"
+
+msgctxt "Main|"
+msgid "Change Master Password"
+msgstr "Change Master Password"
+
+msgctxt "Main|"
+msgid "Backup"
+msgstr "Backup"
+
+msgctxt "Main|"
+msgid "Restore"
+msgstr "Restore"
+
+msgctxt "Main|"
+msgid "Import"
+msgstr "Import"
+
+msgctxt "Main|"
+msgid "Export"
+msgstr "Export"
+
+msgctxt "Main|"
+msgid "Show Item Counts"
+msgstr "Show Item Counts"
+
+msgctxt "Main|"
+msgid "Hide Sidebar"
+msgstr "Hide Sidebar"
+
+msgctxt "Main|"
+msgid "Hide Sensitive"
+msgstr "Hide Sensitive"
+
+msgctxt "Main|"
+msgid "Categories"
+msgstr "Categories"
+
+msgctxt "Main|"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "Main|"
+msgid "Audit"
+msgstr "Audit"
+
+msgctxt "Main|"
+msgid "Others"
+msgstr "Others"
+
+msgctxt "Main|"
+msgid "Remove from Favorites"
+msgstr "Remove from Favourites"
+
+msgctxt "Main|"
+msgid "Add to Favorites"
+msgstr "Add to Favourites"
+
+msgctxt "Main|"
+msgid "Archive"
+msgstr "Archive"
+
+msgctxt "Main|"
+msgid "Unarchive"
+msgstr "Unarchive"
+
+msgctxt "Main|"
+msgid "Include in Audit"
+msgstr "Include in Audit"
+
+msgctxt "Main|"
+msgid "Exclude from Audit"
+msgstr "Exclude from Audit"
+
+msgctxt "Main|"
+msgid "Delete Permanently…"
+msgstr "Delete Permanently…"
+
+msgctxt "Main|"
+msgid "Copy Username"
+msgstr "Copy Username"
+
+msgctxt "Main|"
+msgid "Copy E-mail"
+msgstr "Copy E-mail"
+
+msgctxt "Main|"
+msgid "Copy Password"
+msgstr "Copy Password"
+
+msgctxt "Main|"
+msgid "Show Passwords"
+msgstr "Show Passwords"
+
+msgctxt "Main|"
+msgid "Copy URL"
+msgstr "Copy URL"
+
+msgctxt "Main|"
+msgid "Copy OTP"
+msgstr "Copy OTP"
+
+msgctxt "Main|"
+msgid "Launch URL"
+msgstr "Launch URL"
+
+msgctxt "Main|"
+msgid "Vault not found"
+msgstr "Vault not found"
+
+msgctxt "Main|"
+msgid "Forget"
+msgstr "Forget"
+
+msgctxt "Main|"
+msgid "Find vault…"
+msgstr "Find vault…"
+
+msgctxt "Main|"
+msgid "Retry"
+msgstr "Retry"
+
+msgctxt "Main|"
+msgid "Close"
+msgstr "Close"
+
+msgctxt "Main|"
+msgid "Cancel"
+msgstr "Cancel"
+
+#, qt-format
+msgctxt "Main|"
+msgid ""
+"The vault “%1” is no longer on the server. It may have been moved, renamed "
+"or deleted on another device."
+msgstr ""
+"The vault “%1” is no longer on the server. It may have been moved, renamed "
+"or deleted on another device."
+
+#, qt-format
+msgctxt "Main|"
+msgid ""
+"The vault “%1” is not found. It may have been moved, renamed or deleted, or "
+"the drive or storage it is on cannot be reached now."
+msgstr ""
+"The vault “%1” is not found. It may have been moved, renamed or deleted, or "
+"the drive or storage it is on cannot be reached now."
+
+msgctxt "Main|"
+msgid "Sign in to Google Drive"
+msgstr "Sign in to Google Drive"
+
+msgctxt "Main|"
+msgid "Sign in with Google"
+msgstr "Sign in with Google"
+
+#, qt-format
+msgctxt "Main|"
+msgid ""
+"“%1” is kept on Google Drive, and Chrono Vault must sign in to Google again "
+"to synchronize it. Sign in with Google opens your web browser."
+msgstr ""
+"“%1” is kept on Google Drive, and Chrono Vault must sign in to Google again "
+"to synchronise it. Sign in with Google opens your web browser."
+
+msgctxt "Main|"
+msgid "Lock vault"
+msgstr "Lock vault"
+
+msgctxt "Main|"
+msgid "Sync Now"
+msgstr "Sync Now"
+
+msgctxt "Main|"
+msgid "Sync Conflicts…"
+msgstr "Sync Conflicts…"
+
+msgctxt "Main|"
+msgid "Clear Clipboard"
+msgstr "Clear Clipboard"
+
+msgctxt "Main|"
+msgid "Options"
+msgstr "Options"
+
+msgctxt "Main|"
+msgid "Check for updates"
+msgstr "Check for updates"
+
+msgctxt "Main|"
+msgid "Support website"
+msgstr "Support website"
+
+msgctxt "Main|"
+msgid "Keyboard shortcuts…"
+msgstr "Keyboard shortcuts…"
+
+msgctxt "Main|"
+msgid "About"
+msgstr "About"
+
+msgctxt "Main|"
+msgid "Copy"
+msgstr "Copy"
+
+msgctxt "Main|"
+msgid "A change is not saved"
+msgstr "A change is not saved"
+
+msgctxt "Main|"
+msgid ""
+"Your last change could not be saved. If you quit now, it is lost. The vault "
+"on disk is unchanged."
+msgstr ""
+"Your last change could not be saved. If you quit now, it is lost. The vault "
+"on disk is unchanged."
+
+msgctxt "Main|"
+msgid ""
+"This vault holds a change that could not be saved yet; unlocking it saves "
+"it. If you quit now, it is lost."
+msgstr ""
+"This vault holds a change that could not be saved yet; unlocking it saves "
+"it. If you quit now, it is lost."
+
+msgctxt "Main|"
+msgid "A change is not saved yet. The vault on disk is unchanged."
+msgstr "A change is not saved yet. The vault on disk is unchanged."
+
+msgctxt "Main|"
+msgid "Try saving again"
+msgstr "Try saving again"
+
+msgctxt "Main|"
+msgid "Trust this certificate?"
+msgstr "Trust this certificate?"
+
+msgctxt "Main|"
+msgid "Trust it"
+msgstr "Trust it"
+
+msgctxt "Main|"
+msgid ""
+"The WebDAV server's certificate is not trusted by this system. Trust it only "
+"when it is your server's. Its SHA-256 fingerprint:"
+msgstr ""
+"The WebDAV server's certificate is not trusted by this system. Trust it only "
+"when it is your server's. Its SHA-256 fingerprint:"
+
+msgctxt "MasterPasswordWindow|"
+msgid "Change master password or keyfile"
+msgstr "Change master password or keyfile"
+
+msgctxt "MasterPasswordWindow|"
+msgid "Current master password"
+msgstr "Current master password"
+
+msgctxt "MasterPasswordWindow|"
+msgid "New master password"
+msgstr "New master password"
+
+msgctxt "MasterPasswordWindow|"
+msgid "The same password again"
+msgstr "The same password again"
+
+msgctxt "MasterPasswordWindow|"
+msgid "The two passwords are not the same yet."
+msgstr "The two passwords are not the same yet."
+
+msgctxt "MasterPasswordWindow|"
+msgid "Also lock the vault with a keyfile"
+msgstr "Also lock the vault with a keyfile"
+
+msgctxt "MasterPasswordWindow|"
+msgid ""
+"Without its keyfile the vault cannot be opened, not even with the right "
+"password. Keep a copy of the keyfile somewhere safe, apart from the vault."
+msgstr ""
+"Without its keyfile the vault cannot be opened, not even with the right "
+"password. Keep a copy of the keyfile somewhere safe, apart from the vault."
+
+msgctxt "MasterPasswordWindow|"
+msgid "No keyfile chosen yet."
+msgstr "No keyfile chosen yet."
+
+#, qt-format
+msgctxt "MasterPasswordWindow|"
+msgid "Keyfile: %1"
+msgstr "Keyfile: %1"
+
+msgctxt "MasterPasswordWindow|"
+msgid "Choose a keyfile…"
+msgstr "Choose a keyfile…"
+
+msgctxt "MasterPasswordWindow|"
+msgid "Make a new keyfile…"
+msgstr "Make a new keyfile…"
+
+msgctxt "MasterPasswordWindow|"
+msgid "Choose a keyfile"
+msgstr "Choose a keyfile"
+
+msgctxt "MasterPasswordWindow|"
+msgid "Where should the new keyfile be kept?"
+msgstr "Where should the new keyfile be kept?"
+
+msgctxt "MasterPasswordWindow|"
+msgid "Chrono Vault keyfiles (*.chronovaultkey)"
+msgstr "Chrono Vault keyfiles (*.chronovaultkey)"
+
+msgctxt "Padlock|"
+msgid "Open"
+msgstr "Open"
+
+msgctxt "Padlock|"
+msgid "Locked"
+msgstr "Locked"
+
+msgctxt "Padlock|"
+msgid "Closed"
+msgstr "Closed"
+
+msgctxt "Padlock|"
+msgid "Not found"
+msgstr "Not found"
+
+msgctxt "PasswordField|"
+msgid "Hide the password"
+msgstr "Hide the password"
+
+msgctxt "PasswordField|"
+msgid "Show the password"
+msgstr "Show the password"
+
+msgctxt "ProgramShortcuts|"
+msgid "File"
+msgstr "File"
+
+msgctxt "ProgramShortcuts|"
+msgid "New vault"
+msgstr "New vault"
+
+msgctxt "ProgramShortcuts|"
+msgid "Open vault"
+msgstr "Open vault"
+
+msgctxt "ProgramShortcuts|"
+msgid "Lock vault"
+msgstr "Lock vault"
+
+msgctxt "ProgramShortcuts|"
+msgid "Change Master Password"
+msgstr "Change Master Password"
+
+msgctxt "ProgramShortcuts|"
+msgid "Import"
+msgstr "Import"
+
+msgctxt "ProgramShortcuts|"
+msgid "Export"
+msgstr "Export"
+
+msgctxt "ProgramShortcuts|"
+msgid "Quit"
+msgstr "Quit"
+
+msgctxt "ProgramShortcuts|"
+msgid "View"
+msgstr "View"
+
+msgctxt "ProgramShortcuts|"
+msgid "Show Item Counts"
+msgstr "Show Item Counts"
+
+msgctxt "ProgramShortcuts|"
+msgid "Hide Sidebar"
+msgstr "Hide Sidebar"
+
+msgctxt "ProgramShortcuts|"
+msgid "Collapse or expand the sidebar"
+msgstr "Collapse or expand the sidebar"
+
+msgctxt "ProgramShortcuts|"
+msgid "Hide Sensitive"
+msgstr "Hide Sensitive"
+
+msgctxt "ProgramShortcuts|"
+msgid "Categories"
+msgstr "Categories"
+
+msgctxt "ProgramShortcuts|"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "ProgramShortcuts|"
+msgid "Audit"
+msgstr "Audit"
+
+msgctxt "ProgramShortcuts|"
+msgid "Others"
+msgstr "Others"
+
+msgctxt "ProgramShortcuts|"
+msgid "Item"
+msgstr "Item"
+
+msgctxt "ProgramShortcuts|"
+msgid "Archive"
+msgstr "Archive"
+
+msgctxt "ProgramShortcuts|"
+msgid "Move to Trash"
+msgstr "Move to Trash"
+
+msgctxt "ProgramShortcuts|"
+msgid "Delete Permanently…"
+msgstr "Delete Permanently…"
+
+msgctxt "ProgramShortcuts|"
+msgid "Copy Username"
+msgstr "Copy Username"
+
+msgctxt "ProgramShortcuts|"
+msgid "Copy E-mail"
+msgstr "Copy E-mail"
+
+msgctxt "ProgramShortcuts|"
+msgid "Copy Password"
+msgstr "Copy Password"
+
+msgctxt "ProgramShortcuts|"
+msgid "Show Passwords"
+msgstr "Show Passwords"
+
+msgctxt "ProgramShortcuts|"
+msgid "Copy URL"
+msgstr "Copy URL"
+
+msgctxt "ProgramShortcuts|"
+msgid "Copy OTP"
+msgstr "Copy OTP"
+
+msgctxt "ProgramShortcuts|"
+msgid "Launch URL"
+msgstr "Launch URL"
+
+msgctxt "ProgramShortcuts|"
+msgid "Tools"
+msgstr "Tools"
+
+msgctxt "ProgramShortcuts|"
+msgid "Sync Now"
+msgstr "Sync Now"
+
+msgctxt "ProgramShortcuts|"
+msgid "Clear Clipboard"
+msgstr "Clear Clipboard"
+
+msgctxt "ProgramShortcuts|"
+msgid "Generate Password"
+msgstr "Generate Password"
+
+msgctxt "ProgramShortcuts|"
+msgid "Options"
+msgstr "Options"
+
+msgctxt "ProgramShortcuts|"
+msgid "Help"
+msgstr "Help"
+
+msgctxt "ProgramShortcuts|"
+msgid "Check for updates"
+msgstr "Check for updates"
+
+msgctxt "ProgramShortcuts|"
+msgid "Support website"
+msgstr "Support website"
+
+msgctxt "ProgramShortcuts|"
+msgid "Keyboard shortcuts…"
+msgstr "Keyboard shortcuts…"
+
+msgctxt "ProgramShortcuts|"
+msgid "About"
+msgstr "About"
+
+msgctxt "QuickUnlock|"
+msgid "fingerprint"
+msgstr "fingerprint"
+
+msgctxt "QuickUnlock|"
+msgid "Touch the fingerprint reader…"
+msgstr "Touch the fingerprint reader…"
+
+msgctxt "QuickUnlock|"
+msgid "The key could not be kept in the desktop keyring."
+msgstr "The key could not be kept in the desktop keyring."
+
+msgctxt "QuickUnlock|"
+msgid "The keyring did not give the key back."
+msgstr "The keyring did not give the key back."
+
+msgctxt "QuickUnlock|"
+msgid "No fingerprint reader was found."
+msgstr "No fingerprint reader was found."
+
+msgctxt "QuickUnlock|"
+msgid "The fingerprint reader is in use by another program."
+msgstr "The fingerprint reader is in use by another program."
+
+msgctxt "QuickUnlock|"
+msgid "The fingerprint reader refused to start."
+msgstr "The fingerprint reader refused to start."
+
+msgctxt "QuickUnlock|"
+msgid "The fingerprint reader reported an error."
+msgstr "The fingerprint reader reported an error."
+
+msgctxt "QuickUnlock|"
+msgid "Windows Hello"
+msgstr "Windows Hello"
+
+msgctxt "QuickUnlock|"
+msgid "Confirm it is you in the Windows Hello window…"
+msgstr "Confirm it is you in the Windows Hello window…"
+
+msgctxt "QuickUnlock|"
+msgid "Turn on Windows Hello for Chrono Vault"
+msgstr "Turn on Windows Hello for Chrono Vault"
+
+msgctxt "QuickUnlock|"
+msgid "Unlock Chrono Vault"
+msgstr "Unlock Chrono Vault"
+
+msgctxt "QuickUnlock|"
+msgid "The key could not be kept for this vault."
+msgstr "The key could not be kept for this vault."
+
+msgctxt "SettingsWindow|"
+msgid ""
+"Chrono Vault could not be set to start at startup. The other settings are "
+"kept."
+msgstr ""
+"Chrono Vault could not be set to start at startup. The other settings are "
+"kept."
+
+msgctxt "SettingsWindow|"
+msgid "Security"
+msgstr "Security"
+
+msgctxt "SettingsWindow|"
+msgid "Keep Chrono Vault running in the system tray"
+msgstr "Keep Chrono Vault running in the system tray"
+
+msgctxt "SettingsWindow|"
+msgid "Start Chrono Vault at startup"
+msgstr "Start Chrono Vault at startup"
+
+msgctxt "SettingsWindow|"
+msgid "Vaults"
+msgstr "Vaults"
+
+msgctxt "SettingsWindow|"
+msgid "Start Chrono Vault minimized"
+msgstr "Start Chrono Vault minimised"
+
+msgctxt "SettingsWindow|"
+msgid "Use the Esc key to exit the program"
+msgstr "Use the Esc key to exit the program"
+
+msgctxt "SettingsWindow|"
+msgid "Never"
+msgstr "Never"
+
+msgctxt "SettingsWindow|"
+msgid "Categories"
+msgstr "Categories"
+
+msgctxt "SettingsWindow|"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "SettingsWindow|"
+msgid "Templates"
+msgstr "Templates"
+
+msgctxt "SettingsWindow|"
+msgid ""
+"This desktop has no system tray, so closing the window ends Chrono Vault."
+msgstr ""
+"This desktop has no system tray, so closing the window ends Chrono Vault."
+
+msgctxt "SettingsWindow|"
+msgid "Change the Master Password"
+msgstr "Change the Master Password"
+
+msgctxt "SettingsWindow|"
+msgid "Change"
+msgstr "Change"
+
+msgctxt "SettingsWindow|"
+msgid "Ask for the master password again, once every"
+msgstr "Ask for the master password again, once every"
+
+msgctxt "SettingsWindow|"
+msgid "Autolock when"
+msgstr "Autolock when"
+
+msgctxt "SettingsWindow|"
+msgid "Main window is closed"
+msgstr "Main window is closed"
+
+msgctxt "SettingsWindow|"
+msgid "Check for leaked passwords and breached websites"
+msgstr "Check for leaked passwords and breached websites"
+
+msgctxt "SettingsWindow|"
+msgid ""
+"With Have I Been Pwned. Of each password only the first 5 characters of its "
+"hash are sent, never the password itself. The list of breached websites is "
+"fetched whole."
+msgstr ""
+"With Have I Been Pwned. Of each password only the first 5 characters of its "
+"hash are sent, never the password itself. The list of breached websites is "
+"fetched whole."
+
+msgctxt "SettingsWindow|"
+msgid "Primary vault"
+msgstr "Primary vault"
+
+msgctxt "SettingsWindow|"
+msgid "Open"
+msgstr "Open"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "This computer: %1"
+msgstr "This computer: %1"
+
+msgctxt "SettingsWindow|"
+msgid ""
+"All settings are deleted, and Chrono Vault starts again. Your vaults stay, "
+"and so does the list of them."
+msgstr ""
+"All settings are deleted, and Chrono Vault starts again. Your vaults stay, "
+"and so does the list of them."
+
+msgctxt "SettingsWindow|"
+msgid "Starting and closing"
+msgstr "Starting and closing"
+
+msgctxt "SettingsWindow|"
+msgid "Items"
+msgstr "Items"
+
+msgctxt "SettingsWindow|"
+msgid "Clipboard"
+msgstr "Clipboard"
+
+msgctxt "SettingsWindow|"
+msgid "Drag to change the order"
+msgstr "Drag to change the order"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "Last synchronized: %1"
+msgstr "Last synchronised: %1"
+
+msgctxt "SettingsWindow|"
+msgid "Close"
+msgstr "Close"
+
+msgctxt "SettingsWindow|"
+msgid "Change PIN…"
+msgstr "Change PIN…"
+
+msgctxt "SettingsWindow|"
+msgid "Set PIN…"
+msgstr "Set PIN…"
+
+msgctxt "SettingsWindow|"
+msgid "Remove PIN…"
+msgstr "Remove PIN…"
+
+msgctxt "SettingsWindow|"
+msgid "Make primary vault"
+msgstr "Make primary vault"
+
+msgctxt "SettingsWindow|"
+msgid "Rename…"
+msgstr "Rename…"
+
+msgctxt "SettingsWindow|"
+msgid "Find vault…"
+msgstr "Find vault…"
+
+msgctxt "SettingsWindow|"
+msgid "Import…"
+msgstr "Import…"
+
+msgctxt "SettingsWindow|"
+msgid "Export…"
+msgstr "Export…"
+
+msgctxt "SettingsWindow|"
+msgid "Disconnect…"
+msgstr "Disconnect…"
+
+msgctxt "SettingsWindow|"
+msgid "Delete…"
+msgstr "Delete…"
+
+msgctxt "SettingsWindow|"
+msgid "Make primary"
+msgstr "Make primary"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid ""
+"Are you sure you want to make “%1” your primary vault? No passwords are "
+"moved: what is remembered in “%2” stays there."
+msgstr ""
+"Are you sure you want to make “%1” your primary vault? No passwords are "
+"moved: what is remembered in “%2” stays there."
+
+msgctxt "SettingsWindow|"
+msgid "Remove PIN"
+msgstr "Remove PIN"
+
+msgctxt "SettingsWindow|"
+msgid "Remove"
+msgstr "Remove"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid ""
+"Are you sure you want to remove the PIN of “%1”? After a lock, its password "
+"is asked instead."
+msgstr ""
+"Are you sure you want to remove the PIN of “%1”? After a lock, its password "
+"is asked instead."
+
+msgctxt "SettingsWindow|"
+msgid "Rename vault"
+msgstr "Rename vault"
+
+msgctxt "SettingsWindow|"
+msgid "Rename"
+msgstr "Rename"
+
+msgctxt "SettingsWindow|"
+msgid "Rename the vault"
+msgstr "Rename the vault"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "Synchronizing “%1”…"
+msgstr "Synchronising “%1”…"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "Renaming “%1”…"
+msgstr "Renaming “%1”…"
+
+msgctxt "SettingsWindow|"
+msgid "Where is the vault now?"
+msgstr "Where is the vault now?"
+
+msgctxt "SettingsWindow|"
+msgid "Find vault"
+msgstr "Find vault"
+
+msgctxt "SettingsWindow|"
+msgid "Delete the vault"
+msgstr "Delete the vault"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid ""
+"“%1” is your primary vault and cannot be deleted while you have other "
+"vaults. To delete it, first make another vault primary with Make primary."
+msgstr ""
+"“%1” is your primary vault and cannot be deleted while you have other "
+"vaults. To delete it, first make another vault primary with Make primary."
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "The vault “%1” is currently open."
+msgstr "The vault “%1” is currently open."
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "The vault “%1” is currently closed."
+msgstr "The vault “%1” is currently closed."
+
+msgctxt "SettingsWindow|"
+msgid "The vault must be locked before it can be forgotten."
+msgstr "The vault must be locked before it can be forgotten."
+
+msgctxt "SettingsWindow|"
+msgid "The vault must be locked before it can be disconnected."
+msgstr "The vault must be locked before it can be disconnected."
+
+msgctxt "SettingsWindow|"
+msgid "The vault must be locked before it can be moved."
+msgstr "The vault must be locked before it can be moved."
+
+msgctxt "SettingsWindow|"
+msgid "The vault must be locked before it can be renamed."
+msgstr "The vault must be locked before it can be renamed."
+
+msgctxt "SettingsWindow|"
+msgid "The vault must be locked before it can be deleted."
+msgstr "The vault must be locked before it can be deleted."
+
+msgctxt "SettingsWindow|"
+msgid "Continue"
+msgstr "Continue"
+
+msgctxt "SettingsWindow|"
+msgid ""
+"Chrono Vault remembers every vault you have opened. If you no longer use a "
+"vault, you can tell Chrono Vault to forget it."
+msgstr ""
+"Chrono Vault remembers every vault you have opened. If you no longer use a "
+"vault, you can tell Chrono Vault to forget it."
+
+msgctxt "SettingsWindow|"
+msgid ""
+"The vault in the remote location is not deleted, but the local copy on this "
+"computer is, together with any changes that are not synced yet."
+msgstr ""
+"The vault in the remote location is not deleted, but the local copy on this "
+"computer is, together with any changes that are not synced yet."
+
+msgctxt "SettingsWindow|"
+msgid ""
+"Nothing is deleted, only the name of the vault is removed from the list of "
+"vaults."
+msgstr ""
+"Nothing is deleted, only the name of the vault is removed from the list of "
+"vaults."
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "Are you sure you want Chrono Vault to forget “%1”?"
+msgstr "Are you sure you want Chrono Vault to forget “%1”?"
+
+msgctxt "SettingsWindow|"
+msgid "Day"
+msgstr "Day"
+
+msgctxt "SettingsWindow|"
+msgid "Month"
+msgstr "Month"
+
+msgctxt "SettingsWindow|"
+msgid "Quarter"
+msgstr "Quarter"
+
+msgctxt "SettingsWindow|"
+msgid "Year"
+msgstr "Year"
+
+msgctxt "SettingsWindow|"
+msgid "Clear the clipboard after"
+msgstr "Clear the clipboard after"
+
+msgctxt "SettingsWindow|"
+msgid "seconds"
+msgstr "seconds"
+
+msgctxt "SettingsWindow|"
+msgid "System sleeps"
+msgstr "System sleeps"
+
+msgctxt "SettingsWindow|"
+msgid "Chrono Vault is idle for"
+msgstr "Chrono Vault is idle for"
+
+msgctxt "SettingsWindow|"
+msgid "Minutes"
+msgstr "Minutes"
+
+msgctxt "SettingsWindow|"
+msgid "System inactive for"
+msgstr "System inactive for"
+
+msgctxt "SettingsWindow|"
+msgid "This desktop does not tell how long the system has been inactive."
+msgstr "This desktop does not tell how long the system has been inactive."
+
+msgctxt "SettingsWindow|"
+msgid "Hide sensitive fields: show them as dots until asked"
+msgstr "Hide sensitive fields: show them as dots until asked"
+
+msgctxt "SettingsWindow|"
+msgid "Use Windows Hello to unlock vault"
+msgstr "Use Windows Hello to unlock vault"
+
+msgctxt "SettingsWindow|"
+msgid "Use fingerprint to unlock vault"
+msgstr "Use fingerprint to unlock vault"
+
+msgctxt "SettingsWindow|"
+msgid "Show subtitles in the item list"
+msgstr "Show subtitles in the item list"
+
+msgctxt "SettingsWindow|"
+msgid "Use website icons"
+msgstr "Use website icons"
+
+msgctxt "SettingsWindow|"
+msgid ""
+"Each website in your vault is asked for its own icon, which that website can "
+"then see. The icons are kept only while the vault is unlocked, never on the "
+"disk."
+msgstr ""
+"Each website in your vault is asked for its own icon, which that website can "
+"then see. The icons are kept only while the vault is unlocked, never on the "
+"disk."
+
+msgctxt "SettingsWindow|"
+msgid "Not found"
+msgstr "Not found"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+msgctxt "SettingsWindow|"
+msgid "Vault menu"
+msgstr "Vault menu"
+
+msgctxt "SettingsWindow|"
+msgid "Lock"
+msgstr "Lock"
+
+msgctxt "SettingsWindow|"
+msgid "Move…"
+msgstr "Move…"
+
+msgctxt "SettingsWindow|"
+msgid "Forget…"
+msgstr "Forget…"
+
+msgctxt "SettingsWindow|"
+msgid "Where should the vault be moved to?"
+msgstr "Where should the vault be moved to?"
+
+msgctxt "SettingsWindow|"
+msgid "Chrono Vault vaults (*.chronovault)"
+msgstr "Chrono Vault vaults (*.chronovault)"
+
+msgctxt "SettingsWindow|"
+msgid "Move the vault"
+msgstr "Move the vault"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "Moving “%1”…"
+msgstr "Moving “%1”…"
+
+msgctxt "SettingsWindow|"
+msgid "Checking the vault..."
+msgstr "Checking the vault..."
+
+msgctxt "SettingsWindow|"
+msgid "Forget the vault"
+msgstr "Forget the vault"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid "Disconnect from %1"
+msgstr "Disconnect from %1"
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid ""
+"Chrono Vault keeps a local copy of every vault that is stored in a remote "
+"location, like %1, so you can keep working while you are offline. Changes "
+"are synced automatically once your connection is restored."
+msgstr ""
+"Chrono Vault keeps a local copy of every vault that is stored in a remote "
+"location, like %1, so you can keep working while you are offline. Changes "
+"are synced automatically once your connection is restored."
+
+msgctxt "SettingsWindow|"
+msgid ""
+"Disconnecting from the remote vault makes the local copy a separate "
+"individual vault. Both vaults continue to exist and nothing is deleted, but "
+"changes in one vault are no longer synced with the other vault."
+msgstr ""
+"Disconnecting from the remote vault makes the local copy a separate "
+"individual vault. Both vaults continue to exist and nothing is deleted, but "
+"changes in one vault are no longer synced with the other vault."
+
+#, qt-format
+msgctxt "SettingsWindow|"
+msgid ""
+"This action cannot be undone. Are you sure you want to disconnect from “%1”?"
+msgstr ""
+"This action cannot be undone. Are you sure you want to disconnect from “%1”?"
+
+msgctxt "SettingsWindow|"
+msgid "Create vault"
+msgstr "Create vault"
+
+msgctxt "SettingsWindow|"
+msgid "Open vault"
+msgstr "Open vault"
+
+msgctxt "SettingsWindow|"
+msgid "Waiting for Windows Hello fingerprint..."
+msgstr "Waiting for Windows Hello fingerprint..."
+
+msgctxt "SettingsWindow|"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "SettingsWindow|"
+msgid "Cancel"
+msgstr "Cancel"
+
+msgctxt "StorageWindow|"
+msgid "Open a vault"
+msgstr "Open a vault"
+
+msgctxt "StorageWindow|"
+msgid "Move a vault"
+msgstr "Move a vault"
+
+msgctxt "StorageWindow|"
+msgid "Create a vault"
+msgstr "Create a vault"
+
+msgctxt "StorageWindow|"
+msgid "Find a vault"
+msgstr "Find a vault"
+
+msgctxt "StorageWindow|"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "StorageWindow|"
+msgid "Your vaults"
+msgstr "Your vaults"
+
+msgctxt "StorageWindow|"
+msgid "Not found"
+msgstr "Not found"
+
+#, qt-format
+msgctxt "StorageWindow|"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+#, qt-format
+msgctxt "StorageWindow|"
+msgid "Last synchronized: %1"
+msgstr "Last synchronised: %1"
+
+#, qt-format
+msgctxt "StorageWindow|"
+msgid "This computer: %1"
+msgstr "This computer: %1"
+
+msgctxt "StorageWindow|"
+msgid "Storage locations"
+msgstr "Storage locations"
+
+msgctxt "StorageWindow|"
+msgid "This Device"
+msgstr "This Device"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Sync conflicts"
+msgstr "Sync conflicts"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Check all"
+msgstr "Check all"
+
+msgctxt "SyncConflictsWindow|"
+msgid "What"
+msgstr "What"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Deleted on the other device, changed here"
+msgstr "Deleted on the other device, changed here"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Deleted here, changed on the other device"
+msgstr "Deleted here, changed on the other device"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Name"
+msgstr "Name"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Fields"
+msgstr "Fields"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Where"
+msgstr "Where"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Why"
+msgstr "Why"
+
+msgctxt "SyncConflictsWindow|"
+msgid "No conflicts to settle."
+msgstr "No conflicts to settle."
+
+#, qt-format
+msgctxt "SyncConflictsWindow|"
+msgid "Use %1"
+msgstr "Use %1"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Retry sync"
+msgstr "Retry sync"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Keep here only"
+msgstr "Keep here only"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Changed on two devices"
+msgstr "Changed on two devices"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Keep both"
+msgstr "Keep both"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Invert selection"
+msgstr "Invert selection"
+
+msgctxt "SyncConflictsWindow|"
+msgid "Differs from an import"
+msgstr "Differs from an import"
+
+msgctxt "TagDialog|"
+msgid "Rename tag"
+msgstr "Rename tag"
+
+msgctxt "TagDialog|"
+msgid "A slash nests a tag under another, as in “Work/Servers”."
+msgstr "A slash nests a tag under another, as in “Work/Servers”."
+
+msgctxt "TagsPage|"
+msgid ""
+"The tags belong to the vault that is open. Changes here are kept in it at "
+"once."
+msgstr ""
+"The tags belong to the vault that is open. Changes here are kept in it at "
+"once."
+
+msgctxt "TagsPage|"
+msgid "Unlock a vault to change its tags."
+msgstr "Unlock a vault to change its tags."
+
+msgctxt "TagsPage|"
+msgid "No tags yet."
+msgstr "No tags yet."
+
+#, qt-format
+msgctxt "TagsPage|"
+msgid "%n item(s)"
+msgid_plural "%n item(s)"
+msgstr[0] "%n item"
+msgstr[1] "%n items"
+
+msgctxt "TagsPage|"
+msgid "Rename…"
+msgstr "Rename…"
+
+msgctxt "TagsPage|"
+msgid "Remove"
+msgstr "Remove"
+
+msgctxt "Template|"
+msgid "Login"
+msgstr "Login"
+
+msgctxt "Template|"
+msgid "Email account"
+msgstr "Email account"
+
+msgctxt "Template|"
+msgid "Credit card"
+msgstr "Credit card"
+
+msgctxt "Template|"
+msgid "Identity"
+msgstr "Identity"
+
+msgctxt "Template|"
+msgid "Passport"
+msgstr "Passport"
+
+msgctxt "Template|"
+msgid "Driver's license"
+msgstr "Driving licence"
+
+msgctxt "Template|"
+msgid "Secure note"
+msgstr "Secure note"
+
+msgctxt "Template|"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "Template|"
+msgid "Bank account"
+msgstr "Bank account"
+
+msgctxt "Template|"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgctxt "Template|"
+msgid "Server"
+msgstr "Server"
+
+msgctxt "Template|"
+msgid "Software license"
+msgstr "Software licence"
+
+msgctxt "Template|"
+msgid "Membership"
+msgstr "Membership"
+
+msgctxt "TemplateEditor|"
+msgid "New template"
+msgstr "New template"
+
+msgctxt "TemplateEditor|"
+msgid "Edit template"
+msgstr "Edit template"
+
+msgctxt "TemplateEditor|"
+msgid "Text"
+msgstr "Text"
+
+msgctxt "TemplateEditor|"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "TemplateEditor|"
+msgid "Several lines"
+msgstr "Several lines"
+
+msgctxt "TemplateEditor|"
+msgid "Web address"
+msgstr "Web address"
+
+msgctxt "TemplateEditor|"
+msgid "One-time code"
+msgstr "One-time code"
+
+msgctxt "TemplateEditor|"
+msgid "Name:"
+msgstr "Name:"
+
+msgctxt "TemplateEditor|"
+msgid "Category:"
+msgstr "Category:"
+
+msgctxt "TemplateEditor|"
+msgid "Fields"
+msgstr "Fields"
+
+msgctxt "TemplateEditor|"
+msgid "Name of the field"
+msgstr "Name of the field"
+
+msgctxt "TemplateEditor|"
+msgid "Remove field"
+msgstr "Remove field"
+
+msgctxt "TemplateEditor|"
+msgid "Add a field"
+msgstr "Add a field"
+
+msgctxt "TemplateEditor|"
+msgid "New field"
+msgstr "New field"
+
+msgctxt "TemplatesPage|"
+msgid ""
+"The templates belong to the vault that is open. Changes here are kept in it "
+"at once."
+msgstr ""
+"The templates belong to the vault that is open. Changes here are kept in it "
+"at once."
+
+msgctxt "TemplatesPage|"
+msgid "Unlock a vault to change its templates."
+msgstr "Unlock a vault to change its templates."
+
+msgctxt "TemplatesPage|"
+msgid "Copy…"
+msgstr "Copy…"
+
+msgctxt "TemplatesPage|"
+msgid "Edit…"
+msgstr "Edit…"
+
+msgctxt "TemplatesPage|"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "TemplatesPage|"
+msgid "New template…"
+msgstr "New template…"
+
+msgctxt "TemplatesPage|"
+msgid "New field"
+msgstr "New field"
+
+#, qt-format
+msgctxt "UnlockPage|"
+msgid "Try again in %1"
+msgstr "Try again in %1"
+
+msgctxt "UnlockPage|"
+msgid "This vault needs its keyfile."
+msgstr "This vault needs its keyfile."
+
+#, qt-format
+msgctxt "UnlockPage|"
+msgid "Keyfile: %1"
+msgstr "Keyfile: %1"
+
+msgctxt "UnlockPage|"
+msgid "Choose keyfile…"
+msgstr "Choose keyfile…"
+
+msgctxt "UnlockPage|"
+msgid "Welcome to Chrono Vault"
+msgstr "Welcome to Chrono Vault"
+
+#, qt-format
+msgctxt "UnlockPage|"
+msgid "Enter the Master Password of “%1” to return to “%2”"
+msgstr "Enter the Master Password of “%1” to return to “%2”"
+
+msgctxt "UnlockPage|"
+msgid "Enter the Master Password to unlock"
+msgstr "Enter the Master Password to unlock"
+
+msgctxt "UnlockPage|"
+msgid "Enter the PIN to unlock"
+msgstr "Enter the PIN to unlock"
+
+msgctxt "UnlockPage|"
+msgid "Enter the password to unlock"
+msgstr "Enter the password to unlock"
+
+msgctxt "UnlockPage|"
+msgid "Open"
+msgstr "Open"
+
+msgctxt "UnlockPage|"
+msgid "Master Password"
+msgstr "Master Password"
+
+msgctxt "UnlockPage|"
+msgid "PIN"
+msgstr "PIN"
+
+msgctxt "UnlockPage|"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "UnlockPage|"
+msgid "Remember my credentials"
+msgstr "Remember my credentials"
+
+msgctxt "UnlockPage|"
+msgid "Unlock using password instead"
+msgstr "Unlock using password instead"
+
+msgctxt "UnlockPage|"
+msgid "Create a new vault…"
+msgstr "Create a new vault…"
+
+#, qt-format
+msgctxt "UnlockPage|"
+msgid "Unlock with %1"
+msgstr "Unlock with %1"
+
+msgctxt "UnlockPage|"
+msgid ""
+"Please type your master password: Chrono Vault asks for it once a day, so "
+"that you do not forget it."
+msgstr ""
+"Please type your master password: Chrono Vault asks for it once a day, so "
+"that you do not forget it."
+
+msgctxt "UnlockPage|"
+msgid ""
+"Please type your master password: Chrono Vault asks for it once a month, so "
+"that you do not forget it."
+msgstr ""
+"Please type your master password: Chrono Vault asks for it once a month, so "
+"that you do not forget it."
+
+msgctxt "UnlockPage|"
+msgid ""
+"Please type your master password: Chrono Vault asks for it once a quarter, "
+"so that you do not forget it."
+msgstr ""
+"Please type your master password: Chrono Vault asks for it once a quarter, "
+"so that you do not forget it."
+
+msgctxt "UnlockPage|"
+msgid ""
+"Please type your master password: Chrono Vault asks for it once a year, so "
+"that you do not forget it."
+msgstr ""
+"Please type your master password: Chrono Vault asks for it once a year, so "
+"that you do not forget it."
+
+msgctxt "UnlockPage|"
+msgid "Not now"
+msgstr "Not now"
+
+msgctxt "UnlockPage|"
+msgid "A change could not be saved before the vault locked. Unlock to save it."
+msgstr ""
+"A change could not be saved before the vault locked. Unlock to save it."
+
+msgctxt "UnlockPage|"
+msgid "A change is not saved"
+msgstr "A change is not saved"
+
+msgctxt "UnlockPage|"
+msgid ""
+"This vault holds a change that could not be saved yet; unlocking it saves "
+"it. If you open another vault now, the change is lost."
+msgstr ""
+"This vault holds a change that could not be saved yet; unlocking it saves "
+"it. If you open another vault now, the change is lost."
+
+msgctxt "UnlockPage|"
+msgid "Choose the vault's keyfile"
+msgstr "Choose the vault's keyfile"
+
+msgctxt "VaultBox|"
+msgid "this computer"
+msgstr "this computer"
+
+msgctxt "VaultBox|"
+msgid "pCloud"
+msgstr "pCloud"
+
+msgctxt "VaultBox|"
+msgid "Open another vault…"
+msgstr "Open another vault…"
+
+msgctxt "VaultBox|"
+msgid "not found"
+msgstr "not found"
+
+msgctxt "VaultBox|"
+msgid "last used"
+msgstr "last used"
+
+msgctxt "VaultController|"
+msgid "Field"
+msgstr "Field"
+
+msgctxt "VaultController|"
+msgid "Section"
+msgstr "Section"
+
+msgctxt "VaultController|"
+msgid "The vault file is no longer where it was."
+msgstr "The vault file is no longer where it was."
+
+msgctxt "VaultController|"
+msgid "The vault file could not be read."
+msgstr "The vault file could not be read."
+
+msgctxt "VaultController|"
+msgid "This file is not a Chrono Vault vault."
+msgstr "This file is not a Chrono Vault vault."
+
+msgctxt "VaultController|"
+msgid ""
+"This vault was made by a newer Chrono Vault. Update Chrono Vault to open it."
+msgstr ""
+"This vault was made by a newer Chrono Vault. Update Chrono Vault to open it."
+
+msgctxt "VaultController|"
+msgid "That password does not open this vault."
+msgstr "That password does not open this vault."
+
+msgctxt "VaultController|"
+msgid "This file is too large to be a vault."
+msgstr "This file is too large to be a vault."
+
+msgctxt "VaultController|"
+msgid "This vault now has another master password. Unlock it with that one."
+msgstr "This vault now has another master password. Unlock it with that one."
+
+msgctxt "VaultController|"
+msgid "This vault also needs its keyfile. Choose it below, then unlock."
+msgstr "This vault also needs its keyfile. Choose it below, then unlock."
+
+msgctxt "VaultController|"
+msgid ""
+"Your change could not be saved: the folder cannot be written to, or the disk "
+"is full. The vault on disk is unchanged."
+msgstr ""
+"Your change could not be saved: the folder cannot be written to, or the disk "
+"is full. The vault on disk is unchanged."
+
+msgctxt "VaultController|"
+msgid "Your change could not be saved. The vault on disk is unchanged."
+msgstr "Your change could not be saved. The vault on disk is unchanged."
+
+msgctxt "VaultOverview|"
+msgid "Not checked"
+msgstr "Not checked"
+
+msgctxt "VaultOverview|"
+msgid "Off"
+msgstr "Off"
+
+msgctxt "VaultOverview|"
+msgid "Checking…"
+msgstr "Checking…"
+
+msgctxt "VaultOverview|"
+msgid "Score"
+msgstr "Score"
+
+#, qt-format
+msgctxt "VaultOverview|"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "VaultOverview|"
+msgid "Leaked"
+msgstr "Leaked"
+
+msgctxt "VaultOverview|"
+msgid "Reused"
+msgstr "Reused"
+
+msgctxt "VaultOverview|"
+msgid "Weak"
+msgstr "Weak"
+
+msgctxt "VaultOverview|"
+msgid "Old"
+msgstr "Old"
+
+msgctxt "VaultOverview|"
+msgid "Breached websites"
+msgstr "Breached websites"
+
+msgctxt "VaultOverview|"
+msgid "Vault"
+msgstr "Vault"
+
+msgctxt "VaultOverview|"
+msgid "Items"
+msgstr "Items"
+
+msgctxt "VaultOverview|"
+msgid "Favorites"
+msgstr "Favourites"
+
+msgctxt "VaultOverview|"
+msgid "Categories"
+msgstr "Categories"
+
+msgctxt "VaultOverview|"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "VaultOverview|the place"
+msgid "Archive"
+msgstr "Archive"
+
+msgctxt "VaultOverview|"
+msgid "Trash"
+msgstr "Trash"
+
+msgctxt "VaultPage|"
+msgid "Local file"
+msgstr "Local file"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "%1 (primary)"
+msgstr "%1 (primary)"
+
+msgctxt "VaultPage|"
+msgid "New vault…"
+msgstr "New vault…"
+
+msgctxt "VaultPage|"
+msgid "Open vault…"
+msgstr "Open vault…"
+
+msgctxt "VaultPage|"
+msgid "Home"
+msgstr "Home"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "%n item(s)"
+msgid_plural "%n item(s)"
+msgstr[0] "%n item"
+msgstr[1] "%n items"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "“%1”"
+msgstr "“%1”"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "Restore %1?"
+msgstr "Restore %1?"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "Archive %1?"
+msgstr "Archive %1?"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "Unarchive %1?"
+msgstr "Unarchive %1?"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "Move %1 to the Trash?"
+msgstr "Move %1 to the Trash?"
+
+msgctxt "VaultPage|"
+msgid "Favorites"
+msgstr "Favourites"
+
+msgctxt "VaultPage|"
+msgid "Categories"
+msgstr "Categories"
+
+msgctxt "VaultPage|"
+msgid "Edit…"
+msgstr "Edit…"
+
+msgctxt "VaultPage|"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "VaultPage|"
+msgid "No tags yet."
+msgstr "No tags yet."
+
+msgctxt "VaultPage|"
+msgid "Rename tag…"
+msgstr "Rename tag…"
+
+msgctxt "VaultPage|"
+msgid "Remove tag"
+msgstr "Remove tag"
+
+msgctxt "VaultPage|"
+msgid "Audit"
+msgstr "Audit"
+
+msgctxt "VaultPage|"
+msgid "Leaked"
+msgstr "Leaked"
+
+msgctxt "VaultPage|"
+msgid "Reused"
+msgstr "Reused"
+
+msgctxt "VaultPage|"
+msgid "Weak"
+msgstr "Weak"
+
+msgctxt "VaultPage|"
+msgid "Old"
+msgstr "Old"
+
+msgctxt "VaultPage|"
+msgid "Breached websites"
+msgstr "Breached websites"
+
+msgctxt "VaultPage|"
+msgid "Others"
+msgstr "Others"
+
+msgctxt "VaultPage|the place"
+msgid "Archive"
+msgstr "Archive"
+
+msgctxt "VaultPage|"
+msgid "Archive"
+msgstr "Archive"
+
+msgctxt "VaultPage|"
+msgid "Trash"
+msgstr "Trash"
+
+msgctxt "VaultPage|"
+msgid "Search"
+msgstr "Search"
+
+msgctxt "VaultPage|"
+msgid "Sort By:"
+msgstr "Sort By:"
+
+msgctxt "VaultPage|"
+msgid "Title"
+msgstr "Title"
+
+msgctxt "VaultPage|"
+msgid "URL"
+msgstr "URL"
+
+msgctxt "VaultPage|"
+msgid "Created Time"
+msgstr "Created Time"
+
+msgctxt "VaultPage|"
+msgid "Modified Time"
+msgstr "Modified Time"
+
+msgctxt "VaultPage|"
+msgid "Recently Used"
+msgstr "Recently Used"
+
+msgctxt "VaultPage|"
+msgid "Frequently Used"
+msgstr "Frequently Used"
+
+msgctxt "VaultPage|"
+msgid "Ascending"
+msgstr "Ascending"
+
+msgctxt "VaultPage|"
+msgid "Descending"
+msgstr "Descending"
+
+msgctxt "VaultPage|"
+msgid "Restore all"
+msgstr "Restore all"
+
+msgctxt "VaultPage|"
+msgid "Empty Trash…"
+msgstr "Empty Trash…"
+
+msgctxt "VaultPage|"
+msgid "Remove from Favorites"
+msgstr "Remove from Favourites"
+
+msgctxt "VaultPage|"
+msgid "Add to Favorites"
+msgstr "Add to Favourites"
+
+msgctxt "VaultPage|"
+msgid "Unarchive"
+msgstr "Unarchive"
+
+msgctxt "VaultPage|"
+msgid "Include in Audit"
+msgstr "Include in Audit"
+
+msgctxt "VaultPage|"
+msgid "Exclude from Audit"
+msgstr "Exclude from Audit"
+
+msgctxt "VaultPage|"
+msgid "Move to Trash"
+msgstr "Move to Trash"
+
+msgctxt "VaultPage|"
+msgid "Restore"
+msgstr "Restore"
+
+msgctxt "VaultPage|"
+msgid "Delete Permanently…"
+msgstr "Delete Permanently…"
+
+msgctxt "VaultPage|"
+msgid "Edit"
+msgstr "Edit"
+
+msgctxt "VaultPage|"
+msgid "Chrono Vault"
+msgstr "Chrono Vault"
+
+msgctxt "VaultPage|"
+msgid "Delete permanently?"
+msgstr "Delete permanently?"
+
+#, qt-format
+msgctxt "VaultPage|"
+msgid "%1 will be removed from the vault for good. This cannot be undone."
+msgstr "%1 will be removed from the vault for good. This cannot be undone."
+
+msgctxt "VaultPage|"
+msgid "Expand the sidebar"
+msgstr "Expand the sidebar"
+
+msgctxt "VaultPage|"
+msgid "Collapse the sidebar"
+msgstr "Collapse the sidebar"
+
+msgctxt "WebDavFileDialog|"
+msgid "Open a vault"
+msgstr "Open a vault"
+
+msgctxt "WebDavFileDialog|"
+msgid "Save the new vault"
+msgstr "Save the new vault"
+
+msgctxt "WebDavFileDialog|"
+msgid "Choose a folder"
+msgstr "Choose a folder"
+
+msgctxt "WebDavFileDialog|"
+msgid "Open"
+msgstr "Open"
+
+msgctxt "WebDavFileDialog|"
+msgid "Save"
+msgstr "Save"
+
+msgctxt "WebDavFileDialog|"
+msgid "Choose folder"
+msgstr "Choose folder"
+
+msgctxt "WebDavFileDialog|"
+msgid ""
+"Only vaults created or moved here by Chrono Vault are shown. To bring in "
+"another vault, open it from this computer and use Move to Google Drive…"
+msgstr ""
+"Only vaults created or moved here by Chrono Vault are shown. To bring in "
+"another vault, open it from this computer and use Move to Google Drive…"
+
+msgctxt "WebDavFileDialog|"
+msgid "Back"
+msgstr "Back"
+
+msgctxt "WebDavFileDialog|"
+msgid "Up"
+msgstr "Up"
+
+msgctxt "WebDavFileDialog|"
+msgid "New folder…"
+msgstr "New folder…"
+
+msgctxt "WebDavFileDialog|"
+msgid "Name of the new folder"
+msgstr "Name of the new folder"
+
+msgctxt "WebDavFileDialog|"
+msgid "Create"
+msgstr "Create"
+
+msgctxt "WebDavFileDialog|"
+msgid "Name"
+msgstr "Name"
+
+msgctxt "WebDavFileDialog|"
+msgid "Size"
+msgstr "Size"
+
+msgctxt "WebDavFileDialog|"
+msgid "Modified"
+msgstr "Modified"
+
+msgctxt "WebDavFileDialog|"
+msgid "This folder is empty."
+msgstr "This folder is empty."
+
+msgctxt "WebDavFileDialog|"
+msgid "A vault with that name is already in this folder. Choose another name."
+msgstr "A vault with that name is already in this folder. Choose another name."
+
+msgctxt "WebDavFileDialog|"
+msgid "A name without /  : * ? \" < > |, not starting or ending with a dot."
+msgstr "A name without /  : * ? \" < > |, not starting or ending with a dot."
+
+msgctxt "WebDavFileDialog|"
+msgid "File name:"
+msgstr "File name:"
+
+msgctxt "WebDavSync|"
+msgid "Google Drive cannot be reached"
+msgstr "Google Drive cannot be reached"
+
+msgctxt "WebDavSync|"
+msgid "the sign-in to Google Drive must be renewed"
+msgstr "the sign-in to Google Drive must be renewed"
+
+msgctxt "WebDavSync|"
+msgid "the vault's folder is not found on Google Drive"
+msgstr "the vault's folder is not found on Google Drive"
+
+msgctxt "WebDavSync|"
+msgid "the vault is no longer on Google Drive"
+msgstr "the vault is no longer on Google Drive"
+
+msgctxt "WebDavSync|"
+msgid "Google Drive is full, or the vault is too large for it"
+msgstr "Google Drive is full, or the vault is too large for it"
+
+msgctxt "WebDavSync|"
+msgid "Google Drive refused it"
+msgstr "Google Drive refused it"
+
+msgctxt "WebDavSync|"
+msgid "the server cannot be reached"
+msgstr "the server cannot be reached"
+
+msgctxt "WebDavSync|"
+msgid "the user name or password is wrong"
+msgstr "the user name or password is wrong"
+
+msgctxt "WebDavSync|"
+msgid "the folder is not found on the server"
+msgstr "the folder is not found on the server"
+
+msgctxt "WebDavSync|"
+msgid "the vault is no longer on the server"
+msgstr "the vault is no longer on the server"
+
+msgctxt "WebDavSync|"
+msgid "the server's certificate is not trusted"
+msgstr "the server's certificate is not trusted"
+
+msgctxt "WebDavSync|"
+msgid "the vault on the server has another master password"
+msgstr "the vault on the server has another master password"
+
+msgctxt "WebDavSync|"
+msgid "the vault on the server cannot be read"
+msgstr "the vault on the server cannot be read"
+
+msgctxt "WebDavSync|"
+msgid "another device is saving it; tried again soon"
+msgstr "another device is saving it; tried again soon"
+
+msgctxt "WebDavSync|"
+msgid "the vault is too large for the server"
+msgstr "the vault is too large for the server"
+
+msgctxt "WebDavSync|"
+msgid "the server refused it"
+msgstr "the server refused it"
+
+msgctxt "WebDavSync|"
+msgid "the vault on this device cannot be read or written"
+msgstr "the vault on this device cannot be read or written"
+
+msgctxt "WebDavSync|"
+msgid "stopped"
+msgstr "stopped"
+
+msgctxt "WebDavWindow|"
+msgid "New vault on a WebDAV server"
+msgstr "New vault on a WebDAV server"
+
+msgctxt "WebDavWindow|"
+msgid "Open a vault on a WebDAV server"
+msgstr "Open a vault on a WebDAV server"
+
+msgctxt "WebDavWindow|"
+msgid "Move the vault to a WebDAV server"
+msgstr "Move the vault to a WebDAV server"
+
+msgctxt "WebDavWindow|"
+msgid "Server"
+msgstr "Server"
+
+msgctxt "WebDavWindow|"
+msgid "pCloud (Europe)"
+msgstr "pCloud (Europe)"
+
+msgctxt "WebDavWindow|"
+msgid "pCloud (US)"
+msgstr "pCloud (US)"
+
+msgctxt "WebDavWindow|"
+msgid "Other WebDAV server"
+msgstr "Other WebDAV server"
+
+msgctxt "WebDavWindow|"
+msgid "Choose the server…"
+msgstr "Choose the server…"
+
+msgctxt "WebDavWindow|"
+msgid "Address"
+msgstr "Address"
+
+msgctxt "WebDavWindow|"
+msgid "https://example.org/remote.php/webdav"
+msgstr "https://example.org/remote.php/webdav"
+
+msgctxt "WebDavWindow|"
+msgid ""
+"This address is not encrypted (http). The vault itself stays encrypted, but "
+"your WebDAV user name and password cross the network readable by anyone on "
+"it."
+msgstr ""
+"This address is not encrypted (http). The vault itself stays encrypted, but "
+"your WebDAV user name and password cross the network readable by anyone on "
+"it."
+
+msgctxt "WebDavWindow|"
+msgid "User name"
+msgstr "User name"
+
+msgctxt "WebDavWindow|"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "WebDavWindow|"
+msgid "Browse…"
+msgstr "Browse…"
+
+msgctxt "WebDavWindow|"
+msgid "Find a vault"
+msgstr "Find a vault"
+
+msgctxt "WebDavWindow|"
+msgid "Connecting…"
+msgstr "Connecting…"
+
+msgctxt "WebDavWindow|"
+msgid "Connect"
+msgstr "Connect"
+
+#, qt-format
+msgctxt "WebDavWindow|"
+msgid ""
+"“%1” moves to the WebDAV folder you choose. Where it is now, it is deleted "
+"once its copy there is checked."
+msgstr ""
+"“%1” moves to the WebDAV folder you choose. Where it is now, it is deleted "
+"once its copy there is checked."
+
+msgctxt "WebDavWindow|"
+msgid ""
+"Trust this certificate only when it is your server's. Its SHA-256 "
+"fingerprint:"
+msgstr ""
+"Trust this certificate only when it is your server's. Its SHA-256 "
+"fingerprint:"
+
+msgctxt "WebDavWindow|"
+msgid "Trust this certificate and connect"
+msgstr "Trust this certificate and connect"
+
+msgctxt "WelcomePage|"
+msgid "Welcome to Chrono Vault"
+msgstr "Welcome to Chrono Vault"
+
+#, qt-format
+msgctxt "WelcomePage|"
+msgid "Your primary vault “%1” was not found."
+msgstr "Your primary vault “%1” was not found."
+
+msgctxt "WelcomePage|"
+msgid "Look again"
+msgstr "Look again"
+
+msgctxt "WelcomePage|"
+msgid "Open an existing vault…"
+msgstr "Open an existing vault…"
+
+msgctxt "WelcomePage|"
+msgid "Create a new vault…"
+msgstr "Create a new vault…"
+
+msgctxt "WelcomePage|"
+msgid "Where should the new vault be kept?"
+msgstr "Where should the new vault be kept?"
+
+msgctxt "WelcomePage|"
+msgid "Chrono Vault vaults (*.chronovault)"
+msgstr "Chrono Vault vaults (*.chronovault)"
+
+msgctxt "WelcomePage|"
+msgid "Open a vault"
+msgstr "Open a vault"
+
+msgctxt "WelcomePage|"
+msgid "All files (*)"
+msgstr "All files (*)"
+
+msgctxt "WelcomePage|"
+msgid "Choose the master password"
+msgstr "Choose the master password"
+
+msgctxt "WelcomePage|"
+msgid ""
+"This password opens the vault. Nobody can open it without it, not even you, "
+"so choose one you will remember."
+msgstr ""
+"This password opens the vault. Nobody can open it without it, not even you, "
+"so choose one you will remember."
+
+msgctxt "WelcomePage|"
+msgid "Master password"
+msgstr "Master password"
+
+msgctxt "WelcomePage|"
+msgid "The same password again"
+msgstr "The same password again"
+
+msgctxt "WelcomePage|"
+msgid "The two passwords are not the same yet."
+msgstr "The two passwords are not the same yet."
+
+msgctxt "WelcomePage|"
+msgid "Remember my credentials"
+msgstr "Remember my credentials"
+
+msgctxt "WelcomePage|"
+msgid "Also lock the vault with a keyfile"
+msgstr "Also lock the vault with a keyfile"
+
+msgctxt "WelcomePage|"
+msgid ""
+"Without its keyfile the vault cannot be opened, not even with the right "
+"password. Keep a copy of the keyfile somewhere safe, apart from the vault."
+msgstr ""
+"Without its keyfile the vault cannot be opened, not even with the right "
+"password. Keep a copy of the keyfile somewhere safe, apart from the vault."
+
+msgctxt "WelcomePage|"
+msgid "No keyfile chosen yet."
+msgstr "No keyfile chosen yet."
+
+#, qt-format
+msgctxt "WelcomePage|"
+msgid "Keyfile: %1"
+msgstr "Keyfile: %1"
+
+msgctxt "WelcomePage|"
+msgid "Choose a keyfile…"
+msgstr "Choose a keyfile…"
+
+msgctxt "WelcomePage|"
+msgid "Make a new keyfile…"
+msgstr "Make a new keyfile…"
+
+msgctxt "WelcomePage|"
+msgid "Choose a keyfile"
+msgstr "Choose a keyfile"
+
+msgctxt "WelcomePage|"
+msgid "Where should the new keyfile be kept?"
+msgstr "Where should the new keyfile be kept?"
+
+msgctxt "WelcomePage|"
+msgid "Chrono Vault keyfiles (*.chronovaultkey)"
+msgstr "Chrono Vault keyfiles (*.chronovaultkey)"
+
+msgctxt "chrono_vault::GoogleSignIn|"
+msgid "Chrono Vault cannot wait for Google's answer on this computer."
+msgstr "Chrono Vault cannot wait for Google's answer on this computer."
+
+msgctxt "chrono_vault::GoogleSignIn|"
+msgid "Chrono Vault is signed in to Google Drive. You can close this page."
+msgstr "Chrono Vault is signed in to Google Drive. You can close this page."
+
+msgctxt "chrono_vault::GoogleSignIn|"
+msgid "No web browser could be opened for the Google sign-in."
+msgstr "No web browser could be opened for the Google sign-in."
+
+msgctxt "chrono_vault::GoogleSignIn|"
+msgid "Google did not give Chrono Vault a lasting sign-in. Try again."
+msgstr "Google did not give Chrono Vault a lasting sign-in. Try again."
+
+msgctxt "chrono_vault::GoogleSignIn|"
+msgid "The sign-in to Google was cancelled."
+msgstr "The sign-in to Google was cancelled."
+
+#, qt-format
+msgctxt "chrono_vault::GoogleSignIn|"
+msgid "Google refused the sign-in (%1)."
+msgstr "Google refused the sign-in (%1)."
+
+msgctxt "chrono_vault::GoogleSignIn|"
+msgid "The sign-in to Google failed. Check the network and try again."
+msgstr "The sign-in to Google failed. Check the network and try again."
+
+#, qt-format
+msgctxt "chrono_vault::ItemListModel|"
+msgid "%1. The same password in %n item(s)"
+msgid_plural "%1. The same password in %n item(s)"
+msgstr[0] "%1. The same password in %n item"
+msgstr[1] "%1. The same password in %n items"
+
+msgctxt "chrono_vault::SystemTray|"
+msgid "Show Chrono Vault"
+msgstr "Show Chrono Vault"
+
+msgctxt "chrono_vault::SystemTray|"
+msgid "Lock"
+msgstr "Lock"
+
+msgctxt "chrono_vault::SystemTray|"
+msgid "Quit"
+msgstr "Quit"
+
+#, qt-format
+msgctxt "chrono_vault::SystemTray|"
+msgid "Chrono Vault %1"
+msgstr "Chrono Vault %1"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Choose where to keep the new vault."
+msgstr "Choose where to keep the new vault."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Choose a master password."
+msgstr "Choose a master password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The two passwords are not the same."
+msgstr "The two passwords are not the same."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "A file with that name already exists. Choose another name."
+msgstr "A file with that name already exists. Choose another name."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Creating the vault…"
+msgstr "Creating the vault…"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The setting to start at startup could not be saved."
+msgstr "The setting to start at startup could not be saved."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Wait until your last change is saved, then try again."
+msgstr "Wait until your last change is saved, then try again."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The keyfile could not be read. The vault was not created."
+msgstr "The keyfile could not be read. The vault was not created."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The new vault could not be created: the folder cannot be written to, or the "
+"disk is full."
+msgstr ""
+"The new vault could not be created: the folder cannot be written to, or the "
+"disk is full."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%1 vault"
+msgstr "%1 vault"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"%1 can no longer open this vault, so it was turned off. Unlock with the "
+"master password, then turn it on again in Settings > Security."
+msgstr ""
+"%1 can no longer open this vault, so it was turned off. Unlock with the "
+"master password, then turn it on again in Settings > Security."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault was changed elsewhere and now has another master password. Unlock "
+"it with that one."
+msgstr ""
+"The vault was changed elsewhere and now has another master password. Unlock "
+"it with that one."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault was changed elsewhere, but that version cannot be read yet. Your "
+"vault stays open."
+msgstr ""
+"The vault was changed elsewhere, but that version cannot be read yet. Your "
+"vault stays open."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Your new vault is ready."
+msgstr "Your new vault is ready."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Unlocking…"
+msgstr "Unlocking…"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The password saved in “%1” for this vault no longer opens it. Type its "
+"master password."
+msgstr ""
+"The password saved in “%1” for this vault no longer opens it. Type its "
+"master password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The keyfile could not be read. Choose it again below."
+msgstr "The keyfile could not be read. Choose it again below."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault opened, but what it holds is damaged. It was not changed."
+msgstr "The vault opened, but what it holds is damaged. It was not changed."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The master password of this vault was changed on another computer. Type it, "
+"then turn %1 on again in Settings > Security."
+msgstr ""
+"The master password of this vault was changed on another computer. Type it, "
+"then turn %1 on again in Settings > Security."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"This vault was changed elsewhere since it was opened. Unlock it with its "
+"master password."
+msgstr ""
+"This vault was changed elsewhere since it was opened. Unlock it with its "
+"master password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Syncing changes..."
+msgstr "Syncing changes..."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Untitled note"
+msgstr "Untitled note"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Untitled login"
+msgstr "Untitled login"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Untitled item"
+msgstr "Untitled item"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The attachments of this vault together may hold at most %1. Remove an "
+"attachment first."
+msgstr ""
+"The attachments of this vault together may hold at most %1. Remove an "
+"attachment first."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Title"
+msgstr "Title"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Subtitle"
+msgstr "Subtitle"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Notes"
+msgstr "Notes"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Website"
+msgstr "Website"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” is left out of the Audit."
+msgstr "“%1” is left out of the Audit."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” is in the Audit again."
+msgstr "“%1” is in the Audit again."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items are left out of the Audit."
+msgid_plural "%n items are left out of the Audit."
+msgstr[0] "%n item is left out of the Audit."
+msgstr[1] "%n items are left out of the Audit."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items are in the Audit again."
+msgid_plural "%n items are in the Audit again."
+msgstr[0] "%n item is in the Audit again."
+msgstr[1] "%n items are in the Audit again."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” was moved to the Trash."
+msgstr "“%1” was moved to the Trash."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” was restored."
+msgstr "“%1” was restored."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” was archived."
+msgstr "“%1” was archived."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” is no longer archived."
+msgstr "“%1” is no longer archived."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items were moved to the Trash."
+msgid_plural "%n items were moved to the Trash."
+msgstr[0] "%n item was moved to the Trash."
+msgstr[1] "%n items were moved to the Trash."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items were restored."
+msgid_plural "%n items were restored."
+msgstr[0] "%n item was restored."
+msgstr[1] "%n items were restored."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items were archived."
+msgid_plural "%n items were archived."
+msgstr[0] "%n item was archived."
+msgstr[1] "%n items were archived."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items are no longer archived."
+msgid_plural "%n items are no longer archived."
+msgstr[0] "%n item is no longer archived."
+msgstr[1] "%n items are no longer archived."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” is now in %2."
+msgstr "“%1” is now in %2."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items are now in %1."
+msgid_plural "%n items are now in %1."
+msgstr[0] "%n item is now in %1."
+msgstr[1] "%n items are now in %1."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” was deleted permanently."
+msgstr "“%1” was deleted permanently."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n items were deleted permanently."
+msgid_plural "%n items were deleted permanently."
+msgstr[0] "%n item was deleted permanently."
+msgstr[1] "%n items were deleted permanently."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Reading the export…"
+msgstr "Reading the export…"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The file could not be read."
+msgstr "The file could not be read."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The file is too large to be an export."
+msgstr "The file is too large to be an export."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "This file is not an export of %1."
+msgstr "This file is not an export of %1."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The export is damaged. Nothing was imported."
+msgstr "The export is damaged. Nothing was imported."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Not synchronized: the server's password is needed. The conflict stays."
+msgstr "Not synchronised: the server's password is needed. The conflict stays."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” could not be read. The conflict stays."
+msgstr "“%1” could not be read. The conflict stays."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Nothing changed in “%1” since: the conflict stays."
+msgstr "Nothing changed in “%1” since: the conflict stays."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” was read again. A conflict still listed is the same there."
+msgstr "“%1” was read again. A conflict still listed is the same there."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The file is not there."
+msgstr "The file is not there."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” could not be read: %2 The conflict stays."
+msgstr "“%1” could not be read: %2 The conflict stays."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Read again from “%1”."
+msgstr "Read again from “%1”."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) no longer differ."
+msgid_plural "%n item(s) no longer differ."
+msgstr[0] "%n item no longer differs."
+msgstr[1] "%n items no longer differ."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) still differ."
+msgid_plural "%n item(s) still differ."
+msgstr[0] "%n item still differs."
+msgstr[1] "%n items still differ."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "No longer there, so left as it was: %1."
+msgstr "No longer there, so left as it was: %1."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "The attachments of this vault together may hold at most %1."
+msgstr "The attachments of this vault together may hold at most %1."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Nothing was imported: choose the export again."
+msgstr "Nothing was imported: choose the export again."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The attachments of this vault together may hold at most %1. Nothing was "
+"imported."
+msgstr ""
+"The attachments of this vault together may hold at most %1. Nothing was "
+"imported."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) imported."
+msgid_plural "%n item(s) imported."
+msgstr[0] "%n item imported."
+msgstr[1] "%n items imported."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) differ from the vault's: settle them in Sync Conflicts."
+msgid_plural ""
+"%n item(s) differ from the vault's: settle them in Sync Conflicts."
+msgstr[0] "%n item differs from the vault's: settle it in Sync Conflicts."
+msgstr[1] "%n items differ from the vault's: settle them in Sync Conflicts."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Not recognized. Try again."
+msgstr "Not recognised. Try again."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The master password was changed, but %1 could not keep it. Turn %1 on again "
+"in Settings > Security."
+msgstr ""
+"The master password was changed, but %1 could not keep it. Turn %1 on again "
+"in Settings > Security."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That finger was not recognized."
+msgstr "That finger was not recognised."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "The %1 is not available now."
+msgstr "The %1 is not available now."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%1 could not be turned on for this vault."
+msgstr "%1 could not be turned on for this vault."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The key could not be removed from the desktop keyring. Remove “%1” there by "
+"hand."
+msgstr ""
+"The key could not be removed from the desktop keyring. Remove “%1” there by "
+"hand."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That finger was not recognized. Try again, or use the master password."
+msgstr "That finger was not recognised. Try again, or use the master password."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%1 is not available now. Use the master password."
+msgstr "%1 is not available now. Use the master password."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%1 Use the master password."
+msgstr "%1 Use the master password."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Waiting for your %1…"
+msgstr "Waiting for your %1…"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Give the category a name."
+msgstr "Give the category a name."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "There is already a category with that name."
+msgstr "There is already a category with that name."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"This category still holds items or templates. Move or delete them first."
+msgstr ""
+"This category still holds items or templates. Move or delete them first."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Give the template a name."
+msgstr "Give the template a name."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Copy of %1"
+msgstr "Copy of %1"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Give the tag a name."
+msgstr "Give the tag a name."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” is larger than %2, the most an attachment may hold."
+msgstr "“%1” is larger than %2, the most an attachment may hold."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” could not be read."
+msgstr "“%1” could not be read."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” was saved."
+msgstr "“%1” was saved."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"“%1” could not be saved: the folder cannot be written to, or the disk is "
+"full."
+msgstr ""
+"“%1” could not be saved: the folder cannot be written to, or the disk is "
+"full."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault was changed elsewhere and was read again."
+msgstr "The vault was changed elsewhere and was read again."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Opening “%1”…"
+msgstr "Opening “%1”…"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” could not be opened. %2"
+msgstr "“%1” could not be opened. %2"
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"It was changed elsewhere since it was opened. Open it with its master "
+"password."
+msgstr ""
+"It was changed elsewhere since it was opened. Open it with its master "
+"password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Its keyfile could not be read."
+msgstr "Its keyfile could not be read."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The password saved in “%1” for “%2” no longer opens it. Open “%2” with its "
+"master password."
+msgstr ""
+"The password saved in “%1” for “%2” no longer opens it. Open “%2” with its "
+"master password."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The password of “%1” could not be removed from “%2”, so it is not locked. "
+"Try again."
+msgstr ""
+"The password of “%1” could not be removed from “%2”, so it is not locked. "
+"Try again."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Your credentials could not be remembered in “%1”."
+msgstr "Your credentials could not be remembered in “%1”."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The master password was changed, but the copy saved in “%1” could not be "
+"changed. Change it there by hand."
+msgstr ""
+"The master password was changed, but the copy saved in “%1” could not be "
+"changed. Change it there by hand."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The keyfile could not be written: the folder cannot be written to, or the "
+"disk is full."
+msgstr ""
+"The keyfile could not be written: the folder cannot be written to, or the "
+"disk is full."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The master password of this vault was changed on another computer. Type it."
+msgstr ""
+"The master password of this vault was changed on another computer. Type it."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Exporting…"
+msgstr "Exporting…"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"Exported to “%1”. It holds every password unencrypted: keep it safe and "
+"delete it when done."
+msgstr ""
+"Exported to “%1”. It holds every password unencrypted: keep it safe and "
+"delete it when done."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The export could not be written: the folder cannot be written to, or the "
+"disk is full."
+msgstr ""
+"The export could not be written: the folder cannot be written to, or the "
+"disk is full."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Changing the master password…"
+msgstr "Changing the master password…"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The master password was changed. %1 keeps the new one; it may ask you once."
+msgstr ""
+"The master password was changed. %1 keeps the new one; it may ask you once."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The master password was changed."
+msgstr "The master password was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That is not the current master password."
+msgstr "That is not the current master password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The keyfile could not be read. Nothing was changed."
+msgstr "The keyfile could not be read. Nothing was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The master password could not be changed: the folder cannot be written to, "
+"or the disk is full. The vault is unchanged."
+msgstr ""
+"The master password could not be changed: the folder cannot be written to, "
+"or the disk is full. The vault is unchanged."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Copied. The clipboard is cleared in %n second(s)."
+msgid_plural "Copied. The clipboard is cleared in %n second(s)."
+msgstr[0] "Copied. The clipboard is cleared in %n second."
+msgstr[1] "Copied. The clipboard is cleared in %n seconds."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Copied."
+msgstr "Copied."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The clipboard is cleared."
+msgstr "The clipboard is cleared."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"“%1” was changed elsewhere. Your version was kept as “%2”; the vault now "
+"shows the other version."
+msgstr ""
+"“%1” was changed elsewhere. Your version was kept as “%2”; the vault now "
+"shows the other version."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault “%1” was created, but its password could not be saved in “%2”. "
+"Open it from the list of vaults with its own password."
+msgstr ""
+"The vault “%1” was created, but its password could not be saved in “%2”. "
+"Open it from the list of vaults with its own password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault was changed elsewhere; both versions were merged."
+msgstr "The vault was changed elsewhere; both versions were merged."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"%n item(s) had a value changed on both devices: the newest change stands, "
+"the other is kept in the item."
+msgid_plural ""
+"%n item(s) had a value changed on both devices: the newest change stands, "
+"the other is kept in the item."
+msgstr[0] ""
+"%n item had a value changed on both devices: the newest change stands, the "
+"other is kept in the item."
+msgstr[1] ""
+"%n items had a value changed on both devices: the newest change stands, the "
+"other is kept in the item."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%n item(s) deleted on one device and changed on the other were kept."
+msgid_plural ""
+"%n item(s) deleted on one device and changed on the other were kept."
+msgstr[0] "%n item deleted on one device and changed on the other was kept."
+msgstr[1] "%n items deleted on one device and changed on the other were kept."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The server cannot be reached. Check the address and the network."
+msgstr "The server cannot be reached. Check the address and the network."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The server refused the user name or password."
+msgstr "The server refused the user name or password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"That folder is not on the server. Create it there first, or check the "
+"address."
+msgstr ""
+"That folder is not on the server. Create it there first, or check the "
+"address."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The server's certificate is not trusted by this system."
+msgstr "The server's certificate is not trusted by this system."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Google Drive cannot be reached. Check the network."
+msgstr "Google Drive cannot be reached. Check the network."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"Google no longer accepts Chrono Vault's sign-in. Sign in to Google Drive "
+"again."
+msgstr ""
+"Google no longer accepts Chrono Vault's sign-in. Sign in to Google Drive "
+"again."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That folder or vault is no longer on Google Drive."
+msgstr "That folder or vault is no longer on Google Drive."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The file is too large to be a vault."
+msgstr "The file is too large to be a vault."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Google Drive is full, or the file is too large to be a vault."
+msgstr "Google Drive is full, or the file is too large to be a vault."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Google Drive refused it (%1)."
+msgstr "Google Drive refused it (%1)."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "This version of Chrono Vault has no Google Drive."
+msgstr "This version of Chrono Vault has no Google Drive."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That folder is not on Google Drive."
+msgstr "That folder is not on Google Drive."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Sign in to Google Drive first."
+msgstr "Sign in to Google Drive first."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The address does not answer as a WebDAV folder."
+msgstr "The address does not answer as a WebDAV folder."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "This address is not a WebDAV server. Check the address."
+msgstr "This address is not a WebDAV server. Check the address."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The server sends this address elsewhere (%1). Check the address, for example "
+"https:// in place of http://."
+msgstr ""
+"The server sends this address elsewhere (%1). Check the address, for example "
+"https:// in place of http://."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "The server refused it (%1)."
+msgstr "The server refused it (%1)."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Not synchronized: %1"
+msgstr "Not synchronised: %1"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault was given another master password on another device. Unlock it "
+"with that one. Your version is kept as “%1”."
+msgstr ""
+"The vault was given another master password on another device. Unlock it "
+"with that one. Your version is kept as “%1”."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault was synchronized. A conflict still listed is the same there."
+msgstr "The vault was synchronised. A conflict still listed is the same there."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The conflict stays."
+msgstr "The conflict stays."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That is not a web address."
+msgstr "That is not a web address."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "A folder or file with that name is already there."
+msgstr "A folder or file with that name is already there."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"Choose a name without / \\ : * ? \" < > |, not starting or ending with a dot."
+msgstr ""
+"Choose a name without / \\ : * ? \" < > |, not starting or ending with a dot."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The move was stopped. The vault stays where it was."
+msgstr "The move was stopped. The vault stays where it was."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "This vault is being moved. Unlock it once the move is done."
+msgstr "This vault is being moved. Unlock it once the move is done."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The deletion was stopped."
+msgstr "The deletion was stopped."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Another vault is being moved. Wait until that is done."
+msgstr "Another vault is being moved. Wait until that is done."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That vault cannot be found."
+msgstr "That vault cannot be found."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Wait until the vault is open, then try again."
+msgstr "Wait until the vault is open, then try again."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"This vault holds a change kept from before it was locked. Unlock it so the "
+"change is saved, then move it."
+msgstr ""
+"This vault holds a change kept from before it was locked. Unlock it so the "
+"change is saved, then move it."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"This vault has changes that are not on the server yet. Unlock it so it "
+"synchronizes, then move it."
+msgstr ""
+"This vault has changes that are not on the server yet. Unlock it so it "
+"synchronises, then move it."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The server's password is not known on this device. Unlock the vault once so "
+"it is asked, then move it."
+msgstr ""
+"The server's password is not known on this device. Unlock the vault once so "
+"it is asked, then move it."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault could not be read."
+msgstr "The vault could not be read."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "A file with that name is already there. Choose another name."
+msgstr "A file with that name is already there. Choose another name."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault could not be written there: the folder cannot be written, or the "
+"disk is full. The vault stays where it was."
+msgstr ""
+"The vault could not be written there: the folder cannot be written, or the "
+"disk is full. The vault stays where it was."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The copy did not read back the same. The vault stays where it was."
+msgstr "The copy did not read back the same. The vault stays where it was."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault is no longer on the server."
+msgstr "The vault is no longer on the server."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Enter the vault's password first."
+msgstr "Enter the vault's password first."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The server's password is not known on this device. Unlock the vault once so "
+"it is asked, then try again."
+msgstr ""
+"The server's password is not known on this device. Unlock the vault once so "
+"it is asked, then try again."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault could not be synchronized first: %1. Nothing was changed."
+msgstr "The vault could not be synchronised first: %1. Nothing was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That vault is in your list already."
+msgstr "That vault is in your list already."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Connect to the WebDAV folder first."
+msgstr "Connect to the WebDAV folder first."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "This computer cannot keep the vault it found, or the disk is full."
+msgstr "This computer cannot keep the vault it found, or the disk is full."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault opened, but what it holds is damaged. Nothing was changed."
+msgstr "The vault opened, but what it holds is damaged. Nothing was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "This is another vault. Nothing was changed."
+msgstr "This is another vault. Nothing was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The changes kept on this computer do not open with that password, so they "
+"cannot go into the vault found. Nothing was changed."
+msgstr ""
+"The changes kept on this computer do not open with that password, so they "
+"cannot go into the vault found. Nothing was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The changes made here could not be written into the vault found. Nothing was "
+"changed."
+msgstr ""
+"The changes made here could not be written into the vault found. Nothing was "
+"changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault found cannot be written to, so it cannot be given its code. "
+"Nothing was changed."
+msgstr ""
+"The vault found cannot be written to, so it cannot be given its code. "
+"Nothing was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"This computer cannot move the vault's working copy. Nothing was changed."
+msgstr ""
+"This computer cannot move the vault's working copy. Nothing was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"This computer cannot write the vault's working copy, or the disk is full. "
+"Nothing was changed."
+msgstr ""
+"This computer cannot write the vault's working copy, or the disk is full. "
+"Nothing was changed."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That storage is not in this version of Chrono Vault."
+msgstr "That storage is not in this version of Chrono Vault."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The copy on the server did not read back the same. The vault stays where it "
+"was."
+msgstr ""
+"The copy on the server did not read back the same. The vault stays where it "
+"was."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"This device cannot write the vault's working copy, or the disk is full. The "
+"vault stays where it was."
+msgstr ""
+"This device cannot write the vault's working copy, or the disk is full. The "
+"vault stays where it was."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault was moved, but its old file could not be deleted: %1. Delete it "
+"yourself."
+msgstr ""
+"The vault was moved, but its old file could not be deleted: %1. Delete it "
+"yourself."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault was moved, but its old copy on the server could not be deleted "
+"(%1): %2. Delete it there yourself."
+msgstr ""
+"The vault was moved, but its old copy on the server could not be deleted "
+"(%1): %2. Delete it there yourself."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "the server's password is not known"
+msgstr "the server's password is not known"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault cannot be deleted now. Close the window and try again."
+msgstr "The vault cannot be deleted now. Close the window and try again."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Type the password of the vault first."
+msgstr "Type the password of the vault first."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The server's password is not known on this device. Unlock the vault once so "
+"it is asked, then delete it. Nothing was deleted."
+msgstr ""
+"The server's password is not known on this device. Unlock the vault once so "
+"it is asked, then delete it. Nothing was deleted."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"That storage is not in this version of Chrono Vault. Nothing was deleted."
+msgstr ""
+"That storage is not in this version of Chrono Vault. Nothing was deleted."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault could not be deleted on the server: %1 Nothing was deleted."
+msgstr "The vault could not be deleted on the server: %1 Nothing was deleted."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The vault was deleted on the server, but its copy on this computer could not "
+"be deleted: %1"
+msgstr ""
+"The vault was deleted on the server, but its copy on this computer could not "
+"be deleted: %1"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault could not be deleted: %1. Nothing was deleted."
+msgstr "The vault could not be deleted: %1. Nothing was deleted."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "A vault with that name is already in that folder. Choose another name."
+msgstr "A vault with that name is already in that folder. Choose another name."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Creating the vault on the WebDAV server…"
+msgstr "Creating the vault on the WebDAV server…"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Creating the vault on Google Drive…"
+msgstr "Creating the vault on Google Drive…"
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"The new vault could not be created: this computer cannot write its copy, or "
+"the disk is full."
+msgstr ""
+"The new vault could not be created: this computer cannot write its copy, or "
+"the disk is full."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That storage is not in this version of Chrono Vault. Nothing was kept."
+msgstr "That storage is not in this version of Chrono Vault. Nothing was kept."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault could not be put on the WebDAV server: %1. Nothing was kept."
+msgstr "The vault could not be put on the WebDAV server: %1. Nothing was kept."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault could not be put on Google Drive: %1. Nothing was kept."
+msgstr "The vault could not be put on Google Drive: %1. Nothing was kept."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That vault is already in your list."
+msgstr "That vault is already in your list."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"That file is not a Chrono Vault vault, or this device cannot write its copy."
+msgstr ""
+"That file is not a Chrono Vault vault, or this device cannot write its copy."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "A vault with the name “%1” is already in that folder."
+msgstr "A vault with the name “%1” is already in that folder."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Not yet"
+msgstr "Not yet"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The PIN could not be set: not enough memory."
+msgstr "The PIN could not be set: not enough memory."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The PIN could not be read. Type the password."
+msgstr "The PIN could not be read. Type the password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The PIN could not be checked: not enough memory."
+msgstr "The PIN could not be checked: not enough memory."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That is not the PIN."
+msgstr "That is not the PIN."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "(not on the item)"
+msgstr "(not on the item)"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Yes"
+msgstr "Yes"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "No"
+msgstr "No"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "(deleted)"
+msgstr "(deleted)"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "A field no longer in the item"
+msgstr "A field no longer in the item"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Name of “%1”"
+msgstr "Name of “%1”"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "“%1” shown as dots"
+msgstr "“%1” shown as dots"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Earlier value of “%1”"
+msgstr "Earlier value of “%1”"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "(not in its history)"
+msgstr "(not in its history)"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Category"
+msgstr "Category"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Template"
+msgstr "Template"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "In the Trash"
+msgstr "In the Trash"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "In the Archive"
+msgstr "In the Archive"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Favorite"
+msgstr "Favourite"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Excluded from Audit"
+msgstr "Excluded from Audit"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Autosubmit Login"
+msgstr "Autosubmit Login"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Icon"
+msgstr "Icon"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The category's icon"
+msgstr "The category's icon"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "An icon of its own"
+msgstr "An icon of its own"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Another icon of its own"
+msgstr "Another icon of its own"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Tag"
+msgstr "Tag"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Attachment"
+msgstr "Attachment"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The item"
+msgstr "The item"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Deleted for good"
+msgstr "Deleted for good"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Kept"
+msgstr "Kept"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "(empty)"
+msgstr "(empty)"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Vault"
+msgstr "Vault"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Import"
+msgstr "Import"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "This device"
+msgstr "This device"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Other device"
+msgstr "Other device"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Vault / This device"
+msgstr "Vault / This device"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Import / Other device"
+msgstr "Import / Other device"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Fields"
+msgstr "Fields"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "%1 (another icon)"
+msgstr "%1 (another icon)"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That is the vault the items would go into. Choose another vault."
+msgstr "That is the vault the items would go into. Choose another vault."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Reading the vault…"
+msgstr "Reading the vault…"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "The vault's keyfile could not be read."
+msgstr "The vault's keyfile could not be read."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That is not the vault's master password, or the vault is damaged."
+msgstr "That is not the vault's master password, or the vault is damaged."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That vault was given another master password."
+msgstr "That vault was given another master password."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"That vault needs its keyfile. Open it once in Chrono Vault with its keyfile, "
+"then import it."
+msgstr ""
+"That vault needs its keyfile. Open it once in Chrono Vault with its keyfile, "
+"then import it."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That vault was made by a newer Chrono Vault. Nothing was imported."
+msgstr "That vault was made by a newer Chrono Vault. Nothing was imported."
+
+msgctxt "chrono_vault::VaultController|"
+msgid "That file could not be opened as a vault."
+msgstr "That file could not be opened as a vault."
+
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"That vault was made by a newer Chrono Vault, or is damaged. Nothing was "
+"imported."
+msgstr ""
+"That vault was made by a newer Chrono Vault, or is damaged. Nothing was "
+"imported."
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Found in leaks %1 time(s)"
+msgid_plural "Found in leaks %1 time(s)"
+msgstr[0] "Found in leaks %1 time"
+msgstr[1] "Found in leaks %1 times"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid ""
+"%1 was breached on %2 and lost passwords; this one has not changed since"
+msgstr ""
+"%1 was breached on %2 and lost passwords; this one has not changed since"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Used in %n other item(s)"
+msgid_plural "Used in %n other item(s)"
+msgstr[0] "Used in %n other item"
+msgstr[1] "Used in %n other items"
+
+msgctxt "chrono_vault::VaultController|"
+msgid "Weak"
+msgstr "Weak"
+
+#, qt-format
+msgctxt "chrono_vault::VaultController|"
+msgid "Not changed since %1"
+msgstr "Not changed since %1"

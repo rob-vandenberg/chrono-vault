@@ -141,13 +141,31 @@ version.
 
 9.8 The technique for each kind of storage (5.2).
 
-## 10. Languages (D-008)
+## 10. Languages (D-008, D-091)
 
 10.1 Chrono Vault speaks more than one language, built in from the start.
 
 10.2 US English is the primary language; every new text is written in it.
 
 10.3 Translations are made with Poedit.
+
+10.4 The languages are US English, Danish, Dutch, British English, Finnish, French, German, Italian, Japanese, Norwegian
+(Bokmål), Portuguese (Portugal), Spanish and Swedish. Every text that a person can see is there in all of them.
+
+10.5 The language is chosen in Settings, General, and shows at once, without a restart. The first start is in the language
+of the computer when Chrono Vault has it, else in US English.
+
+10.6 What a vault holds is never translated or changed by the language. The names that the program itself gives to
+categories, templates and fields are shown in the language in use.
+
+10.7 The names of keys are those that the menus show in that language. No menu and no window has an underlined letter
+twice; where a language has too few letters, some items have none.
+
+10.8 The desktop's menu shows the description of Chrono Vault in those languages. Japanese can be read on a computer without
+a Japanese font.
+
+10.9 An edit that is not saved when the window goes to the tray is there again after a logout, on Wayland too, at the next
+unlock of the vault (D-092).
 
 ## 11. The settings window (D-011)
 

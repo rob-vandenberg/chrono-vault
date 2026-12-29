@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultPage.qml 2.0.151
+// VaultPage.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: setEditAside(); the place Archive has a text of its own (D-091, D-092)
 // v2.0.151: On the Chrono Quick Library
 // v1.2.148: Empty Trash… on Trash in the sidebar; Delete Permanently… on any item (D-089)
 // v1.0.134: The vaults' names follow a rename (D-084)
@@ -542,6 +543,12 @@ Item {
         return editor.itemId !== "" && editor.changed
     }
 
+    // On the disk too while the window is in the tray (D-092).
+    function setEditAside() {
+        if (hasUnsavedEdit())
+            VaultController.setEditAside(editor.asItem())
+    }
+
     function storeEdit() {
         editor.store()
     }
@@ -1005,7 +1012,7 @@ Item {
                     SideEntry {
                         objectName: "archiveEntry"
                         visible: VaultController.showOthers && !VaultController.othersFolded
-                        text: qsTr("Archive")
+                        text: qsTr("Archive", "the place")
                         icon.source: "qrc:/icons/archive.svg"
                         icon.color: CStyle.colours.buttonText
                         chosen: VaultController.filter === "archive"

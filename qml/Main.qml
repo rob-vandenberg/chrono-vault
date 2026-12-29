@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Main.qml 2.0.151
+// Main.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: An edit in the tray survives a logout on Wayland (D-092)
 // v2.0.151: The library's window, About box and update steps
 // v1.2.148: Delete Permanently… on any item, with a key of its own (D-089)
 // v1.1.138: Quit syncs first; a vault gone from the server while open asks at once (the owner, D-085, D-086)
@@ -84,6 +85,7 @@ CWindow {
     id: mainWindow
     // Its size stays when the UI scaling changes: only its contents scale (D-070).
     placeKey: "windows/main"
+    onVisibleChanged: if (visible) VaultController.dropEditAside()
     closesOthersFirst: false // onClosing below settles it
     property real scaleAtStart: 1
     firstSize: Qt.size(960 * scaleAtStart, 640 * scaleAtStart)
@@ -404,7 +406,7 @@ CWindow {
     // The generator on its own (Tools, the bar): its password is copied.
     GeneratorDialog {
         id: toolsGenerator
-        Component.onCompleted: standardButton(CStandardButton.Ok).text = qsTr("Copy")
+        Component.onCompleted: standardButton(CStandardButton.Ok).text = Qt.binding(() => qsTr("Copy"))
         onUsePassword: function(password) { VaultController.copyToClipboard(password) }
     }
 
@@ -1052,6 +1054,7 @@ CWindow {
             // asked for is no longer asked: the reader is given back (D-042).
             VaultController.stopQuickUnlock()
             VaultController.mainWindowClosed()
+            vaultPage.setEditAside()
             return
         }
         if (!quitAnyway) {
@@ -1163,6 +1166,7 @@ CWindow {
         onDiscarded: {
             quitDialog.close()
             mainWindow.quitAnyway = true
+            VaultController.discardEditAside()
             const then = afterDiscard
             afterDiscard = null
             then ? then() : mainWindow.closeItself()
@@ -1369,7 +1373,7 @@ CWindow {
         transientParent: mainWindow
         title: qsTr("Trust this certificate?")
         standardButtons: CStandardButton.Ok | CStandardButton.Cancel
-        Component.onCompleted: certificateWindow.standardButton(CStandardButton.Ok).text = qsTr("Trust it")
+        Component.onCompleted: certificateWindow.standardButton(CStandardButton.Ok).text = Qt.binding(() => qsTr("Trust it"))
         onAccepted: VaultController.trustCertificate(true)
         onRejected: VaultController.trustCertificate(false)
         CExactColumn {
@@ -1409,7 +1413,7 @@ CWindow {
         transientParent: mainWindow
         title: qsTr("Sign in to Google Drive")
         standardButtons: CStandardButton.Ok | CStandardButton.Cancel
-        Component.onCompleted: googleSignInWindow.standardButton(CStandardButton.Ok).text = qsTr("Sign in with Google")
+        Component.onCompleted: googleSignInWindow.standardButton(CStandardButton.Ok).text = Qt.binding(() => qsTr("Sign in with Google"))
         onAccepted: VaultController.signInToCloudAgain()
         CText {
             text: qsTr("“%1” is kept on Google Drive, and Chrono Vault must sign in to Google again to synchronize it. Sign in with Google opens your web browser.").arg(VaultController.vaultName)

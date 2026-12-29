@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultOverview.qml 2.0.151
+// VaultOverview.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: The place Archive has a text of its own (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
 // v0.6.88: Settings > Categories and Settings > Tags (D-066)
@@ -212,7 +213,7 @@ CScrollView {
             }
             Count {
                 objectName: "countArchive"
-                text: qsTr("Archive")
+                text: qsTr("Archive", "the place")
                 count: overview.countOf("archive")
                 onClicked: overview.filterChosen("archive")
             }

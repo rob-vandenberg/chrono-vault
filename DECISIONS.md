@@ -99,3 +99,5 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-088](decisions/D-088.md) | A vault on a server is in the list once per account and address: a double is refused, the doubles made earlier are removed at start; another way to the same file is allowed |
 | [D-089](decisions/D-089.md) | Empty Trash… on Trash in the sidebar; Delete Permanently… on any item, Shift+Delete, always after its question |
 | [D-090](decisions/D-090.md) | Version 2.0 on the Chrono Quick Library: its controls, dialogs, settings frame and UI themes; the settings of version 1 taken over; Qt 6.10 at the least, no Qt Widgets |
+| [D-091](decisions/D-091.md) | Thirteen languages, chosen in Settings > General, at once; the first start follows the computer; what a vault holds is never translated |
+| [D-092](decisions/D-092.md) | An edit that is not saved survives a logout on Wayland while the window is in the tray: a sealed copy on the disk, taken in at the next unlock |

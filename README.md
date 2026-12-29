@@ -14,7 +14,8 @@ exports of other password managers.
 
 **Version 2.0 for Linux and Windows.** Vaults on this computer, on a WebDAV server and in Google Drive, with items,
 categories, tags, templates, attachments, one-time codes, an audit of the passwords, and import and export. Light, dark
-and high-contrast themes, or one of your own.
+and high-contrast themes, or one of your own. In US and British English, Danish, Dutch, Finnish, French, German, Italian,
+Japanese, Norwegian, Portuguese, Spanish and Swedish.
 
 ## Building
 
@@ -25,7 +26,7 @@ beside this one is used instead when it is there.
 
 AGPL-3.0-only. See [LICENSE](LICENSE).
 
-The fonts, Noto Sans and Noto Sans Mono, are Google's, under the SIL Open Font License 1.1: see
-[fonts/OFL.txt](fonts/OFL.txt).
+The fonts, Noto Sans, Noto Sans Mono and Noto Sans JP, are Google's and Adobe's, under the SIL Open Font License 1.1: see
+[fonts/OFL.txt](fonts/OFL.txt) and [fonts/NotoSansCJK-OFL.txt](fonts/NotoSansCJK-OFL.txt).
 
 Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>

@@ -17,6 +17,8 @@
 
 #include "vault_controller.h"
 
+#include "chrono_quick/program/c_program.h"
+#include "chrono_quick/regional_formats/c_formats.h"
 #include "app_setup.h"
 
 #include "autostart.h"
@@ -59,9 +61,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vault_controller.cpp 2.0.151
+// vault_controller.cpp 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: The names that the program gives follow a change of language (D-091)
 // v2.0.151: The folder a new vault goes to, from the file pickers; the shortcuts are in program_shortcuts
 // v1.2.148: Delete Permanently on any item, Shift+Del; a default key another action was given stays with it (D-089); fullFileNameOf (D-084)
 // v1.1.142: The doubles of a vault on a server removed at start (D-088)
@@ -217,9 +220,9 @@ FieldKind kindFromName(const QString& name)
 // weekday, then the time with seconds, without a time zone (D-033).
 QString momentText(const QDateTime& moment)
 {
+    // The names of the days and the months in the language of the program (D-091).
     const QDateTime local = moment.toLocalTime();
-    return QLocale().toString(local.date(), QLocale::LongFormat) + QLatin1Char(' ') +
-           local.time().toString(QStringLiteral("HH:mm:ss"));
+    return chrono_quick::CFormats::instance()->longDate(moment) + QLatin1Char(' ') + local.time().toString(QStringLiteral("HH:mm:ss"));
 }
 
 // A name at the start of a sentence: "fingerprint" becomes "Fingerprint".
@@ -382,12 +385,21 @@ VaultController::VaultController(QObject* parent) : QObject(parent)
         }, Qt::DirectConnection);
     }
 
+    shownLanguage = chrono_quick::CProgram::instance()->language();
+    connect(chrono_quick::CProgram::instance(), &chrono_quick::CProgram::changed, this, &VaultController::showLanguage);
+
     // WebDAV (D-057): synced every 10 minutes and within 5 seconds of a save.
     secrets = makeSecretStore();
     syncSoonTimer.setSingleShot(true);
     connect(&syncTimer, &QTimer::timeout, this, &VaultController::syncNow);
     connect(&syncSoonTimer, &QTimer::timeout, this, &VaultController::syncNow);
     connect(this, &VaultController::saved, this, [this]() {
+        if (!asideFile.isEmpty() && asideItem.isEmpty() && !dirty) {
+            // The edit set aside is in the vault now. Held by another program for a moment, the file goes after the next save.
+            if (QFile::remove(asideFile) || !QFile::exists(asideFile)) {
+                asideFile.clear();
+            }
+        }
         if (syncer) {
             syncSoonTimer.start(5000);
         }
@@ -1296,6 +1308,7 @@ void VaultController::unlocked(const VaultKey& newKey, const VaultContents& read
     }
     crypto::wipe(backSecret);
     say(QString(), false);
+    takeEditAside();
     takeBackUnsaved();
     contentsChanged();
     setState(State::Unlocked);
@@ -1497,6 +1510,7 @@ void VaultController::discardKeptChanges()
     unsavedBaseSealed.clear();
     unsavedPath.clear();
     unsavedStamp.clear();
+    discardEditAside();
     emit keptChangesChanged();
 }
 
@@ -1532,9 +1546,20 @@ QVariantMap VaultController::newSecureNote() const
 
 bool VaultController::saveItem(const QVariantMap& map)
 {
-    if (currentState != State::Unlocked) {
+    if (currentState != State::Unlocked || !putItem(map, true)) {
         return false;
     }
+    const QString id = map.value(QStringLiteral("id")).toString();
+    if (id == asideItem) {
+        asideItem.clear();
+    }
+    contentsChanged();
+    saveInBackground(QUuid::fromString(id).toString(QUuid::WithoutBraces));
+    return true;
+}
+
+bool VaultController::putItem(const QVariantMap& map, bool isStored)
+{
     const QUuid id = QUuid::fromString(map.value(QStringLiteral("id")).toString());
     if (id.isNull()) {
         return false;
@@ -1632,13 +1657,17 @@ bool VaultController::saveItem(const QVariantMap& map)
         total += attachment.data.size();
     }
     if (total > largestAttachmentsTotal) {
-        say(tr("The attachments of this vault together may hold at most %1. Remove an attachment first.")
-                .arg(sizeText(largestAttachmentsTotal)),
-            true);
+        if (isStored) {
+            say(tr("The attachments of this vault together may hold at most %1. Remove an attachment first.")
+                    .arg(sizeText(largestAttachmentsTotal)),
+                true);
+        }
         return false;
     }
-    for (const QString& used : std::as_const(usedPending)) {
-        pendingAttachments.remove(used);
+    if (isStored) {
+        for (const QString& used : std::as_const(usedPending)) {
+            pendingAttachments.remove(used);
+        }
     }
     changed.modified = QDateTime::currentDateTimeUtc();
 
@@ -1649,8 +1678,6 @@ bool VaultController::saveItem(const QVariantMap& map)
         changed.created = changed.modified;
         contents.items.append(changed);
     }
-    contentsChanged();
-    saveInBackground(id.toString(QUuid::WithoutBraces));
     return true;
 }
 
@@ -2923,6 +2950,26 @@ void VaultController::saveAttachment(const QString& itemId, const QString& attac
 QString VaultController::sizeText(qint64 bytes) const
 {
     return QLocale().formattedDataSize(bytes, 1, QLocale::DataSizeTraditionalFormat);
+}
+
+// Nothing of the vault changes: only the names that the program gives are asked for again.
+void VaultController::showLanguage()
+{
+    const QString now = chrono_quick::CProgram::instance()->language();
+    if (now == shownLanguage) {
+        return;
+    }
+    shownLanguage = now;
+    emit languageChanged();
+    if (currentState == State::Unlocked) {
+        listModel.setContents(contents);
+        startAudit();
+    }
+    ++contentsRevision;
+    emit revisionChanged();
+    emit vaultNamesChanged();
+    emit syncChanged();
+    emit quickUnlockChanged();
 }
 
 void VaultController::contentsChanged()
@@ -4589,6 +4636,7 @@ void VaultController::forgetDeletedVault(const QString& vaultFile)
     if (vaultFile == unsavedPath) {
         discardKeptChanges();
     }
+    removeEditsAsideOf(vaultFile);
     carryVaultSettings(vaultFile, QString()); // keyfile, PIN, waits, finger
     removePinFor(vaultFile);
     forgetOrderOf(vaultFile);

@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 2.0.152
+// SettingsWindow.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: The word on its button follows a change of language (D-091)
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the library's Preferences window: its General page, themes, Apply, search, import and export
 // v1.2.148: A vault card shows the full name of its file (the owner, D-084)
@@ -1243,7 +1244,7 @@ CPreferencesWindow {
                 property string vaultFile: ""
                 title: qsTr("Rename vault")
                 standardButtons: CStandardButton.Ok | CStandardButton.Cancel
-                Component.onCompleted: renameWindow.standardButton(CStandardButton.Ok).text = qsTr("Rename")
+                Component.onCompleted: renameWindow.standardButton(CStandardButton.Ok).text = Qt.binding(() => qsTr("Rename"))
                 function ask(chosen) {
                     vaultFile = chosen
                     vaultNameField.text = VaultController.vaultNameOf(chosen, VaultController.vaultNamesRevision)

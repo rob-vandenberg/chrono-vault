@@ -58,7 +58,9 @@ file, `PROJECT-RULES.md`, `TODO.md` and `HANDOVER.md` (G-30). That is deliberate
    mind (D-009).
 5. AGPL-3.0-only, the owner's copyright alone, the same header in every file (D-004).
 6. **Translations from the start** (D-008): every text the person can see goes through Qt's translation call; US
-   English is the primary language; translations are made with Poedit.
+   English is the primary language; translations are made with Poedit. After a change of a text, run the target
+   `update_translations` and translate it in all twelve `translations/chrono-vault_<language>.po` (D-091); a test
+   sees what is missing.
 7. **Two machines share this project** (D-010). The work is done on the Linux machine, which also builds the `.deb`
    and the `.rpm`. The Windows setup is built on a Windows twin that holds a copy of the project folder with the same
    layout. Its name, address and paths live only in the project's private folder (G-1, G-17); scripts find their

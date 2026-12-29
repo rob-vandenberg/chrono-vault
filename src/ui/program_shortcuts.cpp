@@ -20,57 +20,59 @@
 #include <QCoreApplication>
 
 // --- Version ------------------------------------------------------------
-// program_shortcuts.cpp 2.0.151
+// program_shortcuts.cpp 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: The commands come into the catalogs (D-091)
 // v2.0.151: Initial release: the commands and their first keys, from the vault controller, for the library's Keyboard Shortcuts
 
 namespace chrono_vault {
 
 namespace {
 
-QString tr(const char* text)
+// Asked with tr() itself: only that is found when the texts are gathered for the translations.
+struct Words
 {
-    return QCoreApplication::translate("ProgramShortcuts", text);
-}
+    Q_DECLARE_TR_FUNCTIONS(ProgramShortcuts)
+};
 
 // In the order of the menus, with the words of the menus.
 QList<chrono_quick::CShortcutProgram::Action> commands()
 {
     return {
-        {QStringLiteral("newVault"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "File")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "New vault"))},
-        {QStringLiteral("openVault"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "File")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Open vault"))},
-        {QStringLiteral("lock"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "File")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Lock vault"))},
-        {QStringLiteral("changeMasterPassword"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "File")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Change Master Password"))},
-        {QStringLiteral("import"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "File")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Import"))},
-        {QStringLiteral("export"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "File")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Export"))},
-        {QStringLiteral("quit"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "File")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Quit"))},
-        {QStringLiteral("showItemCounts"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "View")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Show Item Counts"))},
-        {QStringLiteral("hideSidebar"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "View")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Hide Sidebar"))},
-        {QStringLiteral("sidebar"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "View")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Collapse or expand the sidebar"))},
-        {QStringLiteral("hideSensitive"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "View")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Hide Sensitive"))},
-        {QStringLiteral("showCategories"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "View")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Categories"))},
-        {QStringLiteral("showTags"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "View")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Tags"))},
-        {QStringLiteral("showAudit"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "View")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Audit"))},
-        {QStringLiteral("showOthers"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "View")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Others"))},
-        {QStringLiteral("archive"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Archive"))},
-        {QStringLiteral("moveToTrash"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Move to Trash"))},
-        {QStringLiteral("deletePermanently"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Delete Permanently…"))},
-        {QStringLiteral("copyUsername"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Copy Username"))},
-        {QStringLiteral("copyEmail"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Copy E-mail"))},
-        {QStringLiteral("copyPassword"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Copy Password"))},
-        {QStringLiteral("showPasswords"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Show Passwords"))},
-        {QStringLiteral("copyUrl"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Copy URL"))},
-        {QStringLiteral("copyOtp"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Copy OTP"))},
-        {QStringLiteral("launchUrl"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Item")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Launch URL"))},
-        {QStringLiteral("syncNow"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Tools")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Sync Now"))},
-        {QStringLiteral("clearClipboard"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Tools")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Clear Clipboard"))},
-        {QStringLiteral("generatePassword"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Tools")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Generate Password"))},
-        {QStringLiteral("preferences"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Tools")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Options"))},
-        {QStringLiteral("checkUpdates"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Help")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Check for updates"))},
-        {QStringLiteral("supportWebsite"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Help")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Support website"))},
-        {QStringLiteral("shortcuts"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Help")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Keyboard shortcuts…"))},
-        {QStringLiteral("about"), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "Help")), tr(QT_TRANSLATE_NOOP("ProgramShortcuts", "About"))},
+        {QStringLiteral("newVault"), Words::tr("File"), Words::tr("New vault")},
+        {QStringLiteral("openVault"), Words::tr("File"), Words::tr("Open vault")},
+        {QStringLiteral("lock"), Words::tr("File"), Words::tr("Lock vault")},
+        {QStringLiteral("changeMasterPassword"), Words::tr("File"), Words::tr("Change Master Password")},
+        {QStringLiteral("import"), Words::tr("File"), Words::tr("Import")},
+        {QStringLiteral("export"), Words::tr("File"), Words::tr("Export")},
+        {QStringLiteral("quit"), Words::tr("File"), Words::tr("Quit")},
+        {QStringLiteral("showItemCounts"), Words::tr("View"), Words::tr("Show Item Counts")},
+        {QStringLiteral("hideSidebar"), Words::tr("View"), Words::tr("Hide Sidebar")},
+        {QStringLiteral("sidebar"), Words::tr("View"), Words::tr("Collapse or expand the sidebar")},
+        {QStringLiteral("hideSensitive"), Words::tr("View"), Words::tr("Hide Sensitive")},
+        {QStringLiteral("showCategories"), Words::tr("View"), Words::tr("Categories")},
+        {QStringLiteral("showTags"), Words::tr("View"), Words::tr("Tags")},
+        {QStringLiteral("showAudit"), Words::tr("View"), Words::tr("Audit")},
+        {QStringLiteral("showOthers"), Words::tr("View"), Words::tr("Others")},
+        {QStringLiteral("archive"), Words::tr("Item"), Words::tr("Archive")},
+        {QStringLiteral("moveToTrash"), Words::tr("Item"), Words::tr("Move to Trash")},
+        {QStringLiteral("deletePermanently"), Words::tr("Item"), Words::tr("Delete Permanently…")},
+        {QStringLiteral("copyUsername"), Words::tr("Item"), Words::tr("Copy Username")},
+        {QStringLiteral("copyEmail"), Words::tr("Item"), Words::tr("Copy E-mail")},
+        {QStringLiteral("copyPassword"), Words::tr("Item"), Words::tr("Copy Password")},
+        {QStringLiteral("showPasswords"), Words::tr("Item"), Words::tr("Show Passwords")},
+        {QStringLiteral("copyUrl"), Words::tr("Item"), Words::tr("Copy URL")},
+        {QStringLiteral("copyOtp"), Words::tr("Item"), Words::tr("Copy OTP")},
+        {QStringLiteral("launchUrl"), Words::tr("Item"), Words::tr("Launch URL")},
+        {QStringLiteral("syncNow"), Words::tr("Tools"), Words::tr("Sync Now")},
+        {QStringLiteral("clearClipboard"), Words::tr("Tools"), Words::tr("Clear Clipboard")},
+        {QStringLiteral("generatePassword"), Words::tr("Tools"), Words::tr("Generate Password")},
+        {QStringLiteral("preferences"), Words::tr("Tools"), Words::tr("Options")},
+        {QStringLiteral("checkUpdates"), Words::tr("Help"), Words::tr("Check for updates")},
+        {QStringLiteral("supportWebsite"), Words::tr("Help"), Words::tr("Support website")},
+        {QStringLiteral("shortcuts"), Words::tr("Help"), Words::tr("Keyboard shortcuts…")},
+        {QStringLiteral("about"), Words::tr("Help"), Words::tr("About")},
     };
 }
 

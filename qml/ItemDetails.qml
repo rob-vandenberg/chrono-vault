@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ItemDetails.qml 2.0.151
+// ItemDetails.qml 2.0.154
 
 // --- Version history ----------------------------------------------------
+// v2.0.154: A date too long for its place wraps, in every language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v0.8.120: The history resized by the person (D-082)
 // v0.8.119: A copy from a field's history is a use of the item (D-081)
@@ -389,7 +390,7 @@ Item {
                         objectName: "lastModified"
                         text: itemDetails.item.modified || ""
                         opacity: 0.85
-                        elide: Text.ElideRight
+                        wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
                     CText {
@@ -401,7 +402,7 @@ Item {
                     CText {
                         text: itemDetails.item.created || ""
                         opacity: 0.85
-                        elide: Text.ElideRight
+                        wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
                     Item { Layout.preferredWidth: itemDetails.labelWidth; visible: autoSubmitBox.visible }
