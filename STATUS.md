@@ -2,6 +2,10 @@
 
 ## Now
 
+**Version 2.0.155**: on the Chrono Quick Library 0.0.11: Restore Defaults and the first start take the language of the
+computer, the heads of the file window can be read in every language, and a kept shortcut never changes because of
+another keyboard. Two messages say clearer what to do or what is wrong.
+
 **Version 2.0.154**: Chrono Vault speaks 13 languages, chosen in Settings, General; the first start follows the computer
 (D-091). An edit that is not saved survives a logout on Wayland while the window is in the tray (D-092).
 

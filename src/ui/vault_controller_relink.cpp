@@ -33,9 +33,10 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 // --- Version ------------------------------------------------------------
-// vault_controller_relink.cpp 1.1.142
+// vault_controller_relink.cpp 2.0.155
 
 // --- Version history ----------------------------------------------------
+// v2.0.155: A clearer sentence when the vault that was found can't be written
 // v1.1.142: A vault on a server in the list once per account and address; the doubles removed at start (D-088)
 // v1.1.138: A vault whose code is not known is found by its password and given a code; Retry asks the server (D-086)
 // v1.1.137: The vaults' order (D-087)
@@ -710,8 +711,8 @@ void VaultController::checkFound(const QString& vaultFile, const QString& candid
         if (problem.isEmpty() && giveCode) {
             QByteArray json = contentsToJson(found.contents);
             if (saveVaultFile(candidateFile, json, found.key) != SaveStatus::Saved) {
-                problem = tr("The vault found cannot be written to, so it cannot be given its code. Nothing was "
-                             "changed.");
+                problem = tr("Chrono Vault can't write to the vault that was found, so it can't connect to it. "
+                             "Nothing was changed.");
             }
             crypto::wipe(json);
         }

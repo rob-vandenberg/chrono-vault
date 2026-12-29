@@ -1248,6 +1248,12 @@ A field's label in an item's view was cut with "…" at the width of its column.
 only a label too long for two lines is cut; the row grows with it (D-033). The editor keeps its labels on one line.
 Test: test_item_pages, inside the first test, because a window more took the file past its 20 seconds.
 
+## 29 December 2026: 2.0.155, on library 0.0.11
+
+The library chooses the first language now, also for Restore Defaults; our own code for that is gone. The Google Drive
+window says where Move… is. When the vault that was found can't be written, the message says so and no longer speaks of
+"its code"; it doesn't say "read-only", because a full disk or a lost connection gives the same answer.
+
 ## 29 December 2026: 2.0.154, thirteen languages
 
 1. Every text is translated in twelve languages, each in a `.po` file; a language without a text fails a test (D-091). Qt's own words

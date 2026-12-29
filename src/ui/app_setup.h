@@ -24,9 +24,10 @@ class QSettings;
 class QWindow;
 
 // --- Version ------------------------------------------------------------
-// app_setup.h 2.0.154
+// app_setup.h 2.0.155
 
 // --- Version history ----------------------------------------------------
+// v2.0.155: Without languageFor(): the library chooses the first language
 // v2.0.154: languageFor()
 // v2.0.151: The windows and their look from the Chrono Quick Library
 // v0.2.55: 10 points, between Windows' 9 and the owner's Linux 11 (the owner, D-017)
@@ -41,9 +42,6 @@ namespace chrono_vault {
 // window. Called before any window loads, by the program and by the tests
 // alike, so the tests check what people see.
 void startProgram(QSettings& settings);
-
-// The language of Chrono Vault for a computer with this one ("nl_BE"): its own code ("nl"), or US English when it has none.
-[[nodiscard]] QString languageFor(const QString& computer);
 
 // The monospaced font, for passwords and one-time codes.
 inline constexpr char monospacedFontFamily[] = "Noto Sans Mono";

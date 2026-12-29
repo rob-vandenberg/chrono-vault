@@ -27,20 +27,19 @@
 #include "chrono_quick/sections_window/c_shortcuts.h"
 
 #include <QDataStream>
-#include <QFile>
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QIcon>
-#include <QLocale>
 #include <QRect>
 #include <QSettings>
 #include <QTranslator>
 #include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// app_setup.cpp 2.0.154
+// app_setup.cpp 2.0.155
 
 // --- Version history ----------------------------------------------------
+// v2.0.155: The library chooses the first language
 // v2.0.154: Thirteen languages; the first start in that of the computer (D-091)
 // v2.0.151: The windows and their look from the Chrono Quick Library; the settings of version 1 taken over
 // v0.2.55: 10 points on every system (the owner, D-017)
@@ -131,16 +130,6 @@ void takeOverSettingsOfVersion1(QSettings& settings)
     settings.setValue(doneKey, true);
 }
 
-// The first start is in the language of the computer, when Chrono Vault has it; from then on the person's choice counts (D-091).
-void chooseFirstLanguage(QSettings& settings)
-{
-    const QString key = QStringLiteral("program/language");
-    if (settings.contains(key)) {
-        return;
-    }
-    settings.setValue(key, languageFor(QLocale::system().name()));
-}
-
 // US English has a catalog of its own for "1 item" and "2 items". It lies below the catalog of the language in use, which is
 // asked first and has every text, so it can stay there.
 void loadEnglishPlurals()
@@ -176,25 +165,9 @@ void addJapaneseFontWhenMissing()
 
 } // namespace
 
-QString languageFor(const QString& computer)
-{
-    const auto has = [](const QString& code) { return QFile::exists(QStringLiteral(":/i18n/chrono-vault_%1.qm").arg(code)); };
-    // First the language with its country (en_GB, pt_PT), then the language alone (nl_BE gives nl).
-    if (has(computer)) {
-        return computer;
-    }
-    const QString alone = computer.section(QLatin1Char('_'), 0, 0);
-    if (has(alone)) {
-        return alone;
-    }
-    // Norwegian without its written form is Bokmål.
-    return alone == QLatin1String("no") && has(QStringLiteral("nb")) ? QStringLiteral("nb") : QStringLiteral("en_US");
-}
-
 void startProgram(QSettings& settings)
 {
     takeOverSettingsOfVersion1(settings);
-    chooseFirstLanguage(settings);
     loadEnglishPlurals();
     // The colours that only Chrono Vault has, for each kind of theme; a theme can give its own.
     chrono_quick::useApplicationColours(QStringLiteral(":/ui-themes/chrono-vault-dark.json"), QStringLiteral(":/ui-themes/chrono-vault-light.json"),

@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 2.0.154 LANGUAGES CXX)
+project(chrono-vault VERSION 2.0.155 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.154
+# CMakeLists.txt 2.0.155
 
 # --- Version history ----------------------------------------------------
+# v2.0.155: Chrono Quick Library 0.0.11
 # v2.0.154: Chrono Quick Library 0.0.10; thirteen languages
 # v2.0.153: Chrono Quick Library 0.0.8
 # v2.0.152: Version 2.0.152; the Chrono Quick Library through FetchContent, from the folder beside the project or its tag on GitHub
@@ -204,8 +205,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_quick_library
-    URL https://github.com/rob-vandenberg/chrono-quick-library/archive/refs/tags/0.0.10.tar.gz
-    URL_HASH SHA256=7fb7a8c35d49b2a4ad3f2fbe71875814a98a0bbdaf4ecc131b6076f61c6e78a0)
+    URL https://github.com/rob-vandenberg/chrono-quick-library/archive/refs/tags/0.0.11.tar.gz
+    URL_HASH SHA256=79eeaa305c8ab9a4427d6bfd69fa42b64db312d078f4530b02bcc58b33911e33)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_QUICK_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-quick-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_QUICK_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-quick-library")
 endif()

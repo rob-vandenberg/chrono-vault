@@ -2362,7 +2362,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+488"/>
+        <location line="+489"/>
         <source>Vault not found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2417,7 +2417,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-957"/>
+        <location line="-958"/>
         <source>Lock vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2483,7 +2483,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+49"/>
         <source>A change is not saved yet. The vault on disk is unchanged.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3992,7 +3992,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+345"/>
+        <location line="+347"/>
         <source>The vault file is no longer where it was.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4032,7 +4032,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-291"/>
+        <location line="-293"/>
         <source>Your change could not be saved: the folder cannot be written to, or the disk is full. The vault on disk is unchanged.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4415,7 +4415,7 @@
 <context>
     <name>WebDavFileDialog</name>
     <message>
-        <location filename="../qml/WebDavFileDialog.qml" line="+69"/>
+        <location filename="../qml/WebDavFileDialog.qml" line="+70"/>
         <source>Open a vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4446,7 +4446,7 @@
     </message>
     <message>
         <location line="+42"/>
-        <source>Only vaults created or moved here by Chrono Vault are shown. To bring in another vault, open it from this computer and use Move to Google Drive…</source>
+        <source>Only vaults created or moved here by Chrono Vault are shown. To bring in another vault, open it from this computer, lock it, and use Move… in Settings, Vaults.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4908,32 +4908,32 @@
 <context>
     <name>chrono_vault::VaultController</name>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+489"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+491"/>
         <source>Choose where to keep the new vault.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+2890"/>
+        <location line="+2891"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+573"/>
         <source>Choose a master password.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2886"/>
-        <location line="+2891"/>
+        <location line="-2887"/>
+        <location line="+2892"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+4"/>
         <source>The two passwords are not the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2791"/>
-        <location line="+2755"/>
+        <location line="-2792"/>
+        <location line="+2756"/>
         <source>A file with that name already exists. Choose another name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2847"/>
+        <location line="-2848"/>
         <source>Creating the vault…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4945,7 +4945,7 @@
     <message>
         <location line="+37"/>
         <location line="+133"/>
-        <location line="+2310"/>
+        <location line="+2311"/>
         <location line="+467"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="+338"/>
         <location filename="../src/ui/vault_controller_vaults.cpp" line="+105"/>
@@ -4958,7 +4958,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2853"/>
+        <location line="-2854"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="-65"/>
         <source>The keyfile could not be read. The vault was not created.</source>
         <translation type="unfinished"></translation>
@@ -4970,7 +4970,7 @@
     </message>
     <message>
         <location line="+26"/>
-        <location line="+2723"/>
+        <location line="+2724"/>
         <source>%1 vault</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4995,7 +4995,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2149"/>
+        <location line="-2150"/>
         <location line="+91"/>
         <location filename="../src/ui/vault_controller_pin.cpp" line="+340"/>
         <source>Unlocking…</source>
@@ -5014,12 +5014,12 @@
     </message>
     <message>
         <location line="+21"/>
-        <location line="+2280"/>
+        <location line="+2281"/>
         <source>The vault opened, but what it holds is damaged. It was not changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2214"/>
+        <location line="-2215"/>
         <source>The master password of this vault was changed on another computer. Type it, then turn %1 on again in Settings &gt; Security.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5034,7 +5034,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+155"/>
+        <location line="+156"/>
         <source>Untitled note</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5448,7 +5448,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2497"/>
+        <location line="-2498"/>
         <location filename="../src/ui/vault_controller_ask.cpp" line="+63"/>
         <source>The master password of this vault was changed on another computer. Type it.</source>
         <translation type="unfinished"></translation>
@@ -5469,7 +5469,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/vault_controller.cpp" line="+2539"/>
+        <location filename="../src/ui/vault_controller.cpp" line="+2540"/>
         <source>Changing the master password…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5607,7 +5607,7 @@
     <message>
         <location line="+42"/>
         <location line="+17"/>
-        <location filename="../src/ui/vault_controller_relink.cpp" line="+601"/>
+        <location filename="../src/ui/vault_controller_relink.cpp" line="+602"/>
         <location filename="../src/ui/vault_controller_webdav.cpp" line="+459"/>
         <source>Sign in to Google Drive first.</source>
         <translation type="unfinished"></translation>
@@ -5800,7 +5800,7 @@
     </message>
     <message>
         <location line="+10"/>
-        <source>The vault found cannot be written to, so it cannot be given its code. Nothing was changed.</source>
+        <source>Chrono Vault can&apos;t write to the vault that was found, so it can&apos;t connect to it. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

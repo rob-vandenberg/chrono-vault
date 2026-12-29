@@ -27,9 +27,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// test_languages.cpp 2.0.154
+// test_languages.cpp 2.0.155
 
 // --- Version history ----------------------------------------------------
+// v2.0.155: The test of the first language went to the library
 // v2.0.154: Initial release (D-091)
 
 namespace {
@@ -114,7 +115,6 @@ private:
 private slots:
     void theCatalogHasEveryText();
     void everyLanguageHasEveryText();
-    void theFirstLanguageIsThatOfTheComputer();
     void aNewLanguageShowsAtOnce();
     void oneAndMore();
 };
@@ -168,18 +168,6 @@ void TestLanguages::everyLanguageHasEveryText()
         for (auto one = letters.cbegin(); one != letters.cend(); ++one) {
             QVERIFY2(QSet<QString>(one->cbegin(), one->cend()).size() == one->size(), qPrintable(one.key() + QLatin1Char(' ') + one->join(QLatin1Char(' '))));
         }
-    }
-}
-
-void TestLanguages::theFirstLanguageIsThatOfTheComputer()
-{
-    for (const QString& language : languages) {
-        QCOMPARE(languageFor(language), language);
-    }
-    const QList<std::pair<const char*, const char*>> others{{"nl_NL", "nl"}, {"nl_BE", "nl"}, {"de_AT", "de"}, {"ja_JP", "ja"}, {"nb_NO", "nb"},
-                                                            {"no", "nb"}, {"en_US", "en_US"}, {"en_AU", "en_US"}, {"pt_BR", "en_US"}, {"pl_PL", "en_US"}, {"C", "en_US"}};
-    for (const auto& [computer, language] : others) {
-        QCOMPARE(languageFor(QString::fromLatin1(computer)), QString::fromLatin1(language));
     }
 }
 

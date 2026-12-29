@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// WebDavFileDialog.qml 2.0.151
+// WebDavFileDialog.qml 2.0.155
 
 // --- Version history ----------------------------------------------------
+// v2.0.155: Where Move… is, in the sentence about Google Drive
 // v2.0.151: On the Chrono Quick Library
 // v0.8.121: Open while a Google Drive choice is carried out; 8 between its parts (D-082)
 // v0.8.120: Resized by the person; Google Drive's size apart from WebDAV's (D-082)
@@ -174,7 +175,7 @@ DialogWindow {
         CText {
             objectName: "googleDriveOnlyOurs"
             visible: fileDialog.storage === "googledrive" && fileDialog.mode === "open"
-            text: qsTr("Only vaults created or moved here by Chrono Vault are shown. To bring in another vault, open it from this computer and use Move to Google Drive…")
+            text: qsTr("Only vaults created or moved here by Chrono Vault are shown. To bring in another vault, open it from this computer, lock it, and use Move… in Settings, Vaults.")
             wrapMode: Text.Wrap
             opacity: 0.7
             Layout.fillWidth: true
