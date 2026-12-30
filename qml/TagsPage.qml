@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// TagsPage.qml 2.0.151
+// TagsPage.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: Without a heading of its own: the settings window names the page
 // v0.6.92: Exact sizes (D-069)
 // v0.6.88: Initial release, out of CustomizePage.qml (D-066)
@@ -34,6 +35,15 @@ CExactColumn {
     objectName: "tagsPage"
     gap: 8 * CScale.factor
 
+    // The widest row of the list decides whether the buttons of all of them go to a line of their own.
+    readonly property real most: {
+        let widest = 0
+        for (const one of children) {
+            if (one instanceof BreakingRow)
+                widest = Math.max(widest, one.needs)
+        }
+        return widest
+    }
     readonly property bool unlocked: VaultController.state === VaultController.Unlocked
     readonly property var tagList: VaultController.revision >= 0 ? VaultController.tags() : []
 
@@ -54,12 +64,11 @@ CExactColumn {
     // Renamed and removed as with a right-click in the sidebar (D-063).
     Repeater {
         model: tagsPage.unlocked ? tagsPage.tagList : []
-        delegate: CExactRow {
+        delegate: BreakingRow {
             id: tagRow
             required property var modelData
             objectName: "tagRow_" + modelData.tag
-            Layout.fillWidth: true
-            gap: 6 * CScale.factor
+            most: tagsPage.most
             CText {
                 text: tagRow.modelData.name
                 textFormat: Text.PlainText
@@ -72,16 +81,18 @@ CExactColumn {
                 text: qsTr("%n item(s)", "", tagRow.modelData.count)
                 opacity: 0.7
             }
-            CButton {
-                objectName: "tagRename_" + tagRow.modelData.tag
-                text: qsTr("Rename…")
-                onClicked: tagDialog.ask(tagRow.modelData.tag)
-            }
-            CButton {
-                objectName: "tagRemove_" + tagRow.modelData.tag
-                text: qsTr("Remove")
-                onClicked: VaultController.removeTag(tagRow.modelData.tag)
-            }
+            buttons: [
+                CButton {
+                    objectName: "tagRename_" + tagRow.modelData.tag
+                    text: qsTr("Rename…")
+                    onClicked: tagDialog.ask(tagRow.modelData.tag)
+                },
+                CButton {
+                    objectName: "tagRemove_" + tagRow.modelData.tag
+                    text: qsTr("Remove")
+                    onClicked: VaultController.removeTag(tagRow.modelData.tag)
+                }
+            ]
         }
     }
     Item { Layout.fillHeight: true }

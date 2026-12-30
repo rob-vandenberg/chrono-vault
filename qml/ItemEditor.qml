@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ItemEditor.qml 2.0.154
+// ItemEditor.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: The names of fields follow a change of language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v1.0.133: Every field's name can be changed in Field Options, a template's field too (D-015 point 3)
@@ -81,7 +82,10 @@ Item {
     property var afterAsking: null
     property var afterCancelling: null
 
-    readonly property real labelWidth: 170 * CScale.factor // 50 to the left, as the view (the owner, 23 November 2026)
+    // Larger text in a narrow column: a field's name stands above it.
+    readonly property bool namesAbove: CScale.textGrowth > 1 && width < 360 * CScale.textGrowth * CScale.factor
+    // 50 to the left, as the view (the owner, 23 November 2026); wider for larger text, as the view.
+    readonly property real labelWidth: Math.max(170 * CScale.factor, Math.min(170 * CScale.textGrowth * CScale.factor, width * 0.35))
     readonly property color lineColour: Qt.rgba(CStyle.colours.text.r, CStyle.colours.text.g, CStyle.colours.text.b, 0.14)
     // The reference program's field types, in the order its Field Options lists them.
     // The field types, with the reference program's names, in its order
@@ -304,8 +308,8 @@ Item {
 
         // "Add ▾" at the left; the blue Save and Cancel at the right, 12
         // pixels between the buttons and the icon below (the owner, D-050).
-        CExactRow {
-            Layout.fillWidth: true
+        BreakingRow {
+            columnSpacing: 5 * CScale.factor
             Layout.margins: 16 * CScale.factor
             Layout.bottomMargin: 14 * CScale.factor
             CButton {
@@ -329,28 +333,30 @@ Item {
                 }
             }
             Item { Layout.fillWidth: true }
-            CButton {
-                id: saveButton
-                objectName: "saveButton"
-                text: qsTr("Save")
-                isDefault: true
-                // Not while a file is still being read: it would be left out.
-                enabled: (editor.changed || editor.isNew) && editor.waitingFor.length === 0
-                // Stored, then the editor closes on the saved item (the owner, 0.3.62).
-                onClicked: {
-                    editor.store()
-                    if (!editor.changed && !editor.isNew)
-                        editor.close()
+            buttons: [
+                CButton {
+                    id: saveButton
+                    objectName: "saveButton"
+                    text: qsTr("Save")
+                    isDefault: true
+                    // Not while a file is still being read: it would be left out.
+                    enabled: (editor.changed || editor.isNew) && editor.waitingFor.length === 0
+                    // Stored, then the editor closes on the saved item (the owner, 0.3.62).
+                    onClicked: {
+                        editor.store()
+                        if (!editor.changed && !editor.isNew)
+                            editor.close()
+                    }
+                },
+                CButton {
+                    objectName: "cancelButton"
+                    text: qsTr("Cancel")
+                    // Cancel means: leave without keeping the changes.
+                    // With changes not saved yet, asked first, never lost by one click
+                    // (OR-15); without, the editor just closes.
+                    onClicked: editor.whenFree(editor.close)
                 }
-            }
-            CButton {
-                objectName: "cancelButton"
-                text: qsTr("Cancel")
-                // Cancel means: leave without keeping the changes.
-                // With changes not saved yet, asked first, never lost by one click
-                // (OR-15); without, the editor just closes.
-                onClicked: editor.whenFree(editor.close)
-            }
+            ]
         }
 
         // The icon with its pencil badge, and the title across the width.
@@ -458,8 +464,13 @@ Item {
                             // Kept but never shown, as in the reference program (D-033).
                             visible: !(model.deleted === true || model.kind === "hidden")
                             width: fieldColumn.width
-                            height: visible ? Math.max(44 * CScale.factor,
-                                                       line.implicitHeight + 12 * CScale.factor) : 0
+                            height: visible ? Math.max((44 + CScale.moreLine) * CScale.factor,
+                                                       line.implicitHeight + (nameAbove.visible ? nameAbove.implicitHeight : 0)
+                                                       + belowHeight + 12 * CScale.factor) : 0
+                            // Larger text in a narrow window: Generate goes below, so the password keeps its room.
+                            readonly property bool isGenerateBelow: editor.namesAbove && model.kind === "password"
+                                                                    && width < 200 * CScale.factor + generateButton.implicitWidth * 1.5
+                            readonly property real belowHeight: isGenerateBelow ? generateBelow.implicitHeight + 6 * CScale.factor : 0
 
                             HoverHandler { id: rowHover }
                             Rectangle {
@@ -469,18 +480,32 @@ Item {
                                 visible: fieldRow.active
                             }
 
+                            CText {
+                                id: nameAbove
+                                objectName: "fieldNameAbove"
+                                visible: editor.namesAbove && !fieldRow.isSection
+                                y: 6 * CScale.factor
+                                x: dragHandle.x + dragHandle.width + line.gap
+                                width: parent.width - x
+                                text: fieldRow.model.name
+                                textFormat: Text.PlainText
+                                wrapMode: Text.Wrap
+                                opacity: 0.7
+                            }
                             CExactRow {
                                 id: line
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 anchors.verticalCenter: parent.verticalCenter
-                                gap: 12 * CScale.factor
+                                anchors.verticalCenterOffset: ((nameAbove.visible ? nameAbove.implicitHeight : 0) - fieldRow.belowHeight) / 2
+                                gap: (editor.namesAbove ? 6 : 12) * CScale.factor
 
                                 // The drag handle: drag it up or down to move the field.
                                 CText {
+                                    id: dragHandle
                                     objectName: "dragHandle"
                                     text: "≡"
-                                    font.pointSize: Application.font.pointSize * 1.3
+                                    font.pointSize: 13 // a sign, as those of the buttons
                                     opacity: fieldRow.active ? 0.8 : 0
                                     Layout.leftMargin: 10 * CScale.factor
                                     MouseArea {
@@ -497,7 +522,7 @@ Item {
                                     }
                                 }
                                 CText {
-                                    visible: !fieldRow.isSection
+                                    visible: !fieldRow.isSection && !editor.namesAbove
                                     text: fieldRow.model.name
                                     textFormat: Text.PlainText
                                     horizontalAlignment: Text.AlignRight
@@ -515,14 +540,14 @@ Item {
                                     textFormat: Text.PlainText
                                     font.bold: true
                                     opacity: 0.7
-                                    leftPadding: editor.labelWidth - 18 * CScale.factor
+                                    leftPadding: editor.namesAbove ? 0 : editor.labelWidth - 18 * CScale.factor
                                     Layout.fillWidth: true
                                     Layout.topMargin: 10 * CScale.factor
                                 }
                                 CTextField {
                                     visible: !fieldRow.isSection && !fieldRow.isSecret && fieldRow.model.kind !== "multiline"
                                     text: fieldRow.model.value
-                                    font.family: fieldRow.model.kind === "totp" ? "Noto Sans Mono" : Application.font.family
+                                    font.family: fieldRow.model.kind === "totp" ? "Noto Sans Mono" : CScale.font.family
                                     placeholderText: fieldRow.model.kind === "totp" ? qsTr("Enter secret key") : ""
                                     Layout.fillWidth: true
                                     onTextEdited: {
@@ -544,7 +569,7 @@ Item {
                                     text: fieldRow.model.value
                                     wrapMode: TextEdit.Wrap
                                     Layout.fillWidth: true
-                                    Layout.minimumHeight: 80 * CScale.factor
+                                    Layout.minimumHeight: (80 + 3 * CScale.moreLine) * CScale.factor
                                     onTextChanged: {
                                         if (text !== fieldRow.model.value) {
                                             fieldsModel.setProperty(fieldRow.index, "value", text)
@@ -553,7 +578,8 @@ Item {
                                     }
                                 }
                                 CButton {
-                                    visible: fieldRow.model.kind === "password"
+                                    id: generateButton
+                                    visible: fieldRow.model.kind === "password" && !fieldRow.isGenerateBelow
                                     text: qsTr("Generate")
                                     onClicked: generator.openFor(fieldRow.index)
                                 }
@@ -567,6 +593,15 @@ Item {
                                     Layout.alignment: fieldRow.model.kind === "multiline" ? Qt.AlignTop : Qt.AlignVCenter
                                     onClicked: fieldOptions.showFor(fieldRow.index, false)
                                 }
+                            }
+                            CButton {
+                                id: generateBelow
+                                objectName: "generateBelow"
+                                visible: fieldRow.isGenerateBelow
+                                x: nameAbove.x
+                                y: line.y + line.height + 6 * CScale.factor
+                                text: generateButton.text
+                                onClicked: generator.openFor(fieldRow.index)
                             }
                         }
                     }
@@ -583,7 +618,7 @@ Item {
                     id: noteArea
                     objectName: "noteArea"
                     Layout.fillWidth: true
-                    Layout.preferredHeight: Math.max(implicitHeight, 120 * CScale.factor)
+                    Layout.preferredHeight: Math.max(implicitHeight, (120 + 5 * CScale.moreLine) * CScale.factor)
                     placeholderText: qsTr("Add Note")
                     wrapMode: TextEdit.Wrap
                     // Compared with the note that was loaded: pasted by the menu, the box has no keyboard at that moment.

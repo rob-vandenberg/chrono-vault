@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="window" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4248"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+  </defs>
+  <rect x="4" y="8" width="50" height="44" rx="5" fill="url(#window)" stroke="#14181b" stroke-width="2"/>
+  <path d="M5 18h48" stroke="#14181b" stroke-width="2"/>
+  <circle cx="11" cy="13" r="2" fill="#e8705f"/><circle cx="18" cy="13" r="2" fill="#f0b429"/><circle cx="25" cy="13" r="2" fill="#4cba6b"/>
+  <rect x="10" y="24" width="10" height="10" rx="2" fill="#3daee9"/><rect x="23" y="24" width="10" height="10" rx="2" fill="#4cba6b"/><rect x="36" y="24" width="10" height="10" rx="2" fill="#f0b429"/>
+  <rect x="10" y="37" width="10" height="10" rx="2" fill="#e8705f"/><rect x="23" y="37" width="10" height="10" rx="2" fill="#a77bd8"/>
+  <path d="M57 25l4 4-20 21-7 3 2-7z" fill="#f4f6f7" stroke="#14181b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M34 53c-1 5-6 7-11 6 3-2 3-7 7-8z" fill="#3daee9" stroke="#14181b" stroke-width="2" stroke-linejoin="round"/>
+</svg>

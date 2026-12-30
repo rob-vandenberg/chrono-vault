@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/CMakeLists.txt 0.0.4
+# tests/CMakeLists.txt 2.0.156
 
 # --- Version history ----------------------------------------------------
+# v2.0.156: Compiled QML is not written into the home folder: a busy disk made tests run into their time limit
 # v0.0.4: LeakSanitizer ignores fontconfig's own lasting configuration only
 # v0.0.1: Initial release
 
@@ -27,7 +28,7 @@ function(chrono_vault_add_test name)
     add_test(NAME ${name} COMMAND ${name})
     set_tests_properties(${name} PROPERTIES
         TIMEOUT 20
-        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LSAN_OPTIONS=suppressions=${PROJECT_SOURCE_DIR}/tests/lsan-suppressions.txt"
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QML_DISK_CACHE=aot;LSAN_OPTIONS=suppressions=${PROJECT_SOURCE_DIR}/tests/lsan-suppressions.txt"
     )
 endfunction()
 

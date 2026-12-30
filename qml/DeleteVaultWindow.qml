@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// DeleteVaultWindow.qml 2.0.151
+// DeleteVaultWindow.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.131: Continue next to Cancel; Delete, red at the left, is in the password dialog (the owner, D-083)
@@ -46,7 +47,7 @@ DialogWindow {
     // Just wide enough that the question stands on one line, in every
     // language (the owner, D-083).
     readonly property string question: qsTr("This action cannot be undone. Are you sure you want to delete the vault?")
-    fitWidth: Math.max(440, Math.ceil(CWindowTools.widthOf(question, Application.font)) + 33)
+    fitWidth: Math.max(440, Math.ceil(CWindowTools.widthOf(question, CScale.font) / CScale.textGrowth) + 33)
     // The vault's password after this warning; a delete that fails says why
     // there, and the password can be typed again.
     AskWindow {

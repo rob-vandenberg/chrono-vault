@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// AskWindow.qml 2.0.151
+// AskWindow.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: Find vault… and a vault not found (D-086)
@@ -259,7 +260,7 @@ DialogWindow {
             otherPicture: askWindow.picture
             Layout.fillWidth: true
             large: false
-            Layout.preferredHeight: 28 * CScale.factor
+            Layout.preferredHeight: (28 + CScale.moreLine) * CScale.factor
             onActivated: function(index) {
                 const chosen = model[index]
                 currentIndex = Qt.binding(function() { return vaultBox.listed.indexOf(vaultBox.shown) })

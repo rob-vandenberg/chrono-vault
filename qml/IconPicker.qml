@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// IconPicker.qml 2.0.151
+// IconPicker.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Scrolls where larger text needs more height than the window has
 // v2.0.151: On the Chrono Quick Library
 // v0.8.120: Resized by the person; the question in the one width (D-082)
 // v0.7.111: Question dialogs fit their text (D-079)
@@ -47,6 +48,7 @@ DialogWindow {
     memoryName: "iconPicker"
     // Resized by the person, who finds it at that size again (D-082).
     fitsContent: false
+    spareHeight: 80 * CScale.factor // of the 200 of its list
     firstWidth: 480 * CScale.factor
     firstHeight: 680 * CScale.factor
     standardButtons: CStandardButton.Ok | CStandardButton.Cancel

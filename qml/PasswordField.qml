@@ -19,9 +19,10 @@ import QtQuick
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// PasswordField.qml 2.0.151
+// PasswordField.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v0.8.120: The placeholder in the normal font, as every password field (D-082)
 // v0.6.104: The eye over the typed text, so it can be clicked
@@ -41,7 +42,7 @@ CTextField {
     echoMode: revealed ? TextInput.Normal : TextInput.Password
     // The placeholder in the normal font, the password in the monospaced
     // one, in every password field (the owner, D-082).
-    font.family: text === "" ? Application.font.family : "Noto Sans Mono"
+    font.family: text === "" ? CScale.font.family : "Noto Sans Mono"
     rightPadding: (eyeButton.visible ? eyeButton.width : 0) + 6 * CScale.factor
 
     CButton {

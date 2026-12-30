@@ -20,9 +20,10 @@ import QtQuick
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// BigButton.qml 2.0.151
+// BigButton.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
 // v0.3.66: Initial release (D-058)
@@ -31,8 +32,8 @@ import Chrono.Quick
 // large text, rounded (the owner, D-058).
 CButton {
     id: bigButton
-    implicitHeight: 58 * CScale.factor
-    font.pointSize: Application.font.pointSize * 1.4
+    implicitHeight: (58 + CScale.moreLine) * CScale.factor
+    font.pointSize: CScale.font.pointSize + 4
     background: Rectangle {
         radius: Math.round(8 * CScale.factor)
         color: bigButton.down ? Qt.darker(CStyle.colours.buttonTop, 1.15)

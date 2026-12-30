@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultBox.qml 2.0.152
+// VaultBox.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v1.1.136: Find vault… and a vault not found (D-086)
@@ -57,7 +58,7 @@ CDropDown {
     readonly property real pictureSize: Math.round((large ? 24 : 16) * CScale.factor)
     model: withOther ? listed.concat([other]) : listed
     currentIndex: listed.indexOf(shown)
-    font.pointSize: Application.font.pointSize * (large ? 1.4 : 1)
+    font.pointSize: CScale.font.pointSize + (large ? 4 : 0)
     enabled: isList
     indicator.visible: isList
     function placeOf(vaultFile) {
@@ -146,7 +147,7 @@ CDropDown {
         readonly property bool missing: !isOther && VaultController.foundVaults.indexOf(modelData) < 0
         objectName: isOther ? "openOrCreateAnother" : "unlockVault_" + VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
         width: vaultBox.width - 2
-        height: isOther ? 48 * CScale.factor : 60 * CScale.factor
+        height: (isOther ? 48 + CScale.moreLine : 60 + 2 * CScale.moreLine) * CScale.factor
         font: vaultBox.font
         // A vault not found can be chosen: what now is asked (D-086).
         highlighted: vaultBox.highlightedIndex === index

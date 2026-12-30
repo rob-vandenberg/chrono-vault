@@ -1,0 +1,1264 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Qt-Contexts: true\n"
+"Project-Id-Version: chrono-quick-library\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: nb\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, qt-format
+msgctxt "CAboutBox|"
+msgid "About %1"
+msgstr "Om %1"
+
+msgctxt "CAboutBox|"
+msgid "License"
+msgstr "Lisens"
+
+msgctxt "CAboutBox|"
+msgid "Check for Update"
+msgstr "Se etter oppdatering"
+
+msgctxt "CColourPicker|"
+msgid "Choose color"
+msgstr "Velg farge"
+
+#, qt-format
+msgctxt "CColourPicker|"
+msgid "Cursor at %1, %2\nPress ESC to cancel"
+msgstr "Markør ved %1, %2\nTrykk ESC for å avbryte"
+
+msgctxt "CColourPicker|"
+msgid "&Basic colors"
+msgstr "&Grunnfarger"
+
+msgctxt "CColourPicker|"
+msgid "Basic colors"
+msgstr "Grunnfarger"
+
+msgctxt "CColourPicker|"
+msgid "&Pick Screen Color"
+msgstr "&Velg farge fra skjermen"
+
+msgctxt "CColourPicker|"
+msgid "&Custom colors"
+msgstr "&Egne farger"
+
+msgctxt "CColourPicker|"
+msgid "Custom colors"
+msgstr "Egne farger"
+
+msgctxt "CColourPicker|"
+msgid "&Add to Custom Colors"
+msgstr "&Legg til i egne farger"
+
+msgctxt "CColourPicker|"
+msgid "Hue and saturation"
+msgstr "Fargetone og metning"
+
+msgctxt "CColourPicker|"
+msgid "Value"
+msgstr "Verdi"
+
+msgctxt "CColourPicker|"
+msgid "New and old color"
+msgstr "Ny og gammel farge"
+
+msgctxt "CColourPicker|"
+msgid "Click to go back to the old color"
+msgstr "Klikk for å gå tilbake til den gamle fargen"
+
+msgctxt "CColourPicker|"
+msgid "Hu&e:"
+msgstr "&Tone:"
+
+msgctxt "CColourPicker|"
+msgid "&Red:"
+msgstr "&Rød:"
+
+msgctxt "CColourPicker|"
+msgid "&Sat:"
+msgstr "&Metning:"
+
+msgctxt "CColourPicker|"
+msgid "&Green:"
+msgstr "Gr&ønn:"
+
+msgctxt "CColourPicker|"
+msgid "&Val:"
+msgstr "Ver&di:"
+
+msgctxt "CColourPicker|"
+msgid "Bl&ue:"
+msgstr "&Blå:"
+
+msgctxt "CColourPicker|"
+msgid "A&lpha channel:"
+msgstr "&Alfakanal:"
+
+msgctxt "CColourPicker|"
+msgid "&HTML:"
+msgstr "&HTML:"
+
+msgctxt "CFileDialog|"
+msgid "All files (*)"
+msgstr "Alle filer (*)"
+
+msgctxt "CFileDialog|"
+msgid "Save file"
+msgstr "Lagre fil"
+
+msgctxt "CFileDialog|"
+msgid "Choose folder"
+msgstr "Velg mappe"
+
+msgctxt "CFileDialog|"
+msgid "Open file"
+msgstr "Åpne fil"
+
+msgctxt "CFileDialog|"
+msgid "Open files"
+msgstr "Åpne filer"
+
+msgctxt "CFileDialog|"
+msgid "Choose"
+msgstr "Velg"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The folder %1 isn't there."
+msgstr "Mappen %1 finnes ikke."
+
+msgctxt "CFileDialog|"
+msgid "A file can't have this name."
+msgstr "En fil kan ikke ha dette navnet."
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The file %1 isn't there."
+msgstr "Filen %1 finnes ikke."
+
+msgctxt "CFileDialog|"
+msgid "Back"
+msgstr "Tilbake"
+
+msgctxt "CFileDialog|"
+msgid "Forward"
+msgstr "Frem"
+
+msgctxt "CFileDialog|"
+msgid "One folder up"
+msgstr "Én mappe opp"
+
+msgctxt "CFileDialog|"
+msgid "Folder"
+msgstr "Mappe"
+
+msgctxt "CFileDialog|"
+msgid "New folder"
+msgstr "Ny mappe"
+
+msgctxt "CFileDialog|"
+msgid "Places"
+msgstr "Steder"
+
+msgctxt "CFileDialog|"
+msgid "This folder can't be read."
+msgstr "Denne mappen kan ikke leses."
+
+msgctxt "CFileDialog|"
+msgid "Nothing to show here"
+msgstr "Ingenting å vise her"
+
+msgctxt "CFileDialog|"
+msgid "Files"
+msgstr "Filer"
+
+msgctxt "CFileDialog|"
+msgid "Name"
+msgstr "Navn"
+
+msgctxt "CFileDialog|"
+msgid "Date modified"
+msgstr "Endringsdato"
+
+msgctxt "CFileDialog|"
+msgid "Size"
+msgstr "Størrelse"
+
+msgctxt "CFileDialog|"
+msgid "Type"
+msgstr "Type"
+
+msgctxt "CFileDialog|"
+msgid "Folder:"
+msgstr "Mappe:"
+
+msgctxt "CFileDialog|"
+msgid "File name:"
+msgstr "Filnavn:"
+
+msgctxt "CFileDialog|"
+msgid "File name"
+msgstr "Filnavn"
+
+msgctxt "CFileDialog|"
+msgid "Files of type:"
+msgstr "Filtype:"
+
+msgctxt "CFileDialog|"
+msgid "Files of type"
+msgstr "Filtype"
+
+msgctxt "CFileDialog|"
+msgid "Show hidden files"
+msgstr "Vis skjulte filer"
+
+msgctxt "CFileDialog|"
+msgid "Replace the file?"
+msgstr "Erstatte filen?"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "There is already a file \"%1\". Its content is lost when you replace it."
+msgstr "Det finnes allerede en fil \"%1\". Innholdet går tapt når du erstatter den."
+
+msgctxt "CFileDialog|"
+msgid "Replace"
+msgstr "Erstatt"
+
+msgctxt "CFileDialog|"
+msgid "The name of the new folder:"
+msgstr "Navnet på den nye mappen:"
+
+msgctxt "CGeneralSection|"
+msgid "All settings are deleted, and the program starts again."
+msgstr "Alle innstillinger slettes, og programmet starter på nytt."
+
+msgctxt "CGeneralSection|"
+msgid "General"
+msgstr "Generelt"
+
+msgctxt "CGeneralSection|"
+msgid "Language"
+msgstr "Språk"
+
+msgctxt "CGeneralSection|"
+msgid "User-interface theme"
+msgstr "Tema for brukergrensesnittet"
+
+msgctxt "CGeneralSection|"
+msgid "Light"
+msgstr "Lyst"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast light"
+msgstr "Lyst med høy kontrast"
+
+msgctxt "CGeneralSection|"
+msgid "Dark"
+msgstr "Mørkt"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast dark"
+msgstr "Mørkt med høy kontrast"
+
+msgctxt "CGeneralSection|"
+msgid "Follow the system"
+msgstr "Følg systemet"
+
+msgctxt "CGeneralSection|"
+msgid "Custom"
+msgstr "Egendefinert"
+
+msgctxt "CGeneralSection|"
+msgid "Import Theme..."
+msgstr "Importer tema..."
+
+msgctxt "CGeneralSection|"
+msgid "User-interface scaling"
+msgstr "Skalering av brukergrensesnittet"
+
+msgctxt "CGeneralSection|"
+msgid "Font scaling"
+msgstr "Skalering av skriften"
+
+msgctxt "CGeneralSection|"
+msgid "%1 point"
+msgstr "%1 punkt"
+
+msgctxt "CGeneralSection|"
+msgid "%1 points"
+msgstr "%1 punkter"
+
+msgctxt "CGeneralSection|"
+msgid "Check for updates"
+msgstr "Se etter oppdateringer"
+
+msgctxt "CGeneralSection|"
+msgid "Daily"
+msgstr "Daglig"
+
+msgctxt "CGeneralSection|"
+msgid "Weekly"
+msgstr "Ukentlig"
+
+msgctxt "CGeneralSection|"
+msgid "Monthly"
+msgstr "Månedlig"
+
+msgctxt "CGeneralSection|"
+msgid "Quarterly"
+msgstr "Hvert kvartal"
+
+msgctxt "CGeneralSection|"
+msgid "Never"
+msgstr "Aldri"
+
+msgctxt "CGeneralSection|"
+msgid "Check Now"
+msgstr "Se etter nå"
+
+msgctxt "CGeneralSection|"
+msgid "Factory reset"
+msgstr "Tilbakestilling"
+
+msgctxt "CGeneralSection|"
+msgid "Delete All Settings"
+msgstr "Slett alle innstillinger"
+
+msgctxt "CGeneralSection|"
+msgid "Reset"
+msgstr "Tilbakestill"
+
+msgctxt "CGeneralSection|"
+msgid "Export First..."
+msgstr "Eksporter først..."
+
+#, qt-format
+msgctxt "CGeneralSection|"
+msgid "The imported colors can't be saved in the file %1. They are still shown."
+msgstr "De importerte fargene kan ikke lagres i filen %1. De vises fortsatt."
+
+msgctxt "CImportExport|"
+msgid "Import"
+msgstr "Importer"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%1 You can import these parts:"
+msgstr "%1 Du kan importere disse delene:"
+
+msgctxt "CImportExport|"
+msgid "Not imported:"
+msgstr "Ikke importert:"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n setting(s) in the file can't be used here and are skipped."
+msgid_plural "%n setting(s) in the file can't be used here and are skipped."
+msgstr[0] "%n innstilling i filen kan ikke brukes her og hoppes over."
+msgstr[1] "%n innstillinger i filen kan ikke brukes her og hoppes over."
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n shortcut(s) in the file can't be used here and are skipped."
+msgid_plural "%n shortcut(s) in the file can't be used here and are skipped."
+msgstr[0] "%n snarvei i filen kan ikke brukes her og hoppes over."
+msgstr[1] "%n snarveier i filen kan ikke brukes her og hoppes over."
+
+msgctxt "CImportExport|"
+msgid "Import from..."
+msgstr "Importer fra..."
+
+msgctxt "CImportExport|"
+msgid "Settings, themes and shortcuts (*.json *.jsonc *.xml)"
+msgstr "Innstillinger, temaer og hurtigtaster (*.json *.jsonc *.xml)"
+
+msgctxt "CImportExport|"
+msgid "All files (*)"
+msgstr "Alle filer (*)"
+
+msgctxt "CImportExport|"
+msgid "Export"
+msgstr "Eksporter"
+
+msgctxt "CImportExport|"
+msgid "Choose what you want to export:"
+msgstr "Velg hva du vil eksportere:"
+
+msgctxt "CImportExport|"
+msgid "Export..."
+msgstr "Eksporter..."
+
+msgctxt "CImportExport|"
+msgid "Export to..."
+msgstr "Eksporter til..."
+
+msgctxt "CImportExport|"
+msgid "Export files (*.json)"
+msgstr "Eksportfiler (*.json)"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "The file can't be written.\n\n%1: %2"
+msgstr "Filen kan ikke skrives.\n\n%1: %2"
+
+msgctxt "CImportExport|"
+msgid "Overwrite"
+msgstr "Overskriv"
+
+msgctxt "CImportExport|"
+msgid "Merge"
+msgstr "Slå sammen"
+
+msgctxt "CImportExport|"
+msgid "Rename"
+msgstr "Gi nytt navn"
+
+msgctxt "CKeyQuestion|"
+msgid "Press the new key"
+msgstr "Trykk på den nye tasten"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Press a key for \"%1\""
+msgstr "Trykk på en tast for «%1»"
+
+msgctxt "CKeyQuestion|"
+msgid "You can also press two keys in a row."
+msgstr "Du kan også trykke to taster etter hverandre."
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to %1!"
+msgstr "Denne tasten er allerede tildelt %1!"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to %2!"
+msgstr "%1 er allerede tildelt %2!"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Multiple keys that start with %1 have been assigned to"
+msgstr "Flere taster som begynner med %1, er tildelt"
+
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to"
+msgstr "Denne tasten er allerede tildelt"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to"
+msgstr "%1 er allerede tildelt"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign it to %1?"
+msgstr "Er du sikker på at du vil tildele den til %1 i stedet?"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign %1 to %2?"
+msgstr "Er du sikker på at du vil tildele %1 til %2 i stedet?"
+
+msgctxt "CKeyQuestion|"
+msgid "Keyboard shortcuts"
+msgstr "Hurtigtaster"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Keyboard shortcuts"
+msgstr "Hurtigtaster"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Restore Keyboard shortcuts"
+msgstr "Gjenopprett hurtigtaster"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "This resets ALL keyboard shortcuts to their defaults, not just those on the current page."
+msgstr "Dette tilbakestiller ALLE hurtigtaster til standard, ikke bare de på den gjeldende siden."
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "no key"
+msgstr "ingen tast"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Remove %1 from %2"
+msgstr "Fjern %1 fra %2"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Add a key to %1"
+msgstr "Legg til en tast for %1"
+
+msgctxt "CPartsDialog|"
+msgid "Activate theme after import"
+msgstr "Aktiver tema etter import"
+
+msgctxt "CPartsDialog|"
+msgid "Preview"
+msgstr "Forhåndsvisning"
+
+#, qt-format
+msgctxt "CPreferencesWindow|"
+msgid "%1 - Preferences"
+msgstr "%1 - Preferanser"
+
+msgctxt "CPreferencesWindow|"
+msgid "Save the changes to the preferences?"
+msgstr "Lagre endringene i innstillingene?"
+
+msgctxt "CPreferencesWindow|"
+msgid "Import settings, themes and shortcuts from a file."
+msgstr "Importer innstillinger, temaer og snarveier fra en fil."
+
+msgctxt "CPreferencesWindow|"
+msgid "Export settings, themes and shortcuts to a file."
+msgstr "Eksporter innstillinger, temaer og snarveier til en fil."
+
+msgctxt "CPreviewPanel|"
+msgid "Details"
+msgstr "Detaljer"
+
+msgctxt "CRegionalFormats|"
+msgid "AM"
+msgstr "a.m."
+
+msgctxt "CRegionalFormats|"
+msgid "PM"
+msgstr "p.m."
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Regional Formats"
+msgstr "Regionale formater"
+
+#, qt-format
+msgctxt "CRegionalFormatsSection|"
+msgid "Example: %1"
+msgstr "Eksempel: %1"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Follow the system"
+msgstr "Følg systemet"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Date"
+msgstr "Dato"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Short date"
+msgstr "Kort dato"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Order"
+msgstr "Rekkefølge"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-ÅÅÅÅ"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "MM-DD-YYYY"
+msgstr "MM-DD-ÅÅÅÅ"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "YYYY-MM-DD"
+msgstr "ÅÅÅÅ-MM-DD"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Custom"
+msgstr "Egendefinert"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Separator"
+msgstr "Skilletegn"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Long date"
+msgstr "Lang dato"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Time"
+msgstr "Klokkeslett"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "12-hour clock"
+msgstr "12-timers klokke"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "24-hour clock"
+msgstr "24-timers klokke"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Numbers"
+msgstr "Tall"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Thousands separator"
+msgstr "Tusenskilletegn"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Decimal separator"
+msgstr "Desimaltegn"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency"
+msgstr "Valuta"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency position"
+msgstr "Valutaens plassering"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Before"
+msgstr "Før"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "After"
+msgstr "Etter"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Space between currency and number"
+msgstr "Mellomrom mellom valuta og tall"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "First day of the week"
+msgstr "Første dag i uken"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Saturday"
+msgstr "Lørdag"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Sunday"
+msgstr "Søndag"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Monday"
+msgstr "Mandag"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Measurement system"
+msgstr "Målesystem"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Metric system"
+msgstr "Metrisk system"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Imperial system"
+msgstr "Britisk system"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Temperature"
+msgstr "Temperatur"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Celsius"
+msgstr "Celsius"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Kelvin"
+msgstr "Kelvin"
+
+msgctxt "CSearchField|"
+msgid "Search"
+msgstr "Søk"
+
+msgctxt "CSearchField|"
+msgid "Clear"
+msgstr "Tøm"
+
+msgctxt "CSectionsWindow|"
+msgid "Nothing found"
+msgstr "Ingenting funnet"
+
+msgctxt "CSettingsWindow|"
+msgid "Save the changes?"
+msgstr "Lagre endringene?"
+
+msgctxt "CSettingsWindow|"
+msgid "Import..."
+msgstr "Importer..."
+
+msgctxt "CSettingsWindow|"
+msgid "Export..."
+msgstr "Eksporter..."
+
+msgctxt "CSettingsWindow|"
+msgid "Restore Defaults"
+msgstr "Gjenopprett standard"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore defaults"
+msgstr "Gjenopprett standard"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore the default values on this page?"
+msgstr "Gjenopprette standardverdiene på denne siden?"
+
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid "The settings can't be saved in the file %1. They stay in use until the program ends."
+msgstr "Innstillingene kan ikke lagres i filen %1. De brukes til programmet avsluttes."
+
+msgctxt "CSettingsWindow|"
+msgid "Unsaved changes"
+msgstr "Ulagrede endringer"
+
+msgctxt "CSettingsWindow|"
+msgid "Discard"
+msgstr "Forkast"
+
+msgctxt "CSettingsWindow|"
+msgid "Save"
+msgstr "Lagre"
+
+#, qt-format
+msgctxt "CShortcutsWindow|"
+msgid "%1 - Keyboard Shortcuts"
+msgstr "%1 - Hurtigtaster"
+
+msgctxt "CShortcutsWindow|"
+msgid "Save the changes you made in Keyboard Shortcuts?"
+msgstr "Lagre endringene du har gjort i Hurtigtaster?"
+
+msgctxt "CShortcutsWindow|"
+msgid "Import keyboard shortcuts"
+msgstr "Importer hurtigtaster"
+
+msgctxt "CShortcutsWindow|"
+msgid "Export all keyboard shortcuts to a file"
+msgstr "Eksporter alle hurtigtaster til en fil"
+
+msgctxt "CTextMenu|"
+msgid "Cut"
+msgstr "Klipp ut"
+
+msgctxt "CTextMenu|"
+msgid "Copy"
+msgstr "Kopier"
+
+msgctxt "CTextMenu|"
+msgid "Paste"
+msgstr "Lim inn"
+
+msgctxt "CTextMenu|"
+msgid "Select All"
+msgstr "Merk alt"
+
+msgctxt "CUpdateSteps|"
+msgid "Skip This Update"
+msgstr "Hopp over denne oppdateringen"
+
+msgctxt "CUpdateSteps|"
+msgid "Update"
+msgstr "Oppdater"
+
+msgctxt "CUpdateSteps|"
+msgid "Stop"
+msgstr "Stopp"
+
+msgctxt "CUpdateSteps|"
+msgid "Install"
+msgstr "Installer"
+
+msgctxt "CUpdateSteps|"
+msgid "Restart"
+msgstr "Start på nytt"
+
+msgctxt "CUpdateSteps|"
+msgid "Later"
+msgstr "Senere"
+
+msgctxt "CUpdateSteps|"
+msgid "Close"
+msgstr "Lukk"
+
+msgctxt "CUpdateSteps|"
+msgid "Downloading update"
+msgstr "Laster ned oppdatering"
+
+msgctxt "CUpdateSteps|"
+msgid "Update downloaded"
+msgstr "Oppdatering lastet ned"
+
+msgctxt "CUpdateSteps|"
+msgid "Installing update"
+msgstr "Installerer oppdatering"
+
+msgctxt "CUpdateSteps|"
+msgid "Update complete"
+msgstr "Oppdateringen er fullført"
+
+msgctxt "CUpdateSteps|"
+msgid "Update available"
+msgstr "Oppdatering tilgjengelig"
+
+msgctxt "CUpdateSteps|"
+msgid "Installation cancelled"
+msgstr "Installasjonen er avbrutt"
+
+msgctxt "CUpdateSteps|"
+msgid "The installation has been cancelled.\nThe update has not been installed."
+msgstr "Installasjonen er avbrutt.\nOppdateringen er ikke installert."
+
+msgctxt "CUpdateSteps|"
+msgid "Download stopped"
+msgstr "Nedlastingen er stoppet"
+
+msgctxt "CUpdateSteps|"
+msgid "The download has been stopped.\nThe partially downloaded file has been removed."
+msgstr "Nedlastingen er stoppet.\nDen delvis nedlastede filen er fjernet."
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "What is new in version %1 (on GitHub)"
+msgstr "Nytt i versjon %1 (på GitHub)"
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "Saved in %1"
+msgstr "Lagret i %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings of %1"
+msgstr "Innstillinger for %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts of %1"
+msgstr "Hurtigtaster for %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1: the file %2 can't be written"
+msgstr "%1: kan ikke skrive filen %2"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User-interface theme"
+msgstr "Tema for brukergrensesnittet"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor theme"
+msgstr "Tema for teksten"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor themes"
+msgstr "Temaer for teksten"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts"
+msgstr "Hurtigtaster"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User Defined Languages"
+msgstr "Brukerdefinerte språk"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings"
+msgstr "Innstillinger"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The file can't be read.\n\n%1"
+msgstr "Kan ikke lese filen.\n\n%1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has nothing that %1 can import, or it is damaged.\n\n%2"
+msgstr "Denne filen har ingenting som %1 kan importere, eller er skadet.\n\n%2"
+
+#. The name of a file: program and date.
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "There is already a file \"%1\"."
+msgstr "Det finnes allerede en fil «%1»."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "The file has:"
+msgstr "Filen har:"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "It isn't a file of a Chrono program, or it can't be read, so nothing can be added to it."
+msgstr "Det er ikke en fil fra et Chrono-program, eller den kan ikke leses, så ingenting kan legges til i den."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "You export:"
+msgstr "Du eksporterer:"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Merge adds what you export to the file, in the place of the same parts. Everything else in the file stays."
+msgstr "Slå sammen legger det du eksporterer til i filen, i stedet for de samme delene. Alt annet i filen blir værende."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|names of programs"
+msgid "%1 and %2"
+msgstr "%1 og %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The settings and keyboard shortcuts of %1 in it can't be used in %2."
+msgstr "Innstillingene og hurtigtastene for %1 i filen kan ikke brukes i %2."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor themes can't be used in %1."
+msgstr "Temaene for teksten i den kan ikke brukes i %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings, keyboard shortcuts and editor themes can't be used in %1."
+msgstr "Innstillingene, hurtigtastene og temaene for teksten i den kan ikke brukes i %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and keyboard shortcuts can't be used in %1."
+msgstr "Innstillingene og hurtigtastene i den kan ikke brukes i %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and editor themes can't be used in %1."
+msgstr "Innstillingene og temaene for teksten i den kan ikke brukes i %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts and editor themes can't be used in %1."
+msgstr "Hurtigtastene og temaene for teksten i den kan ikke brukes i %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings can't be used in %1."
+msgstr "Innstillingene i den kan ikke brukes i %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts can't be used in %1."
+msgstr "Hurtigtastene i den kan ikke brukes i %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor theme can't be used in %1."
+msgstr "Temaet for teksten i den kan ikke brukes i %1."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for VS Code."
+msgstr "Dette er et tema for VS Code."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for %1."
+msgstr "Dette er et tema for %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has the keyboard shortcuts of %1."
+msgstr "Denne filen har hurtigtastene fra %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has user defined languages of %1."
+msgstr "Denne filen har brukerdefinerte språk fra %1."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by a Chrono program."
+msgstr "Denne filen er laget av et Chrono-program."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by %1."
+msgstr "Denne filen er laget av %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its User Defined Languages can't be used in %1."
+msgstr "De brukerdefinerte språkene i den kan ikke brukes i %1."
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Home"
+msgstr "Hjem"
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Computer"
+msgstr "Datamaskin"
+
+#, qt-format
+msgctxt "chrono_quick::CFiles|"
+msgid "There is already a file or folder \"%1\"."
+msgstr "Det finnes allerede en fil eller mappe \"%1\"."
+
+msgctxt "chrono_quick::CFiles|"
+msgid "The folder can't be made here."
+msgstr "Mappen kan ikke opprettes her."
+
+msgctxt "chrono_quick::CFolderModel|"
+msgid "Folder"
+msgstr "Mappe"
+
+msgctxt "chrono_quick::CShortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "Hurtigtaster"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already used by %2."
+msgstr "%1 brukes allerede av %2."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already a key of this command."
+msgstr "%1 er allerede en tast for denne kommandoen."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "The %1 key is reserved and cannot be assigned."
+msgstr "Tasten %1 er reservert og kan ikke tildeles."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 and %2 more"
+msgstr "%1 og %2 til"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is the first key of %2."
+msgstr "%1 er den første tasten i %2."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 is available. You have version %2."
+msgstr "Versjon %1 er tilgjengelig. Du har versjon %2."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 was downloaded and verified."
+msgstr "Versjon %1 er lastet ned og kontrollert."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "Looking for a newer version…"
+msgstr "Ser etter en nyere versjon…"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub did not answer the question (error %1). Try again later."
+msgstr "GitHub svarte ikke på forespørselen (feil %1). Prøv igjen senere."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached: the answer was not GitHub's. Try again later."
+msgstr "Kunne ikke nå GitHub: svaret kom ikke fra GitHub. Prøv igjen senere."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached. Is this computer connected to the internet?"
+msgstr "Kunne ikke nå GitHub. Er denne datamaskinen koblet til Internett?"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "You have the newest version, %1."
+msgstr "Du har den nyeste versjonen, %1."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved in %1. Choose Update to try again."
+msgstr "Oppdateringen kunne ikke lagres i %1. Velg Oppdater for å prøve igjen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Downloading version %1"
+msgstr "Laster ned versjon %1"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete: the update could not be written, so check the free space in your Downloads folder. Nothing was installed. Choose Update to try again."
+msgstr "Nedlastingen ble ikke fullført: oppdateringen kunne ikke skrives, så sjekk ledig plass i mappen Nedlastinger. Ingenting ble installert. Velg Oppdater for å prøve igjen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete. Nothing was installed. Choose Update to try again."
+msgstr "Nedlastingen ble ikke fullført. Ingenting ble installert. Velg Oppdater for å prøve igjen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The downloaded file does not match GitHub's fingerprint, so it was not kept and nothing was installed."
+msgstr "Den nedlastede filen stemmer ikke med GitHubs fingeravtrykk, så den ble ikke beholdt, og ingenting ble installert."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved. Nothing was installed. Choose Update to try again."
+msgstr "Oppdateringen kunne ikke lagres. Ingenting ble installert. Velg Oppdater for å prøve igjen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update has changed since it was checked, so it was not installed. Choose Update to download it again."
+msgstr "Oppdateringen er endret siden den ble kontrollert, så den ble ikke installert. Velg Oppdater for å laste den ned igjen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The setup could not be started. It is still in its folder; choose Install to try again."
+msgstr "Installasjonsprogrammet kunne ikke startes. Det ligger fortsatt i mappen sin; velg Installer for å prøve igjen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This system's software installer could not be reached: %1. Choose Install to try again."
+msgstr "Kunne ikke nå systemets installasjonsprogram for programvare: %1. Velg Installer for å prøve igjen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Installing version %1."
+msgstr "Installerer versjon %1."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed. Choose Install to try again."
+msgstr "Oppdateringen ble ikke installert. Velg Installer for å prøve igjen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed: %1. Choose Install to try again."
+msgstr "Oppdateringen ble ikke installert: %1. Velg Installer for å prøve igjen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 has been installed.\nRestart to use the new version."
+msgstr "Versjon %1 er installert.\nStart på nytt for å bruke den nye versjonen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This copy was not installed from a package, so it cannot update itself. It is version %1."
+msgstr "Denne kopien ble ikke installert fra en pakke, så den kan ikke oppdatere seg selv. Den er versjon %1."
+
+msgctxt "CWebReader|"
+msgid "This is not the address of a website."
+msgstr "Dette er ikke adressen til et nettsted."
+
+msgctxt "CWebReader|"
+msgid "The request can't be sent like this."
+msgstr "Forespørselen kan ikke sendes på denne måten."
+
+msgctxt "CWebReader|"
+msgid "The website was not found. Check the address and the internet connection."
+msgstr "Nettstedet ble ikke funnet. Kontroller adressen og internettforbindelsen."
+
+msgctxt "CWebReader|"
+msgid "No connection could be made with the website."
+msgstr "Det kunne ikke opprettes forbindelse til nettstedet."
+
+msgctxt "CWebReader|"
+msgid "The website could not prove that it is the real one: its certificate was refused."
+msgstr "Nettstedet kunne ikke bevise at det er det ekte: Sertifikatet ble avvist."
+
+msgctxt "CWebReader|"
+msgid "The website took too long to answer."
+msgstr "Nettstedet brukte for lang tid på å svare."
+
+msgctxt "CWebReader|"
+msgid "The connection was lost before the answer was complete."
+msgstr "Forbindelsen ble brutt før svaret var fullstendig."
+
+msgctxt "CWebReader|"
+msgid "The website sent the request on to another address too many times."
+msgstr "Nettstedet sendte forespørselen videre til en annen adresse for mange ganger."
+
+msgctxt "CWebReader|"
+msgid "The answer of the website is too large."
+msgstr "Svaret fra nettstedet er for stort."
+
+msgctxt "CWebReader|"
+msgid "The file could not be saved. Check the folder and the free space on the disk."
+msgstr "Filen kunne ikke lagres. Kontroller mappen og den ledige plassen på disken."
+
+msgctxt "CWebReader|"
+msgid "The request was stopped."
+msgstr "Forespørselen ble stoppet."
+
+msgctxt "CWebReader|"
+msgid "The chosen browser is not known. Choose another one."
+msgstr "Den valgte nettleseren er ukjent. Velg en annen."
+
+msgctxt "CWebReader|"
+msgid "This version of the program can't read websites as a browser."
+msgstr "Denne versjonen av programmet kan ikke lese nettsteder som en nettleser."
+
+msgctxt "QPlatformTheme|"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "QPlatformTheme|"
+msgid "Save"
+msgstr "Lagre"
+
+msgctxt "QPlatformTheme|"
+msgid "Save All"
+msgstr "Lagre alle"
+
+msgctxt "QPlatformTheme|"
+msgid "Open"
+msgstr "Åpne"
+
+msgctxt "QPlatformTheme|"
+msgid "&Yes"
+msgstr "&Ja"
+
+msgctxt "QPlatformTheme|"
+msgid "Yes to &All"
+msgstr "Ja til &alt"
+
+msgctxt "QPlatformTheme|"
+msgid "&No"
+msgstr "&Nei"
+
+msgctxt "QPlatformTheme|"
+msgid "N&o to All"
+msgstr "Nei til a&lt"
+
+msgctxt "QPlatformTheme|"
+msgid "Abort"
+msgstr "Avbryt"
+
+msgctxt "QPlatformTheme|"
+msgid "Retry"
+msgstr "Prøv igjen"
+
+msgctxt "QPlatformTheme|"
+msgid "Ignore"
+msgstr "Ignorer"
+
+msgctxt "QPlatformTheme|"
+msgid "Close"
+msgstr "Lukk"
+
+msgctxt "QPlatformTheme|"
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgctxt "QPlatformTheme|"
+msgid "Discard"
+msgstr "Forkast"
+
+msgctxt "QPlatformTheme|"
+msgid "Help"
+msgstr "Hjelp"
+
+msgctxt "QPlatformTheme|"
+msgid "Apply"
+msgstr "Bruk"
+
+msgctxt "QPlatformTheme|"
+msgid "Reset"
+msgstr "Nullstill"
+
+msgctxt "QPlatformTheme|"
+msgid "Restore Defaults"
+msgstr "Gjenopprett standardverdier"

@@ -19,9 +19,10 @@ import QtQuick
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// PictureButton.qml 2.0.151
+// PictureButton.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: The library's round button
 // v0.6.100: Initial release (D-071)
 
@@ -35,5 +36,6 @@ CIconButton {
     size: 32
     down: pressed || menuOpen
     text: dots ? "⋮" : ""
-    font.pointSize: Application.font.pointSize * (dots ? 1.5 : 1)
+    // A sign is a picture too: larger text doesn't make it larger.
+    font.pointSize: dots ? 15 : 10
 }

@@ -1,0 +1,45 @@
+{
+    "ui-theme": {
+        "base": {
+            "accent": "#3daee9",
+            "background": "#202326",
+            "critical": "#d9302c",
+            "gradient_bottom": "#34373a",
+            "gradient_top": "#3c3f43",
+            "information": "#1d99f3",
+            "line": "#505357",
+            "line_soft": "#303336",
+            "line_strong": "#8d8f92",
+            "link": "#1d99f3",
+            "question": "#3daee9",
+            "raised": "#292c30",
+            "shadow": "#000000",
+            "surface": "#1a1c1f",
+            "text": "#fcfcfc",
+            "text_disabled": "#6e7175",
+            "text_muted": "#a1a9b1",
+            "visited": "#9b59b6",
+            "warning": "#f67400"
+        },
+        "own": {
+            "button_pressed": "#1f5775",
+            "button_pressed_bottom": "#1f5775",
+            "circle_background": "#2b2f33",
+            "circle_border": "#42484e",
+            "field_alternate_row": "#1c1e21",
+            "header_border": "#4e5155",
+            "hover_fill": "#2a2d31",
+            "key_taken": "#e46a67",
+            "list_border": "#191b1d",
+            "selected_fill": "#233035",
+            "selected_tab": "#383b3f",
+            "slider_handle": "#34373a",
+            "tab": "#333539",
+            "toolbar_background": "#202326",
+            "window_separator": "#3c3f43"
+        },
+        "program": "Chrono UI Theme Editor",
+        "theme": "dark",
+        "version": "3.1.50"
+    }
+}

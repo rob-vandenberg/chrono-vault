@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 2.0.155 LANGUAGES CXX)
+project(chrono-vault VERSION 2.0.156 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.155
+# CMakeLists.txt 2.0.156
 
 # --- Version history ----------------------------------------------------
+# v2.0.156: Chrono Quick Library 0.0.24, from the copy in this project
 # v2.0.155: Chrono Quick Library 0.0.11
 # v2.0.154: Chrono Quick Library 0.0.10; thirteen languages
 # v2.0.153: Chrono Quick Library 0.0.8
@@ -198,21 +199,9 @@ include(cmake/ChronoVaultTranslations.cmake)
 add_subdirectory(src/tools)
 add_subdirectory(src/core)
 # The windows, their look, the settings windows, the About box and the updates.
-# The Chrono Quick Library comes from its own repository at the version below, by itself: one clone of Chrono Vault is enough
-# to build it. Where the library's own folder stands beside the project folder, that folder is used instead, without a download.
-include(FetchContent)
-if(POLICY CMP0135)
-    cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
-endif()
-FetchContent_Declare(chrono_quick_library
-    URL https://github.com/rob-vandenberg/chrono-quick-library/archive/refs/tags/0.0.11.tar.gz
-    URL_HASH SHA256=79eeaa305c8ab9a4427d6bfd69fa42b64db312d078f4530b02bcc58b33911e33)
-if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_QUICK_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-quick-library/CMakeLists.txt")
-    set(FETCHCONTENT_SOURCE_DIR_CHRONO_QUICK_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-quick-library")
-endif()
-FetchContent_MakeAvailable(chrono_quick_library)
-# Where the library stands, for the scripts that make the packages and the setup
-file(WRITE "${CMAKE_BINARY_DIR}/chrono-quick-library-folder.txt" "${chrono_quick_library_SOURCE_DIR}\n")
+# The Chrono Quick Library is a copy in this project, a published version, never changed by hand (D-090). The
+# build takes it from nowhere else.
+add_subdirectory(chrono-quick-library)
 add_subdirectory(qml)
 add_subdirectory(src/app)
 

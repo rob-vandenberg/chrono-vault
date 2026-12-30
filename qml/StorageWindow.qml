@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// StorageWindow.qml 2.0.152
+// StorageWindow.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v1.1.136: Find vault… and a vault not found (D-086)
@@ -68,6 +69,7 @@ DialogWindow {
     // Only Open a vault, whose list grows, keeps the size the person gave it;
     // Create and Move are exactly as large as their tiles (the owner, D-079).
     fitsContent: !opening
+    spareHeight: opening && listShown ? vaultList.Layout.preferredHeight - vaultList.Layout.minimumHeight : 0
     title: opening ? qsTr("Open a vault") : mode === "move" ? qsTr("Move a vault")
          : mode === "find" ? qsTr("Find a vault") : qsTr("Create a vault")
     standardButtons: CStandardButton.Cancel
@@ -100,7 +102,7 @@ DialogWindow {
     component Tile: T.AbstractButton {
         id: tile
         property string iconSource
-        implicitWidth: 132 * CScale.factor
+        implicitWidth: 132 * CScale.textGrowth * CScale.factor
         implicitHeight: tileColumn.implicitHeight + 20 * CScale.factor
         hoverEnabled: true
         activeFocusOnTab: true
@@ -137,19 +139,34 @@ DialogWindow {
         chosen(storage)
     }
 
+    component OpenDeviceTile: Tile {
+        objectName: "openDeviceTile"
+        text: qsTr("This Device")
+        iconSource: "qrc:/icons/storage-device.svg"
+        onClicked: storageWindow.choose("device")
+    }
+    // One tile per cloud storage this build has (D-080).
+    component OpenStorageTile: Tile {
+        required property var modelData
+        objectName: "open" + modelData.identifier + "Tile"
+        text: modelData.name
+        iconSource: modelData.tile
+        onClicked: storageWindow.choose(modelData.kind)
+    }
+
     // Opening: your vaults, then the storage locations in one row (the owner's
     // design, D-077). The list takes what room the window has beyond the tiles.
     CExactColumn {
         visible: storageWindow.opening
         gap: 10 * CScale.factor
-        Layout.preferredWidth: 560 * CScale.factor
+        Layout.preferredWidth: 560 * CScale.textGrowth * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
         CText {
             visible: storageWindow.listShown
             text: qsTr("Your vaults")
-            font.pointSize: Application.font.pointSize * 1.3
+            font.pointSize: CScale.font.pointSize + 3
         }
         ListView {
             id: vaultList
@@ -160,7 +177,7 @@ DialogWindow {
             model: storageWindow.listShown ? storageWindow.known : []
             boundsBehavior: Flickable.StopAtBounds
             T.ScrollBar.vertical: CScrollBar {}
-            readonly property real rowHeight: 64 * CScale.factor
+            readonly property real rowHeight: (64 + 2 * CScale.moreLine) * CScale.factor
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: visible ? rowHeight * Math.min(count, 2) : 0
@@ -264,27 +281,27 @@ DialogWindow {
         }
         CText {
             text: qsTr("Storage locations")
-            font.pointSize: Application.font.pointSize * 1.3
+            font.pointSize: CScale.font.pointSize + 3
             Layout.topMargin: storageWindow.listShown ? 8 * CScale.factor : 0
         }
         CExactRow {
+            visible: CScale.textGrowth <= 1
             gap: 8 * CScale.factor
-            Tile {
-                objectName: "openDeviceTile"
-                text: qsTr("This Device")
-                iconSource: "qrc:/icons/storage-device.svg"
-                onClicked: storageWindow.choose("device")
-            }
-            // One tile per cloud storage this build has (D-080).
+            OpenDeviceTile {}
             Repeater {
                 model: VaultController.storages
-                Tile {
-                    required property var modelData
-                    objectName: "open" + modelData.identifier + "Tile"
-                    text: modelData.name
-                    iconSource: modelData.tile
-                    onClicked: storageWindow.choose(modelData.kind)
-                }
+                OpenStorageTile {}
+            }
+        }
+        // Larger text: the tiles that have no room in the row go on at a next one.
+        Flow {
+            visible: CScale.textGrowth > 1
+            spacing: 8 * CScale.factor
+            Layout.fillWidth: true
+            OpenDeviceTile {}
+            Repeater {
+                model: VaultController.storages
+                OpenStorageTile {}
             }
         }
     }
@@ -297,7 +314,7 @@ DialogWindow {
         // As Open a vault: one row of storage locations (the owner, 0.7.109).
         CText {
             text: qsTr("Storage locations")
-            font.pointSize: Application.font.pointSize * 1.3
+            font.pointSize: CScale.font.pointSize + 3
         }
         CExactRow {
             gap: 8 * CScale.factor

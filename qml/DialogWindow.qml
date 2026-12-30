@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// DialogWindow.qml 2.0.154
+// DialogWindow.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: A window that the person resizes keeps its size when the text grows and scrolls where that is too small; a dialog of text grows with it
 // v2.0.154: Wide enough for its buttons in every language (D-091)
 // v2.0.151: The library's dialog, with this program's own rules
 // v1.2.144: The edge, the gaps and the standard buttons' look can be set (the About box)
@@ -46,8 +47,10 @@ import Chrono.Quick
 // decided for this program (D-079, D-082, D-083). Its buttons are those named
 // by "standardButtons"; buttons of its own stand at the left ("ownAtLeft")
 // or before the standard ones ("ownAtRight") and answer their click themselves.
-CDialog {
+CDialogWindow {
     id: dialogWindow
+    isBlocking: true
+    flags: CWindowTools.dialogFlags(false) // never a maximize button (D-079)
     property string memoryName: ""
     property int standardButtons: CStandardButton.NoButton
     default property alias content: contentArea.data
@@ -152,16 +155,23 @@ CDialog {
         return one.parent instanceof CDialogButtons ? one.parent : one.parent.parent
     }
     readonly property real buttonsWidth: buttonRow ? Math.ceil(buttonRow.implicitWidth + 2 * edge) : 0
-    readonly property real simpleWidth: Math.max(Math.round(fitWidth * CScale.factor), buttonsWidth)
+    readonly property real simpleWidth: Math.max(Math.round(fitWidth * CScale.factor), buttonsWidth,
+                                              CScale.textGrowth > 1 ? Math.min(screenRoom.width, Math.round(fitWidth * CScale.textGrowth * CScale.factor)) : 0)
     readonly property size screenRoom: CWindowTools.roomFor(dialogWindow)
     readonly property real fittedHeight: Math.min(Math.ceil(wantedHeight), screenRoom.height)
-    property real firstWidth: Math.max(400 * CScale.factor, wantedWidth)
-    property real firstHeight: Math.max(160 * CScale.factor, wantedHeight)
+    // A window that the person resizes doesn't follow larger text: the
+    // library leaves out what the content needs more for the text since the window opened.
+    property real firstWidth: Math.max(400 * CScale.factor, neededWidth)
+    property real firstHeight: Math.max(160 * CScale.factor, neededHeight)
     placeKey: fitsContent || memoryName === "" ? "" : "windows/" + memoryName
     isForgetting: fitsContent
     firstSize: Qt.size((fitsContent ? simpleWidth : firstWidth) / CScale.factor, (fitsContent ? fittedHeight : firstHeight) / CScale.factor)
-    minimumWidth: fitsContent ? simpleWidth : Math.min(wantedWidth, screenRoom.width)
-    minimumHeight: fitsContent ? fittedHeight : Math.min(wantedHeight, screenRoom.height)
+    // With larger text never narrower than its buttons: they would push all of it over the edge.
+    readonly property real leastWithButtons: Math.max(leastWidth_, CScale.textGrowth > 1 ? buttonsWidth : 0)
+    minimumWidth: fitsContent ? simpleWidth : Math.min(leastWithButtons, screenRoom.width)
+    // Its buttons and a piece of what is above them, which scrolls.
+    readonly property real leastToScroll: CScale.textGrowth > 1 ? wantedHeight - contentArea.implicitHeight + Math.min(contentArea.leastHeight, 100 * CScale.factor) : 0
+    minimumHeight: fitsContent ? fittedHeight : Math.min(Math.max(leastHeight_, leastToScroll), screenRoom.height)
     maximumWidth: fitsContent && !widthResizable ? minimumWidth : 16777215
     maximumHeight: fitsContent ? fittedHeight : 16777215
     Binding on width { when: dialogWindow.fitsContent && !dialogWindow.widthResizable; value: dialogWindow.simpleWidth }
@@ -179,22 +189,58 @@ CDialog {
         return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
     }
 
-    // The content scrolls only when the screen is too small for it.
+    // Of the height that the content asks for, what its list can do without (the list itself scrolls).
+    property real spareHeight: 0
+
+    // The content scrolls only when the screen is too small for it, and when larger text needs more room than a window has that
+    // keeps the size the person gave it.
     Item {
+        id: frame
         parent: dialogWindow.contents
         Layout.fillWidth: true
         Layout.fillHeight: true
         implicitWidth: contentArea.implicitWidth
         implicitHeight: contentArea.implicitHeight
+        // Where larger text makes it scroll, the bar stands in the edge of the window and takes no room from the content. One bar for
+        // both: one that another takes the place of stays hidden for good.
+        CScrollBar {
+            id: contentBar
+            objectName: "contentBar"
+            x: scroller.isShort ? frame.width + CScale.factor : frame.width - width
+            height: frame.height
+            visible: scroller.interactive
+        }
         Flickable {
             id: scroller
             anchors.fill: parent
             contentWidth: width
             contentHeight: contentArea.height
-            clip: dialogWindow.fitsContent && contentArea.implicitHeight > height + 1
+            readonly property bool isShort: !dialogWindow.fitsContent && CScale.textGrowth > 1 && height > 0
+                                            && contentArea.leastHeight > height + 1
+            clip: isShort || dialogWindow.fitsContent && contentArea.implicitHeight > height + 1
             interactive: clip
             boundsBehavior: Flickable.StopAtBounds
-            T.ScrollBar.vertical: CScrollBar { visible: scroller.interactive }
+            T.ScrollBar.vertical: contentBar
+            // What gets the keyboard stays in view.
+            function showFocused() {
+                const item = dialogWindow.activeFocusItem
+                if (!isShort) {
+                    contentY = 0
+                    return
+                }
+                for (let one = item; one; one = one.parent) {
+                    if (one === contentArea) {
+                        const top = item.mapToItem(contentArea, 0, 0).y
+                        contentY = Math.max(0, Math.min(contentHeight - height, top, Math.max(contentY, top + item.height - height)))
+                        return
+                    }
+                }
+            }
+            onIsShortChanged: Qt.callLater(showFocused)
+            Connections {
+                target: dialogWindow
+                function onActiveFocusItemChanged() { if (scroller.isShort) Qt.callLater(scroller.showFocused) }
+            }
             // A resizable window gives its extra room to the part that grows;
             // without one its content stays at the top (D-082).
             CExactColumn {
@@ -204,7 +250,8 @@ CDialog {
                 width: scroller.width
                 readonly property bool grows: visibleChildren.some ? visibleChildren.some(one => one.Layout.fillHeight)
                                                                    : Array.from(visibleChildren).some(one => one.Layout.fillHeight)
-                height: grows && !dialogWindow.fitsContent ? scroller.height : Math.max(implicitHeight, dialogWindow.fitsContent ? scroller.height : 0)
+                readonly property real leastHeight: implicitHeight - dialogWindow.spareHeight
+                height: grows && !dialogWindow.fitsContent ? Math.max(scroller.height, scroller.isShort ? leastHeight : 0) : Math.max(implicitHeight, dialogWindow.fitsContent ? scroller.height : 0)
             }
         }
     }

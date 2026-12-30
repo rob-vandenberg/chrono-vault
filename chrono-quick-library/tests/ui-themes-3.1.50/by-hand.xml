@@ -1,0 +1,4 @@
+<ui-theme theme="dark">
+    <base name="accent" colour="#aa5500"/>
+    <own name="text" colour="#eeeeee"/>
+</ui-theme>

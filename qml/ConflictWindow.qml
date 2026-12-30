@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ConflictWindow.qml 2.0.154
+// ConflictWindow.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: Wide enough for its buttons in every language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v0.8.121: Enter applies once Apply can be used and the keyboard is on no button (D-082)
@@ -246,7 +247,7 @@ DialogWindow {
     defaultItem: applyButton
     // Enter applies once Apply can be used, the keyboard on no button (P1, D-082).
     enterNeedsButton: false
-    minimumWidth: Math.max(Math.round(560 * CScale.factor), contentLayout.implicitWidth + 2 * edge, buttonsWidth)
+    minimumWidth: Math.max(Math.round(560 * CScale.factor), Math.min(screenRoom.width, Math.ceil(leastWithButtons)))
 
     onVisibleChanged: {
         if (!visible && openedSize.width > 0 && (width !== openedSize.width || height !== openedSize.height))
@@ -454,7 +455,7 @@ DialogWindow {
             id: fields
             objectName: "conflictFields"
             // The header and about three rows.
-            readonly property real smallest: 130 * CScale.factor
+            readonly property real smallest: (130 + 4 * CScale.moreLine) * CScale.factor
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredHeight: smallest
@@ -525,12 +526,12 @@ DialogWindow {
                         Layout.row: index + 1
                         Layout.column: 0
                         Layout.alignment: Qt.AlignTop
-                        Layout.maximumWidth: 200 * CScale.factor
+                        Layout.maximumWidth: 200 * CScale.textGrowth * CScale.factor
                         spacing: choices.rowSpacing
                         Repeater {
                             model: conflictWindow.split.indexOf(nameCell.modelData.index) >= 0 ? 2 : 1
                             delegate: CText {
-                                width: Math.min(implicitWidth, 200 * CScale.factor)
+                                width: Math.min(implicitWidth, 200 * CScale.textGrowth * CScale.factor)
                                 topPadding: conflictWindow.line + conflictWindow.innerTop
                                 bottomPadding: topPadding
                                 text: nameCell.modelData.label

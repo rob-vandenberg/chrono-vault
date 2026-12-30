@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ItemDetails.qml 2.0.154
+// ItemDetails.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: A date too long for its place wraps, in every language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v0.8.120: The history resized by the person (D-082)
@@ -81,8 +82,11 @@ Item {
         }
         return result.filter(function(card) { return card.rows.length > 0 })
     }
-    readonly property real labelWidth: 170 * CScale.factor // 50 to the left (the owner, 23 November 2026)
-    readonly property real rowHeight: 54 * CScale.factor
+    // Larger text in a narrow column: a field's name stands above its value.
+    readonly property bool namesAbove: CScale.textGrowth > 1 && width < 360 * CScale.textGrowth * CScale.factor
+    // 50 to the left (the owner, 23 November 2026); wider for larger text, as far as the values keep most of the room.
+    readonly property real labelWidth: Math.max(170 * CScale.factor, Math.min(170 * CScale.textGrowth * CScale.factor, width * 0.35))
+    readonly property real rowHeight: (54 + CScale.moreLine) * CScale.factor
     // Card borders and the lines between rows: a faint shade of the text,
     // seen on a light and a dark page alike.
     readonly property color lineColour: Qt.rgba(CStyle.colours.text.r, CStyle.colours.text.g, CStyle.colours.text.b, 0.14)
@@ -98,6 +102,9 @@ Item {
         target: VaultController.items
         function onModelReset() { itemDetails.refresh++ }
     }
+
+    // Larger text in a narrow window: the name goes below its icon and the buttons, where it has the whole width.
+    readonly property bool isNameBelow: CScale.textGrowth > 1 && width < 270 * CScale.textGrowth * CScale.factor
 
     // One-time codes count down every second.
     property int tick: 0
@@ -128,14 +135,18 @@ Item {
             }
             CText {
                 objectName: "itemTitle"
+                visible: !itemDetails.isNameBelow
                 text: itemDetails.item.title || ""
                 textFormat: Text.PlainText
                 font.bold: true
-                font.pointSize: Application.font.pointSize * 1.3
+                font.pointSize: CScale.font.pointSize + 3
+                wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
+                maximumLineCount: CScale.textGrowth > 1 ? 3 : 1
                 elide: Text.ElideRight
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignTop
             }
+            Item { visible: itemDetails.isNameBelow; Layout.fillWidth: true }
             PictureButton {
                 objectName: "editButton"
                 visible: !itemDetails.item.trashed
@@ -172,6 +183,21 @@ Item {
                     }
                 }
             }
+        }
+        CText {
+            objectName: "itemTitle"
+            visible: itemDetails.isNameBelow
+            text: itemDetails.item.title || ""
+            textFormat: Text.PlainText
+            font.bold: true
+            font.pointSize: CScale.font.pointSize + 3
+            wrapMode: Text.Wrap
+            maximumLineCount: 3
+            elide: Text.ElideRight
+            Layout.fillWidth: true
+            Layout.leftMargin: 24 * CScale.factor
+            Layout.rightMargin: 24 * CScale.factor
+            Layout.bottomMargin: 16 * CScale.factor
         }
         Rectangle {
             Layout.fillWidth: true
@@ -279,7 +305,7 @@ Item {
                             textFormat: Text.PlainText
                             font.bold: true
                             opacity: 0.7
-                            leftPadding: itemDetails.labelWidth + 24 * CScale.factor
+                            leftPadding: itemDetails.namesAbove ? 16 * CScale.factor : itemDetails.labelWidth + 24 * CScale.factor
                             Layout.topMargin: 6 * CScale.factor
                         }
                         Rectangle {
@@ -375,7 +401,7 @@ Item {
 
                 // When it was changed and made, and Autosubmit Login (D-033).
                 GridLayout {
-                    columns: 2
+                    columns: itemDetails.namesAbove ? 1 : 2
                     Layout.fillWidth: true
                     columnSpacing: 24 * CScale.factor
                     rowSpacing: 8 * CScale.factor
@@ -383,8 +409,9 @@ Item {
                     CText {
                         text: qsTr("Last Modified:")
                         opacity: 0.7
-                        horizontalAlignment: Text.AlignRight
-                        Layout.preferredWidth: itemDetails.labelWidth
+                        wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
+                        horizontalAlignment: itemDetails.namesAbove ? Text.AlignLeft : Text.AlignRight
+                        Layout.preferredWidth: itemDetails.namesAbove ? CScale.whole(implicitWidth) : itemDetails.labelWidth
                     }
                     CText {
                         objectName: "lastModified"
@@ -396,8 +423,9 @@ Item {
                     CText {
                         text: qsTr("Created:")
                         opacity: 0.7
-                        horizontalAlignment: Text.AlignRight
-                        Layout.preferredWidth: itemDetails.labelWidth
+                        wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
+                        horizontalAlignment: itemDetails.namesAbove ? Text.AlignLeft : Text.AlignRight
+                        Layout.preferredWidth: itemDetails.namesAbove ? CScale.whole(implicitWidth) : itemDetails.labelWidth
                     }
                     CText {
                         text: itemDetails.item.created || ""
@@ -405,8 +433,8 @@ Item {
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
-                    Item { Layout.preferredWidth: itemDetails.labelWidth; visible: autoSubmitBox.visible }
-                    CTickBox {
+                    Item { Layout.preferredWidth: itemDetails.labelWidth; visible: autoSubmitBox.visible && !itemDetails.namesAbove }
+                    WrappingTickBox {
                         id: autoSubmitBox
                         objectName: "autoSubmitBox"
                         visible: itemDetails.item.categoryId === "login" && !itemDetails.item.trashed
@@ -452,7 +480,7 @@ Item {
         }
         CExactColumn {
             gap: 6 * CScale.factor
-            Layout.preferredWidth: 460 * CScale.factor
+            Layout.preferredWidth: 460 * CScale.textGrowth * CScale.factor
             Layout.fillWidth: true
             Repeater {
                 model: historyWindow.field.history || []

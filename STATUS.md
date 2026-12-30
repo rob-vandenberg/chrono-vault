@@ -2,6 +2,13 @@
 
 ## Now
 
+**Version 2.0.156**: larger or smaller text, with the slider Font scaling in Settings, General: it works at once and is kept,
+also in an export of the settings. Every text follows, and rows, cards, buttons and fields grow with it; at 0 everything looks
+as before. On the Chrono Quick Library 0.0.24, which now comes with the program in its own folder. The vault file, the sync,
+the storages and the settings files are unchanged; a vault of version 1.2.150 is opened, changed and read back by a test.
+On Linux, asking for a fingerprint reader or the keyring no longer can damage the memory of the program, which could stop it at
+its start.
+
 **Version 2.0.155**: on the Chrono Quick Library 0.0.11: Restore Defaults and the first start take the language of the
 computer, the heads of the file window can be read in every language, and a kept shortcut never changes because of
 another keyboard. Two messages say clearer what to do or what is wrong.

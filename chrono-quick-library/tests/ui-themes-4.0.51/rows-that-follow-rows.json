@@ -1,0 +1,46 @@
+{
+    "ui-theme": {
+        "base": {
+            "accent": "#9c6c6c",
+            "critical": "#b85878",
+            "emphasized": "#41ad45",
+            "featured": "#2cbc3c",
+            "gradient_bottom": "#4fa34b",
+            "gradient_disabled_bottom": "#6b8f57",
+            "gradient_disabled_top": "#649454",
+            "gradient_pressed_bottom": "#5d9951",
+            "gradient_pressed_top": "#569e4e",
+            "gradient_top": "#48a848",
+            "highlight": "#3ab242",
+            "information": "#bf537b",
+            "line": "#79855d",
+            "line_soft": "#728a5a",
+            "line_strong": "#808060",
+            "link": "#a3676f",
+            "neutral": "#1ec636",
+            "present": "#25c139",
+            "prominent": "#33b73f",
+            "question": "#c64e7e",
+            "shadow": "#10d030",
+            "subdued": "#17cb33",
+            "text": "#957169",
+            "text_disabled": "#877b63",
+            "text_muted": "#8e7666",
+            "visited": "#aa6272",
+            "warning": "#b15d75"
+        },
+        "own": {
+            "slider_groove": "#804050",
+            "slider_groove_disabled": "#0a0b0c",
+            "slider_handle": "#834050",
+            "slider_handle_border": "#864050",
+            "slider_tick": "#894050",
+            "text": "#8c4050",
+            "text_disabled": "#8f4050",
+            "window_background": "#924050"
+        },
+        "program": "Chrono UI Theme Editor",
+        "theme": "dark",
+        "version": "4.0.51"
+    }
+}

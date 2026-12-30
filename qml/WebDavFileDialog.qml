@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// WebDavFileDialog.qml 2.0.155
+// WebDavFileDialog.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.155: Where Move… is, in the sentence about Google Drive
 // v2.0.151: On the Chrono Quick Library
 // v0.8.121: Open while a Google Drive choice is carried out; 8 between its parts (D-082)
@@ -46,6 +47,7 @@ DialogWindow {
     memoryName: storage === "googledrive" ? "googleDriveFileDialog" : "webDavFileDialog2"
     // Resized by the person, who finds it at that size again (D-082).
     fitsContent: false
+    spareHeight: 160 * CScale.factor // of the 300 of its list
 
     // "open", "save" or "folder".
     property string mode: "open"
@@ -250,7 +252,7 @@ DialogWindow {
         Framed {
             padding: 1
             Layout.fillWidth: true
-            Layout.preferredWidth: 600 * CScale.factor
+            Layout.preferredWidth: 600 * CScale.textGrowth * CScale.factor
             Layout.preferredHeight: 300 * CScale.factor
             Layout.fillHeight: true
             CExactColumn {
@@ -263,8 +265,8 @@ DialogWindow {
                     Layout.leftMargin: 8 * CScale.factor
                     Layout.rightMargin: 8 * CScale.factor
                     CText { text: qsTr("Name"); font.bold: true; Layout.fillWidth: true }
-                    CText { text: qsTr("Size"); font.bold: true; Layout.preferredWidth: 90 * CScale.factor }
-                    CText { text: qsTr("Modified"); font.bold: true; Layout.preferredWidth: 150 * CScale.factor }
+                    CText { text: qsTr("Size"); font.bold: true; Layout.preferredWidth: 90 * CScale.textGrowth * CScale.factor }
+                    CText { text: qsTr("Modified"); font.bold: true; Layout.preferredWidth: 150 * CScale.textGrowth * CScale.factor }
                 }
                 ListView {
                     id: browser
@@ -301,12 +303,12 @@ DialogWindow {
                             CText {
                                 text: row.modelData.size
                                 opacity: 0.8
-                                Layout.preferredWidth: 90 * CScale.factor
+                                Layout.preferredWidth: 90 * CScale.textGrowth * CScale.factor
                             }
                             CText {
                                 text: row.modelData.modified
                                 opacity: 0.8
-                                Layout.preferredWidth: 150 * CScale.factor
+                                Layout.preferredWidth: 150 * CScale.textGrowth * CScale.factor
                             }
                         }
                         onClicked: if (!modelData.folder) nameField.text = modelData.name

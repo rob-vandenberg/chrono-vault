@@ -17,12 +17,14 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// UnlockPage.qml 2.0.151
+// UnlockPage.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.7.111: Question dialogs fit their text (D-079)
@@ -166,194 +168,230 @@ Item {
         }
     }
 
-    CExactColumn {
-        anchors.centerIn: parent
-        gap: 12 * CScale.factor
-        width: Math.min(parent.width - 32 * CScale.factor, 500 * CScale.factor)
-
-        Image {
-            source: "qrc:/icons/chrono-vault.svg"
-            sourceSize: Qt.size(Math.round(160 * CScale.factor), Math.round(160 * CScale.factor))
-            Layout.preferredWidth: Math.round(160 * CScale.factor)
-            Layout.preferredHeight: Math.round(160 * CScale.factor)
-            Layout.alignment: Qt.AlignHCenter
-        }
-        // With the PIN: only the logo, the line, the field and the link
-        // (the owner, D-059).
-        CText {
-            objectName: "welcomeLine"
-            visible: !unlockPage.usePin
-            text: qsTr("Welcome to Chrono Vault")
-            font.pointSize: Application.font.pointSize * 2.2
-            Layout.alignment: Qt.AlignHCenter
-        }
-        CText {
-            objectName: "unlockLine"
-            visible: !unlockPage.closed
-            // Asked for its kept passwords only, the primary says where it leads (D-075).
-            readonly property string back: VaultController.vaultNameOf(VaultController.returnVault, VaultController.vaultNamesRevision)
-            readonly property bool goesBack: VaultController.returnVault !== ""
-            textFormat: Text.PlainText
-            // The primary asks its master password, any other vault its password (the owner, D-076).
-            text: unlockPage.usePin ? qsTr("Enter the PIN to unlock")
-                  : goesBack ? qsTr("Enter the Master Password of “%1” to return to “%2”").arg(VaultController.vaultName).arg(back)
-                  : unlockPage.primaryShown ? qsTr("Enter the Master Password to unlock") : qsTr("Enter the password to unlock")
-            font.pointSize: Application.font.pointSize * 1.6
-            wrapMode: Text.Wrap
-            horizontalAlignment: Text.AlignHCenter
-            Layout.fillWidth: true
-            Layout.topMargin: 24 * CScale.factor
-            Layout.bottomMargin: 8 * CScale.factor
-        }
-
-        // Every vault Chrono Vault knows, each with its own master password;
-        // the one used last is chosen (the owner, D-058).
-        VaultBox {
-            id: vaultBox
-            objectName: "unlockVaultBox"
-            // Also with the PIN: another vault picked is a new login (the owner, D-076).
-            // Only the vaults found; the one used last also when it is not,
-            // struck through (the owner, 0.3.65).
-            listed: VaultController.foundVaults.concat(
-                VaultController.missingVault !== "" && VaultController.foundVaults.indexOf(VaultController.missingVault) < 0
-                    ? [VaultController.missingVault] : [])
-            shown: VaultController.vaultPath
-            withOther: true
-            withLastUsed: true
-            Layout.fillWidth: true
-            Layout.preferredHeight: 58 * CScale.factor
-            onActivated: function(index) {
-                const chosen = model[index]
-                // The list follows the vault shown again, whatever was picked.
-                currentIndex = Qt.binding(function() { return vaultBox.listed.indexOf(VaultController.vaultPath) })
-                if (chosen === other)
-                    unlockPage.leaveForAnother(function() { unlockPage.openRequested() })
-                else if (chosen !== VaultController.vaultPath && VaultController.keepsChangesOf(chosen))
-                    VaultController.switchToVault(chosen) // unlocking it saves its change
-                else if (chosen !== VaultController.vaultPath)
-                    unlockPage.leaveForAnother(function() { VaultController.switchToVault(chosen) })
-                unlockPage.focusPassword()
+    // Scrolls only where the window is too small for it, such as with larger text.
+    Flickable {
+        id: startScroll
+        objectName: "startScroll"
+        anchors.fill: parent
+        contentWidth: width
+        contentHeight: Math.max(height, startColumn.implicitHeight + 32 * CScale.factor)
+        interactive: contentHeight > height
+        clip: interactive
+        boundsBehavior: Flickable.StopAtBounds
+        T.ScrollBar.vertical: CScrollBar { visible: startScroll.interactive }
+        // What has the keyboard comes into view, and stays there when the window or the text gets another size. Only after the
+        // layout is there a place to scroll to.
+        readonly property Item typedIn: Window.activeFocusItem
+        onTypedInChanged: Qt.callLater(showTypedIn)
+        onHeightChanged: Qt.callLater(showTypedIn)
+        onContentHeightChanged: Qt.callLater(showTypedIn)
+        function showTypedIn() {
+            for (let up = typedIn; up; up = up.parent) {
+                if (up !== startColumn)
+                    continue
+                const top = typedIn.mapToItem(startScroll.contentItem, 0, 0).y
+                if (top < contentY)
+                    contentY = Math.max(0, top - 8 * CScale.factor)
+                else if (top + typedIn.height > contentY + height)
+                    contentY = Math.min(contentHeight - height, top + typedIn.height + 8 * CScale.factor - height)
+                return
             }
         }
 
-        BigButton {
-            id: openButton
-            objectName: "openClosedButton"
-            visible: unlockPage.closed
-            text: qsTr("Open")
-            Layout.fillWidth: true
-            onClicked: VaultController.switchToVault(VaultController.vaultPath)
-            Keys.onReturnPressed: clicked()
-            Keys.onEnterPressed: clicked()
-        }
-        CExactRow {
-            visible: !unlockPage.closed
-            gap: 0
-            Layout.fillWidth: true
-            BigPasswordField {
-                id: passwordField
-                objectName: "masterPasswordField"
-                placeholderText: unlockPage.usePin ? qsTr("PIN") : unlockPage.primaryShown ? qsTr("Master Password") : qsTr("Password")
-                Layout.preferredHeight: 58 * CScale.factor
-                Layout.fillWidth: true
-                // Greyed while waiting after wrong master passwords (D-041).
-                enabled: VaultController.unlockWaitSeconds === 0
-                onAccepted: unlockPage.unlockNow()
-                onEnabledChanged: if (enabled && unlockPage.visible) forceActiveFocus()
+        CExactColumn {
+            id: startColumn
+            anchors.centerIn: parent
+            gap: 12 * CScale.factor
+            width: Math.min(parent.width - 32 * CScale.factor, 500 * CScale.textGrowth * CScale.factor)
+
+            Image {
+                source: "qrc:/icons/chrono-vault.svg"
+                sourceSize: Qt.size(Math.round(160 * CScale.factor), Math.round(160 * CScale.factor))
+                Layout.preferredWidth: Math.round(160 * CScale.factor)
+                Layout.preferredHeight: Math.round(160 * CScale.factor)
+                Layout.alignment: Qt.AlignHCenter
             }
-        }
-        // As the standard dialog's: kept in the primary, so only while its
-        // key store is open (the owner, D-075).
-        CTickBox {
-            id: rememberBox
-            objectName: "unlockRemember"
-            visible: VaultController.keyStoreOpen && !unlockPage.closed && !unlockPage.usePin
-                     && VaultController.vaultPath !== VaultController.primaryVault
-            text: qsTr("Remember my credentials")
-            function read() { checked = VaultController.remembersFor(VaultController.vaultPath) }
-            onToggled: VaultController.setRemembersFor(VaultController.vaultPath, checked)
-        }
-        CButton {
-            objectName: "useMasterPasswordButton"
-            visible: unlockPage.usePin
-            text: qsTr("Unlock using password instead")
-            flat: true
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: {
-                unlockPage.masterInstead = true
-                passwordField.clear()
-                passwordField.forceActiveFocus()
-            }
-        }
-        BigButton {
-            objectName: "createNewButton"
-            visible: !unlockPage.usePin
-            text: qsTr("Create a new vault…")
-            Layout.fillWidth: true
-            Layout.topMargin: 12 * CScale.factor
-            onClicked: unlockPage.leaveForAnother(function() { unlockPage.createRequested() })
-        }
-        CText {
-            objectName: "unlockWaitText"
-            visible: VaultController.unlockWaitSeconds > 0 && !unlockPage.closed
-            text: qsTr("Try again in %1").arg(Math.floor(VaultController.unlockWaitSeconds / 60) + ":"
-                                              + String(VaultController.unlockWaitSeconds % 60).padStart(2, "0"))
-            Layout.fillWidth: true
-            horizontalAlignment: Text.AlignHCenter
-        }
-        // The keyfile, when this vault needs one (D-031).
-        CExactRow {
-            visible: VaultController.keyfileNeeded && !unlockPage.closed
-            Layout.fillWidth: true
+            // With the PIN: only the logo, the line, the field and the link
+            // (the owner, D-059).
             CText {
-                objectName: "unlockKeyfileLabel"
-                text: VaultController.keyfilePath === "" ? qsTr("This vault needs its keyfile.")
-                      : qsTr("Keyfile: %1").arg(VaultController.keyfilePath)
-                elide: Text.ElideMiddle
+                objectName: "welcomeLine"
+                visible: !unlockPage.usePin
+                text: qsTr("Welcome to Chrono Vault")
+                font.pointSize: CScale.font.pointSize + 12
+                wrapMode: Text.Wrap
+                horizontalAlignment: lineCount > 1 ? Text.AlignHCenter : Text.AlignLeft
+                Layout.preferredWidth: CScale.whole(implicitWidth)
+                Layout.maximumWidth: startColumn.width
+                Layout.alignment: Qt.AlignHCenter
+            }
+            CText {
+                objectName: "unlockLine"
+                visible: !unlockPage.closed
+                // Asked for its kept passwords only, the primary says where it leads (D-075).
+                readonly property string back: VaultController.vaultNameOf(VaultController.returnVault, VaultController.vaultNamesRevision)
+                readonly property bool goesBack: VaultController.returnVault !== ""
+                textFormat: Text.PlainText
+                // The primary asks its master password, any other vault its password (the owner, D-076).
+                text: unlockPage.usePin ? qsTr("Enter the PIN to unlock")
+                      : goesBack ? qsTr("Enter the Master Password of “%1” to return to “%2”").arg(VaultController.vaultName).arg(back)
+                      : unlockPage.primaryShown ? qsTr("Enter the Master Password to unlock") : qsTr("Enter the password to unlock")
+                font.pointSize: CScale.font.pointSize + 6
+                wrapMode: Text.Wrap
+                horizontalAlignment: Text.AlignHCenter
+                Layout.fillWidth: true
+                Layout.topMargin: 24 * CScale.factor
+                Layout.bottomMargin: 8 * CScale.factor
+            }
+
+            // Every vault Chrono Vault knows, each with its own master password;
+            // the one used last is chosen (the owner, D-058).
+            VaultBox {
+                id: vaultBox
+                objectName: "unlockVaultBox"
+                // Also with the PIN: another vault picked is a new login (the owner, D-076).
+                // Only the vaults found; the one used last also when it is not,
+                // struck through (the owner, 0.3.65).
+                listed: VaultController.foundVaults.concat(
+                    VaultController.missingVault !== "" && VaultController.foundVaults.indexOf(VaultController.missingVault) < 0
+                        ? [VaultController.missingVault] : [])
+                shown: VaultController.vaultPath
+                withOther: true
+                withLastUsed: true
+                Layout.fillWidth: true
+                Layout.preferredHeight: (58 + CScale.moreLine) * CScale.factor
+                onActivated: function(index) {
+                    const chosen = model[index]
+                    // The list follows the vault shown again, whatever was picked.
+                    currentIndex = Qt.binding(function() { return vaultBox.listed.indexOf(VaultController.vaultPath) })
+                    if (chosen === other)
+                        unlockPage.leaveForAnother(function() { unlockPage.openRequested() })
+                    else if (chosen !== VaultController.vaultPath && VaultController.keepsChangesOf(chosen))
+                        VaultController.switchToVault(chosen) // unlocking it saves its change
+                    else if (chosen !== VaultController.vaultPath)
+                        unlockPage.leaveForAnother(function() { VaultController.switchToVault(chosen) })
+                    unlockPage.focusPassword()
+                }
+            }
+
+            BigButton {
+                id: openButton
+                objectName: "openClosedButton"
+                visible: unlockPage.closed
+                text: qsTr("Open")
+                Layout.fillWidth: true
+                onClicked: VaultController.switchToVault(VaultController.vaultPath)
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
+            }
+            CExactRow {
+                visible: !unlockPage.closed
+                gap: 0
+                Layout.fillWidth: true
+                BigPasswordField {
+                    id: passwordField
+                    objectName: "masterPasswordField"
+                    placeholderText: unlockPage.usePin ? qsTr("PIN") : unlockPage.primaryShown ? qsTr("Master Password") : qsTr("Password")
+                    Layout.preferredHeight: (58 + CScale.moreLine) * CScale.factor
+                    Layout.fillWidth: true
+                    // Greyed while waiting after wrong master passwords (D-041).
+                    enabled: VaultController.unlockWaitSeconds === 0
+                    onAccepted: unlockPage.unlockNow()
+                    onEnabledChanged: if (enabled && unlockPage.visible) forceActiveFocus()
+                }
+            }
+            // As the standard dialog's: kept in the primary, so only while its
+            // key store is open (the owner, D-075).
+            CTickBox {
+                id: rememberBox
+                objectName: "unlockRemember"
+                visible: VaultController.keyStoreOpen && !unlockPage.closed && !unlockPage.usePin
+                         && VaultController.vaultPath !== VaultController.primaryVault
+                text: qsTr("Remember my credentials")
+                function read() { checked = VaultController.remembersFor(VaultController.vaultPath) }
+                onToggled: VaultController.setRemembersFor(VaultController.vaultPath, checked)
+            }
+            CButton {
+                objectName: "useMasterPasswordButton"
+                visible: unlockPage.usePin
+                text: qsTr("Unlock using password instead")
+                flat: true
+                Layout.alignment: Qt.AlignHCenter
+                onClicked: {
+                    unlockPage.masterInstead = true
+                    passwordField.clear()
+                    passwordField.forceActiveFocus()
+                }
+            }
+            BigButton {
+                objectName: "createNewButton"
+                visible: !unlockPage.usePin
+                text: qsTr("Create a new vault…")
+                Layout.fillWidth: true
+                Layout.topMargin: 12 * CScale.factor
+                onClicked: unlockPage.leaveForAnother(function() { unlockPage.createRequested() })
+            }
+            CText {
+                objectName: "unlockWaitText"
+                visible: VaultController.unlockWaitSeconds > 0 && !unlockPage.closed
+                text: qsTr("Try again in %1").arg(Math.floor(VaultController.unlockWaitSeconds / 60) + ":"
+                                                  + String(VaultController.unlockWaitSeconds % 60).padStart(2, "0"))
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+            }
+            // The keyfile, when this vault needs one (D-031).
+            CExactRow {
+                visible: VaultController.keyfileNeeded && !unlockPage.closed
+                Layout.fillWidth: true
+                CText {
+                    objectName: "unlockKeyfileLabel"
+                    text: VaultController.keyfilePath === "" ? qsTr("This vault needs its keyfile.")
+                          : qsTr("Keyfile: %1").arg(VaultController.keyfilePath)
+                    elide: Text.ElideMiddle
+                    Layout.fillWidth: true
+                }
+                CButton {
+                    text: qsTr("Choose keyfile…")
+                    onClicked: unlockKeyfileDialog.open()
+                }
+            }
+            CButton {
+                objectName: "quickUnlockButton"
+                visible: VaultController.quickUnlockOn && !VaultController.reminderDue && !unlockPage.closed
+                text: qsTr("Unlock with %1").arg(VaultController.quickUnlockName)
+                flat: true
+                // As wide as its text, like Use master password instead (the owner).
+                Layout.alignment: Qt.AlignHCenter
+                onClicked: VaultController.unlockWithQuickUnlock()
+            }
+            // Now and then the master password, so it is not forgotten, as often
+            // as Settings > Security says (D-049).
+            CText {
+                objectName: "reminderText"
+                visible: VaultController.reminderDue && !unlockPage.closed
+                text: [qsTr("Please type your master password: Chrono Vault asks for it once a day, so that you do not forget it."),
+                       qsTr("Please type your master password: Chrono Vault asks for it once a month, so that you do not forget it."),
+                       qsTr("Please type your master password: Chrono Vault asks for it once a quarter, so that you do not forget it."),
+                       qsTr("Please type your master password: Chrono Vault asks for it once a year, so that you do not forget it.")
+                      ][Math.min(VaultController.masterPasswordReminder, 3)]
+                wrapMode: Text.Wrap
+                font.bold: true
                 Layout.fillWidth: true
             }
             CButton {
-                text: qsTr("Choose keyfile…")
-                onClicked: unlockKeyfileDialog.open()
+                objectName: "notNowButton"
+                visible: VaultController.reminderDue && !unlockPage.closed
+                text: qsTr("Not now")
+                flat: true
+                Layout.alignment: Qt.AlignHCenter
+                onClicked: VaultController.dismissReminder()
             }
-        }
-        CButton {
-            objectName: "quickUnlockButton"
-            visible: VaultController.quickUnlockOn && !VaultController.reminderDue && !unlockPage.closed
-            text: qsTr("Unlock with %1").arg(VaultController.quickUnlockName)
-            flat: true
-            // As wide as its text, like Use master password instead (the owner).
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: VaultController.unlockWithQuickUnlock()
-        }
-        // Now and then the master password, so it is not forgotten, as often
-        // as Settings > Security says (D-049).
-        CText {
-            objectName: "reminderText"
-            visible: VaultController.reminderDue && !unlockPage.closed
-            text: [qsTr("Please type your master password: Chrono Vault asks for it once a day, so that you do not forget it."),
-                   qsTr("Please type your master password: Chrono Vault asks for it once a month, so that you do not forget it."),
-                   qsTr("Please type your master password: Chrono Vault asks for it once a quarter, so that you do not forget it."),
-                   qsTr("Please type your master password: Chrono Vault asks for it once a year, so that you do not forget it.")
-                  ][Math.min(VaultController.masterPasswordReminder, 3)]
-            wrapMode: Text.Wrap
-            font.bold: true
-            Layout.fillWidth: true
-        }
-        CButton {
-            objectName: "notNowButton"
-            visible: VaultController.reminderDue && !unlockPage.closed
-            text: qsTr("Not now")
-            flat: true
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: VaultController.dismissReminder()
-        }
-        CText {
-            visible: VaultController.hasKeptChanges
-            text: qsTr("A change could not be saved before the vault locked. Unlock to save it.")
-            font.bold: true
-            wrapMode: Text.Wrap
-            Layout.fillWidth: true
+            CText {
+                visible: VaultController.hasKeptChanges
+                text: qsTr("A change could not be saved before the vault locked. Unlock to save it.")
+                font.bold: true
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
         }
     }
 
@@ -371,7 +409,7 @@ Item {
             CText {
                 text: qsTr("This vault holds a change that could not be saved yet; unlocking it saves it. If you open another vault now, the change is lost.")
                 wrapMode: Text.Wrap
-                Layout.preferredWidth: 380 * CScale.factor
+                Layout.preferredWidth: 380 * CScale.textGrowth * CScale.factor
                 Layout.fillWidth: true
             }
         }

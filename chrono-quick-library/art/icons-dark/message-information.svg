@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SPDX-License-Identifier: AGPL-3.0-only; Copyright (C) 2026 Rob Vandenberg -->
+  <circle cx="12" cy="12" r="10" fill="#3daee9"/><path d="M12 10.5V18M12 6V8" stroke="#ffffff" stroke-width="2.4"/>
+</svg>

@@ -19,8 +19,8 @@ Japanese, Norwegian, Portuguese, Spanish and Swedish.
 
 ## Building
 
-Qt 6.10 or newer, OpenSSL 3 and CMake. CMake fetches the Chrono Quick Library by itself; a folder `chrono-quick-library`
-beside this one is used instead when it is there.
+Qt 6.10 or newer, OpenSSL 3 and CMake. The Chrono Quick Library comes with the program, in the folder
+`chrono-quick-library`: nothing is fetched while it builds.
 
 ## Licence
 

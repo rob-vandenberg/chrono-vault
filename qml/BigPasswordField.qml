@@ -19,9 +19,10 @@ import QtQuick
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// BigPasswordField.qml 2.0.151
+// BigPasswordField.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v0.6.103: Initial release (D-073)
 
@@ -29,9 +30,9 @@ import Chrono.Quick
 // dialog (the owner).
 PasswordField {
     id: bigField
-    font.pointSize: Application.font.pointSize * 1.4
+    font.pointSize: CScale.font.pointSize + 4
     // The placeholder in the normal font, the password in the monospaced one.
-    font.family: text === "" ? Application.font.family : "Noto Sans Mono"
+    font.family: text === "" ? CScale.font.family : "Noto Sans Mono"
     leftPadding: 14 * CScale.factor
     // Rounded, as the owner's design.
     background: Rectangle {

@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Main.qml 2.0.154
+// Main.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: An edit in the tray survives a logout on Wayland (D-092)
 // v2.0.151: The library's window, About box and update steps
 // v1.2.148: Delete Permanently… on any item, with a key of its own (D-089)
@@ -417,6 +418,21 @@ CWindow {
         // 5 pixels more above and below (the owner, 23 November 2026).
         height: barRow.implicitHeight + 10 * CScale.factor
         color: CStyle.colours.menuBarBackground
+        // Never seen: as wide as the two buttons are with their words, to the pixel.
+        CButton {
+            id: generateWords
+            visible: false
+            text: generateButton.text
+            icon.source: generateButton.icon.source
+            onImplicitWidthChanged: Qt.callLater(barRow.settle)
+        }
+        CButton {
+            id: newItemWords
+            visible: false
+            text: newItemButton.text
+            icon.source: newItemButton.icon.source
+            onImplicitWidthChanged: Qt.callLater(barRow.settle)
+        }
         CExactRow {
             id: barRow
             anchors.fill: parent
@@ -424,6 +440,19 @@ CWindow {
             anchors.bottomMargin: 5 * CScale.factor
             anchors.rightMargin: 8 * CScale.factor
             gap: 6 * CScale.factor
+
+            // Larger text: where the menus would lose room to the two buttons, Generate Password leaves out its words, then
+            // New Item too. Settled after the layout, as what the row needs depends on it.
+            property int without: 0
+            function settle() {
+                // What a button is wider with its words: without them it is still as wide as its background asks.
+                const more = button => CScale.whole(button.implicitWidth) - CScale.whole(button.implicitBackgroundWidth)
+                const second = more(generateWords), first = more(newItemWords)
+                const needs = implicitWidth + (without > 0 ? second : 0) + (without > 1 ? first : 0)
+                without = CScale.textGrowth <= 1 || needs <= width ? 0 : needs - second <= width ? 1 : 2
+            }
+            onImplicitWidthChanged: Qt.callLater(settle)
+            onWidthChanged: Qt.callLater(settle)
 
             // The menus after the reference program's, with only what Chrono
             // Vault does (D-039). A shortcut never acts while a text field is
@@ -820,8 +849,11 @@ CWindow {
             }
 
             CButton {
+                id: newItemButton
                 objectName: "newItemButton"
                 text: qsTr("New Item")
+                display: barRow.without > 1 ? T.AbstractButton.IconOnly : T.AbstractButton.TextBesideIcon
+                CToolTip { visible: parent.hovered && barRow.without > 1; text: parent.text }
                 icon.source: "qrc:/icons/plus.svg"
                 icon.color: textColor
                 textColor: enabled ? CStyle.colours.selectionText : Qt.alpha(CStyle.colours.selectionText, 0.6)
@@ -840,6 +872,7 @@ CWindow {
                     border.width: parent.visualFocus ? Math.max(2, Math.round(2 * CScale.factor)) : 0
                     border.color: CStyle.colours.selectionText
                 }
+                Layout.preferredHeight: barRow.without > 1 ? (28 + CScale.moreLine) * CScale.factor : -1
                 enabled: mainWindow.free
                 onClicked: newItemMenu.popup(this, 0, height)
                 // Every category shown in the left column, with its templates
@@ -875,8 +908,12 @@ CWindow {
                 color: CStyle.colours.fieldBorder
             }
             CButton {
+                id: generateButton
                 objectName: "generateButton"
                 text: qsTr("Generate Password")
+                display: barRow.without > 0 ? T.AbstractButton.IconOnly : T.AbstractButton.TextBesideIcon
+                CToolTip { visible: parent.hovered && barRow.without > 0; text: parent.text }
+                Layout.preferredHeight: barRow.without > 0 ? (28 + CScale.moreLine) * CScale.factor : -1 // as high as with its words
                 icon.source: "qrc:/icons/generate.svg"
                 icon.color: CStyle.colours.buttonText
                 onClicked: toolsGenerator.open()
@@ -1347,6 +1384,13 @@ CWindow {
     CShortcutsWindow {
         id: shortcutsWindow
         objectName: "shortcutsWindow"
+        // Larger text in a window not yet made wider: the list, as wide as the buttons below it, gives up what the names of the
+        // commands beside their keys lack, at most until it is as wide as its own names.
+        readonly property real room: width - 2 * edge - 16 * CScale.factor
+        readonly property real pageNeeds: ((shownPage && shownSection.keysWidth || 0) + (108 + 65 * CScale.textGrowth) * CScale.factor)
+                                          + 2 * (24 + CScale.moreLine) * CScale.factor
+        listShare: CScale.textGrowth > 1 && room - leastList < pageNeeds
+                   ? 100 * Math.max(130 * CScale.factor, namesWidth, room - pageNeeds) / room : 0
         transientParent: mainWindow
         importExport: importExport
     }

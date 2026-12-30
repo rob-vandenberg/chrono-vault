@@ -18,8 +18,9 @@ decided is marked as a proposal.
 |---|---|
 | `src/core/` | The vault core: plain C++ with Qt Core only, no window code, tested without a screen |
 | `src/ui/vault_controller_ask.cpp` | The standard dialog's question: proves a master password, PIN or finger for any vault without touching the one shown (D-073) |
-| The Chrono Quick Library | Fetched by CMake (FetchContent): the folder `chrono-quick-library` beside this one when it is there, else its version on GitHub. the controls, the look and its themes, the UI scaling, dialogs, the file windows, the frame of the settings, the shortcuts window, the About box and the updates (D-090) |
+| The Chrono Quick Library | The program's own copy in `chrono-quick-library/`, a published version as it is, never changed by hand; nothing else is looked for. The controls, the look and its themes, the UI scaling, dialogs, the file windows, the frame of the settings, the shortcuts window, the About box and the updates (D-090) |
 | `src/ui/app_setup.*` | Starts the library with the facts of Chrono Vault, and takes over the settings of version 1 (D-090) |
+| `src/ui/own_bus_linux.h` | A connection to the message bus for one task in a thread of its own: nothing outside the main thread waits on the shared one |
 | `src/ui/program_shortcuts.*` | The actions, their names and their first keys, for the library's shortcuts window |
 | `qml/DialogWindow.qml` | What every dialog of Chrono Vault is made of: a dialog of the library with our own rules for Enter and Esc (D-079) |
 | `qml/` | The windows, one QML module (URI `ChronoVault`) in Qt Quick; they only call the core |

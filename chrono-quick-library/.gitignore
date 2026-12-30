@@ -1,0 +1,9 @@
+# Private, never in git
+HANDOVER.md
+TODO.md
+scratchpad/
+
+build/
+build-*/
+dist/
+__pycache__/

@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// TemplatesPage.qml 2.0.151
+// TemplatesPage.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: Without a heading of its own: the settings window names the page
 // v0.6.92: Exact sizes (D-069)
 // v0.6.88: Initial release, out of CustomizePage.qml (D-066)
@@ -35,6 +36,15 @@ CExactColumn {
     objectName: "templatesPage"
     gap: 8 * CScale.factor
 
+    // The widest row of the list decides whether the buttons of all of them go to a line of their own.
+    readonly property real most: {
+        let widest = 0
+        for (const one of children) {
+            if (one instanceof BreakingRow)
+                widest = Math.max(widest, one.needs)
+        }
+        return widest
+    }
     readonly property bool unlocked: VaultController.state === VaultController.Unlocked
     readonly property var templateList: VaultController.revision >= 0 ? VaultController.templates() : []
 
@@ -49,11 +59,10 @@ CExactColumn {
 
     Repeater {
         model: templatesPage.unlocked ? templatesPage.templateList : []
-        delegate: CExactRow {
+        delegate: BreakingRow {
             id: templateRow
             required property var modelData
-            Layout.fillWidth: true
-            gap: 6 * CScale.factor
+            most: templatesPage.most
             CText {
                 text: templateRow.modelData.name
                 textFormat: Text.PlainText
@@ -65,20 +74,22 @@ CExactColumn {
                 textFormat: Text.PlainText
                 opacity: 0.7
             }
-            CButton {
-                text: qsTr("Copy…")
-                onClicked: templateEditor.edit(VaultController.copyOfTemplate(templateRow.modelData.id))
-            }
-            CButton {
-                visible: !templateRow.modelData.builtIn
-                text: qsTr("Edit…")
-                onClicked: templateEditor.edit(templateRow.modelData)
-            }
-            CButton {
-                visible: !templateRow.modelData.builtIn
-                text: qsTr("Delete")
-                onClicked: VaultController.deleteTemplate(templateRow.modelData.id)
-            }
+            buttons: [
+                CButton {
+                    text: qsTr("Copy…")
+                    onClicked: templateEditor.edit(VaultController.copyOfTemplate(templateRow.modelData.id))
+                },
+                CButton {
+                    visible: !templateRow.modelData.builtIn
+                    text: qsTr("Edit…")
+                    onClicked: templateEditor.edit(templateRow.modelData)
+                },
+                CButton {
+                    visible: !templateRow.modelData.builtIn
+                    text: qsTr("Delete")
+                    onClicked: VaultController.deleteTemplate(templateRow.modelData.id)
+                }
+            ]
         }
     }
     CButton {

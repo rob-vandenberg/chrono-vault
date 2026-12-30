@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 2.0.154
+// SettingsWindow.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: The word on its button follows a change of language (D-091)
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the library's Preferences window: its General page, themes, Apply, search, import and export
@@ -409,7 +410,7 @@ CPreferencesWindow {
                 text: VaultController.quickUnlockMessage
                 font.bold: VaultController.quickUnlockTrouble
                 wrapMode: Text.Wrap
-                Layout.maximumWidth: 360 * CScale.factor
+                Layout.maximumWidth: 360 * CScale.textGrowth * CScale.factor
             }
             CButton {
                 objectName: "quickUnlockCancel"
@@ -464,26 +465,26 @@ CPreferencesWindow {
             CExactColumn {
                 anchors.fill: parent
                 gap: 8 * CScale.factor
-                CTickBox {
+                WrappingTickBox {
                     objectName: "startAtStartupBox"
                     text: qsTr("Start Chrono Vault at startup")
                     checked: vaultSettings.startAtStartup
                     onToggled: vaultSettings.startAtStartup = checked
                 }
-                CTickBox {
+                WrappingTickBox {
                     objectName: "startMinimizedBox"
                     text: qsTr("Start Chrono Vault minimized")
                     checked: vaultSettings.startMinimized
                     onToggled: vaultSettings.startMinimized = checked
                 }
-                CTickBox {
+                WrappingTickBox {
                     objectName: "keepInTrayBox"
                     text: qsTr("Keep Chrono Vault running in the system tray")
                     checked: vaultSettings.keepInTray
                     enabled: VaultController.trayAvailable
                     onToggled: vaultSettings.keepInTray = checked
                 }
-                CTickBox {
+                WrappingTickBox {
                     objectName: "escapeExitsBox"
                     text: qsTr("Use the Esc key to exit the program")
                     checked: vaultSettings.escapeExits
@@ -504,13 +505,13 @@ CPreferencesWindow {
             CExactColumn {
                 anchors.fill: parent
                 gap: 8 * CScale.factor
-                CTickBox {
+                WrappingTickBox {
                     objectName: "showSubtitlesBox"
                     text: qsTr("Show subtitles in the item list")
                     checked: vaultSettings.showSubtitles
                     onToggled: vaultSettings.showSubtitles = checked
                 }
-                CTickBox {
+                WrappingTickBox {
                     objectName: "websiteIconsBox"
                     text: qsTr("Use website icons")
                     checked: vaultSettings.useWebsiteIcons
@@ -536,7 +537,14 @@ CPreferencesWindow {
                 // One line; 0 shows as "Never" (D-049).
                 CExactRow {
                     Layout.topMargin: 5 * CScale.factor
-                    CText { text: qsTr("Clear the clipboard after") }
+                    CText {
+                        text: qsTr("Clear the clipboard after")
+                        wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: CScale.whole(implicitWidth)
+                        Layout.maximumWidth: CScale.whole(implicitWidth)
+                        Layout.minimumWidth: CScale.textGrowth > 1 ? 0 : CScale.whole(implicitWidth)
+                    }
                     CNumberField {
                         objectName: "clipboardBox"
                         // 40 narrower than its own width (the owner).
@@ -575,6 +583,11 @@ CPreferencesWindow {
             // The button right after the text (the owner).
             CText {
                 text: qsTr("Change the Master Password")
+                wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
+                Layout.fillWidth: true
+                Layout.preferredWidth: CScale.whole(implicitWidth)
+                Layout.maximumWidth: CScale.whole(implicitWidth)
+                Layout.minimumWidth: CScale.textGrowth > 1 ? 0 : CScale.whole(implicitWidth)
             }
             CButton {
                 objectName: "changeMasterPasswordButton"
@@ -587,7 +600,14 @@ CPreferencesWindow {
         // would do; Quarter by default (D-049).
         CExactRow {
             Layout.fillWidth: true
-            CText { text: qsTr("Ask for the master password again, once every") }
+            CText {
+                text: qsTr("Ask for the master password again, once every")
+                wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
+                Layout.fillWidth: true
+                Layout.preferredWidth: CScale.whole(implicitWidth)
+                Layout.maximumWidth: CScale.whole(implicitWidth)
+                Layout.minimumWidth: CScale.textGrowth > 1 ? 0 : CScale.whole(implicitWidth)
+            }
             CDropDown {
                 id: reminderBox
                 objectName: "reminderBox"
@@ -606,13 +626,13 @@ CPreferencesWindow {
             CExactColumn {
                 anchors.fill: parent
                 gap: 8 * CScale.factor
-                CTickBox {
+                WrappingTickBox {
                     objectName: "lockWhenClosedBox"
                     text: qsTr("Main window is closed")
                     checked: vaultSettings.lockWhenClosed
                     onToggled: vaultSettings.lockWhenClosed = checked
                 }
-                CTickBox {
+                WrappingTickBox {
                     objectName: "lockOnSleepBox"
                     text: qsTr("System sleeps")
                     checked: vaultSettings.lockOnSleep
@@ -620,12 +640,13 @@ CPreferencesWindow {
                 }
                 CExactRow {
                     Layout.fillWidth: true
-                    CTickBox {
+                    WrappingTickBox {
                         objectName: "idleLockBox"
                         text: qsTr("Chrono Vault is idle for")
                         checked: vaultSettings.idleLockOn
                         onToggled: vaultSettings.idleLockOn = checked
-                        Layout.fillWidth: true
+                        Layout.maximumWidth: Number.POSITIVE_INFINITY
+                        Layout.minimumWidth: 0
                     }
                     CNumberField {
                         objectName: "autoLockBox"
@@ -642,13 +663,14 @@ CPreferencesWindow {
                 }
                 CExactRow {
                     Layout.fillWidth: true
-                    CTickBox {
+                    WrappingTickBox {
                         objectName: "systemIdleLockBox"
                         text: qsTr("System inactive for")
                         checked: vaultSettings.systemIdleLockOn
                         enabled: VaultController.systemIdleAvailable
                         onToggled: vaultSettings.systemIdleLockOn = checked
-                        Layout.fillWidth: true
+                        Layout.maximumWidth: Number.POSITIVE_INFINITY
+                        Layout.minimumWidth: 0
                     }
                     CNumberField {
                         objectName: "systemIdleBox"
@@ -675,7 +697,7 @@ CPreferencesWindow {
         // One line, for all vaults (the owner, D-043): ticked, it
         // first asks the master password, typed, and only
         // then one touch in a popup, at once, not with OK.
-        CTickBox {
+        WrappingTickBox {
             id: quickUnlockBox
             objectName: "quickUnlockToggle"
             text: Qt.platform.os === "windows" ? qsTr("Use Windows Hello to unlock vault")
@@ -698,14 +720,14 @@ CPreferencesWindow {
                 })
             }
         }
-        CTickBox {
+        WrappingTickBox {
             objectName: "hideSensitiveBox"
             text: qsTr("Hide sensitive fields: show them as dots until asked")
             checked: vaultSettings.hideSensitive
             onToggled: vaultSettings.hideSensitive = checked
             Layout.topMargin: 8 * CScale.factor
         }
-        CTickBox {
+        WrappingTickBox {
             objectName: "checkLeaksBox"
             text: qsTr("Check for leaked passwords and breached websites")
             checked: vaultSettings.checkLeaks

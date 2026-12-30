@@ -1,0 +1,1264 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Qt-Contexts: true\n"
+"Project-Id-Version: chrono-quick-library\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, qt-format
+msgctxt "CAboutBox|"
+msgid "About %1"
+msgstr "À propos de %1"
+
+msgctxt "CAboutBox|"
+msgid "License"
+msgstr "Licence"
+
+msgctxt "CAboutBox|"
+msgid "Check for Update"
+msgstr "Rechercher une mise à jour"
+
+msgctxt "CColourPicker|"
+msgid "Choose color"
+msgstr "Choisir une couleur"
+
+#, qt-format
+msgctxt "CColourPicker|"
+msgid "Cursor at %1, %2\nPress ESC to cancel"
+msgstr "Curseur en %1, %2\nAppuyez sur ÉCHAP pour annuler"
+
+msgctxt "CColourPicker|"
+msgid "&Basic colors"
+msgstr "Couleurs de &base"
+
+msgctxt "CColourPicker|"
+msgid "Basic colors"
+msgstr "Couleurs de base"
+
+msgctxt "CColourPicker|"
+msgid "&Pick Screen Color"
+msgstr "&Prélever une couleur à l'écran"
+
+msgctxt "CColourPicker|"
+msgid "&Custom colors"
+msgstr "&Couleurs personnalisées"
+
+msgctxt "CColourPicker|"
+msgid "Custom colors"
+msgstr "Couleurs personnalisées"
+
+msgctxt "CColourPicker|"
+msgid "&Add to Custom Colors"
+msgstr "&Ajouter aux couleurs personnalisées"
+
+msgctxt "CColourPicker|"
+msgid "Hue and saturation"
+msgstr "Teinte et saturation"
+
+msgctxt "CColourPicker|"
+msgid "Value"
+msgstr "Valeur"
+
+msgctxt "CColourPicker|"
+msgid "New and old color"
+msgstr "Nouvelle et ancienne couleur"
+
+msgctxt "CColourPicker|"
+msgid "Click to go back to the old color"
+msgstr "Cliquez pour revenir à l'ancienne couleur"
+
+msgctxt "CColourPicker|"
+msgid "Hu&e:"
+msgstr "&Teinte :"
+
+msgctxt "CColourPicker|"
+msgid "&Red:"
+msgstr "&Rouge :"
+
+msgctxt "CColourPicker|"
+msgid "&Sat:"
+msgstr "&Sat. :"
+
+msgctxt "CColourPicker|"
+msgid "&Green:"
+msgstr "&Vert :"
+
+msgctxt "CColourPicker|"
+msgid "&Val:"
+msgstr "Va&l. :"
+
+msgctxt "CColourPicker|"
+msgid "Bl&ue:"
+msgstr "Ble&u :"
+
+msgctxt "CColourPicker|"
+msgid "A&lpha channel:"
+msgstr "Canal alp&ha :"
+
+msgctxt "CColourPicker|"
+msgid "&HTML:"
+msgstr "HT&ML :"
+
+msgctxt "CFileDialog|"
+msgid "All files (*)"
+msgstr "Tous les fichiers (*)"
+
+msgctxt "CFileDialog|"
+msgid "Save file"
+msgstr "Enregistrer le fichier"
+
+msgctxt "CFileDialog|"
+msgid "Choose folder"
+msgstr "Choisir un dossier"
+
+msgctxt "CFileDialog|"
+msgid "Open file"
+msgstr "Ouvrir un fichier"
+
+msgctxt "CFileDialog|"
+msgid "Open files"
+msgstr "Ouvrir des fichiers"
+
+msgctxt "CFileDialog|"
+msgid "Choose"
+msgstr "Choisir"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The folder %1 isn't there."
+msgstr "Le dossier %1 n'existe pas."
+
+msgctxt "CFileDialog|"
+msgid "A file can't have this name."
+msgstr "Un fichier ne peut pas porter ce nom."
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The file %1 isn't there."
+msgstr "Le fichier %1 n'existe pas."
+
+msgctxt "CFileDialog|"
+msgid "Back"
+msgstr "Précédent"
+
+msgctxt "CFileDialog|"
+msgid "Forward"
+msgstr "Suivant"
+
+msgctxt "CFileDialog|"
+msgid "One folder up"
+msgstr "Dossier parent"
+
+msgctxt "CFileDialog|"
+msgid "Folder"
+msgstr "Dossier"
+
+msgctxt "CFileDialog|"
+msgid "New folder"
+msgstr "Nouveau dossier"
+
+msgctxt "CFileDialog|"
+msgid "Places"
+msgstr "Emplacements"
+
+msgctxt "CFileDialog|"
+msgid "This folder can't be read."
+msgstr "Ce dossier ne peut pas être lu."
+
+msgctxt "CFileDialog|"
+msgid "Nothing to show here"
+msgstr "Rien à afficher ici"
+
+msgctxt "CFileDialog|"
+msgid "Files"
+msgstr "Fichiers"
+
+msgctxt "CFileDialog|"
+msgid "Name"
+msgstr "Nom"
+
+msgctxt "CFileDialog|"
+msgid "Date modified"
+msgstr "Modifié le"
+
+msgctxt "CFileDialog|"
+msgid "Size"
+msgstr "Taille"
+
+msgctxt "CFileDialog|"
+msgid "Type"
+msgstr "Type"
+
+msgctxt "CFileDialog|"
+msgid "Folder:"
+msgstr "Dossier :"
+
+msgctxt "CFileDialog|"
+msgid "File name:"
+msgstr "Nom du fichier :"
+
+msgctxt "CFileDialog|"
+msgid "File name"
+msgstr "Nom du fichier"
+
+msgctxt "CFileDialog|"
+msgid "Files of type:"
+msgstr "Type de fichier :"
+
+msgctxt "CFileDialog|"
+msgid "Files of type"
+msgstr "Type de fichier"
+
+msgctxt "CFileDialog|"
+msgid "Show hidden files"
+msgstr "Afficher les fichiers cachés"
+
+msgctxt "CFileDialog|"
+msgid "Replace the file?"
+msgstr "Remplacer le fichier ?"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "There is already a file \"%1\". Its content is lost when you replace it."
+msgstr "Il existe déjà un fichier « %1 ». Son contenu sera perdu si vous le remplacez."
+
+msgctxt "CFileDialog|"
+msgid "Replace"
+msgstr "Remplacer"
+
+msgctxt "CFileDialog|"
+msgid "The name of the new folder:"
+msgstr "Le nom du nouveau dossier :"
+
+msgctxt "CGeneralSection|"
+msgid "All settings are deleted, and the program starts again."
+msgstr "Tous les réglages sont supprimés et le programme redémarre."
+
+msgctxt "CGeneralSection|"
+msgid "General"
+msgstr "Général"
+
+msgctxt "CGeneralSection|"
+msgid "Language"
+msgstr "Langue"
+
+msgctxt "CGeneralSection|"
+msgid "User-interface theme"
+msgstr "Thème de l'interface"
+
+msgctxt "CGeneralSection|"
+msgid "Light"
+msgstr "Clair"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast light"
+msgstr "Clair à contraste élevé"
+
+msgctxt "CGeneralSection|"
+msgid "Dark"
+msgstr "Sombre"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast dark"
+msgstr "Sombre à contraste élevé"
+
+msgctxt "CGeneralSection|"
+msgid "Follow the system"
+msgstr "Suivre le système"
+
+msgctxt "CGeneralSection|"
+msgid "Custom"
+msgstr "Personnalisé"
+
+msgctxt "CGeneralSection|"
+msgid "Import Theme..."
+msgstr "Charger"
+
+msgctxt "CGeneralSection|"
+msgid "User-interface scaling"
+msgstr "Mise à l'échelle de l'interface"
+
+msgctxt "CGeneralSection|"
+msgid "Font scaling"
+msgstr "Mise à l'échelle de la police"
+
+msgctxt "CGeneralSection|"
+msgid "%1 point"
+msgstr "%1 point"
+
+msgctxt "CGeneralSection|"
+msgid "%1 points"
+msgstr "%1 points"
+
+msgctxt "CGeneralSection|"
+msgid "Check for updates"
+msgstr "Rechercher les mises à jour"
+
+msgctxt "CGeneralSection|"
+msgid "Daily"
+msgstr "Chaque jour"
+
+msgctxt "CGeneralSection|"
+msgid "Weekly"
+msgstr "Chaque semaine"
+
+msgctxt "CGeneralSection|"
+msgid "Monthly"
+msgstr "Chaque mois"
+
+msgctxt "CGeneralSection|"
+msgid "Quarterly"
+msgstr "Tous les trimestres"
+
+msgctxt "CGeneralSection|"
+msgid "Never"
+msgstr "Jamais"
+
+msgctxt "CGeneralSection|"
+msgid "Check Now"
+msgstr "Vérifier maintenant"
+
+msgctxt "CGeneralSection|"
+msgid "Factory reset"
+msgstr "Réinitialisation"
+
+msgctxt "CGeneralSection|"
+msgid "Delete All Settings"
+msgstr "Supprimer tous les paramètres"
+
+msgctxt "CGeneralSection|"
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgctxt "CGeneralSection|"
+msgid "Export First..."
+msgstr "Exporter d'abord..."
+
+#, qt-format
+msgctxt "CGeneralSection|"
+msgid "The imported colors can't be saved in the file %1. They are still shown."
+msgstr "Impossible d'enregistrer les couleurs importées dans le fichier %1. Elles restent affichées."
+
+msgctxt "CImportExport|"
+msgid "Import"
+msgstr "Importer"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%1 You can import these parts:"
+msgstr "%1 Vous pouvez importer ces éléments :"
+
+msgctxt "CImportExport|"
+msgid "Not imported:"
+msgstr "Non importé :"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n setting(s) in the file can't be used here and are skipped."
+msgid_plural "%n setting(s) in the file can't be used here and are skipped."
+msgstr[0] "%n réglage du fichier ne peut pas être utilisé ici et est ignoré."
+msgstr[1] "%n réglages du fichier ne peuvent pas être utilisés ici et sont ignorés."
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n shortcut(s) in the file can't be used here and are skipped."
+msgid_plural "%n shortcut(s) in the file can't be used here and are skipped."
+msgstr[0] "%n raccourci du fichier ne peut pas être utilisé ici et est ignoré."
+msgstr[1] "%n raccourcis du fichier ne peuvent pas être utilisés ici et sont ignorés."
+
+msgctxt "CImportExport|"
+msgid "Import from..."
+msgstr "Importer depuis..."
+
+msgctxt "CImportExport|"
+msgid "Settings, themes and shortcuts (*.json *.jsonc *.xml)"
+msgstr "Paramètres, thèmes et raccourcis (*.json *.jsonc *.xml)"
+
+msgctxt "CImportExport|"
+msgid "All files (*)"
+msgstr "Tous les fichiers (*)"
+
+msgctxt "CImportExport|"
+msgid "Export"
+msgstr "Exporter"
+
+msgctxt "CImportExport|"
+msgid "Choose what you want to export:"
+msgstr "Choisissez ce que vous voulez exporter :"
+
+msgctxt "CImportExport|"
+msgid "Export..."
+msgstr "Exporter..."
+
+msgctxt "CImportExport|"
+msgid "Export to..."
+msgstr "Exporter vers..."
+
+msgctxt "CImportExport|"
+msgid "Export files (*.json)"
+msgstr "Fichiers d'exportation (*.json)"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "The file can't be written.\n\n%1: %2"
+msgstr "Le fichier ne peut pas être écrit.\n\n%1 : %2"
+
+msgctxt "CImportExport|"
+msgid "Overwrite"
+msgstr "Remplacer"
+
+msgctxt "CImportExport|"
+msgid "Merge"
+msgstr "Fusionner"
+
+msgctxt "CImportExport|"
+msgid "Rename"
+msgstr "Renommer"
+
+msgctxt "CKeyQuestion|"
+msgid "Press the new key"
+msgstr "Appuyez sur la nouvelle touche"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Press a key for \"%1\""
+msgstr "Appuyez sur une touche pour « %1 »"
+
+msgctxt "CKeyQuestion|"
+msgid "You can also press two keys in a row."
+msgstr "Vous pouvez aussi appuyer sur deux touches à la suite."
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to %1!"
+msgstr "Cette touche est déjà attribuée à %1 !"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to %2!"
+msgstr "%1 est déjà attribué à %2 !"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Multiple keys that start with %1 have been assigned to"
+msgstr "Plusieurs touches commençant par %1 sont attribuées à"
+
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to"
+msgstr "Cette touche est déjà attribuée à"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to"
+msgstr "%1 est déjà attribué à"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign it to %1?"
+msgstr "Voulez-vous vraiment l'attribuer à %1 ?"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign %1 to %2?"
+msgstr "Voulez-vous vraiment attribuer %1 à %2 ?"
+
+msgctxt "CKeyQuestion|"
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Restore Keyboard shortcuts"
+msgstr "Restaurer les raccourcis clavier"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "This resets ALL keyboard shortcuts to their defaults, not just those on the current page."
+msgstr "Ceci rétablit TOUS les raccourcis clavier à leurs valeurs par défaut, pas seulement ceux de la page actuelle."
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "no key"
+msgstr "aucune touche"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Remove %1 from %2"
+msgstr "Retirer %1 de %2"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Add a key to %1"
+msgstr "Ajouter une touche à %1"
+
+msgctxt "CPartsDialog|"
+msgid "Activate theme after import"
+msgstr "Activer le thème après l'importation"
+
+msgctxt "CPartsDialog|"
+msgid "Preview"
+msgstr "Aperçu"
+
+#, qt-format
+msgctxt "CPreferencesWindow|"
+msgid "%1 - Preferences"
+msgstr "%1 - Préférences"
+
+msgctxt "CPreferencesWindow|"
+msgid "Save the changes to the preferences?"
+msgstr "Enregistrer les modifications des préférences ?"
+
+msgctxt "CPreferencesWindow|"
+msgid "Import settings, themes and shortcuts from a file."
+msgstr "Importer des réglages, des thèmes et des raccourcis depuis un fichier."
+
+msgctxt "CPreferencesWindow|"
+msgid "Export settings, themes and shortcuts to a file."
+msgstr "Exporter des réglages, des thèmes et des raccourcis vers un fichier."
+
+msgctxt "CPreviewPanel|"
+msgid "Details"
+msgstr "Détails"
+
+msgctxt "CRegionalFormats|"
+msgid "AM"
+msgstr "AM"
+
+msgctxt "CRegionalFormats|"
+msgid "PM"
+msgstr "PM"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Regional Formats"
+msgstr "Formats régionaux"
+
+#, qt-format
+msgctxt "CRegionalFormatsSection|"
+msgid "Example: %1"
+msgstr "Exemple : %1"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Follow the system"
+msgstr "Suivre le système"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Date"
+msgstr "Date"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Short date"
+msgstr "Date courte"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Order"
+msgstr "Ordre"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "DD-MM-YYYY"
+msgstr "JJ-MM-AAAA"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "MM-DD-YYYY"
+msgstr "MM-JJ-AAAA"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "YYYY-MM-DD"
+msgstr "AAAA-MM-JJ"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Custom"
+msgstr "Personnalisée"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Format"
+msgstr "Format"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Separator"
+msgstr "Séparateur"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Long date"
+msgstr "Date longue"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Time"
+msgstr "Heure"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "12-hour clock"
+msgstr "Horloge de 12 heures"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "24-hour clock"
+msgstr "Horloge de 24 heures"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Numbers"
+msgstr "Nombres"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Thousands separator"
+msgstr "Séparateur des milliers"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Decimal separator"
+msgstr "Séparateur décimal"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency"
+msgstr "Devise"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency position"
+msgstr "Position de la devise"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Before"
+msgstr "Avant"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "After"
+msgstr "Après"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Space between currency and number"
+msgstr "Espace entre la devise et le nombre"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "First day of the week"
+msgstr "Premier jour de la semaine"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Saturday"
+msgstr "Samedi"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Sunday"
+msgstr "Dimanche"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Monday"
+msgstr "Lundi"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Measurement system"
+msgstr "Système de mesure"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Metric system"
+msgstr "Système métrique"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Imperial system"
+msgstr "Système impérial"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Temperature"
+msgstr "Température"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Celsius"
+msgstr "Celsius"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Kelvin"
+msgstr "Kelvin"
+
+msgctxt "CSearchField|"
+msgid "Search"
+msgstr "Rechercher"
+
+msgctxt "CSearchField|"
+msgid "Clear"
+msgstr "Effacer"
+
+msgctxt "CSectionsWindow|"
+msgid "Nothing found"
+msgstr "Rien trouvé"
+
+msgctxt "CSettingsWindow|"
+msgid "Save the changes?"
+msgstr "Enregistrer les modifications ?"
+
+msgctxt "CSettingsWindow|"
+msgid "Import..."
+msgstr "Importer..."
+
+msgctxt "CSettingsWindow|"
+msgid "Export..."
+msgstr "Exporter..."
+
+msgctxt "CSettingsWindow|"
+msgid "Restore Defaults"
+msgstr "Restaurer les valeurs par défaut"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore defaults"
+msgstr "Restaurer les valeurs par défaut"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore the default values on this page?"
+msgstr "Restaurer les valeurs par défaut de cette page ?"
+
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid "The settings can't be saved in the file %1. They stay in use until the program ends."
+msgstr "Les réglages ne peuvent pas être enregistrés dans le fichier %1. Ils restent actifs jusqu'à la fermeture du programme."
+
+msgctxt "CSettingsWindow|"
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+msgctxt "CSettingsWindow|"
+msgid "Discard"
+msgstr "Ne pas tenir compte"
+
+msgctxt "CSettingsWindow|"
+msgid "Save"
+msgstr "Enregistrer"
+
+#, qt-format
+msgctxt "CShortcutsWindow|"
+msgid "%1 - Keyboard Shortcuts"
+msgstr "%1 - Raccourcis clavier"
+
+msgctxt "CShortcutsWindow|"
+msgid "Save the changes you made in Keyboard Shortcuts?"
+msgstr "Enregistrer les modifications apportées aux Raccourcis clavier ?"
+
+msgctxt "CShortcutsWindow|"
+msgid "Import keyboard shortcuts"
+msgstr "Importer des raccourcis clavier"
+
+msgctxt "CShortcutsWindow|"
+msgid "Export all keyboard shortcuts to a file"
+msgstr "Exporter tous les raccourcis clavier vers un fichier"
+
+msgctxt "CTextMenu|"
+msgid "Cut"
+msgstr "Couper"
+
+msgctxt "CTextMenu|"
+msgid "Copy"
+msgstr "Copier"
+
+msgctxt "CTextMenu|"
+msgid "Paste"
+msgstr "Coller"
+
+msgctxt "CTextMenu|"
+msgid "Select All"
+msgstr "Tout sélectionner"
+
+msgctxt "CUpdateSteps|"
+msgid "Skip This Update"
+msgstr "Ignorer cette mise à jour"
+
+msgctxt "CUpdateSteps|"
+msgid "Update"
+msgstr "Mettre à jour"
+
+msgctxt "CUpdateSteps|"
+msgid "Stop"
+msgstr "Arrêter"
+
+msgctxt "CUpdateSteps|"
+msgid "Install"
+msgstr "Installer"
+
+msgctxt "CUpdateSteps|"
+msgid "Restart"
+msgstr "Redémarrer"
+
+msgctxt "CUpdateSteps|"
+msgid "Later"
+msgstr "Plus tard"
+
+msgctxt "CUpdateSteps|"
+msgid "Close"
+msgstr "Fermer"
+
+msgctxt "CUpdateSteps|"
+msgid "Downloading update"
+msgstr "Téléchargement de la mise à jour"
+
+msgctxt "CUpdateSteps|"
+msgid "Update downloaded"
+msgstr "Mise à jour téléchargée"
+
+msgctxt "CUpdateSteps|"
+msgid "Installing update"
+msgstr "Installation de la mise à jour"
+
+msgctxt "CUpdateSteps|"
+msgid "Update complete"
+msgstr "Mise à jour terminée"
+
+msgctxt "CUpdateSteps|"
+msgid "Update available"
+msgstr "Mise à jour disponible"
+
+msgctxt "CUpdateSteps|"
+msgid "Installation cancelled"
+msgstr "Installation annulée"
+
+msgctxt "CUpdateSteps|"
+msgid "The installation has been cancelled.\nThe update has not been installed."
+msgstr "L'installation a été annulée.\nLa mise à jour n'a pas été installée."
+
+msgctxt "CUpdateSteps|"
+msgid "Download stopped"
+msgstr "Téléchargement arrêté"
+
+msgctxt "CUpdateSteps|"
+msgid "The download has been stopped.\nThe partially downloaded file has been removed."
+msgstr "Le téléchargement a été arrêté.\nLe fichier partiellement téléchargé a été supprimé."
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "What is new in version %1 (on GitHub)"
+msgstr "Nouveautés de la version %1 (sur GitHub)"
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "Saved in %1"
+msgstr "Enregistrée dans %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings of %1"
+msgstr "Paramètres de %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts of %1"
+msgstr "Raccourcis clavier de %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1: the file %2 can't be written"
+msgstr "%1 : impossible d'écrire le fichier %2"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User-interface theme"
+msgstr "Thème de l'interface"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor theme"
+msgstr "Thème du texte"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor themes"
+msgstr "Thèmes du texte"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User Defined Languages"
+msgstr "Langages définis par l'utilisateur"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings"
+msgstr "Paramètres"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The file can't be read.\n\n%1"
+msgstr "Impossible de lire le fichier.\n\n%1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has nothing that %1 can import, or it is damaged.\n\n%2"
+msgstr "Ce fichier ne contient rien que %1 puisse importer ou est endommagé.\n\n%2"
+
+#. The name of a file: program and date.
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "There is already a file \"%1\"."
+msgstr "Il existe déjà un fichier « %1 »."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "The file has:"
+msgstr "Le fichier contient :"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "It isn't a file of a Chrono program, or it can't be read, so nothing can be added to it."
+msgstr "Ce n'est pas un fichier d'un programme Chrono, ou il est impossible de le lire. Rien ne peut donc y être ajouté."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "You export:"
+msgstr "Vous exportez :"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Merge adds what you export to the file, in the place of the same parts. Everything else in the file stays."
+msgstr "Fusionner ajoute au fichier ce que vous exportez, à la place des mêmes éléments. Tout le reste du fichier est conservé."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|names of programs"
+msgid "%1 and %2"
+msgstr "%1 et %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The settings and keyboard shortcuts of %1 in it can't be used in %2."
+msgstr "Les paramètres et raccourcis clavier de %1 dans ce fichier ne peuvent pas être utilisés dans %2."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor themes can't be used in %1."
+msgstr "Ses thèmes du texte ne peuvent pas être utilisés dans %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings, keyboard shortcuts and editor themes can't be used in %1."
+msgstr "Ses paramètres, raccourcis clavier et thèmes du texte ne peuvent pas être utilisés dans %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and keyboard shortcuts can't be used in %1."
+msgstr "Ses paramètres et raccourcis clavier ne peuvent pas être utilisés dans %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and editor themes can't be used in %1."
+msgstr "Ses paramètres et thèmes du texte ne peuvent pas être utilisés dans %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts and editor themes can't be used in %1."
+msgstr "Ses raccourcis clavier et thèmes du texte ne peuvent pas être utilisés dans %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings can't be used in %1."
+msgstr "Ses paramètres ne peuvent pas être utilisés dans %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts can't be used in %1."
+msgstr "Ses raccourcis clavier ne peuvent pas être utilisés dans %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor theme can't be used in %1."
+msgstr "Son thème du texte ne peut pas être utilisé dans %1."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for VS Code."
+msgstr "Ceci est un thème pour VS Code."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for %1."
+msgstr "Ceci est un thème pour %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has the keyboard shortcuts of %1."
+msgstr "Ce fichier contient les raccourcis clavier de %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has user defined languages of %1."
+msgstr "Ce fichier contient des langages définis par l'utilisateur de %1."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by a Chrono program."
+msgstr "Ce fichier a été créé par un programme Chrono."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by %1."
+msgstr "Ce fichier a été créé par %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its User Defined Languages can't be used in %1."
+msgstr "Ses langages définis par l'utilisateur ne peuvent pas être utilisés dans %1."
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Home"
+msgstr "Dossier personnel"
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Computer"
+msgstr "Ordinateur"
+
+#, qt-format
+msgctxt "chrono_quick::CFiles|"
+msgid "There is already a file or folder \"%1\"."
+msgstr "Il existe déjà un fichier ou un dossier « %1 »."
+
+msgctxt "chrono_quick::CFiles|"
+msgid "The folder can't be made here."
+msgstr "Le dossier ne peut pas être créé ici."
+
+msgctxt "chrono_quick::CFolderModel|"
+msgid "Folder"
+msgstr "Dossier"
+
+msgctxt "chrono_quick::CShortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already used by %2."
+msgstr "%1 est déjà utilisé par %2."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already a key of this command."
+msgstr "%1 est déjà une touche de cette commande."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "The %1 key is reserved and cannot be assigned."
+msgstr "La touche %1 est réservée et ne peut pas être attribuée."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 and %2 more"
+msgstr "%1 et %2 de plus"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is the first key of %2."
+msgstr "%1 est la première touche de %2."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 is available. You have version %2."
+msgstr "La version %1 est disponible. Vous avez la version %2."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 was downloaded and verified."
+msgstr "La version %1 a été téléchargée et vérifiée."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "Looking for a newer version…"
+msgstr "Recherche d'une version plus récente…"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub did not answer the question (error %1). Try again later."
+msgstr "GitHub n'a pas répondu à la demande (erreur %1). Réessayez plus tard."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached: the answer was not GitHub's. Try again later."
+msgstr "GitHub n'a pas pu être joint : la réponse ne venait pas de GitHub. Réessayez plus tard."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached. Is this computer connected to the internet?"
+msgstr "GitHub n'a pas pu être joint. Cet ordinateur est-il connecté à Internet ?"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "You have the newest version, %1."
+msgstr "Vous avez la version la plus récente, %1."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved in %1. Choose Update to try again."
+msgstr "La mise à jour n'a pas pu être enregistrée dans %1. Choisissez Mettre à jour pour réessayer."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Downloading version %1"
+msgstr "Téléchargement de la version %1"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete: the update could not be written, so check the free space in your Downloads folder. Nothing was installed. Choose Update to try again."
+msgstr "Le téléchargement n'a pas abouti : la mise à jour n'a pas pu être écrite, vérifiez donc l'espace libre de votre dossier Téléchargements. Rien n'a été installé. Choisissez Mettre à jour pour réessayer."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete. Nothing was installed. Choose Update to try again."
+msgstr "Le téléchargement n'a pas abouti. Rien n'a été installé. Choisissez Mettre à jour pour réessayer."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The downloaded file does not match GitHub's fingerprint, so it was not kept and nothing was installed."
+msgstr "Le fichier téléchargé ne correspond pas à l'empreinte de GitHub : il n'a pas été conservé et rien n'a été installé."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved. Nothing was installed. Choose Update to try again."
+msgstr "La mise à jour n'a pas pu être enregistrée. Rien n'a été installé. Choisissez Mettre à jour pour réessayer."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update has changed since it was checked, so it was not installed. Choose Update to download it again."
+msgstr "La mise à jour a changé depuis sa vérification : elle n'a pas été installée. Choisissez Mettre à jour pour la télécharger à nouveau."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The setup could not be started. It is still in its folder; choose Install to try again."
+msgstr "L'installation n'a pas pu être démarrée. Elle est toujours dans son dossier ; choisissez Installer pour réessayer."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This system's software installer could not be reached: %1. Choose Install to try again."
+msgstr "Le programme d'installation de logiciels du système n'a pas pu être joint : %1. Choisissez Installer pour réessayer."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Installing version %1."
+msgstr "Installation de la version %1."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed. Choose Install to try again."
+msgstr "La mise à jour n'a pas été installée. Choisissez Installer pour réessayer."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed: %1. Choose Install to try again."
+msgstr "La mise à jour n'a pas été installée : %1. Choisissez Installer pour réessayer."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 has been installed.\nRestart to use the new version."
+msgstr "La version %1 a été installée.\nRedémarrez pour utiliser la nouvelle version."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This copy was not installed from a package, so it cannot update itself. It is version %1."
+msgstr "Cette copie n'a pas été installée depuis un paquet, elle ne peut donc pas se mettre à jour. C'est la version %1."
+
+msgctxt "CWebReader|"
+msgid "This is not the address of a website."
+msgstr "Ceci n’est pas l’adresse d’un site web."
+
+msgctxt "CWebReader|"
+msgid "The request can't be sent like this."
+msgstr "La requête ne peut pas être envoyée ainsi."
+
+msgctxt "CWebReader|"
+msgid "The website was not found. Check the address and the internet connection."
+msgstr "Le site web est introuvable. Vérifiez l’adresse et la connexion à Internet."
+
+msgctxt "CWebReader|"
+msgid "No connection could be made with the website."
+msgstr "Aucune connexion n’a pu être établie avec le site web."
+
+msgctxt "CWebReader|"
+msgid "The website could not prove that it is the real one: its certificate was refused."
+msgstr "Le site web n’a pas pu prouver qu’il est authentique : son certificat a été refusé."
+
+msgctxt "CWebReader|"
+msgid "The website took too long to answer."
+msgstr "Le site web a mis trop de temps à répondre."
+
+msgctxt "CWebReader|"
+msgid "The connection was lost before the answer was complete."
+msgstr "La connexion a été perdue avant que la réponse soit complète."
+
+msgctxt "CWebReader|"
+msgid "The website sent the request on to another address too many times."
+msgstr "Le site web a renvoyé la requête vers une autre adresse un trop grand nombre de fois."
+
+msgctxt "CWebReader|"
+msgid "The answer of the website is too large."
+msgstr "La réponse du site web est trop volumineuse."
+
+msgctxt "CWebReader|"
+msgid "The file could not be saved. Check the folder and the free space on the disk."
+msgstr "Le fichier n’a pas pu être enregistré. Vérifiez le dossier et l’espace libre sur le disque."
+
+msgctxt "CWebReader|"
+msgid "The request was stopped."
+msgstr "La requête a été arrêtée."
+
+msgctxt "CWebReader|"
+msgid "The chosen browser is not known. Choose another one."
+msgstr "Le navigateur choisi est inconnu. Choisissez-en un autre."
+
+msgctxt "CWebReader|"
+msgid "This version of the program can't read websites as a browser."
+msgstr "Cette version du programme ne peut pas lire les sites web en tant que navigateur."
+
+msgctxt "QPlatformTheme|"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "QPlatformTheme|"
+msgid "Save"
+msgstr "Enregistrer"
+
+msgctxt "QPlatformTheme|"
+msgid "Save All"
+msgstr "Tout enregistrer"
+
+msgctxt "QPlatformTheme|"
+msgid "Open"
+msgstr "Ouvrir"
+
+msgctxt "QPlatformTheme|"
+msgid "&Yes"
+msgstr "&Oui"
+
+msgctxt "QPlatformTheme|"
+msgid "Yes to &All"
+msgstr "Oui à &tout"
+
+msgctxt "QPlatformTheme|"
+msgid "&No"
+msgstr "&Non"
+
+msgctxt "QPlatformTheme|"
+msgid "N&o to All"
+msgstr "Non à to&ut"
+
+msgctxt "QPlatformTheme|"
+msgid "Abort"
+msgstr "Abandonner"
+
+msgctxt "QPlatformTheme|"
+msgid "Retry"
+msgstr "Réessayer"
+
+msgctxt "QPlatformTheme|"
+msgid "Ignore"
+msgstr "Ignorer"
+
+msgctxt "QPlatformTheme|"
+msgid "Close"
+msgstr "Fermer"
+
+msgctxt "QPlatformTheme|"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "QPlatformTheme|"
+msgid "Discard"
+msgstr "Ne pas tenir compte"
+
+msgctxt "QPlatformTheme|"
+msgid "Help"
+msgstr "Aide"
+
+msgctxt "QPlatformTheme|"
+msgid "Apply"
+msgstr "Appliquer"
+
+msgctxt "QPlatformTheme|"
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgctxt "QPlatformTheme|"
+msgid "Restore Defaults"
+msgstr "Restaurer les valeurs par défaut"

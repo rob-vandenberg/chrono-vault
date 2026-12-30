@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 2.0.154
+# tests/integration/CMakeLists.txt 2.0.156
 
 # --- Version history ----------------------------------------------------
+# v2.0.156: test_font_scaling, test_font_sizes_1, test_font_sizes_2 and test_old_vault; the library is the copy in this project
 # v2.0.154: test_languages (D-091), test_edit_in_tray (D-092)
 # v2.0.152: Longer limits for the slowest tests
 # v2.0.151: The Chrono Quick Library's test helpers
@@ -384,6 +385,27 @@ target_link_libraries(test_library_windows PRIVATE chrono_vault_ui chrono_vault_
 chrono_vault_strict_warnings(test_library_windows)
 chrono_vault_add_test(test_library_windows)
 
+# Larger and smaller text.
+qt_add_executable(test_font_scaling test_font_scaling.cpp intuitive_fixture.h)
+target_link_libraries(test_font_scaling PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_font_scaling)
+chrono_vault_add_test(test_font_scaling)
+# Every page at four sizes of the text, two in each program, and what stays in place at every size: each program stays well within its time.
+foreach(half 1 2)
+    qt_add_executable(test_font_sizes_${half} test_font_scaling.cpp intuitive_fixture.h)
+    target_compile_definitions(test_font_sizes_${half} PRIVATE CHRONO_VAULT_FONT_SIZES=${half})
+    target_link_libraries(test_font_sizes_${half} PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+    chrono_vault_strict_warnings(test_font_sizes_${half})
+    chrono_vault_add_test(test_font_sizes_${half})
+endforeach()
+
+# A vault that version 1.2.150 made, opened, changed, saved and opened again.
+qt_add_executable(test_old_vault test_old_vault.cpp)
+target_compile_definitions(test_old_vault PRIVATE TEST_DATA="${PROJECT_SOURCE_DIR}/tests/data")
+target_link_libraries(test_old_vault PRIVATE chrono_vault_ui Qt6::Gui Qt6::Test)
+chrono_vault_strict_warnings(test_old_vault)
+chrono_vault_add_test(test_old_vault)
+
 # The program ends, or stays, while another of its windows is open.
 qt_add_executable(test_closing test_closing.cpp intuitive_fixture.h)
 target_link_libraries(test_closing PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::GuiPrivate Qt6::Qml Qt6::Quick Qt6::Test)
@@ -392,7 +414,7 @@ chrono_vault_add_test(test_closing)
 
 # No color in the code, and Chrono Vault's own readable in every theme; the check is the library's.
 qt_add_executable(test_theme_colours test_theme_colours.cpp)
-target_include_directories(test_theme_colours PRIVATE "${chrono_quick_library_SOURCE_DIR}/tests")
+target_include_directories(test_theme_colours PRIVATE "${PROJECT_SOURCE_DIR}/chrono-quick-library/tests")
 target_compile_definitions(test_theme_colours PRIVATE SOURCE_FOLDER="${PROJECT_SOURCE_DIR}")
 target_link_libraries(test_theme_colours PRIVATE chrono_quick Qt6::Gui Qt6::Test)
 chrono_vault_strict_warnings(test_theme_colours)

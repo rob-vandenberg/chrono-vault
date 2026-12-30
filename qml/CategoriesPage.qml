@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// CategoriesPage.qml 2.0.151
+// CategoriesPage.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: Without a heading of its own: the settings window names the page
 // v0.6.92: Exact sizes (D-069)
 // v0.6.88: Initial release, out of CustomizePage.qml (D-066)
@@ -34,6 +35,15 @@ CExactColumn {
     objectName: "categoriesPage"
     gap: 8 * CScale.factor
 
+    // The widest row of the list decides whether the buttons of all of them go to a line of their own.
+    readonly property real most: {
+        let widest = 0
+        for (const one of children) {
+            if (one instanceof BreakingRow)
+                widest = Math.max(widest, one.needs)
+        }
+        return widest
+    }
     readonly property bool unlocked: VaultController.state === VaultController.Unlocked
     readonly property var categoryList: VaultController.revision >= 0 ? VaultController.categories() : []
 
@@ -48,11 +58,10 @@ CExactColumn {
 
     Repeater {
         model: categoriesPage.unlocked ? categoriesPage.categoryList : []
-        delegate: CExactRow {
+        delegate: BreakingRow {
             id: categoryRow
             required property var modelData
-            Layout.fillWidth: true
-            gap: 6 * CScale.factor
+            most: categoriesPage.most
             Image {
                 source: categoryRow.modelData.icon
                 sourceSize: Qt.size(Math.round(20 * CScale.factor), Math.round(20 * CScale.factor))
@@ -69,22 +78,24 @@ CExactColumn {
                 text: qsTr("%n item(s)", "", categoryRow.modelData.count)
                 opacity: 0.7
             }
-            CButton {
-                objectName: "categoryEdit_" + categoryRow.modelData.id
-                text: qsTr("Edit…")
-                onClicked: {
-                    categoryEditor.active = true
-                    categoryEditor.item.edit(categoryRow.modelData)
+            buttons: [
+                CButton {
+                    objectName: "categoryEdit_" + categoryRow.modelData.id
+                    text: qsTr("Edit…")
+                    onClicked: {
+                        categoryEditor.active = true
+                        categoryEditor.item.edit(categoryRow.modelData)
+                    }
+                },
+                // Always on: a Reset of a category already as the program has it
+                // changes nothing (the owner).
+                CButton {
+                    objectName: "categoryRemove_" + categoryRow.modelData.id
+                    text: categoryRow.modelData.builtIn ? qsTr("Reset") : qsTr("Delete")
+                    onClicked: categoryRow.modelData.builtIn ? VaultController.resetCategory(categoryRow.modelData.id)
+                                                             : VaultController.deleteCategory(categoryRow.modelData.id)
                 }
-            }
-            // Always on: a Reset of a category already as the program has it
-            // changes nothing (the owner).
-            CButton {
-                objectName: "categoryRemove_" + categoryRow.modelData.id
-                text: categoryRow.modelData.builtIn ? qsTr("Reset") : qsTr("Delete")
-                onClicked: categoryRow.modelData.builtIn ? VaultController.resetCategory(categoryRow.modelData.id)
-                                                         : VaultController.deleteCategory(categoryRow.modelData.id)
-            }
+            ]
         }
     }
     CButton {
@@ -124,7 +135,7 @@ CExactColumn {
             CTextField {
                 id: categoryName
                 objectName: "categoryNameField"
-                Layout.preferredWidth: 320 * CScale.factor
+                Layout.preferredWidth: 320 * CScale.textGrowth * CScale.factor
                 Layout.fillWidth: true
                 onAccepted: categoryDialog.accept()
             }

@@ -20,9 +20,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// FieldRow.qml 2.0.151
+// FieldRow.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.2.150: A label too long for its column wraps onto two lines (D-033)
 // v1.2.149: The copy button directly left of the three dots; a code's ring stays between them (D-039)
@@ -56,8 +57,9 @@ Item {
     readonly property var remarks: kind === "password" && VaultController.audit
                                    ? VaultController.auditRemarks(details.itemId, modelData.uid || 0) : []
     readonly property real remarksHeight: remarks.length > 0 ? remarkColumn.implicitHeight + 4 * CScale.factor : 0
+    readonly property real nameRoom: details.namesAbove ? nameText.implicitHeight + 2 * CScale.factor : 0
     implicitHeight: Math.max(details.rowHeight, nameText.implicitHeight + 20 * CScale.factor,
-                             valueText.implicitHeight + remarksHeight + 30 * CScale.factor)
+                             nameRoom + valueText.implicitHeight + remarksHeight + 30 * CScale.factor)
 
     HoverHandler { id: hover }
     readonly property string toCopy: kind === "totp" ? code : modelData.value
@@ -89,29 +91,37 @@ Item {
         height: 1
         color: details.lineColour
     }
-    // On two lines when it is too long for one, "…" after that.
+    // Where the name stands beside the value: Qt's own centering, to the pixel.
+    Item {
+        id: centered
+        height: nameText.height
+        anchors.verticalCenter: parent.verticalCenter
+    }
+    // On two lines when it is too long for one, "…" after that; larger text takes more lines.
     CText {
         id: nameText
         objectName: "fieldName"
         text: row.modelData.name
         textFormat: Text.PlainText
-        horizontalAlignment: Text.AlignRight
+        horizontalAlignment: details.namesAbove ? Text.AlignLeft : Text.AlignRight
         opacity: 0.7
         wrapMode: Text.Wrap
-        maximumLineCount: 2
+        maximumLineCount: CScale.textGrowth > 1 ? 5 : 2
         elide: Text.ElideRight
-        width: details.labelWidth
-        anchors.verticalCenter: parent.verticalCenter
+        x: details.namesAbove ? valueText.x : 0
+        // One rule for both: an anchor taken away while the item shows would leave the name where it was.
+        y: details.namesAbove ? 15 * CScale.factor : centered.y
+        width: details.namesAbove ? valueText.width : details.labelWidth
     }
     CText {
         id: valueText
         objectName: "fieldValue"
-        x: details.labelWidth + 24 * CScale.factor
+        x: details.namesAbove ? 16 * CScale.factor : details.labelWidth + 24 * CScale.factor
         // Never under the copy button: 78 from the right edge, 114 beside a ring.
-        width: parent.width - x - (row.kind === "totp" ? 120 : 90) * CScale.factor
+        width: parent.width - x - (row.kind === "totp" ? 120 + CScale.moreLine : 90) * CScale.factor
         anchors.verticalCenter: row.kind === "multiline" ? undefined : parent.verticalCenter
-        anchors.verticalCenterOffset: -row.remarksHeight / 2
-        y: row.kind === "multiline" ? 15 * CScale.factor : 0
+        anchors.verticalCenterOffset: (row.nameRoom - row.remarksHeight) / 2
+        y: row.kind === "multiline" ? 15 * CScale.factor + row.nameRoom : 0
         text: row.isSecret ? "••••••••"
               : row.kind === "totp" ? (row.code.length === 6 ? row.code.slice(0, 3) + " " + row.code.slice(3) : row.code)
               : row.isLink ? details.link(row.kind === "email" ? "mailto:" + row.modelData.value : row.modelData.value,
@@ -119,7 +129,7 @@ Item {
               : row.modelData.value
         textFormat: row.isLink && !row.isSecret ? Text.RichText : Text.PlainText
         linkColor: CStyle.colours.textLink
-        font.family: row.modelData.sensitive && row.shownPlain ? "Noto Sans Mono" : Application.font.family
+        font.family: row.modelData.sensitive && row.shownPlain ? "Noto Sans Mono" : CScale.font.family
         wrapMode: Text.Wrap
         onLinkActivated: function(address) {
             Qt.openUrlExternally(address)
@@ -195,7 +205,7 @@ Item {
     Item {
         id: ring
         visible: row.kind === "totp" && row.code !== ""
-        width: 26 * CScale.factor
+        width: (26 + CScale.moreLine) * CScale.factor
         height: width
         anchors.right: menuButton.left
         anchors.rightMargin: 10 * CScale.factor
@@ -223,7 +233,7 @@ Item {
         CText {
             anchors.centerIn: parent
             text: row.secondsLeft
-            font.pointSize: Application.font.pointSize * 0.7
+            font.pointSize: CScale.font.pointSize * 0.7
         }
     }
     PictureButton {

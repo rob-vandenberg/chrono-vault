@@ -1,0 +1,1264 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Qt-Contexts: true\n"
+"Project-Id-Version: chrono-quick-library\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, qt-format
+msgctxt "CAboutBox|"
+msgid "About %1"
+msgstr "Tietoja ohjelmasta %1"
+
+msgctxt "CAboutBox|"
+msgid "License"
+msgstr "Lisenssi"
+
+msgctxt "CAboutBox|"
+msgid "Check for Update"
+msgstr "Tarkista päivitys"
+
+msgctxt "CColourPicker|"
+msgid "Choose color"
+msgstr "Valitse väri"
+
+#, qt-format
+msgctxt "CColourPicker|"
+msgid "Cursor at %1, %2\nPress ESC to cancel"
+msgstr "Osoitin kohdassa %1, %2\nPeruuta painamalla ESC"
+
+msgctxt "CColourPicker|"
+msgid "&Basic colors"
+msgstr "&Perusvärit"
+
+msgctxt "CColourPicker|"
+msgid "Basic colors"
+msgstr "Perusvärit"
+
+msgctxt "CColourPicker|"
+msgid "&Pick Screen Color"
+msgstr "&Valitse väri näytöltä"
+
+msgctxt "CColourPicker|"
+msgid "&Custom colors"
+msgstr "&Omat värit"
+
+msgctxt "CColourPicker|"
+msgid "Custom colors"
+msgstr "Omat värit"
+
+msgctxt "CColourPicker|"
+msgid "&Add to Custom Colors"
+msgstr "&Lisää omiin väreihin"
+
+msgctxt "CColourPicker|"
+msgid "Hue and saturation"
+msgstr "Sävy ja kylläisyys"
+
+msgctxt "CColourPicker|"
+msgid "Value"
+msgstr "Kirkkaus"
+
+msgctxt "CColourPicker|"
+msgid "New and old color"
+msgstr "Uusi ja vanha väri"
+
+msgctxt "CColourPicker|"
+msgid "Click to go back to the old color"
+msgstr "Palaa vanhaan väriin napsauttamalla"
+
+msgctxt "CColourPicker|"
+msgid "Hu&e:"
+msgstr "&Sävy:"
+
+msgctxt "CColourPicker|"
+msgid "&Red:"
+msgstr "P&unainen:"
+
+msgctxt "CColourPicker|"
+msgid "&Sat:"
+msgstr "&Kylläisyys:"
+
+msgctxt "CColourPicker|"
+msgid "&Green:"
+msgstr "V&ihreä:"
+
+msgctxt "CColourPicker|"
+msgid "&Val:"
+msgstr "Ki&rkkaus:"
+
+msgctxt "CColourPicker|"
+msgid "Bl&ue:"
+msgstr "Si&ninen:"
+
+msgctxt "CColourPicker|"
+msgid "A&lpha channel:"
+msgstr "&Alfakanava:"
+
+msgctxt "CColourPicker|"
+msgid "&HTML:"
+msgstr "&HTML:"
+
+msgctxt "CFileDialog|"
+msgid "All files (*)"
+msgstr "Kaikki tiedostot (*)"
+
+msgctxt "CFileDialog|"
+msgid "Save file"
+msgstr "Tallenna tiedosto"
+
+msgctxt "CFileDialog|"
+msgid "Choose folder"
+msgstr "Valitse kansio"
+
+msgctxt "CFileDialog|"
+msgid "Open file"
+msgstr "Avaa tiedosto"
+
+msgctxt "CFileDialog|"
+msgid "Open files"
+msgstr "Avaa tiedostoja"
+
+msgctxt "CFileDialog|"
+msgid "Choose"
+msgstr "Valitse"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The folder %1 isn't there."
+msgstr "Kansiota %1 ei ole."
+
+msgctxt "CFileDialog|"
+msgid "A file can't have this name."
+msgstr "Tiedostolla ei voi olla tätä nimeä."
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The file %1 isn't there."
+msgstr "Tiedostoa %1 ei ole."
+
+msgctxt "CFileDialog|"
+msgid "Back"
+msgstr "Takaisin"
+
+msgctxt "CFileDialog|"
+msgid "Forward"
+msgstr "Eteenpäin"
+
+msgctxt "CFileDialog|"
+msgid "One folder up"
+msgstr "Yksi kansio ylöspäin"
+
+msgctxt "CFileDialog|"
+msgid "Folder"
+msgstr "Kansio"
+
+msgctxt "CFileDialog|"
+msgid "New folder"
+msgstr "Uusi kansio"
+
+msgctxt "CFileDialog|"
+msgid "Places"
+msgstr "Sijainnit"
+
+msgctxt "CFileDialog|"
+msgid "This folder can't be read."
+msgstr "Tätä kansiota ei voi lukea."
+
+msgctxt "CFileDialog|"
+msgid "Nothing to show here"
+msgstr "Täällä ei ole mitään näytettävää"
+
+msgctxt "CFileDialog|"
+msgid "Files"
+msgstr "Tiedostot"
+
+msgctxt "CFileDialog|"
+msgid "Name"
+msgstr "Nimi"
+
+msgctxt "CFileDialog|"
+msgid "Date modified"
+msgstr "Muokattu"
+
+msgctxt "CFileDialog|"
+msgid "Size"
+msgstr "Koko"
+
+msgctxt "CFileDialog|"
+msgid "Type"
+msgstr "Tyyppi"
+
+msgctxt "CFileDialog|"
+msgid "Folder:"
+msgstr "Kansio:"
+
+msgctxt "CFileDialog|"
+msgid "File name:"
+msgstr "Tiedoston nimi:"
+
+msgctxt "CFileDialog|"
+msgid "File name"
+msgstr "Tiedoston nimi"
+
+msgctxt "CFileDialog|"
+msgid "Files of type:"
+msgstr "Tiedostotyyppi:"
+
+msgctxt "CFileDialog|"
+msgid "Files of type"
+msgstr "Tiedostotyyppi"
+
+msgctxt "CFileDialog|"
+msgid "Show hidden files"
+msgstr "Näytä piilotetut tiedostot"
+
+msgctxt "CFileDialog|"
+msgid "Replace the file?"
+msgstr "Korvataanko tiedosto?"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "There is already a file \"%1\". Its content is lost when you replace it."
+msgstr "Tiedosto \"%1\" on jo olemassa. Sen sisältö menetetään, kun korvaat sen."
+
+msgctxt "CFileDialog|"
+msgid "Replace"
+msgstr "Korvaa"
+
+msgctxt "CFileDialog|"
+msgid "The name of the new folder:"
+msgstr "Uuden kansion nimi:"
+
+msgctxt "CGeneralSection|"
+msgid "All settings are deleted, and the program starts again."
+msgstr "Kaikki asetukset poistetaan, ja ohjelma käynnistyy uudelleen."
+
+msgctxt "CGeneralSection|"
+msgid "General"
+msgstr "Yleiset"
+
+msgctxt "CGeneralSection|"
+msgid "Language"
+msgstr "Kieli"
+
+msgctxt "CGeneralSection|"
+msgid "User-interface theme"
+msgstr "Käyttöliittymän teema"
+
+msgctxt "CGeneralSection|"
+msgid "Light"
+msgstr "Vaalea"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast light"
+msgstr "Suurikontrastinen vaalea"
+
+msgctxt "CGeneralSection|"
+msgid "Dark"
+msgstr "Tumma"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast dark"
+msgstr "Suurikontrastinen tumma"
+
+msgctxt "CGeneralSection|"
+msgid "Follow the system"
+msgstr "Järjestelmän mukaan"
+
+msgctxt "CGeneralSection|"
+msgid "Custom"
+msgstr "Mukautettu"
+
+msgctxt "CGeneralSection|"
+msgid "Import Theme..."
+msgstr "Tuo teema..."
+
+msgctxt "CGeneralSection|"
+msgid "User-interface scaling"
+msgstr "Käyttöliittymän skaalaus"
+
+msgctxt "CGeneralSection|"
+msgid "Font scaling"
+msgstr "Fontin skaalaus"
+
+msgctxt "CGeneralSection|"
+msgid "%1 point"
+msgstr "%1 piste"
+
+msgctxt "CGeneralSection|"
+msgid "%1 points"
+msgstr "%1 pistettä"
+
+msgctxt "CGeneralSection|"
+msgid "Check for updates"
+msgstr "Tarkista päivitykset"
+
+msgctxt "CGeneralSection|"
+msgid "Daily"
+msgstr "Päivittäin"
+
+msgctxt "CGeneralSection|"
+msgid "Weekly"
+msgstr "Viikoittain"
+
+msgctxt "CGeneralSection|"
+msgid "Monthly"
+msgstr "Kuukausittain"
+
+msgctxt "CGeneralSection|"
+msgid "Quarterly"
+msgstr "Neljännesvuosittain"
+
+msgctxt "CGeneralSection|"
+msgid "Never"
+msgstr "Ei koskaan"
+
+msgctxt "CGeneralSection|"
+msgid "Check Now"
+msgstr "Tarkista nyt"
+
+msgctxt "CGeneralSection|"
+msgid "Factory reset"
+msgstr "Tehdasasetukset"
+
+msgctxt "CGeneralSection|"
+msgid "Delete All Settings"
+msgstr "Poista kaikki asetukset"
+
+msgctxt "CGeneralSection|"
+msgid "Reset"
+msgstr "Palauta"
+
+msgctxt "CGeneralSection|"
+msgid "Export First..."
+msgstr "Vie ensin..."
+
+#, qt-format
+msgctxt "CGeneralSection|"
+msgid "The imported colors can't be saved in the file %1. They are still shown."
+msgstr "Tuotuja värejä ei voi tallentaa tiedostoon %1. Ne näkyvät edelleen."
+
+msgctxt "CImportExport|"
+msgid "Import"
+msgstr "Tuo"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%1 You can import these parts:"
+msgstr "%1 Voit tuoda nämä osat:"
+
+msgctxt "CImportExport|"
+msgid "Not imported:"
+msgstr "Tuomatta jäi:"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n setting(s) in the file can't be used here and are skipped."
+msgid_plural "%n setting(s) in the file can't be used here and are skipped."
+msgstr[0] "%n tiedoston asetusta ei voi käyttää täällä, joten se ohitetaan."
+msgstr[1] "%n tiedoston asetusta ei voi käyttää täällä, joten ne ohitetaan."
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n shortcut(s) in the file can't be used here and are skipped."
+msgid_plural "%n shortcut(s) in the file can't be used here and are skipped."
+msgstr[0] "%n tiedoston pikanäppäintä ei voi käyttää täällä, joten se ohitetaan."
+msgstr[1] "%n tiedoston pikanäppäintä ei voi käyttää täällä, joten ne ohitetaan."
+
+msgctxt "CImportExport|"
+msgid "Import from..."
+msgstr "Tuo kohteesta..."
+
+msgctxt "CImportExport|"
+msgid "Settings, themes and shortcuts (*.json *.jsonc *.xml)"
+msgstr "Asetukset, teemat ja pikanäppäimet (*.json *.jsonc *.xml)"
+
+msgctxt "CImportExport|"
+msgid "All files (*)"
+msgstr "Kaikki tiedostot (*)"
+
+msgctxt "CImportExport|"
+msgid "Export"
+msgstr "Vie"
+
+msgctxt "CImportExport|"
+msgid "Choose what you want to export:"
+msgstr "Valitse, mitä haluat viedä:"
+
+msgctxt "CImportExport|"
+msgid "Export..."
+msgstr "Vie..."
+
+msgctxt "CImportExport|"
+msgid "Export to..."
+msgstr "Vie kohteeseen..."
+
+msgctxt "CImportExport|"
+msgid "Export files (*.json)"
+msgstr "Vientitiedostot (*.json)"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "The file can't be written.\n\n%1: %2"
+msgstr "Tiedostoon ei voi kirjoittaa.\n\n%1: %2"
+
+msgctxt "CImportExport|"
+msgid "Overwrite"
+msgstr "Korvaa"
+
+msgctxt "CImportExport|"
+msgid "Merge"
+msgstr "Yhdistä"
+
+msgctxt "CImportExport|"
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+msgctxt "CKeyQuestion|"
+msgid "Press the new key"
+msgstr "Paina uutta näppäintä"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Press a key for \"%1\""
+msgstr "Paina näppäintä toiminnolle \"%1\""
+
+msgctxt "CKeyQuestion|"
+msgid "You can also press two keys in a row."
+msgstr "Voit myös painaa kahta näppäintä peräkkäin."
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to %1!"
+msgstr "Tämä näppäin on jo määritetty komennolle %1!"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to %2!"
+msgstr "%1 on jo määritetty komennolle %2!"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Multiple keys that start with %1 have been assigned to"
+msgstr "Useita näppäimiä, jotka alkavat %1, on määritetty komennolle"
+
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to"
+msgstr "Tämä näppäin on jo määritetty komennolle"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to"
+msgstr "%1 on jo määritetty komennolle"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign it to %1?"
+msgstr "Haluatko varmasti määrittää sen uudelleen komennolle %1?"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign %1 to %2?"
+msgstr "Haluatko varmasti määrittää %1 uudelleen komennolle %2?"
+
+msgctxt "CKeyQuestion|"
+msgid "Keyboard shortcuts"
+msgstr "Pikanäppäimet"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Keyboard shortcuts"
+msgstr "Pikanäppäimet"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Restore Keyboard shortcuts"
+msgstr "Palauta pikanäppäimet"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "This resets ALL keyboard shortcuts to their defaults, not just those on the current page."
+msgstr "Tämä palauttaa KAIKKI pikanäppäimet oletuksiin, ei vain nykyisen sivun pikanäppäimiä."
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "no key"
+msgstr "ei näppäintä"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Remove %1 from %2"
+msgstr "Poista %1 kohteesta %2"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Add a key to %1"
+msgstr "Lisää näppäin kohteelle %1"
+
+msgctxt "CPartsDialog|"
+msgid "Activate theme after import"
+msgstr "Ota teema käyttöön tuonnin jälkeen"
+
+msgctxt "CPartsDialog|"
+msgid "Preview"
+msgstr "Esikatselu"
+
+#, qt-format
+msgctxt "CPreferencesWindow|"
+msgid "%1 - Preferences"
+msgstr "%1 - Asetukset"
+
+msgctxt "CPreferencesWindow|"
+msgid "Save the changes to the preferences?"
+msgstr "Tallennetaanko asetusten muutokset?"
+
+msgctxt "CPreferencesWindow|"
+msgid "Import settings, themes and shortcuts from a file."
+msgstr "Tuo asetukset, teemat ja pikanäppäimet tiedostosta."
+
+msgctxt "CPreferencesWindow|"
+msgid "Export settings, themes and shortcuts to a file."
+msgstr "Vie asetukset, teemat ja pikanäppäimet tiedostoon."
+
+msgctxt "CPreviewPanel|"
+msgid "Details"
+msgstr "Tiedot"
+
+msgctxt "CRegionalFormats|"
+msgid "AM"
+msgstr "AP"
+
+msgctxt "CRegionalFormats|"
+msgid "PM"
+msgstr "IP"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Regional Formats"
+msgstr "Alueelliset muodot"
+
+#, qt-format
+msgctxt "CRegionalFormatsSection|"
+msgid "Example: %1"
+msgstr "Esimerkki: %1"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Follow the system"
+msgstr "Järjestelmän mukaan"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Date"
+msgstr "Päivämäärä"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Short date"
+msgstr "Lyhyt päivämäärä"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Order"
+msgstr "Järjestys"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "DD-MM-YYYY"
+msgstr "PP-KK-VVVV"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "MM-DD-YYYY"
+msgstr "KK-PP-VVVV"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "YYYY-MM-DD"
+msgstr "VVVV-KK-PP"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Custom"
+msgstr "Muu"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Format"
+msgstr "Muoto"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Separator"
+msgstr "Erotin"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Long date"
+msgstr "Pitkä päivämäärä"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Time"
+msgstr "Aika"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "12-hour clock"
+msgstr "12 tunnin kello"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "24-hour clock"
+msgstr "24 tunnin kello"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Numbers"
+msgstr "Luvut"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Thousands separator"
+msgstr "Tuhaterotin"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Decimal separator"
+msgstr "Desimaalierotin"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency"
+msgstr "Valuutta"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency position"
+msgstr "Valuuttamerkin paikka"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Before"
+msgstr "Ennen"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "After"
+msgstr "Jälkeen"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Space between currency and number"
+msgstr "Välilyönti valuutan ja luvun välissä"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "First day of the week"
+msgstr "Viikon ensimmäinen päivä"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Saturday"
+msgstr "Lauantai"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Sunday"
+msgstr "Sunnuntai"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Monday"
+msgstr "Maanantai"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Measurement system"
+msgstr "Mittajärjestelmä"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Metric system"
+msgstr "Metrijärjestelmä"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Imperial system"
+msgstr "Brittiläinen järjestelmä"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Temperature"
+msgstr "Lämpötila"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Celsius"
+msgstr "Celsius"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Kelvin"
+msgstr "Kelvin"
+
+msgctxt "CSearchField|"
+msgid "Search"
+msgstr "Hae"
+
+msgctxt "CSearchField|"
+msgid "Clear"
+msgstr "Tyhjennä"
+
+msgctxt "CSectionsWindow|"
+msgid "Nothing found"
+msgstr "Mitään ei löytynyt"
+
+msgctxt "CSettingsWindow|"
+msgid "Save the changes?"
+msgstr "Tallennetaanko muutokset?"
+
+msgctxt "CSettingsWindow|"
+msgid "Import..."
+msgstr "Tuo..."
+
+msgctxt "CSettingsWindow|"
+msgid "Export..."
+msgstr "Vie..."
+
+msgctxt "CSettingsWindow|"
+msgid "Restore Defaults"
+msgstr "Palauta oletukset"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore defaults"
+msgstr "Palauta oletukset"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore the default values on this page?"
+msgstr "Palautetaanko tämän sivun oletusarvot?"
+
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid "The settings can't be saved in the file %1. They stay in use until the program ends."
+msgstr "Asetuksia ei voi tallentaa tiedostoon %1. Ne ovat käytössä, kunnes ohjelma suljetaan."
+
+msgctxt "CSettingsWindow|"
+msgid "Unsaved changes"
+msgstr "Tallentamattomat muutokset"
+
+msgctxt "CSettingsWindow|"
+msgid "Discard"
+msgstr "Hylkää"
+
+msgctxt "CSettingsWindow|"
+msgid "Save"
+msgstr "Tallenna"
+
+#, qt-format
+msgctxt "CShortcutsWindow|"
+msgid "%1 - Keyboard Shortcuts"
+msgstr "%1 - Pikanäppäimet"
+
+msgctxt "CShortcutsWindow|"
+msgid "Save the changes you made in Keyboard Shortcuts?"
+msgstr "Tallennetaanko Pikanäppäimiin tekemäsi muutokset?"
+
+msgctxt "CShortcutsWindow|"
+msgid "Import keyboard shortcuts"
+msgstr "Tuo pikanäppäimet"
+
+msgctxt "CShortcutsWindow|"
+msgid "Export all keyboard shortcuts to a file"
+msgstr "Vie kaikki pikanäppäimet tiedostoon"
+
+msgctxt "CTextMenu|"
+msgid "Cut"
+msgstr "Leikkaa"
+
+msgctxt "CTextMenu|"
+msgid "Copy"
+msgstr "Kopioi"
+
+msgctxt "CTextMenu|"
+msgid "Paste"
+msgstr "Liitä"
+
+msgctxt "CTextMenu|"
+msgid "Select All"
+msgstr "Valitse kaikki"
+
+msgctxt "CUpdateSteps|"
+msgid "Skip This Update"
+msgstr "Ohita tämä päivitys"
+
+msgctxt "CUpdateSteps|"
+msgid "Update"
+msgstr "Päivitä"
+
+msgctxt "CUpdateSteps|"
+msgid "Stop"
+msgstr "Pysäytä"
+
+msgctxt "CUpdateSteps|"
+msgid "Install"
+msgstr "Asenna"
+
+msgctxt "CUpdateSteps|"
+msgid "Restart"
+msgstr "Käynnistä uudelleen"
+
+msgctxt "CUpdateSteps|"
+msgid "Later"
+msgstr "Myöhemmin"
+
+msgctxt "CUpdateSteps|"
+msgid "Close"
+msgstr "Sulje"
+
+msgctxt "CUpdateSteps|"
+msgid "Downloading update"
+msgstr "Ladataan päivitystä"
+
+msgctxt "CUpdateSteps|"
+msgid "Update downloaded"
+msgstr "Päivitys ladattu"
+
+msgctxt "CUpdateSteps|"
+msgid "Installing update"
+msgstr "Asennetaan päivitystä"
+
+msgctxt "CUpdateSteps|"
+msgid "Update complete"
+msgstr "Päivitys valmis"
+
+msgctxt "CUpdateSteps|"
+msgid "Update available"
+msgstr "Päivitys saatavilla"
+
+msgctxt "CUpdateSteps|"
+msgid "Installation cancelled"
+msgstr "Asennus peruttu"
+
+msgctxt "CUpdateSteps|"
+msgid "The installation has been cancelled.\nThe update has not been installed."
+msgstr "Asennus on peruttu.\nPäivitystä ei ole asennettu."
+
+msgctxt "CUpdateSteps|"
+msgid "Download stopped"
+msgstr "Lataus pysäytetty"
+
+msgctxt "CUpdateSteps|"
+msgid "The download has been stopped.\nThe partially downloaded file has been removed."
+msgstr "Lataus on pysäytetty.\nOsittain ladattu tiedosto on poistettu."
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "What is new in version %1 (on GitHub)"
+msgstr "Uutta versiossa %1 (GitHubissa)"
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "Saved in %1"
+msgstr "Tallennettu kansioon %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings of %1"
+msgstr "Ohjelman %1 asetukset"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts of %1"
+msgstr "Ohjelman %1 pikanäppäimet"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1: the file %2 can't be written"
+msgstr "%1: tiedostoa %2 ei voi kirjoittaa"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User-interface theme"
+msgstr "Käyttöliittymän teema"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor theme"
+msgstr "Tekstin teema"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor themes"
+msgstr "Tekstin teemat"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts"
+msgstr "Pikanäppäimet"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User Defined Languages"
+msgstr "Käyttäjän määrittämät kielet"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings"
+msgstr "Asetukset"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The file can't be read.\n\n%1"
+msgstr "Tiedostoa ei voi lukea.\n\n%1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has nothing that %1 can import, or it is damaged.\n\n%2"
+msgstr "Tässä tiedostossa ei ole mitään, minkä %1 voi tuoda, tai se on vioittunut.\n\n%2"
+
+#. The name of a file: program and date.
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "There is already a file \"%1\"."
+msgstr "Tiedosto \"%1\" on jo olemassa."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "The file has:"
+msgstr "Tiedostossa on:"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "It isn't a file of a Chrono program, or it can't be read, so nothing can be added to it."
+msgstr "Se ei ole Chrono-ohjelman tiedosto, tai sitä ei voi lukea, joten siihen ei voi lisätä mitään."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "You export:"
+msgstr "Olet viemässä:"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Merge adds what you export to the file, in the place of the same parts. Everything else in the file stays."
+msgstr "Yhdistä lisää tiedostoon sen, minkä viet, samojen osien tilalle. Kaikki muu tiedostossa säilyy."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|names of programs"
+msgid "%1 and %2"
+msgstr "%1 ja %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The settings and keyboard shortcuts of %1 in it can't be used in %2."
+msgstr "Tiedostossa olevia ohjelman %1 asetuksia ja pikanäppäimiä ei voi käyttää ohjelmassa %2."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor themes can't be used in %1."
+msgstr "Sen tekstin teemoja ei voi käyttää ohjelmassa %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings, keyboard shortcuts and editor themes can't be used in %1."
+msgstr "Sen asetuksia, pikanäppäimiä ja tekstin teemoja ei voi käyttää ohjelmassa %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and keyboard shortcuts can't be used in %1."
+msgstr "Sen asetuksia ja pikanäppäimiä ei voi käyttää ohjelmassa %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and editor themes can't be used in %1."
+msgstr "Sen asetuksia ja tekstin teemoja ei voi käyttää ohjelmassa %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts and editor themes can't be used in %1."
+msgstr "Sen pikanäppäimiä ja tekstin teemoja ei voi käyttää ohjelmassa %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings can't be used in %1."
+msgstr "Sen asetuksia ei voi käyttää ohjelmassa %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts can't be used in %1."
+msgstr "Sen pikanäppäimiä ei voi käyttää ohjelmassa %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor theme can't be used in %1."
+msgstr "Sen tekstin teemaa ei voi käyttää ohjelmassa %1."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for VS Code."
+msgstr "Tämä on VS Coden teema."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for %1."
+msgstr "Teema on tarkoitettu ohjelmalle %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has the keyboard shortcuts of %1."
+msgstr "Tässä tiedostossa on ohjelman %1 pikanäppäimet."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has user defined languages of %1."
+msgstr "Tässä tiedostossa on käyttäjän määrittämiä kieliä ohjelmasta %1."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by a Chrono program."
+msgstr "Tämän tiedoston on luonut Chrono-ohjelma."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by %1."
+msgstr "Tämän tiedoston on luonut %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its User Defined Languages can't be used in %1."
+msgstr "Sen käyttäjän määrittämiä kieliä ei voi käyttää ohjelmassa %1."
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Home"
+msgstr "Koti"
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Computer"
+msgstr "Tietokone"
+
+#, qt-format
+msgctxt "chrono_quick::CFiles|"
+msgid "There is already a file or folder \"%1\"."
+msgstr "Tiedosto tai kansio \"%1\" on jo olemassa."
+
+msgctxt "chrono_quick::CFiles|"
+msgid "The folder can't be made here."
+msgstr "Kansiota ei voi luoda tänne."
+
+msgctxt "chrono_quick::CFolderModel|"
+msgid "Folder"
+msgstr "Kansio"
+
+msgctxt "chrono_quick::CShortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "Pikanäppäimet"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already used by %2."
+msgstr "%1 on jo komennon %2 käytössä."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already a key of this command."
+msgstr "%1 on jo tämän komennon näppäin."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "The %1 key is reserved and cannot be assigned."
+msgstr "Näppäin %1 on varattu, eikä sitä voi määrittää."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 and %2 more"
+msgstr "%1 ja %2 muuta"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is the first key of %2."
+msgstr "%1 on komennon %2 ensimmäinen näppäin."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 is available. You have version %2."
+msgstr "Versio %1 on saatavilla. Sinulla on versio %2."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 was downloaded and verified."
+msgstr "Versio %1 on ladattu ja tarkistettu."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "Looking for a newer version…"
+msgstr "Etsitään uudempaa versiota…"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub did not answer the question (error %1). Try again later."
+msgstr "GitHub ei vastannut kyselyyn (virhe %1). Yritä myöhemmin uudelleen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached: the answer was not GitHub's. Try again later."
+msgstr "GitHubiin ei saatu yhteyttä: vastaus ei tullut GitHubilta. Yritä myöhemmin uudelleen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached. Is this computer connected to the internet?"
+msgstr "GitHubiin ei saatu yhteyttä. Onko tämä tietokone yhteydessä internetiin?"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "You have the newest version, %1."
+msgstr "Sinulla on uusin versio, %1."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved in %1. Choose Update to try again."
+msgstr "Päivitystä ei voitu tallentaa kohteeseen %1. Yritä uudelleen valitsemalla Päivitä."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Downloading version %1"
+msgstr "Ladataan versiota %1"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete: the update could not be written, so check the free space in your Downloads folder. Nothing was installed. Choose Update to try again."
+msgstr "Lataus ei valmistunut: päivitystä ei voitu kirjoittaa, joten tarkista Lataukset-kansion vapaa tila. Mitään ei asennettu. Yritä uudelleen valitsemalla Päivitä."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete. Nothing was installed. Choose Update to try again."
+msgstr "Lataus ei valmistunut. Mitään ei asennettu. Yritä uudelleen valitsemalla Päivitä."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The downloaded file does not match GitHub's fingerprint, so it was not kept and nothing was installed."
+msgstr "Ladattu tiedosto ei vastaa GitHubin sormenjälkeä, joten sitä ei säilytetty eikä mitään asennettu."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved. Nothing was installed. Choose Update to try again."
+msgstr "Päivitystä ei voitu tallentaa. Mitään ei asennettu. Yritä uudelleen valitsemalla Päivitä."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update has changed since it was checked, so it was not installed. Choose Update to download it again."
+msgstr "Päivitys on muuttunut tarkistuksen jälkeen, joten sitä ei asennettu. Lataa se uudelleen valitsemalla Päivitä."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The setup could not be started. It is still in its folder; choose Install to try again."
+msgstr "Asennusohjelmaa ei voitu käynnistää. Se on yhä kansiossaan; yritä uudelleen valitsemalla Asenna."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This system's software installer could not be reached: %1. Choose Install to try again."
+msgstr "Tämän järjestelmän ohjelmistoasentajaan ei saatu yhteyttä: %1. Yritä uudelleen valitsemalla Asenna."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Installing version %1."
+msgstr "Asennetaan versiota %1."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed. Choose Install to try again."
+msgstr "Päivitystä ei asennettu. Yritä uudelleen valitsemalla Asenna."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed: %1. Choose Install to try again."
+msgstr "Päivitystä ei asennettu: %1. Yritä uudelleen valitsemalla Asenna."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 has been installed.\nRestart to use the new version."
+msgstr "Versio %1 on asennettu.\nKäynnistä uudelleen käyttääksesi uutta versiota."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This copy was not installed from a package, so it cannot update itself. It is version %1."
+msgstr "Tätä kopiota ei asennettu paketista, joten se ei voi päivittää itseään. Se on versio %1."
+
+msgctxt "CWebReader|"
+msgid "This is not the address of a website."
+msgstr "Tämä ei ole verkkosivuston osoite."
+
+msgctxt "CWebReader|"
+msgid "The request can't be sent like this."
+msgstr "Pyyntöä ei voi lähettää näin."
+
+msgctxt "CWebReader|"
+msgid "The website was not found. Check the address and the internet connection."
+msgstr "Verkkosivustoa ei löytynyt. Tarkista osoite ja internetyhteys."
+
+msgctxt "CWebReader|"
+msgid "No connection could be made with the website."
+msgstr "Verkkosivustoon ei saatu yhteyttä."
+
+msgctxt "CWebReader|"
+msgid "The website could not prove that it is the real one: its certificate was refused."
+msgstr "Verkkosivusto ei voinut todistaa olevansa aito: sen varmenne hylättiin."
+
+msgctxt "CWebReader|"
+msgid "The website took too long to answer."
+msgstr "Verkkosivuston vastaus kesti liian kauan."
+
+msgctxt "CWebReader|"
+msgid "The connection was lost before the answer was complete."
+msgstr "Yhteys katkesi ennen kuin vastaus oli kokonainen."
+
+msgctxt "CWebReader|"
+msgid "The website sent the request on to another address too many times."
+msgstr "Verkkosivusto ohjasi pyynnön toiseen osoitteeseen liian monta kertaa."
+
+msgctxt "CWebReader|"
+msgid "The answer of the website is too large."
+msgstr "Verkkosivuston vastaus on liian suuri."
+
+msgctxt "CWebReader|"
+msgid "The file could not be saved. Check the folder and the free space on the disk."
+msgstr "Tiedostoa ei voitu tallentaa. Tarkista kansio ja levyn vapaa tila."
+
+msgctxt "CWebReader|"
+msgid "The request was stopped."
+msgstr "Pyyntö pysäytettiin."
+
+msgctxt "CWebReader|"
+msgid "The chosen browser is not known. Choose another one."
+msgstr "Valittua selainta ei tunneta. Valitse toinen."
+
+msgctxt "CWebReader|"
+msgid "This version of the program can't read websites as a browser."
+msgstr "Tämä ohjelman versio ei voi lukea verkkosivustoja selaimena."
+
+msgctxt "QPlatformTheme|"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "QPlatformTheme|"
+msgid "Save"
+msgstr "Tallenna"
+
+msgctxt "QPlatformTheme|"
+msgid "Save All"
+msgstr "Tallenna kaikki"
+
+msgctxt "QPlatformTheme|"
+msgid "Open"
+msgstr "Avaa"
+
+msgctxt "QPlatformTheme|"
+msgid "&Yes"
+msgstr "&Kyllä"
+
+msgctxt "QPlatformTheme|"
+msgid "Yes to &All"
+msgstr "Kyllä k&aikkiin"
+
+msgctxt "QPlatformTheme|"
+msgid "&No"
+msgstr "&Ei"
+
+msgctxt "QPlatformTheme|"
+msgid "N&o to All"
+msgstr "E&i kaikkiin"
+
+msgctxt "QPlatformTheme|"
+msgid "Abort"
+msgstr "Keskeytä"
+
+msgctxt "QPlatformTheme|"
+msgid "Retry"
+msgstr "Yritä uudelleen"
+
+msgctxt "QPlatformTheme|"
+msgid "Ignore"
+msgstr "Ohita"
+
+msgctxt "QPlatformTheme|"
+msgid "Close"
+msgstr "Sulje"
+
+msgctxt "QPlatformTheme|"
+msgid "Cancel"
+msgstr "Peruuta"
+
+msgctxt "QPlatformTheme|"
+msgid "Discard"
+msgstr "Hylkää"
+
+msgctxt "QPlatformTheme|"
+msgid "Help"
+msgstr "Ohje"
+
+msgctxt "QPlatformTheme|"
+msgid "Apply"
+msgstr "Käytä"
+
+msgctxt "QPlatformTheme|"
+msgid "Reset"
+msgstr "Palauta"
+
+msgctxt "QPlatformTheme|"
+msgid "Restore Defaults"
+msgstr "Palauta oletukset"

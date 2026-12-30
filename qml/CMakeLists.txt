@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# qml/CMakeLists.txt 2.0.154
+# qml/CMakeLists.txt 2.0.156
 
 # --- Version history ----------------------------------------------------
+# v2.0.156: BreakingRow.qml and WrappingTickBox.qml
 # v2.0.154: The translations are in this library, so the tests have them too (D-091)
 # v2.0.151: The Chrono Quick Library in place of our own style, look, About box and update windows
 # v1.2.143: Only our LICENSE inside the program, for the About box (D-021)
@@ -112,6 +113,8 @@ qt_add_qml_module(chrono_vault_ui
         VaultBox.qml
         ConflictWindow.qml
         BigButton.qml
+        BreakingRow.qml
+        WrappingTickBox.qml
         WebDavFileDialog.qml
     SOURCES
         ../src/ui/app_setup.cpp

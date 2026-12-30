@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+#include "own_bus_linux.h"
 #include "secret_store.h"
 
 #include <QDBusArgument>
@@ -31,9 +32,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// secret_store_linux.cpp 0.3.60
+// secret_store_linux.cpp 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Each task has its own connection to the message bus
 // v0.3.60: Initial release (D-057)
 
 // The desktop keyring through the Secret Service (KWallet or GNOME Keyring),
@@ -82,22 +84,22 @@ class PromptWaiter : public QObject
     Q_OBJECT
 
 public:
-    void wait(const QString& promptPath)
+    void wait(QDBusConnection bus, const QString& promptPath)
     {
         QEventLoop loop;
         connect(this, &PromptWaiter::answered, &loop, &QEventLoop::quit);
         QTimer::singleShot(120000, &loop, &QEventLoop::quit); // the person may walk away
-        QDBusConnection::sessionBus().connect(service, promptPath, QStringLiteral("org.freedesktop.Secret.Prompt"),
+        bus.connect(service, promptPath, QStringLiteral("org.freedesktop.Secret.Prompt"),
                                               QStringLiteral("Completed"), this,
                                               SLOT(completed(bool, QDBusVariant)));
         QDBusInterface asking(service, promptPath, QStringLiteral("org.freedesktop.Secret.Prompt"),
-                              QDBusConnection::sessionBus());
+                              bus);
         asking.setTimeout(120000);
         const QDBusMessage started = asking.call(QStringLiteral("Prompt"), QString());
         if (started.type() == QDBusMessage::ReplyMessage && !done) {
             loop.exec();
         }
-        QDBusConnection::sessionBus().disconnect(service, promptPath, QStringLiteral("org.freedesktop.Secret.Prompt"),
+        bus.disconnect(service, promptPath, QStringLiteral("org.freedesktop.Secret.Prompt"),
                                                  QStringLiteral("Completed"), this,
                                                  SLOT(completed(bool, QDBusVariant)));
     }
@@ -123,17 +125,21 @@ public:
     {
         qDBusRegisterMetaType<KeyringSecret>();
         qDBusRegisterMetaType<KeyringSecrets>();
+        // The search attributes: never left to another part of the program.
+        qDBusRegisterMetaType<QMap<QString, QString>>();
     }
 
     bool keep(const QString& name, const QByteArray& secret) override
     {
-        const QDBusObjectPath session = openSession();
+        OwnBus own(QDBusConnection::SessionBus);
+        const QDBusConnection& bus = own.connection();
+        const QDBusObjectPath session = openSession(bus);
         if (session.path().isEmpty()) {
             return false;
         }
-        unlockAll({QDBusObjectPath(defaultCollection)});
+        unlockAll(own, {QDBusObjectPath(defaultCollection)});
         QDBusInterface collection(service, defaultCollection, QStringLiteral("org.freedesktop.Secret.Collection"),
-                                  QDBusConnection::sessionBus());
+                                  bus);
         collection.setTimeout(30000);
         const QVariantMap properties{
             {QStringLiteral("org.freedesktop.Secret.Item.Label"), QStringLiteral("Chrono Vault: %1").arg(name)},
@@ -148,11 +154,13 @@ public:
 
     std::pair<Result, QByteArray> find(const QString& name) override
     {
-        const QDBusObjectPath session = openSession();
+        OwnBus own(QDBusConnection::SessionBus);
+        const QDBusConnection& bus = own.connection();
+        const QDBusObjectPath session = openSession(bus);
         if (session.path().isEmpty()) {
             return {Result::Unavailable, {}};
         }
-        QDBusInterface secrets(service, servicePath, serviceInterface, QDBusConnection::sessionBus());
+        QDBusInterface secrets(service, servicePath, serviceInterface, bus);
         secrets.setTimeout(30000);
         const QDBusMessage found =
             secrets.call(QStringLiteral("SearchItems"), QVariant::fromValue(attributes(name)));
@@ -165,7 +173,7 @@ public:
             return {Result::NoSecret, {}};
         }
         if (!locked.isEmpty()) {
-            unlockAll(locked);
+            unlockAll(own, locked);
             items += locked;
         }
         const QDBusMessage reply =
@@ -182,9 +190,11 @@ public:
 
     bool remove(const QString& name) override
     {
-        QDBusInterface secrets(service, servicePath, serviceInterface, QDBusConnection::sessionBus());
+        OwnBus own(QDBusConnection::SessionBus);
+        const QDBusConnection& bus = own.connection();
+        QDBusInterface secrets(service, servicePath, serviceInterface, bus);
         secrets.setTimeout(30000);
-        const auto search = [&secrets, &name]() {
+        const auto search = [&secrets, &name, &own]() {
             QList<QDBusObjectPath> all;
             QList<QDBusObjectPath> locked;
             const QDBusMessage found =
@@ -195,7 +205,7 @@ public:
             all = qdbus_cast<QList<QDBusObjectPath>>(found.arguments().at(0));
             locked = qdbus_cast<QList<QDBusObjectPath>>(found.arguments().at(1));
             if (!locked.isEmpty()) {
-                unlockAll(locked); // a locked item cannot be deleted
+                unlockAll(own, locked); // a locked item cannot be deleted
             }
             return std::pair{all + locked, true};
         };
@@ -205,7 +215,7 @@ public:
         }
         for (const QDBusObjectPath& item : std::as_const(items)) {
             QDBusInterface one(service, item.path(), QStringLiteral("org.freedesktop.Secret.Item"),
-                               QDBusConnection::sessionBus());
+                               bus);
             one.call(QStringLiteral("Delete"));
         }
         const auto [left, again] = search();
@@ -218,9 +228,9 @@ private:
         return {{QStringLiteral("application"), QStringLiteral("chrono-vault")}, {QStringLiteral("secret"), name}};
     }
 
-    static QDBusObjectPath openSession()
+    static QDBusObjectPath openSession(const QDBusConnection& bus)
     {
-        QDBusInterface secrets(service, servicePath, serviceInterface, QDBusConnection::sessionBus());
+        QDBusInterface secrets(service, servicePath, serviceInterface, bus);
         secrets.setTimeout(30000);
         const QDBusMessage reply = secrets.call(QStringLiteral("OpenSession"), QStringLiteral("plain"),
                                                 QVariant::fromValue(QDBusVariant(QString())));
@@ -231,9 +241,10 @@ private:
     }
 
     // The desktop may ask for the login password here.
-    static void unlockAll(const QList<QDBusObjectPath>& objects)
+    static void unlockAll(OwnBus& own, const QList<QDBusObjectPath>& objects)
     {
-        QDBusInterface secrets(service, servicePath, serviceInterface, QDBusConnection::sessionBus());
+        const QDBusConnection& bus = own.connection();
+        QDBusInterface secrets(service, servicePath, serviceInterface, bus);
         secrets.setTimeout(120000);
         const QDBusMessage reply = secrets.call(QStringLiteral("Unlock"), QVariant::fromValue(objects));
         if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().size() != 2) {
@@ -241,7 +252,8 @@ private:
         }
         const auto prompt = qvariant_cast<QDBusObjectPath>(reply.arguments().at(1));
         if (prompt.path() != QLatin1String("/")) {
-            PromptWaiter().wait(prompt.path()); // until the person answers the desktop's question
+            own.keepOpen();
+            PromptWaiter().wait(bus, prompt.path()); // until the person answers the desktop's question
         }
     }
 };

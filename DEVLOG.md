@@ -1248,6 +1248,29 @@ A field's label in an item's view was cut with "…" at the width of its column.
 only a label too long for two lines is cut; the row grows with it (D-033). The editor keeps its labels on one line.
 Test: test_item_pages, inside the first test, because a window more took the file past its 20 seconds.
 
+## 30 December 2026: 2.0.156, font scaling, and the library in the project
+
+The Chrono Quick Library 0.0.24 comes with the program, in `chrono-quick-library/`; nothing is fetched and no folder beside this one
+is looked for. Settings, General has Font scaling: every text follows it, rows, cards, buttons and fields grow, and at 0 the sizes are
+the old ones. With larger text in a narrow view a field's name stands above its value, the buttons of a list's rows go below them, and
+the unlock page scrolls. What it taught: a row that breaks must be told so after its layout, or the layout never comes to rest; a
+minimum width given up for larger text must stay at 0, or a narrow window squeezes what it showed before; and the library's window
+that can be resized brings a maximize button, which a question window here never has. Tests: test_font_scaling, test_font_sizes_1 and _2, and
+test_old_vault (a vault made by 1.2.150), new.
+
+A test program ended with "unaligned tcache chunk detected". The cause was older than this version: Qt keeps the last error of a
+connection to the message bus without a lock and writes it at every call that waits, and Chrono Vault asked for a fingerprint reader,
+and the keyring, in threads of their own over the connection all threads share. Two answers at one moment damaged the memory, so
+Chrono Vault on Linux could stop now and then, mostly at its start. Each such task has a connection of its own now
+(`src/ui/own_bus_linux.h`); one that brought up a question of the desktop stays open, for some keyrings take the question away with it.
+
+Two more lessons. "At 0 everything as before" was true at a UI scaling of 100% and 200%, but at 90% and 130% rows stood a pixel off, or
+broke: sums of fractions round differently in a Flow or a GridLayout than in the library's CExactRow. So a row stands in a CExactRow as
+long as the text isn't larger, and only then in one that breaks. And a window keeps the size the person gave it, so when larger text
+needs more height its content scrolls between title and buttons, and it is never narrower than its buttons.
+
+A build with Makefiles stopped at the translations, for their folder was not there; Ninja makes it by itself. CMake makes it now.
+
 ## 29 December 2026: 2.0.155, on library 0.0.11
 
 The library chooses the first language now, also for Restore Defaults; our own code for that is gone. The Google Drive

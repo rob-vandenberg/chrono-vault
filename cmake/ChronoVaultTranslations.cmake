@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# ChronoVaultTranslations.cmake 2.0.154
+# ChronoVaultTranslations.cmake 2.0.156
 
 # --- Version history ----------------------------------------------------
+# v2.0.156: Makes its folder itself: Ninja does that, a Makefile does not
 # v2.0.154: Qt's own words in every catalog, for the packages have none (D-091)
 # v2.0.151: On the Chrono Quick Library
 # v0.0.40: The icon picker's headings from icons/icons.md (D-050)
@@ -57,6 +58,7 @@ add_custom_target(update_translations
 function(chrono_vault_add_translations target)
     file(GLOB po_files CONFIGURE_DEPENDS "${CHRONO_VAULT_TRANSLATIONS_DIR}/chrono-vault_*.po")
     set(qm_files "")
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/i18n")
     foreach(po_file IN LISTS po_files)
         get_filename_component(name "${po_file}" NAME_WE)
         set(qm_file "${CMAKE_CURRENT_BINARY_DIR}/i18n/${name}.qm")

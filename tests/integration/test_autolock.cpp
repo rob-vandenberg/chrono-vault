@@ -32,9 +32,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_autolock.cpp 2.0.151
+// test_autolock.cpp 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: The tick boxes are Chrono Vault's own, which break larger text
 // v2.0.151: With the windows of the Chrono Quick Library
 // v0.0.40: Tests of the icon picker and the reminder's place (D-050)
 // v0.0.39: Tests of the settings tidied, the scroll bars and Esc in the About box (D-049)
@@ -233,7 +234,7 @@ void TestAutolock::the_security_settings_show_keep_and_restore_autolock()
     // Autolock's four are tick boxes in one frame (D-049).
     for (const char* name : {"lockWhenClosedBox", "lockOnSleepBox"}) {
         QVERIFY2(QString::fromLatin1(settings->findChild<QObject*>(QString::fromLatin1(name))->metaObject()->className())
-                     .contains(QStringLiteral("CTickBox")),
+                     .contains(QStringLiteral("TickBox")),
                  name);
     }
     QVERIFY(settings->findChild<QObject*>(QStringLiteral("autolockGroup")));

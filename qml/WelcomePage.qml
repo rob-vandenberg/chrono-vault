@@ -17,12 +17,14 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// WelcomePage.qml 2.0.151
+// WelcomePage.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vault's name follows a rename (D-084)
 // v0.8.121: The two tick boxes close together (D-082)
@@ -66,55 +68,91 @@ Item {
     }
     signal knownVaultChosen(string vaultFile)
 
-    CExactColumn {
-        anchors.centerIn: parent
-        gap: 12 * CScale.factor
-        width: Math.min(parent.width - 32 * CScale.factor, 500 * CScale.factor)
+    // Scrolls only where the window is too small for it, such as with larger text.
+    Flickable {
+        id: startScroll
+        objectName: "startScroll"
+        anchors.fill: parent
+        contentWidth: width
+        contentHeight: Math.max(height, startColumn.implicitHeight + 32 * CScale.factor)
+        interactive: contentHeight > height
+        clip: interactive
+        boundsBehavior: Flickable.StopAtBounds
+        T.ScrollBar.vertical: CScrollBar { visible: startScroll.interactive }
+        // What has the keyboard comes into view, and stays there when the window or the text gets another size. Only after the
+        // layout is there a place to scroll to.
+        readonly property Item typedIn: Window.activeFocusItem
+        onTypedInChanged: Qt.callLater(showTypedIn)
+        onHeightChanged: Qt.callLater(showTypedIn)
+        onContentHeightChanged: Qt.callLater(showTypedIn)
+        function showTypedIn() {
+            for (let up = typedIn; up; up = up.parent) {
+                if (up !== startColumn)
+                    continue
+                const top = typedIn.mapToItem(startScroll.contentItem, 0, 0).y
+                if (top < contentY)
+                    contentY = Math.max(0, top - 8 * CScale.factor)
+                else if (top + typedIn.height > contentY + height)
+                    contentY = Math.min(contentHeight - height, top + typedIn.height + 8 * CScale.factor - height)
+                return
+            }
+        }
 
-        // As the unlock page: no vault found, so only open and create (the owner, D-058).
-        Image {
-            source: "qrc:/icons/chrono-vault.svg"
-            sourceSize: Qt.size(Math.round(160 * CScale.factor), Math.round(160 * CScale.factor))
-            Layout.preferredWidth: Math.round(160 * CScale.factor)
-            Layout.preferredHeight: Math.round(160 * CScale.factor)
-            Layout.alignment: Qt.AlignHCenter
-        }
-        CText {
-            text: qsTr("Welcome to Chrono Vault")
-            font.pointSize: Application.font.pointSize * 2.2
-            Layout.alignment: Qt.AlignHCenter
-            Layout.bottomMargin: 24 * CScale.factor
-        }
-        // No vault found: said, and looked for again now and then (the owner, D-058).
-        CExactRow {
-            visible: VaultController.noVaultFound
-            gap: 6 * CScale.factor
-            Layout.alignment: Qt.AlignHCenter
+        CExactColumn {
+            id: startColumn
+            anchors.centerIn: parent
+            gap: 12 * CScale.factor
+            width: Math.min(parent.width - 32 * CScale.factor, 500 * CScale.textGrowth * CScale.factor)
+
+            // As the unlock page: no vault found, so only open and create (the owner, D-058).
+            Image {
+                source: "qrc:/icons/chrono-vault.svg"
+                sourceSize: Qt.size(Math.round(160 * CScale.factor), Math.round(160 * CScale.factor))
+                Layout.preferredWidth: Math.round(160 * CScale.factor)
+                Layout.preferredHeight: Math.round(160 * CScale.factor)
+                Layout.alignment: Qt.AlignHCenter
+            }
             CText {
-                objectName: "primaryNotFound"
-                text: qsTr("Your primary vault “%1” was not found.").arg(VaultController.vaultNameOf(VaultController.primaryVault, VaultController.vaultNamesRevision))
-                textFormat: Text.PlainText
-                color: CStyle.colours.textAlarm
+                text: qsTr("Welcome to Chrono Vault")
+                font.pointSize: CScale.font.pointSize + 12
+                wrapMode: Text.Wrap
+                horizontalAlignment: lineCount > 1 ? Text.AlignHCenter : Text.AlignLeft
+                Layout.preferredWidth: CScale.whole(implicitWidth)
+                Layout.maximumWidth: startColumn.width
+                Layout.alignment: Qt.AlignHCenter
+                Layout.bottomMargin: 24 * CScale.factor
             }
-            PictureButton {
-                objectName: "retryVaultsButton"
-                text: "↻"
-                Accessible.name: qsTr("Look again")
-                CToolTip { visible: parent.hovered; text: qsTr("Look again") }
-                onClicked: VaultController.checkVaults()
+            // No vault found: said, and looked for again now and then (the owner, D-058).
+            CExactRow {
+                visible: VaultController.noVaultFound
+                gap: 6 * CScale.factor
+                Layout.alignment: Qt.AlignHCenter
+                CText {
+                    objectName: "primaryNotFound"
+                    text: qsTr("Your primary vault “%1” was not found.").arg(VaultController.vaultNameOf(VaultController.primaryVault, VaultController.vaultNamesRevision))
+                    textFormat: Text.PlainText
+                    color: CStyle.colours.textAlarm
+                }
+                PictureButton {
+                    objectName: "retryVaultsButton"
+                    text: "↻"
+                    Accessible.name: qsTr("Look again")
+                    CToolTip { visible: parent.hovered; text: qsTr("Look again") }
+                    onClicked: VaultController.checkVaults()
+                }
             }
-        }
-        BigButton {
-            objectName: "openExistingButton"
-            text: qsTr("Open an existing vault…")
-            Layout.fillWidth: true
-            onClicked: welcomePage.openVault()
-        }
-        BigButton {
-            objectName: "createNewButton"
-            text: qsTr("Create a new vault…")
-            Layout.fillWidth: true
-            onClicked: welcomePage.newVault()
+            BigButton {
+                objectName: "openExistingButton"
+                text: qsTr("Open an existing vault…")
+                Layout.fillWidth: true
+                onClicked: welcomePage.openVault()
+            }
+            BigButton {
+                objectName: "createNewButton"
+                text: qsTr("Create a new vault…")
+                Layout.fillWidth: true
+                onClicked: welcomePage.newVault()
+            }
         }
     }
 

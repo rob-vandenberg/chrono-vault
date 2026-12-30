@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultPage.qml 2.0.154
+// VaultPage.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: setEditAside(); the place Archive has a text of its own (D-091, D-092)
 // v2.0.151: On the Chrono Quick Library
 // v1.2.148: Empty Trash… on Trash in the sidebar; Delete Permanently… on any item (D-089)
@@ -168,6 +169,7 @@ Item {
     // An entry of the left column: its icon alone while collapsed, its name
     // then shown on hover (D-042).
     component SideEntry: CListRow {
+        id: entry
         display: vaultPage.collapsed ? T.AbstractButton.IconOnly : T.AbstractButton.TextBesideIcon
         CToolTip { visible: vaultPage.collapsed && parent.hovered; text: parent.text }
         Layout.fillWidth: true
@@ -185,11 +187,45 @@ Item {
         onPressed: sideKeys.forceActiveFocus(Qt.MouseFocusReason)
         // Collapsed, an entry is exactly as tall as expanded, and its icon
         // larger, centred in that height (the owner, D-049).
-        implicitHeight: entryMeasure.implicitHeight
+        implicitHeight: Math.max(entryMeasure.implicitHeight, breaks ? words.implicitHeight + 2 * padding : 0)
+        // Larger text: a name too long for the column goes on at a next line.
+        readonly property bool breaks: CScale.textGrowth > 1 && !vaultPage.collapsed && line.needs > availableWidth
+        contentItem: Item {
+            implicitWidth: CScale.textGrowth > 1 && !vaultPage.collapsed ? line.needs : line.implicitWidth
+            implicitHeight: line.implicitHeight
+            CIconText {
+                id: line
+                readonly property real needs: entry.iconSize + spacing + Math.ceil(CWindowTools.widthOf(entry.text, entry.font) * CScale.factor)
+                width: entry.breaks ? entry.iconSize : parent.width
+                height: parent.height
+                spacing: entry.spacing
+                mirrored: entry.mirrored
+                display: entry.breaks ? T.AbstractButton.IconOnly : entry.display
+                alignment: entry.display === T.AbstractButton.IconOnly ? Qt.AlignCenter : Qt.AlignLeft
+                icon: entry.icon
+                text: CMnemonics.escaped(entry.text)
+                font: entry.font
+                color: entry.enabled ? CStyle.colours.listText : CStyle.colours.textDisabled
+            }
+            CText {
+                id: words
+                visible: entry.breaks
+                x: entry.iconSize + line.spacing
+                width: parent.width - x
+                height: parent.height
+                verticalAlignment: Text.AlignVCenter
+                text: entry.text
+                textFormat: Text.PlainText
+                font: entry.font
+                color: line.color
+                wrapMode: Text.Wrap
+            }
+        }
         // Without the room of its count, which is known only later: an entry fills the column.
         implicitWidth: implicitContentWidth + 2 * padding
-        icon.width: vaultPage.collapsed ? vaultPage.collapsedIconSize : Math.round(16 * CScale.factor)
-        icon.height: vaultPage.collapsed ? vaultPage.collapsedIconSize : Math.round(16 * CScale.factor)
+        readonly property int iconSize: vaultPage.collapsed ? vaultPage.collapsedIconSize : Math.round(16 * CScale.factor)
+        icon.width: iconSize
+        icon.height: iconSize
         topPadding: vaultPage.collapsed ? Math.floor((implicitHeight - icon.height) / 2) : padding
         bottomPadding: vaultPage.collapsed ? Math.ceil((implicitHeight - icon.height) / 2) : padding
         // The number of items under it, with View > Show Item Counts (D-039):
@@ -212,6 +248,26 @@ Item {
             anchors.rightMargin: 10 * CScale.factor
             anchors.verticalCenter: parent.verticalCenter
         }
+    }
+    // The two buttons above the list while it shows the trash.
+    readonly property bool anyInTrash: VaultController.revision >= 0 && VaultController.items.countOf("trash") > 0
+    component RestoreAll: CButton {
+        objectName: "restoreAllButton"
+        text: qsTr("Restore all")
+        enabled: vaultPage.anyInTrash
+        onClicked: {
+            const ids = VaultController.trashedItems()
+            placeQuestion.ask(qsTr("Restore %1?").arg(qsTr("%n item(s)", "", ids.length)), function() {
+                vaultPage.chosenItemId = ""
+                VaultController.placeItems(ids, "trashed", false)
+            })
+        }
+    }
+    component EmptyTrash: CButton {
+        objectName: "emptyTrashButton"
+        text: qsTr("Empty Trash…")
+        enabled: vaultPage.anyInTrash
+        onClicked: vaultPage.emptyTrash()
     }
     readonly property int collapsedIconSize: Math.round(24 * CScale.factor)
     // An expanded entry, never shown: its height is every entry's height.
@@ -241,8 +297,8 @@ Item {
             Layout.fillWidth: vaultPage.collapsed
             text: heading.folded ? "▸" : "▾"
             opacity: 0.7
-            implicitWidth: 24 * CScale.factor
-            implicitHeight: 22 * CScale.factor
+            implicitWidth: 24 * CScale.textGrowth * CScale.factor
+            implicitHeight: (22 + CScale.moreLine) * CScale.factor
             onClicked: heading.foldToggled()
             CToolTip { visible: vaultPage.collapsed && parent.hovered; text: heading.title }
         }
@@ -251,6 +307,7 @@ Item {
             Layout.fillWidth: true
             text: heading.title
             font.bold: true
+            elide: Text.ElideRight
             opacity: 0.7
         }
     }
@@ -770,6 +827,8 @@ Item {
                                     text: VaultController.vaultName
                                     textFormat: Text.PlainText
                                     font.bold: true
+                                    wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
+                                    maximumLineCount: CScale.textGrowth > 1 ? 3 : 1
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -777,6 +836,7 @@ Item {
                                     objectName: "vaultPlace"
                                     text: VaultController.inCloud ? VaultController.storageName : qsTr("Local file")
                                     opacity: 0.7
+                                    wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
@@ -901,6 +961,8 @@ Item {
                         visible: VaultController.showTags && !VaultController.tagsFolded && !vaultPage.collapsed
                                  && vaultColumn.tagList.length === 0
                         text: qsTr("No tags yet.")
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
                         opacity: 0.6
                         Layout.leftMargin: 8 * CScale.factor
                     }
@@ -1144,28 +1206,21 @@ Item {
 
             // The Trash as a whole (D-062).
             CExactRow {
-                visible: vaultPage.inTrash
+                visible: vaultPage.inTrash && CScale.textGrowth <= 1
                 gap: 6 * CScale.factor
                 Layout.leftMargin: 13 * CScale.factor
-                readonly property bool any: VaultController.revision >= 0 && VaultController.items.countOf("trash") > 0
-                CButton {
-                    objectName: "restoreAllButton"
-                    text: qsTr("Restore all")
-                    enabled: parent.any
-                    onClicked: {
-                        const ids = VaultController.trashedItems()
-                        placeQuestion.ask(qsTr("Restore %1?").arg(qsTr("%n item(s)", "", ids.length)), function() {
-                            vaultPage.chosenItemId = ""
-                            VaultController.placeItems(ids, "trashed", false)
-                        })
-                    }
-                }
-                CButton {
-                    objectName: "emptyTrashButton"
-                    text: qsTr("Empty Trash…")
-                    enabled: parent.any
-                    onClicked: vaultPage.emptyTrash()
-                }
+                RestoreAll {}
+                EmptyTrash {}
+            }
+            // Larger text: below each other where they have no room beside each other.
+            Flow {
+                visible: vaultPage.inTrash && CScale.textGrowth > 1
+                spacing: 6 * CScale.factor
+                Layout.fillWidth: true
+                Layout.leftMargin: 13 * CScale.factor
+                Layout.rightMargin: 13 * CScale.factor
+                RestoreAll {}
+                EmptyTrash {}
             }
 
             ListView {

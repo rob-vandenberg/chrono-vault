@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// TemplateEditor.qml 2.0.151
+// TemplateEditor.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v0.8.121: The list of fields grows, Add a field right under it (D-082)
 // v0.8.120: Resized by the person, its own size kept (D-082)
@@ -39,6 +40,7 @@ DialogWindow {
     memoryName: "templateEditor"
     // Resized by the person, who finds it at that size again (D-082).
     fitsContent: false
+    spareHeight: fieldScroll.Layout.preferredHeight - Math.min(fieldScroll.Layout.preferredHeight, (80 + 2 * CScale.moreLine) * CScale.factor)
     title: templateId === "" ? qsTr("New template") : qsTr("Edit template")
     standardButtons: CStandardButton.Save | CStandardButton.Cancel
 
@@ -105,7 +107,7 @@ DialogWindow {
     // "Add a field" right under it (the owner, D-082).
     CExactColumn {
         gap: 16 * CScale.factor
-        Layout.preferredWidth: 520 * CScale.factor
+        Layout.preferredWidth: 520 * CScale.textGrowth * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
@@ -143,8 +145,8 @@ DialogWindow {
             Layout.fillWidth: true
             Layout.fillHeight: true
             // Opens as tall as its fields, within reason (D-082).
-            Layout.preferredHeight: Math.min(Math.max(fieldColumn.implicitHeight + topPadding + bottomPadding, 80 * CScale.factor),
-                                             360 * CScale.factor)
+            Layout.preferredHeight: Math.min(Math.max(fieldColumn.implicitHeight + topPadding + bottomPadding, (80 + 2 * CScale.moreLine) * CScale.factor),
+                                             (360 + 10 * CScale.moreLine) * CScale.factor)
             Layout.preferredWidth: fieldColumn.implicitWidth + leftPadding + rightPadding // never its own width, which the window would follow
             contentWidth: availableWidth
             clip: true

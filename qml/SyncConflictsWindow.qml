@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SyncConflictsWindow.qml 2.0.152
+// SyncConflictsWindow.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v0.8.128: The password dialog's action: retry (D-073)
@@ -93,7 +94,10 @@ DialogWindow {
     property var columnWidths: [80, 200, 120, 160]
     readonly property real cellPad: 6 * CScale.factor
     readonly property real tickWidth: 34 * CScale.factor
-    readonly property real whyWidth: Math.ceil(metrics.advanceWidth(qsTr("Why")) * CScale.factor) + 28 * CScale.factor
+    readonly property real whyWidth: {
+        metrics.font // asked again when the text changes size
+        return Math.ceil(metrics.advanceWidth(qsTr("Why")) * CScale.factor) + 28 * CScale.factor
+    }
     readonly property real barRoom: list.contentHeight > list.height ? 16 * CScale.factor : 0
     readonly property int freeWidth: Math.max(0, table.width - tickWidth - whyWidth - barRoom)
     onFreeWidthChanged: fitColumns()
@@ -159,6 +163,47 @@ DialogWindow {
             shares = read
             whatDragged = parts[4] === "1"
         }
+    }
+
+    // The buttons under the list; they stand in one row, and with larger text in as many as they need.
+    component UseLeft: CButton {
+        objectName: "useLeftButton"
+        text: qsTr("Use %1").arg(conflictsWindow.sides.left)
+        enabled: conflictsWindow.tickedCount > 0
+        onClicked: conflictsWindow.settle("left")
+    }
+    component UseRight: CButton {
+        objectName: "useRightButton"
+        text: qsTr("Use %1").arg(conflictsWindow.sides.right)
+        enabled: conflictsWindow.tickedCount > 0
+        onClicked: conflictsWindow.settle("right")
+    }
+    component RetrySync: CButton {
+        objectName: "retryButton"
+        text: qsTr("Retry sync")
+        enabled: conflictsWindow.everyTicked("canRetry")
+        onClicked: {
+            conflictsWindow.said = ""
+            VaultController.retryConflicts(conflictsWindow.tickedIds())
+        }
+    }
+    component KeepHere: CButton {
+        objectName: "keepHereButton"
+        text: qsTr("Keep here only")
+        enabled: conflictsWindow.everyTicked("canKeepHere")
+        onClicked: conflictsWindow.settle("keep")
+    }
+    component KeepBoth: CButton {
+        objectName: "keepBothButton"
+        text: qsTr("Keep both")
+        enabled: conflictsWindow.everyTicked("canKeepBoth")
+        onClicked: conflictsWindow.settle("both")
+    }
+    component InvertSelection: CButton {
+        objectName: "invertSelectionButton"
+        text: qsTr("Invert selection")
+        enabled: conflictsWindow.rows.length > 0
+        onClicked: conflictsWindow.setAll(null)
     }
 
     function refresh() {
@@ -233,7 +278,11 @@ DialogWindow {
         }
     }
 
-    FontMetrics { id: metrics; font: Application.font }
+    FontMetrics {
+        id: metrics
+        font: CScale.font
+        onFontChanged: Qt.callLater(conflictsWindow.fitColumns)
+    }
 
     component Why: CIconText {
         property string kind: "both"
@@ -482,62 +531,39 @@ DialogWindow {
         // D-082): which side to use; how to settle; Invert selection at the
         // right.
         CExactRow {
-            id: settleRow
+            visible: CScale.textGrowth <= 1
             gap: 8 * CScale.factor
             Layout.fillWidth: true
             readonly property real useWidth: Math.ceil(Math.max(useLeft.implicitWidth, useRight.implicitWidth))
             readonly property real settleWidth: Math.ceil(Math.max(retry.implicitWidth, keepHere.implicitWidth, keepBoth.implicitWidth))
-            CButton {
-                id: useLeft
-                Layout.preferredWidth: settleRow.useWidth
-                objectName: "useLeftButton"
-                text: qsTr("Use %1").arg(conflictsWindow.sides.left)
-                enabled: conflictsWindow.tickedCount > 0
-                onClicked: conflictsWindow.settle("left")
-            }
-            CButton {
-                id: useRight
-                Layout.preferredWidth: settleRow.useWidth
-                objectName: "useRightButton"
-                text: qsTr("Use %1").arg(conflictsWindow.sides.right)
-                enabled: conflictsWindow.tickedCount > 0
-                onClicked: conflictsWindow.settle("right")
-            }
+            UseLeft { id: useLeft; Layout.preferredWidth: parent.useWidth }
+            UseRight { id: useRight; Layout.preferredWidth: parent.useWidth }
             Item { Layout.preferredWidth: 16 * CScale.factor }
-            CButton {
-                id: retry
-                Layout.preferredWidth: settleRow.settleWidth
-                objectName: "retryButton"
-                text: qsTr("Retry sync")
-                enabled: conflictsWindow.everyTicked("canRetry")
-                onClicked: {
-                    conflictsWindow.said = ""
-                    VaultController.retryConflicts(conflictsWindow.tickedIds())
-                }
-            }
-            CButton {
-                id: keepHere
-                Layout.preferredWidth: settleRow.settleWidth
-                objectName: "keepHereButton"
-                text: qsTr("Keep here only")
-                enabled: conflictsWindow.everyTicked("canKeepHere")
-                onClicked: conflictsWindow.settle("keep")
-            }
-            CButton {
-                id: keepBoth
-                Layout.preferredWidth: settleRow.settleWidth
-                objectName: "keepBothButton"
-                text: qsTr("Keep both")
-                enabled: conflictsWindow.everyTicked("canKeepBoth")
-                onClicked: conflictsWindow.settle("both")
-            }
+            RetrySync { id: retry; Layout.preferredWidth: parent.settleWidth }
+            KeepHere { id: keepHere; Layout.preferredWidth: parent.settleWidth }
+            KeepBoth { id: keepBoth; Layout.preferredWidth: parent.settleWidth }
             Item { Layout.fillWidth: true }
-            CButton {
-                objectName: "invertSelectionButton"
-                text: qsTr("Invert selection")
-                enabled: conflictsWindow.rows.length > 0
-                onClicked: conflictsWindow.setAll(null)
-            }
+            InvertSelection {}
+        }
+        // Larger text: the buttons that have no room in the row go on at a next one.
+        Flow {
+            id: settleFlow
+            visible: CScale.textGrowth > 1
+            spacing: 8 * CScale.factor
+            Layout.fillWidth: true
+            readonly property real useWidth: Math.ceil(Math.max(useLeft.implicitWidth, useRight.implicitWidth))
+            readonly property real settleWidth: Math.ceil(Math.max(retry.implicitWidth, keepHere.implicitWidth, keepBoth.implicitWidth))
+            readonly property real needs: Math.ceil(2 * useWidth + 3 * settleWidth + invert.width + 7 * spacing + 16 * CScale.factor)
+            readonly property bool isBroken: needs > width - 1
+            UseLeft { width: settleFlow.useWidth }
+            UseRight { width: settleFlow.useWidth }
+            Item { visible: !settleFlow.isBroken; width: 16 * CScale.factor; height: 1 }
+            RetrySync { width: settleFlow.settleWidth }
+            KeepHere { width: settleFlow.settleWidth }
+            KeepBoth { width: settleFlow.settleWidth }
+            // One pixel less than there is: rounding never sends the last button to the next row.
+            Item { visible: !settleFlow.isBroken; width: Math.max(0, Math.floor(settleFlow.width - settleFlow.needs) - 1); height: 1 }
+            InvertSelection { id: invert; width: Math.ceil(implicitWidth) }
         }
         CText {
             objectName: "conflictsSaid"

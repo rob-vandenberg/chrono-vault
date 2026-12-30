@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=UI Theme Editor
+Comment=Make UI themes for the Chrono programs
+Exec=chrono-ui-theme-editor
+Icon=chrono-ui-theme-editor
+Terminal=false
+Categories=Development;
+StartupWMClass=chrono-ui-theme-editor

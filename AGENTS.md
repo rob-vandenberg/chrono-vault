@@ -52,7 +52,9 @@ file, `PROJECT-RULES.md`, `TODO.md` and `HANDOVER.md` (G-30). That is deliberate
 
 1. C++20, Qt 6, CMake (OR-6, D-002).
 2. The windows in **Qt Quick (QML)** on all five platforms: one window design for touch and mouse (D-003).
-3. Qt is the one library so far. Every further library (for example for encryption) is the owner's to approve (OR-6).
+3. Qt is the first approved library, the Chrono Quick Library the second (D-090): the program's own copy stands in
+   `chrono-quick-library/`, a published version as it is, never changed by hand. Every further library is
+   the owner's to approve (OR-6).
 4. Windows 10 and newer, Linux (Debian and Red Hat families, X11 and Wayland), macOS, Android and iOS (D-001).
    **Linux and Windows are developed first**; the other three come later, and every design decision keeps them in
    mind (D-009).

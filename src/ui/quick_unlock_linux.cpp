@@ -14,6 +14,7 @@
 //
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
+#include "own_bus_linux.h"
 #include "quick_unlock.h"
 
 #include <QCoreApplication>
@@ -34,9 +35,10 @@
 #include <unistd.h>
 
 // --- Version ------------------------------------------------------------
-// quick_unlock_linux.cpp 0.8.132
+// quick_unlock_linux.cpp 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: What asks the message bus in another thread has its own connection, so two answers at once never damage the memory
 // v0.8.132: The keyring's search attributes registered for D-Bus, so the key is always found
 // v0.0.23: Initial release (D-038)
 
@@ -101,15 +103,17 @@ public:
 
     [[nodiscard]] bool available() const override
     {
+        const OwnBus own(QDBusConnection::SystemBus);
+        const QDBusConnection& bus = own.connection();
         QDBusInterface manager(fprint, QStringLiteral("/net/reactivated/Fprint/Manager"),
-                               QStringLiteral("net.reactivated.Fprint.Manager"), QDBusConnection::systemBus());
+                               QStringLiteral("net.reactivated.Fprint.Manager"), bus);
         manager.setTimeout(3000);
         const QDBusReply<QDBusObjectPath> device = manager.call(QStringLiteral("GetDefaultDevice"));
         if (!device.isValid()) {
             return false;
         }
         QDBusInterface reader(fprint, device.value().path(), QStringLiteral("net.reactivated.Fprint.Device"),
-                              QDBusConnection::systemBus());
+                              bus);
         reader.setTimeout(3000);
         const QDBusReply<QStringList> fingers = reader.call(QStringLiteral("ListEnrolledFingers"), userName());
         return fingers.isValid() && !fingers.value().isEmpty();
@@ -227,8 +231,10 @@ private:
     // True when no key for the vault is left in the keyring afterwards.
     static bool removeFromKeyring(const QString& vault)
     {
+        OwnBus own(QDBusConnection::SessionBus);
+        const QDBusConnection& bus = own.connection();
         QDBusInterface service(secrets, secretsPath, QStringLiteral("org.freedesktop.Secret.Service"),
-                               QDBusConnection::sessionBus());
+                               bus);
         service.setTimeout(30000);
         const auto search = [&service, &vault]() {
             QList<QDBusObjectPath> all;
@@ -243,11 +249,11 @@ private:
         };
         auto [items, locked] = search();
         if (!locked.isEmpty()) {
-            unlockAll(locked); // a locked item cannot be deleted
+            unlockAll(own, locked); // a locked item cannot be deleted
         }
         for (const QDBusObjectPath& item : std::as_const(items)) {
             QDBusInterface one(secrets, item.path(), QStringLiteral("org.freedesktop.Secret.Item"),
-                               QDBusConnection::sessionBus());
+                               bus);
             one.call(QStringLiteral("Delete"));
         }
         return search().first.isEmpty();
@@ -259,10 +265,10 @@ private:
     }
 
     // A plain session: the secret passes over the session's own bus only.
-    static QDBusObjectPath openSession()
+    static QDBusObjectPath openSession(const QDBusConnection& bus)
     {
         QDBusInterface service(secrets, secretsPath, QStringLiteral("org.freedesktop.Secret.Service"),
-                               QDBusConnection::sessionBus());
+                               bus);
         const QDBusMessage reply = service.call(QStringLiteral("OpenSession"), QStringLiteral("plain"),
                                                 QVariant::fromValue(QDBusVariant(QString())));
         if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().size() != 2) {
@@ -273,10 +279,11 @@ private:
 
     // Unlocks the keyring's items or collection when locked; the desktop may
     // ask for the login password then.
-    static void unlockAll(const QList<QDBusObjectPath>& objects)
+    static void unlockAll(OwnBus& own, const QList<QDBusObjectPath>& objects)
     {
+        const QDBusConnection& bus = own.connection();
         QDBusInterface service(secrets, secretsPath, QStringLiteral("org.freedesktop.Secret.Service"),
-                               QDBusConnection::sessionBus());
+                               bus);
         service.setTimeout(120000);
         const QDBusMessage reply = service.call(QStringLiteral("Unlock"), QVariant::fromValue(objects));
         if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().size() != 2) {
@@ -284,8 +291,9 @@ private:
         }
         const auto prompt = qvariant_cast<QDBusObjectPath>(reply.arguments().at(1));
         if (prompt.path() != QLatin1String("/")) {
+            own.keepOpen();
             QDBusInterface asking(secrets, prompt.path(), QStringLiteral("org.freedesktop.Secret.Prompt"),
-                                  QDBusConnection::sessionBus());
+                                  bus);
             asking.setTimeout(120000);
             asking.call(QStringLiteral("Prompt"), QString());
         }
@@ -293,13 +301,15 @@ private:
 
     static bool keep(const QString& vault, const QByteArray& secret)
     {
-        const QDBusObjectPath session = openSession();
+        OwnBus own(QDBusConnection::SessionBus);
+        const QDBusConnection& bus = own.connection();
+        const QDBusObjectPath session = openSession(bus);
         if (session.path().isEmpty()) {
             return false;
         }
-        unlockAll({QDBusObjectPath(defaultCollection)});
+        unlockAll(own, {QDBusObjectPath(defaultCollection)});
         QDBusInterface collection(secrets, defaultCollection, QStringLiteral("org.freedesktop.Secret.Collection"),
-                                  QDBusConnection::sessionBus());
+                                  bus);
         collection.setTimeout(30000);
         const QVariantMap properties{
             {QStringLiteral("org.freedesktop.Secret.Item.Label"), QStringLiteral("Chrono Vault: %1").arg(vault)},
@@ -316,12 +326,14 @@ private:
     // the setup stays (D-038).
     static std::pair<Result, QByteArray> find(const QString& vault)
     {
-        const QDBusObjectPath session = openSession();
+        OwnBus own(QDBusConnection::SessionBus);
+        const QDBusConnection& bus = own.connection();
+        const QDBusObjectPath session = openSession(bus);
         if (session.path().isEmpty()) {
             return {Result::Unavailable, {}};
         }
         QDBusInterface service(secrets, secretsPath, QStringLiteral("org.freedesktop.Secret.Service"),
-                               QDBusConnection::sessionBus());
+                               bus);
         service.setTimeout(30000);
         const QDBusMessage found = service.call(QStringLiteral("SearchItems"), QVariant::fromValue(attributes(vault)));
         if (found.type() != QDBusMessage::ReplyMessage || found.arguments().size() != 2) {
@@ -333,7 +345,7 @@ private:
             return {Result::NoKey, {}};
         }
         if (!locked.isEmpty()) {
-            unlockAll(locked);
+            unlockAll(own, locked);
             items += locked;
         }
         const QDBusMessage reply = service.call(QStringLiteral("GetSecrets"), QVariant::fromValue(items),

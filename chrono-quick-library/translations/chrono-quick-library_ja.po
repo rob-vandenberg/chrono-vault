@@ -1,0 +1,1262 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Qt-Contexts: true\n"
+"Project-Id-Version: chrono-quick-library\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, qt-format
+msgctxt "CAboutBox|"
+msgid "About %1"
+msgstr "%1 について"
+
+msgctxt "CAboutBox|"
+msgid "License"
+msgstr "ライセンス"
+
+msgctxt "CAboutBox|"
+msgid "Check for Update"
+msgstr "更新を確認"
+
+msgctxt "CColourPicker|"
+msgid "Choose color"
+msgstr "色の選択"
+
+#, qt-format
+msgctxt "CColourPicker|"
+msgid "Cursor at %1, %2\nPress ESC to cancel"
+msgstr "カーソル位置 %1, %2\nESC キーでキャンセル"
+
+msgctxt "CColourPicker|"
+msgid "&Basic colors"
+msgstr "基本色(&B)"
+
+msgctxt "CColourPicker|"
+msgid "Basic colors"
+msgstr "基本色"
+
+msgctxt "CColourPicker|"
+msgid "&Pick Screen Color"
+msgstr "画面の色を選択(&P)"
+
+msgctxt "CColourPicker|"
+msgid "&Custom colors"
+msgstr "カスタムカラー(&C)"
+
+msgctxt "CColourPicker|"
+msgid "Custom colors"
+msgstr "カスタムカラー"
+
+msgctxt "CColourPicker|"
+msgid "&Add to Custom Colors"
+msgstr "カスタムカラーに追加(&A)"
+
+msgctxt "CColourPicker|"
+msgid "Hue and saturation"
+msgstr "色相と彩度"
+
+msgctxt "CColourPicker|"
+msgid "Value"
+msgstr "明度"
+
+msgctxt "CColourPicker|"
+msgid "New and old color"
+msgstr "新しい色と元の色"
+
+msgctxt "CColourPicker|"
+msgid "Click to go back to the old color"
+msgstr "クリックすると元の色に戻ります"
+
+msgctxt "CColourPicker|"
+msgid "Hu&e:"
+msgstr "色相(&E):"
+
+msgctxt "CColourPicker|"
+msgid "&Red:"
+msgstr "赤(&R):"
+
+msgctxt "CColourPicker|"
+msgid "&Sat:"
+msgstr "彩度(&S):"
+
+msgctxt "CColourPicker|"
+msgid "&Green:"
+msgstr "緑(&G):"
+
+msgctxt "CColourPicker|"
+msgid "&Val:"
+msgstr "明度(&V):"
+
+msgctxt "CColourPicker|"
+msgid "Bl&ue:"
+msgstr "青(&U):"
+
+msgctxt "CColourPicker|"
+msgid "A&lpha channel:"
+msgstr "アルファチャンネル(&L):"
+
+msgctxt "CColourPicker|"
+msgid "&HTML:"
+msgstr "&HTML:"
+
+msgctxt "CFileDialog|"
+msgid "All files (*)"
+msgstr "すべてのファイル(*)"
+
+msgctxt "CFileDialog|"
+msgid "Save file"
+msgstr "ファイルを保存"
+
+msgctxt "CFileDialog|"
+msgid "Choose folder"
+msgstr "フォルダーを選択"
+
+msgctxt "CFileDialog|"
+msgid "Open file"
+msgstr "ファイルを開く"
+
+msgctxt "CFileDialog|"
+msgid "Open files"
+msgstr "ファイルを開く"
+
+msgctxt "CFileDialog|"
+msgid "Choose"
+msgstr "選択"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The folder %1 isn't there."
+msgstr "フォルダー %1 はありません。"
+
+msgctxt "CFileDialog|"
+msgid "A file can't have this name."
+msgstr "この名前はファイルに使えません。"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The file %1 isn't there."
+msgstr "ファイル %1 はありません。"
+
+msgctxt "CFileDialog|"
+msgid "Back"
+msgstr "戻る"
+
+msgctxt "CFileDialog|"
+msgid "Forward"
+msgstr "進む"
+
+msgctxt "CFileDialog|"
+msgid "One folder up"
+msgstr "1 つ上のフォルダーへ"
+
+msgctxt "CFileDialog|"
+msgid "Folder"
+msgstr "フォルダー"
+
+msgctxt "CFileDialog|"
+msgid "New folder"
+msgstr "新しいフォルダー"
+
+msgctxt "CFileDialog|"
+msgid "Places"
+msgstr "場所"
+
+msgctxt "CFileDialog|"
+msgid "This folder can't be read."
+msgstr "このフォルダーは読み取れません。"
+
+msgctxt "CFileDialog|"
+msgid "Nothing to show here"
+msgstr "表示するものはありません"
+
+msgctxt "CFileDialog|"
+msgid "Files"
+msgstr "ファイル"
+
+msgctxt "CFileDialog|"
+msgid "Name"
+msgstr "名前"
+
+msgctxt "CFileDialog|"
+msgid "Date modified"
+msgstr "更新日時"
+
+msgctxt "CFileDialog|"
+msgid "Size"
+msgstr "サイズ"
+
+msgctxt "CFileDialog|"
+msgid "Type"
+msgstr "種類"
+
+msgctxt "CFileDialog|"
+msgid "Folder:"
+msgstr "フォルダー:"
+
+msgctxt "CFileDialog|"
+msgid "File name:"
+msgstr "ファイル名:"
+
+msgctxt "CFileDialog|"
+msgid "File name"
+msgstr "ファイル名"
+
+msgctxt "CFileDialog|"
+msgid "Files of type:"
+msgstr "ファイルの種類:"
+
+msgctxt "CFileDialog|"
+msgid "Files of type"
+msgstr "ファイルの種類"
+
+msgctxt "CFileDialog|"
+msgid "Show hidden files"
+msgstr "隠しファイルを表示"
+
+msgctxt "CFileDialog|"
+msgid "Replace the file?"
+msgstr "ファイルを置き換えますか?"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "There is already a file \"%1\". Its content is lost when you replace it."
+msgstr "ファイル「%1」は既にあります。置き換えると、その内容は失われます。"
+
+msgctxt "CFileDialog|"
+msgid "Replace"
+msgstr "置き換え"
+
+msgctxt "CFileDialog|"
+msgid "The name of the new folder:"
+msgstr "新しいフォルダーの名前:"
+
+msgctxt "CGeneralSection|"
+msgid "All settings are deleted, and the program starts again."
+msgstr "すべての設定が削除され、プログラムが再起動します。"
+
+msgctxt "CGeneralSection|"
+msgid "General"
+msgstr "全般"
+
+msgctxt "CGeneralSection|"
+msgid "Language"
+msgstr "言語"
+
+msgctxt "CGeneralSection|"
+msgid "User-interface theme"
+msgstr "ユーザーインターフェイスのテーマ"
+
+msgctxt "CGeneralSection|"
+msgid "Light"
+msgstr "ライト"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast light"
+msgstr "ハイコントラスト (ライト)"
+
+msgctxt "CGeneralSection|"
+msgid "Dark"
+msgstr "ダーク"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast dark"
+msgstr "ハイコントラスト (ダーク)"
+
+msgctxt "CGeneralSection|"
+msgid "Follow the system"
+msgstr "システムに従う"
+
+msgctxt "CGeneralSection|"
+msgid "Custom"
+msgstr "カスタム"
+
+msgctxt "CGeneralSection|"
+msgid "Import Theme..."
+msgstr "テーマをインポート..."
+
+msgctxt "CGeneralSection|"
+msgid "User-interface scaling"
+msgstr "ユーザーインターフェイスの拡大率"
+
+msgctxt "CGeneralSection|"
+msgid "Font scaling"
+msgstr "フォントの拡大率"
+
+msgctxt "CGeneralSection|"
+msgid "%1 point"
+msgstr "%1 ポイント"
+
+msgctxt "CGeneralSection|"
+msgid "%1 points"
+msgstr "%1 ポイント"
+
+msgctxt "CGeneralSection|"
+msgid "Check for updates"
+msgstr "更新の確認"
+
+msgctxt "CGeneralSection|"
+msgid "Daily"
+msgstr "毎日"
+
+msgctxt "CGeneralSection|"
+msgid "Weekly"
+msgstr "毎週"
+
+msgctxt "CGeneralSection|"
+msgid "Monthly"
+msgstr "毎月"
+
+msgctxt "CGeneralSection|"
+msgid "Quarterly"
+msgstr "四半期ごと"
+
+msgctxt "CGeneralSection|"
+msgid "Never"
+msgstr "しない"
+
+msgctxt "CGeneralSection|"
+msgid "Check Now"
+msgstr "今すぐ確認"
+
+msgctxt "CGeneralSection|"
+msgid "Factory reset"
+msgstr "初期化"
+
+msgctxt "CGeneralSection|"
+msgid "Delete All Settings"
+msgstr "すべての設定を削除"
+
+msgctxt "CGeneralSection|"
+msgid "Reset"
+msgstr "リセット"
+
+msgctxt "CGeneralSection|"
+msgid "Export First..."
+msgstr "先にエクスポート..."
+
+#, qt-format
+msgctxt "CGeneralSection|"
+msgid "The imported colors can't be saved in the file %1. They are still shown."
+msgstr "インポートした色をファイル %1 に保存できません。色は表示されたままです。"
+
+msgctxt "CImportExport|"
+msgid "Import"
+msgstr "インポート"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%1 You can import these parts:"
+msgstr "%1次の部分をインポートできます:"
+
+msgctxt "CImportExport|"
+msgid "Not imported:"
+msgstr "インポートされなかったもの:"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n setting(s) in the file can't be used here and are skipped."
+msgid_plural "%n setting(s) in the file can't be used here and are skipped."
+msgstr[0] "ファイル内の %n 個の設定はここでは使用できないため、スキップされます。"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n shortcut(s) in the file can't be used here and are skipped."
+msgid_plural "%n shortcut(s) in the file can't be used here and are skipped."
+msgstr[0] "ファイル内の %n 個のショートカットはここでは使用できないため、スキップされます。"
+
+msgctxt "CImportExport|"
+msgid "Import from..."
+msgstr "インポート元..."
+
+msgctxt "CImportExport|"
+msgid "Settings, themes and shortcuts (*.json *.jsonc *.xml)"
+msgstr "設定、テーマ、ショートカット (*.json *.jsonc *.xml)"
+
+msgctxt "CImportExport|"
+msgid "All files (*)"
+msgstr "すべてのファイル(*)"
+
+msgctxt "CImportExport|"
+msgid "Export"
+msgstr "エクスポート"
+
+msgctxt "CImportExport|"
+msgid "Choose what you want to export:"
+msgstr "エクスポートするものを選んでください:"
+
+msgctxt "CImportExport|"
+msgid "Export..."
+msgstr "エクスポート..."
+
+msgctxt "CImportExport|"
+msgid "Export to..."
+msgstr "エクスポート先..."
+
+msgctxt "CImportExport|"
+msgid "Export files (*.json)"
+msgstr "エクスポートファイル (*.json)"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "The file can't be written.\n\n%1: %2"
+msgstr "ファイルに書き込めません。\n\n%1: %2"
+
+msgctxt "CImportExport|"
+msgid "Overwrite"
+msgstr "上書き"
+
+msgctxt "CImportExport|"
+msgid "Merge"
+msgstr "結合"
+
+msgctxt "CImportExport|"
+msgid "Rename"
+msgstr "名前の変更"
+
+msgctxt "CKeyQuestion|"
+msgid "Press the new key"
+msgstr "新しいキーを押してください"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Press a key for \"%1\""
+msgstr "「%1」のキーを押してください"
+
+msgctxt "CKeyQuestion|"
+msgid "You can also press two keys in a row."
+msgstr "2 つのキーを続けて押すこともできます。"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to %1!"
+msgstr "このキーは既に %1 に割り当てられています!"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to %2!"
+msgstr "%1 は既に %2 に割り当てられています!"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Multiple keys that start with %1 have been assigned to"
+msgstr "%1 で始まる複数のキーが次に割り当てられています:"
+
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to"
+msgstr "このキーは既に次に割り当てられています:"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to"
+msgstr "%1 は既に次に割り当てられています:"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign it to %1?"
+msgstr "本当に %1 に割り当て直しますか?"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign %1 to %2?"
+msgstr "本当に %1 を %2 に割り当て直しますか?"
+
+msgctxt "CKeyQuestion|"
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Restore Keyboard shortcuts"
+msgstr "キーボードショートカットを元に戻す"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "This resets ALL keyboard shortcuts to their defaults, not just those on the current page."
+msgstr "現在のページだけでなく、すべてのキーボードショートカットを既定値に戻します。"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "no key"
+msgstr "キーなし"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Remove %1 from %2"
+msgstr "%2 から %1 を削除"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Add a key to %1"
+msgstr "%1 にキーを追加"
+
+msgctxt "CPartsDialog|"
+msgid "Activate theme after import"
+msgstr "インポート後にテーマを有効にする"
+
+msgctxt "CPartsDialog|"
+msgid "Preview"
+msgstr "プレビュー"
+
+#, qt-format
+msgctxt "CPreferencesWindow|"
+msgid "%1 - Preferences"
+msgstr "%1 - 環境設定"
+
+msgctxt "CPreferencesWindow|"
+msgid "Save the changes to the preferences?"
+msgstr "設定の変更を保存しますか?"
+
+msgctxt "CPreferencesWindow|"
+msgid "Import settings, themes and shortcuts from a file."
+msgstr "設定、テーマ、ショートカットをファイルからインポートします。"
+
+msgctxt "CPreferencesWindow|"
+msgid "Export settings, themes and shortcuts to a file."
+msgstr "設定、テーマ、ショートカットをファイルにエクスポートします。"
+
+msgctxt "CPreviewPanel|"
+msgid "Details"
+msgstr "詳細"
+
+msgctxt "CRegionalFormats|"
+msgid "AM"
+msgstr "午前"
+
+msgctxt "CRegionalFormats|"
+msgid "PM"
+msgstr "午後"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Regional Formats"
+msgstr "地域の書式"
+
+#, qt-format
+msgctxt "CRegionalFormatsSection|"
+msgid "Example: %1"
+msgstr "例: %1"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Follow the system"
+msgstr "システムに従う"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Date"
+msgstr "日付"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Short date"
+msgstr "短い日付"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Order"
+msgstr "順序"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-YYYY"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "MM-DD-YYYY"
+msgstr "MM-DD-YYYY"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "YYYY-MM-DD"
+msgstr "YYYY-MM-DD"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Custom"
+msgstr "カスタム"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Format"
+msgstr "書式"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Separator"
+msgstr "区切り文字"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Long date"
+msgstr "長い日付"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Time"
+msgstr "時間"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "12-hour clock"
+msgstr "12 時間制"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "24-hour clock"
+msgstr "24 時間制"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Numbers"
+msgstr "数値"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Thousands separator"
+msgstr "桁区切り記号"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Decimal separator"
+msgstr "小数点記号"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency"
+msgstr "通貨"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency position"
+msgstr "通貨記号の位置"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Before"
+msgstr "前"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "After"
+msgstr "後"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Space between currency and number"
+msgstr "通貨と数値の間にスペース"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "First day of the week"
+msgstr "週の最初の曜日"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Saturday"
+msgstr "土曜日"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Sunday"
+msgstr "日曜日"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Monday"
+msgstr "月曜日"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Measurement system"
+msgstr "単位系"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Metric system"
+msgstr "メートル法"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Imperial system"
+msgstr "ヤード・ポンド法"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Temperature"
+msgstr "温度"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Celsius"
+msgstr "摂氏"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Fahrenheit"
+msgstr "華氏"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Kelvin"
+msgstr "ケルビン"
+
+msgctxt "CSearchField|"
+msgid "Search"
+msgstr "検索"
+
+msgctxt "CSearchField|"
+msgid "Clear"
+msgstr "クリア"
+
+msgctxt "CSectionsWindow|"
+msgid "Nothing found"
+msgstr "見つかりませんでした"
+
+msgctxt "CSettingsWindow|"
+msgid "Save the changes?"
+msgstr "変更を保存しますか?"
+
+msgctxt "CSettingsWindow|"
+msgid "Import..."
+msgstr "インポート..."
+
+msgctxt "CSettingsWindow|"
+msgid "Export..."
+msgstr "エクスポート..."
+
+msgctxt "CSettingsWindow|"
+msgid "Restore Defaults"
+msgstr "既定値に戻す"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore defaults"
+msgstr "既定値に戻す"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore the default values on this page?"
+msgstr "このページの値を既定値に戻しますか?"
+
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid "The settings can't be saved in the file %1. They stay in use until the program ends."
+msgstr "設定をファイル %1 に保存できません。プログラムが終了するまでは使用されます。"
+
+msgctxt "CSettingsWindow|"
+msgid "Unsaved changes"
+msgstr "保存されていない変更"
+
+msgctxt "CSettingsWindow|"
+msgid "Discard"
+msgstr "変更を破棄"
+
+msgctxt "CSettingsWindow|"
+msgid "Save"
+msgstr "保存"
+
+#, qt-format
+msgctxt "CShortcutsWindow|"
+msgid "%1 - Keyboard Shortcuts"
+msgstr "%1 - キーボードショートカット"
+
+msgctxt "CShortcutsWindow|"
+msgid "Save the changes you made in Keyboard Shortcuts?"
+msgstr "キーボードショートカットで行った変更を保存しますか?"
+
+msgctxt "CShortcutsWindow|"
+msgid "Import keyboard shortcuts"
+msgstr "キーボードショートカットをインポート"
+
+msgctxt "CShortcutsWindow|"
+msgid "Export all keyboard shortcuts to a file"
+msgstr "すべてのキーボードショートカットをファイルにエクスポート"
+
+msgctxt "CTextMenu|"
+msgid "Cut"
+msgstr "切り取り"
+
+msgctxt "CTextMenu|"
+msgid "Copy"
+msgstr "コピー"
+
+msgctxt "CTextMenu|"
+msgid "Paste"
+msgstr "貼り付け"
+
+msgctxt "CTextMenu|"
+msgid "Select All"
+msgstr "すべて選択"
+
+msgctxt "CUpdateSteps|"
+msgid "Skip This Update"
+msgstr "このアップデートをスキップ"
+
+msgctxt "CUpdateSteps|"
+msgid "Update"
+msgstr "アップデート"
+
+msgctxt "CUpdateSteps|"
+msgid "Stop"
+msgstr "停止"
+
+msgctxt "CUpdateSteps|"
+msgid "Install"
+msgstr "インストール"
+
+msgctxt "CUpdateSteps|"
+msgid "Restart"
+msgstr "再起動"
+
+msgctxt "CUpdateSteps|"
+msgid "Later"
+msgstr "後で"
+
+msgctxt "CUpdateSteps|"
+msgid "Close"
+msgstr "閉じる"
+
+msgctxt "CUpdateSteps|"
+msgid "Downloading update"
+msgstr "アップデートをダウンロード中"
+
+msgctxt "CUpdateSteps|"
+msgid "Update downloaded"
+msgstr "更新をダウンロードしました"
+
+msgctxt "CUpdateSteps|"
+msgid "Installing update"
+msgstr "アップデートをインストール中"
+
+msgctxt "CUpdateSteps|"
+msgid "Update complete"
+msgstr "アップデートが完了しました"
+
+msgctxt "CUpdateSteps|"
+msgid "Update available"
+msgstr "更新があります"
+
+msgctxt "CUpdateSteps|"
+msgid "Installation cancelled"
+msgstr "インストールをキャンセルしました"
+
+msgctxt "CUpdateSteps|"
+msgid "The installation has been cancelled.\nThe update has not been installed."
+msgstr "インストールをキャンセルしました。\nアップデートはインストールされていません。"
+
+msgctxt "CUpdateSteps|"
+msgid "Download stopped"
+msgstr "ダウンロードを停止しました"
+
+msgctxt "CUpdateSteps|"
+msgid "The download has been stopped.\nThe partially downloaded file has been removed."
+msgstr "ダウンロードを停止しました。\n途中までダウンロードしたファイルは削除されました。"
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "What is new in version %1 (on GitHub)"
+msgstr "バージョン %1 の新機能 (GitHub)"
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "Saved in %1"
+msgstr "%1 に保存しました"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings of %1"
+msgstr "%1 の設定"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts of %1"
+msgstr "%1 のキーボードショートカット"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1: the file %2 can't be written"
+msgstr "%1: ファイル %2 に書き込めません"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User-interface theme"
+msgstr "ユーザーインターフェイスのテーマ"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor theme"
+msgstr "テキストのテーマ"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor themes"
+msgstr "テキストのテーマ"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User Defined Languages"
+msgstr "ユーザー定義言語"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings"
+msgstr "設定"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The file can't be read.\n\n%1"
+msgstr "ファイルを読み取れません。\n\n%1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has nothing that %1 can import, or it is damaged.\n\n%2"
+msgstr "このファイルには %1 がインポートできるものがないか、ファイルが壊れています。\n\n%2"
+
+#. The name of a file: program and date.
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "There is already a file \"%1\"."
+msgstr "ファイル「%1」はすでにあります。"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "The file has:"
+msgstr "ファイルの内容:"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "It isn't a file of a Chrono program, or it can't be read, so nothing can be added to it."
+msgstr "Chrono プログラムのファイルではないか、読み取れないため、何も追加できません。"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "You export:"
+msgstr "エクスポートするもの:"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Merge adds what you export to the file, in the place of the same parts. Everything else in the file stays."
+msgstr "「結合」は、エクスポートするものをファイルに追加し、同じ部分は置き換えます。ファイルのほかの内容はそのまま残ります。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|names of programs"
+msgid "%1 and %2"
+msgstr "%1と%2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The settings and keyboard shortcuts of %1 in it can't be used in %2."
+msgstr "このファイルにある %1 の設定とキーボードショートカットは %2 では使えません。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor themes can't be used in %1."
+msgstr "テキストのテーマは %1 では使えません。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings, keyboard shortcuts and editor themes can't be used in %1."
+msgstr "設定、キーボードショートカット、テキストのテーマは %1 では使えません。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and keyboard shortcuts can't be used in %1."
+msgstr "設定とキーボードショートカットは %1 では使えません。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and editor themes can't be used in %1."
+msgstr "設定とテキストのテーマは %1 では使えません。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts and editor themes can't be used in %1."
+msgstr "キーボードショートカットとテキストのテーマは %1 では使えません。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings can't be used in %1."
+msgstr "設定は %1 では使えません。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts can't be used in %1."
+msgstr "キーボードショートカットは %1 では使えません。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor theme can't be used in %1."
+msgstr "テキストのテーマは %1 では使えません。"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for VS Code."
+msgstr "これは VS Code のテーマです。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for %1."
+msgstr "これは %1 のテーマです。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has the keyboard shortcuts of %1."
+msgstr "このファイルには %1 のキーボードショートカットがあります。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has user defined languages of %1."
+msgstr "このファイルには %1 のユーザー定義言語があります。"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by a Chrono program."
+msgstr "このファイルは Chrono プログラムで作成されました。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by %1."
+msgstr "このファイルは %1 で作成されました。"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its User Defined Languages can't be used in %1."
+msgstr "ユーザー定義言語は %1 では使えません。"
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Home"
+msgstr "ホーム"
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Computer"
+msgstr "コンピューター"
+
+#, qt-format
+msgctxt "chrono_quick::CFiles|"
+msgid "There is already a file or folder \"%1\"."
+msgstr "ファイルまたはフォルダー「%1」は既にあります。"
+
+msgctxt "chrono_quick::CFiles|"
+msgid "The folder can't be made here."
+msgstr "ここにはフォルダーを作成できません。"
+
+msgctxt "chrono_quick::CFolderModel|"
+msgid "Folder"
+msgstr "フォルダー"
+
+msgctxt "chrono_quick::CShortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already used by %2."
+msgstr "%1 は既に %2 で使われています。"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already a key of this command."
+msgstr "%1 は既にこのコマンドのキーです。"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "The %1 key is reserved and cannot be assigned."
+msgstr "%1 キーは予約されているため割り当てられません。"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 and %2 more"
+msgstr "%1 ほか %2 件"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is the first key of %2."
+msgstr "%1 は %2 の最初のキーです。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 is available. You have version %2."
+msgstr "バージョン %1 が利用できます。現在のバージョンは %2 です。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 was downloaded and verified."
+msgstr "バージョン %1 をダウンロードして検証しました。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "Looking for a newer version…"
+msgstr "新しいバージョンを確認しています…"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub did not answer the question (error %1). Try again later."
+msgstr "GitHub が問い合わせに応答しませんでした (エラー %1)。後でもう一度お試しください。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached: the answer was not GitHub's. Try again later."
+msgstr "GitHub に接続できませんでした。GitHub 以外からの応答でした。後でもう一度お試しください。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached. Is this computer connected to the internet?"
+msgstr "GitHub に接続できませんでした。このコンピューターはインターネットに接続されていますか？"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "You have the newest version, %1."
+msgstr "最新のバージョン %1 を使用しています。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved in %1. Choose Update to try again."
+msgstr "アップデートを %1 に保存できませんでした。もう一度試すには「アップデート」を選んでください。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Downloading version %1"
+msgstr "バージョン %1 をダウンロード中"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete: the update could not be written, so check the free space in your Downloads folder. Nothing was installed. Choose Update to try again."
+msgstr "ダウンロードが完了しませんでした: アップデートを書き込めなかったため、ダウンロードフォルダーの空き容量を確認してください。何もインストールされていません。もう一度試すには「アップデート」を選んでください。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete. Nothing was installed. Choose Update to try again."
+msgstr "ダウンロードが完了しませんでした。何もインストールされていません。もう一度試すには「アップデート」を選んでください。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The downloaded file does not match GitHub's fingerprint, so it was not kept and nothing was installed."
+msgstr "ダウンロードしたファイルが GitHub のフィンガープリントと一致しないため、保存せず、何もインストールしていません。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved. Nothing was installed. Choose Update to try again."
+msgstr "アップデートを保存できませんでした。何もインストールされていません。もう一度試すには「アップデート」を選んでください。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update has changed since it was checked, so it was not installed. Choose Update to download it again."
+msgstr "確認後にアップデートが変更されたため、インストールしていません。もう一度ダウンロードするには「アップデート」を選んでください。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The setup could not be started. It is still in its folder; choose Install to try again."
+msgstr "セットアップを起動できませんでした。更新はフォルダーに残っています。もう一度試すには「インストール」を選択してください。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This system's software installer could not be reached: %1. Choose Install to try again."
+msgstr "このシステムのソフトウェアインストーラーに接続できませんでした：%1。もう一度試すには「インストール」を選択してください。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Installing version %1."
+msgstr "バージョン %1 をインストール中です。"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed. Choose Install to try again."
+msgstr "アップデートはインストールされませんでした。もう一度試すには「インストール」を選んでください。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed: %1. Choose Install to try again."
+msgstr "アップデートはインストールされませんでした: %1。もう一度試すには「インストール」を選んでください。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 has been installed.\nRestart to use the new version."
+msgstr "バージョン %1 をインストールしました。\n新しいバージョンを使うには再起動してください。"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This copy was not installed from a package, so it cannot update itself. It is version %1."
+msgstr "このコピーはパッケージからインストールされていないため、自動でアップデートできません。バージョン %1 です。"
+
+msgctxt "CWebReader|"
+msgid "This is not the address of a website."
+msgstr "これはウェブサイトのアドレスではありません。"
+
+msgctxt "CWebReader|"
+msgid "The request can't be sent like this."
+msgstr "このリクエストはこのままでは送信できません。"
+
+msgctxt "CWebReader|"
+msgid "The website was not found. Check the address and the internet connection."
+msgstr "ウェブサイトが見つかりませんでした。アドレスとインターネット接続を確認してください。"
+
+msgctxt "CWebReader|"
+msgid "No connection could be made with the website."
+msgstr "ウェブサイトに接続できませんでした。"
+
+msgctxt "CWebReader|"
+msgid "The website could not prove that it is the real one: its certificate was refused."
+msgstr "ウェブサイトが本物であることを証明できませんでした。証明書が拒否されました。"
+
+msgctxt "CWebReader|"
+msgid "The website took too long to answer."
+msgstr "ウェブサイトの応答に時間がかかりすぎました。"
+
+msgctxt "CWebReader|"
+msgid "The connection was lost before the answer was complete."
+msgstr "応答が完了する前に接続が切れました。"
+
+msgctxt "CWebReader|"
+msgid "The website sent the request on to another address too many times."
+msgstr "ウェブサイトがリクエストを別のアドレスに転送した回数が多すぎます。"
+
+msgctxt "CWebReader|"
+msgid "The answer of the website is too large."
+msgstr "ウェブサイトの応答が大きすぎます。"
+
+msgctxt "CWebReader|"
+msgid "The file could not be saved. Check the folder and the free space on the disk."
+msgstr "ファイルを保存できませんでした。フォルダーとディスクの空き容量を確認してください。"
+
+msgctxt "CWebReader|"
+msgid "The request was stopped."
+msgstr "リクエストは停止されました。"
+
+msgctxt "CWebReader|"
+msgid "The chosen browser is not known. Choose another one."
+msgstr "選択したブラウザーは不明です。別のブラウザーを選択してください。"
+
+msgctxt "CWebReader|"
+msgid "This version of the program can't read websites as a browser."
+msgstr "このバージョンのプログラムは、ブラウザーとしてウェブサイトを読み込めません。"
+
+msgctxt "QPlatformTheme|"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "QPlatformTheme|"
+msgid "Save"
+msgstr "保存"
+
+msgctxt "QPlatformTheme|"
+msgid "Save All"
+msgstr "すべて保存"
+
+msgctxt "QPlatformTheme|"
+msgid "Open"
+msgstr "開く"
+
+msgctxt "QPlatformTheme|"
+msgid "&Yes"
+msgstr "はい(&Y)"
+
+msgctxt "QPlatformTheme|"
+msgid "Yes to &All"
+msgstr "全てはい(&A)"
+
+msgctxt "QPlatformTheme|"
+msgid "&No"
+msgstr "いいえ(&N)"
+
+msgctxt "QPlatformTheme|"
+msgid "N&o to All"
+msgstr "全ていいえ(&O)"
+
+msgctxt "QPlatformTheme|"
+msgid "Abort"
+msgstr "中止"
+
+msgctxt "QPlatformTheme|"
+msgid "Retry"
+msgstr "再試行"
+
+msgctxt "QPlatformTheme|"
+msgid "Ignore"
+msgstr "無視"
+
+msgctxt "QPlatformTheme|"
+msgid "Close"
+msgstr "閉じる"
+
+msgctxt "QPlatformTheme|"
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgctxt "QPlatformTheme|"
+msgid "Discard"
+msgstr "変更を破棄"
+
+msgctxt "QPlatformTheme|"
+msgid "Help"
+msgstr "ヘルプ"
+
+msgctxt "QPlatformTheme|"
+msgid "Apply"
+msgstr "適用"
+
+msgctxt "QPlatformTheme|"
+msgid "Reset"
+msgstr "リセット"
+
+msgctxt "QPlatformTheme|"
+msgid "Restore Defaults"
+msgstr "既定値に戻す"

@@ -1,0 +1,1264 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Qt-Contexts: true\n"
+"Project-Id-Version: chrono-quick-library\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, qt-format
+msgctxt "CAboutBox|"
+msgid "About %1"
+msgstr "Over %1"
+
+msgctxt "CAboutBox|"
+msgid "License"
+msgstr "Licentie"
+
+msgctxt "CAboutBox|"
+msgid "Check for Update"
+msgstr "Controleren op update"
+
+msgctxt "CColourPicker|"
+msgid "Choose color"
+msgstr "Kleur kiezen"
+
+#, qt-format
+msgctxt "CColourPicker|"
+msgid "Cursor at %1, %2\nPress ESC to cancel"
+msgstr "Cursor op %1, %2\nDruk op ESC om te annuleren"
+
+msgctxt "CColourPicker|"
+msgid "&Basic colors"
+msgstr "&Basiskleuren"
+
+msgctxt "CColourPicker|"
+msgid "Basic colors"
+msgstr "Basiskleuren"
+
+msgctxt "CColourPicker|"
+msgid "&Pick Screen Color"
+msgstr "Kleur van het scherm &kiezen"
+
+msgctxt "CColourPicker|"
+msgid "&Custom colors"
+msgstr "&Eigen kleuren"
+
+msgctxt "CColourPicker|"
+msgid "Custom colors"
+msgstr "Eigen kleuren"
+
+msgctxt "CColourPicker|"
+msgid "&Add to Custom Colors"
+msgstr "&Aan eigen kleuren toevoegen"
+
+msgctxt "CColourPicker|"
+msgid "Hue and saturation"
+msgstr "Tint en verzadiging"
+
+msgctxt "CColourPicker|"
+msgid "Value"
+msgstr "Waarde"
+
+msgctxt "CColourPicker|"
+msgid "New and old color"
+msgstr "Nieuwe en oude kleur"
+
+msgctxt "CColourPicker|"
+msgid "Click to go back to the old color"
+msgstr "Klik om terug te gaan naar de oude kleur"
+
+msgctxt "CColourPicker|"
+msgid "Hu&e:"
+msgstr "&Tint:"
+
+msgctxt "CColourPicker|"
+msgid "&Red:"
+msgstr "&Rood:"
+
+msgctxt "CColourPicker|"
+msgid "&Sat:"
+msgstr "&Verz.:"
+
+msgctxt "CColourPicker|"
+msgid "&Green:"
+msgstr "&Groen:"
+
+msgctxt "CColourPicker|"
+msgid "&Val:"
+msgstr "&Waarde:"
+
+msgctxt "CColourPicker|"
+msgid "Bl&ue:"
+msgstr "Bla&uw:"
+
+msgctxt "CColourPicker|"
+msgid "A&lpha channel:"
+msgstr "A&lfakanaal:"
+
+msgctxt "CColourPicker|"
+msgid "&HTML:"
+msgstr "&HTML:"
+
+msgctxt "CFileDialog|"
+msgid "All files (*)"
+msgstr "Alle bestanden (*)"
+
+msgctxt "CFileDialog|"
+msgid "Save file"
+msgstr "Bestand opslaan"
+
+msgctxt "CFileDialog|"
+msgid "Choose folder"
+msgstr "Map kiezen"
+
+msgctxt "CFileDialog|"
+msgid "Open file"
+msgstr "Bestand openen"
+
+msgctxt "CFileDialog|"
+msgid "Open files"
+msgstr "Bestanden openen"
+
+msgctxt "CFileDialog|"
+msgid "Choose"
+msgstr "Kiezen"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The folder %1 isn't there."
+msgstr "De map %1 bestaat niet."
+
+msgctxt "CFileDialog|"
+msgid "A file can't have this name."
+msgstr "Een bestand kan deze naam niet hebben."
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "The file %1 isn't there."
+msgstr "Het bestand %1 bestaat niet."
+
+msgctxt "CFileDialog|"
+msgid "Back"
+msgstr "Terug"
+
+msgctxt "CFileDialog|"
+msgid "Forward"
+msgstr "Vooruit"
+
+msgctxt "CFileDialog|"
+msgid "One folder up"
+msgstr "Eén map omhoog"
+
+msgctxt "CFileDialog|"
+msgid "Folder"
+msgstr "Map"
+
+msgctxt "CFileDialog|"
+msgid "New folder"
+msgstr "Nieuwe map"
+
+msgctxt "CFileDialog|"
+msgid "Places"
+msgstr "Locaties"
+
+msgctxt "CFileDialog|"
+msgid "This folder can't be read."
+msgstr "Deze map kan niet worden gelezen."
+
+msgctxt "CFileDialog|"
+msgid "Nothing to show here"
+msgstr "Hier is niets om te tonen"
+
+msgctxt "CFileDialog|"
+msgid "Files"
+msgstr "Bestanden"
+
+msgctxt "CFileDialog|"
+msgid "Name"
+msgstr "Naam"
+
+msgctxt "CFileDialog|"
+msgid "Date modified"
+msgstr "Gewijzigd op"
+
+msgctxt "CFileDialog|"
+msgid "Size"
+msgstr "Grootte"
+
+msgctxt "CFileDialog|"
+msgid "Type"
+msgstr "Type"
+
+msgctxt "CFileDialog|"
+msgid "Folder:"
+msgstr "Map:"
+
+msgctxt "CFileDialog|"
+msgid "File name:"
+msgstr "Bestandsnaam:"
+
+msgctxt "CFileDialog|"
+msgid "File name"
+msgstr "Bestandsnaam"
+
+msgctxt "CFileDialog|"
+msgid "Files of type:"
+msgstr "Bestandstype:"
+
+msgctxt "CFileDialog|"
+msgid "Files of type"
+msgstr "Bestandstype"
+
+msgctxt "CFileDialog|"
+msgid "Show hidden files"
+msgstr "Verborgen bestanden tonen"
+
+msgctxt "CFileDialog|"
+msgid "Replace the file?"
+msgstr "Bestand vervangen?"
+
+#, qt-format
+msgctxt "CFileDialog|"
+msgid "There is already a file \"%1\". Its content is lost when you replace it."
+msgstr "Er is al een bestand \"%1\". De inhoud ervan gaat verloren als u het vervangt."
+
+msgctxt "CFileDialog|"
+msgid "Replace"
+msgstr "Vervangen"
+
+msgctxt "CFileDialog|"
+msgid "The name of the new folder:"
+msgstr "De naam van de nieuwe map:"
+
+msgctxt "CGeneralSection|"
+msgid "All settings are deleted, and the program starts again."
+msgstr "Alle instellingen worden verwijderd en het programma start opnieuw."
+
+msgctxt "CGeneralSection|"
+msgid "General"
+msgstr "Algemeen"
+
+msgctxt "CGeneralSection|"
+msgid "Language"
+msgstr "Taal"
+
+msgctxt "CGeneralSection|"
+msgid "User-interface theme"
+msgstr "Thema van de gebruikersinterface"
+
+msgctxt "CGeneralSection|"
+msgid "Light"
+msgstr "Licht"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast light"
+msgstr "Licht met hoog contrast"
+
+msgctxt "CGeneralSection|"
+msgid "Dark"
+msgstr "Donker"
+
+msgctxt "CGeneralSection|"
+msgid "High-contrast dark"
+msgstr "Donker met hoog contrast"
+
+msgctxt "CGeneralSection|"
+msgid "Follow the system"
+msgstr "Systeem volgen"
+
+msgctxt "CGeneralSection|"
+msgid "Custom"
+msgstr "Aangepast"
+
+msgctxt "CGeneralSection|"
+msgid "Import Theme..."
+msgstr "Thema importeren..."
+
+msgctxt "CGeneralSection|"
+msgid "User-interface scaling"
+msgstr "Schaal van de gebruikersinterface"
+
+msgctxt "CGeneralSection|"
+msgid "Font scaling"
+msgstr "Schaal van het lettertype"
+
+msgctxt "CGeneralSection|"
+msgid "%1 point"
+msgstr "%1 punt"
+
+msgctxt "CGeneralSection|"
+msgid "%1 points"
+msgstr "%1 punten"
+
+msgctxt "CGeneralSection|"
+msgid "Check for updates"
+msgstr "Controleren op updates"
+
+msgctxt "CGeneralSection|"
+msgid "Daily"
+msgstr "Dagelijks"
+
+msgctxt "CGeneralSection|"
+msgid "Weekly"
+msgstr "Wekelijks"
+
+msgctxt "CGeneralSection|"
+msgid "Monthly"
+msgstr "Maandelijks"
+
+msgctxt "CGeneralSection|"
+msgid "Quarterly"
+msgstr "Elk kwartaal"
+
+msgctxt "CGeneralSection|"
+msgid "Never"
+msgstr "Nooit"
+
+msgctxt "CGeneralSection|"
+msgid "Check Now"
+msgstr "Nu controleren"
+
+msgctxt "CGeneralSection|"
+msgid "Factory reset"
+msgstr "Fabrieksinstellingen"
+
+msgctxt "CGeneralSection|"
+msgid "Delete All Settings"
+msgstr "Alle instellingen verwijderen"
+
+msgctxt "CGeneralSection|"
+msgid "Reset"
+msgstr "Reset"
+
+msgctxt "CGeneralSection|"
+msgid "Export First..."
+msgstr "Eerst exporteren..."
+
+#, qt-format
+msgctxt "CGeneralSection|"
+msgid "The imported colors can't be saved in the file %1. They are still shown."
+msgstr "De geïmporteerde kleuren kunnen niet worden opgeslagen in het bestand %1. Ze worden nog getoond."
+
+msgctxt "CImportExport|"
+msgid "Import"
+msgstr "Importeren"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%1 You can import these parts:"
+msgstr "%1 U kunt deze onderdelen importeren:"
+
+msgctxt "CImportExport|"
+msgid "Not imported:"
+msgstr "Niet geïmporteerd:"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n setting(s) in the file can't be used here and are skipped."
+msgid_plural "%n setting(s) in the file can't be used here and are skipped."
+msgstr[0] "%n instelling in het bestand kan hier niet worden gebruikt en is overgeslagen."
+msgstr[1] "%n instellingen in het bestand kunnen hier niet worden gebruikt en zijn overgeslagen."
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "%n shortcut(s) in the file can't be used here and are skipped."
+msgid_plural "%n shortcut(s) in the file can't be used here and are skipped."
+msgstr[0] "%n sneltoets in het bestand kan hier niet worden gebruikt en is overgeslagen."
+msgstr[1] "%n sneltoetsen in het bestand kunnen hier niet worden gebruikt en zijn overgeslagen."
+
+msgctxt "CImportExport|"
+msgid "Import from..."
+msgstr "Importeren uit..."
+
+msgctxt "CImportExport|"
+msgid "Settings, themes and shortcuts (*.json *.jsonc *.xml)"
+msgstr "Instellingen, thema's en sneltoetsen (*.json *.jsonc *.xml)"
+
+msgctxt "CImportExport|"
+msgid "All files (*)"
+msgstr "Alle bestanden (*)"
+
+msgctxt "CImportExport|"
+msgid "Export"
+msgstr "Exporteren"
+
+msgctxt "CImportExport|"
+msgid "Choose what you want to export:"
+msgstr "Kies wat u wilt exporteren:"
+
+msgctxt "CImportExport|"
+msgid "Export..."
+msgstr "Exporteren..."
+
+msgctxt "CImportExport|"
+msgid "Export to..."
+msgstr "Exporteren naar..."
+
+msgctxt "CImportExport|"
+msgid "Export files (*.json)"
+msgstr "Exportbestanden (*.json)"
+
+#, qt-format
+msgctxt "CImportExport|"
+msgid "The file can't be written.\n\n%1: %2"
+msgstr "Het bestand kan niet worden geschreven.\n\n%1: %2"
+
+msgctxt "CImportExport|"
+msgid "Overwrite"
+msgstr "Overschrijven"
+
+msgctxt "CImportExport|"
+msgid "Merge"
+msgstr "Samenvoegen"
+
+msgctxt "CImportExport|"
+msgid "Rename"
+msgstr "Naam wijzigen"
+
+msgctxt "CKeyQuestion|"
+msgid "Press the new key"
+msgstr "Druk op de nieuwe toets"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Press a key for \"%1\""
+msgstr "Druk op een toets voor “%1”"
+
+msgctxt "CKeyQuestion|"
+msgid "You can also press two keys in a row."
+msgstr "U kunt ook twee toetsen na elkaar indrukken."
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to %1!"
+msgstr "Deze toets is al toegewezen aan %1!"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to %2!"
+msgstr "%1 is al toegewezen aan %2!"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Multiple keys that start with %1 have been assigned to"
+msgstr "Meerdere toetsen die beginnen met %1 zijn toegewezen aan"
+
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned to"
+msgstr "Deze toets is al toegewezen aan"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 has already been assigned to"
+msgstr "%1 is al toegewezen aan"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign it to %1?"
+msgstr "Weet u zeker dat u deze opnieuw wilt toewijzen aan %1?"
+
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Are you sure you want to re-assign %1 to %2?"
+msgstr "Weet u zeker dat u %1 opnieuw wilt toewijzen aan %2?"
+
+msgctxt "CKeyQuestion|"
+msgid "Keyboard shortcuts"
+msgstr "Sneltoetsen"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Keyboard shortcuts"
+msgstr "Sneltoetsen"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Restore Keyboard shortcuts"
+msgstr "Sneltoetsen herstellen"
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "This resets ALL keyboard shortcuts to their defaults, not just those on the current page."
+msgstr "Dit zet ALLE sneltoetsen terug naar hun standaardwaarden, niet alleen die op de huidige pagina."
+
+msgctxt "CKeyboardShortcutsSection|"
+msgid "no key"
+msgstr "geen toets"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Remove %1 from %2"
+msgstr "%1 verwijderen van %2"
+
+#, qt-format
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Add a key to %1"
+msgstr "Een toets toevoegen aan %1"
+
+msgctxt "CPartsDialog|"
+msgid "Activate theme after import"
+msgstr "Thema na het importeren activeren"
+
+msgctxt "CPartsDialog|"
+msgid "Preview"
+msgstr "Voorbeeld"
+
+#, qt-format
+msgctxt "CPreferencesWindow|"
+msgid "%1 - Preferences"
+msgstr "%1 - Voorkeuren"
+
+msgctxt "CPreferencesWindow|"
+msgid "Save the changes to the preferences?"
+msgstr "De wijzigingen in de voorkeuren opslaan?"
+
+msgctxt "CPreferencesWindow|"
+msgid "Import settings, themes and shortcuts from a file."
+msgstr "Instellingen, thema's en sneltoetsen uit een bestand importeren."
+
+msgctxt "CPreferencesWindow|"
+msgid "Export settings, themes and shortcuts to a file."
+msgstr "Instellingen, thema's en sneltoetsen naar een bestand exporteren."
+
+msgctxt "CPreviewPanel|"
+msgid "Details"
+msgstr "Details"
+
+msgctxt "CRegionalFormats|"
+msgid "AM"
+msgstr "AM"
+
+msgctxt "CRegionalFormats|"
+msgid "PM"
+msgstr "PM"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Regional Formats"
+msgstr "Landinstellingen"
+
+#, qt-format
+msgctxt "CRegionalFormatsSection|"
+msgid "Example: %1"
+msgstr "Voorbeeld: %1"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Follow the system"
+msgstr "Systeem volgen"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Date"
+msgstr "Datum"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Short date"
+msgstr "Korte datum"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Order"
+msgstr "Volgorde"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-JJJJ"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "MM-DD-YYYY"
+msgstr "MM-DD-JJJJ"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "YYYY-MM-DD"
+msgstr "JJJJ-MM-DD"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Custom"
+msgstr "Aangepast"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Format"
+msgstr "Notatie"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Separator"
+msgstr "Scheidingsteken"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Long date"
+msgstr "Lange datum"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Time"
+msgstr "Tijd"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "12-hour clock"
+msgstr "12-uursklok"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "24-hour clock"
+msgstr "24-uursklok"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Numbers"
+msgstr "Getallen"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Thousands separator"
+msgstr "Scheidingsteken voor duizendtallen"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Decimal separator"
+msgstr "Decimaalteken"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency"
+msgstr "Valuta"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Currency position"
+msgstr "Plaats van het valutasymbool"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Before"
+msgstr "Voor"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "After"
+msgstr "Na"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Space between currency and number"
+msgstr "Spatie tussen valuta en getal"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "First day of the week"
+msgstr "Eerste dag van de week"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Saturday"
+msgstr "Zaterdag"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Sunday"
+msgstr "Zondag"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Monday"
+msgstr "Maandag"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Measurement system"
+msgstr "Maatstelsel"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Metric system"
+msgstr "Metriek stelsel"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Imperial system"
+msgstr "Imperiaal stelsel"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Temperature"
+msgstr "Temperatuur"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Celsius"
+msgstr "Celsius"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+msgctxt "CRegionalFormatsSection|"
+msgid "Kelvin"
+msgstr "Kelvin"
+
+msgctxt "CSearchField|"
+msgid "Search"
+msgstr "Zoeken"
+
+msgctxt "CSearchField|"
+msgid "Clear"
+msgstr "Wissen"
+
+msgctxt "CSectionsWindow|"
+msgid "Nothing found"
+msgstr "Niets gevonden"
+
+msgctxt "CSettingsWindow|"
+msgid "Save the changes?"
+msgstr "De wijzigingen opslaan?"
+
+msgctxt "CSettingsWindow|"
+msgid "Import..."
+msgstr "Importeren..."
+
+msgctxt "CSettingsWindow|"
+msgid "Export..."
+msgstr "Exporteren..."
+
+msgctxt "CSettingsWindow|"
+msgid "Restore Defaults"
+msgstr "Standaard herstellen"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore defaults"
+msgstr "Standaard herstellen"
+
+msgctxt "CSettingsWindow|"
+msgid "Restore the default values on this page?"
+msgstr "De standaardwaarden op deze pagina herstellen?"
+
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid "The settings can't be saved in the file %1. They stay in use until the program ends."
+msgstr "De instellingen kunnen niet worden opgeslagen in het bestand %1. Ze blijven in gebruik tot het programma stopt."
+
+msgctxt "CSettingsWindow|"
+msgid "Unsaved changes"
+msgstr "Niet-opgeslagen wijzigingen"
+
+msgctxt "CSettingsWindow|"
+msgid "Discard"
+msgstr "Verwerpen"
+
+msgctxt "CSettingsWindow|"
+msgid "Save"
+msgstr "Opslaan"
+
+#, qt-format
+msgctxt "CShortcutsWindow|"
+msgid "%1 - Keyboard Shortcuts"
+msgstr "%1 - Sneltoetsen"
+
+msgctxt "CShortcutsWindow|"
+msgid "Save the changes you made in Keyboard Shortcuts?"
+msgstr "De wijzigingen die u in Sneltoetsen hebt gemaakt opslaan?"
+
+msgctxt "CShortcutsWindow|"
+msgid "Import keyboard shortcuts"
+msgstr "Sneltoetsen importeren"
+
+msgctxt "CShortcutsWindow|"
+msgid "Export all keyboard shortcuts to a file"
+msgstr "Alle sneltoetsen naar een bestand exporteren"
+
+msgctxt "CTextMenu|"
+msgid "Cut"
+msgstr "Knippen"
+
+msgctxt "CTextMenu|"
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgctxt "CTextMenu|"
+msgid "Paste"
+msgstr "Plakken"
+
+msgctxt "CTextMenu|"
+msgid "Select All"
+msgstr "Alles selecteren"
+
+msgctxt "CUpdateSteps|"
+msgid "Skip This Update"
+msgstr "Deze update overslaan"
+
+msgctxt "CUpdateSteps|"
+msgid "Update"
+msgstr "Bijwerken"
+
+msgctxt "CUpdateSteps|"
+msgid "Stop"
+msgstr "Stoppen"
+
+msgctxt "CUpdateSteps|"
+msgid "Install"
+msgstr "Installeren"
+
+msgctxt "CUpdateSteps|"
+msgid "Restart"
+msgstr "Opnieuw starten"
+
+msgctxt "CUpdateSteps|"
+msgid "Later"
+msgstr "Later"
+
+msgctxt "CUpdateSteps|"
+msgid "Close"
+msgstr "Sluiten"
+
+msgctxt "CUpdateSteps|"
+msgid "Downloading update"
+msgstr "Update downloaden"
+
+msgctxt "CUpdateSteps|"
+msgid "Update downloaded"
+msgstr "Update gedownload"
+
+msgctxt "CUpdateSteps|"
+msgid "Installing update"
+msgstr "Update installeren"
+
+msgctxt "CUpdateSteps|"
+msgid "Update complete"
+msgstr "Update voltooid"
+
+msgctxt "CUpdateSteps|"
+msgid "Update available"
+msgstr "Update beschikbaar"
+
+msgctxt "CUpdateSteps|"
+msgid "Installation cancelled"
+msgstr "Installatie geannuleerd"
+
+msgctxt "CUpdateSteps|"
+msgid "The installation has been cancelled.\nThe update has not been installed."
+msgstr "De installatie is geannuleerd.\nDe update is niet geïnstalleerd."
+
+msgctxt "CUpdateSteps|"
+msgid "Download stopped"
+msgstr "Download gestopt"
+
+msgctxt "CUpdateSteps|"
+msgid "The download has been stopped.\nThe partially downloaded file has been removed."
+msgstr "De download is gestopt.\nHet gedeeltelijk gedownloade bestand is verwijderd."
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "What is new in version %1 (on GitHub)"
+msgstr "Wat is er nieuw in versie %1 (op GitHub)"
+
+#, qt-format
+msgctxt "CUpdateSteps|"
+msgid "Saved in %1"
+msgstr "Opgeslagen in %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings of %1"
+msgstr "Instellingen van %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts of %1"
+msgstr "Sneltoetsen van %1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1: the file %2 can't be written"
+msgstr "%1: het bestand %2 kan niet worden geschreven"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User-interface theme"
+msgstr "Thema van de gebruikersinterface"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor theme"
+msgstr "Thema van de tekst"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Editor themes"
+msgstr "Thema's van de tekst"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Keyboard shortcuts"
+msgstr "Sneltoetsen"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "User Defined Languages"
+msgstr "Zelfgedefinieerde talen"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Settings"
+msgstr "Instellingen"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The file can't be read.\n\n%1"
+msgstr "Het bestand kan niet worden gelezen.\n\n%1"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has nothing that %1 can import, or it is damaged.\n\n%2"
+msgstr "Dit bestand bevat niets dat %1 kan importeren of is beschadigd.\n\n%2"
+
+#. The name of a file: program and date.
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "There is already a file \"%1\"."
+msgstr "Er is al een bestand “%1”."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "The file has:"
+msgstr "Het bestand bevat:"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "It isn't a file of a Chrono program, or it can't be read, so nothing can be added to it."
+msgstr "Het is geen bestand van een Chrono-programma, of het kan niet worden gelezen. Daarom kan er niets aan worden toegevoegd."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "You export:"
+msgstr "U exporteert:"
+
+msgctxt "chrono_quick::CExchange|"
+msgid "Merge adds what you export to the file, in the place of the same parts. Everything else in the file stays."
+msgstr "Samenvoegen voegt wat u exporteert toe aan het bestand, in de plaats van dezelfde onderdelen. Al het andere in het bestand blijft."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|names of programs"
+msgid "%1 and %2"
+msgstr "%1 en %2"
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "The settings and keyboard shortcuts of %1 in it can't be used in %2."
+msgstr "De instellingen en sneltoetsen van %1 in dit bestand kunnen niet worden gebruikt in %2."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor themes can't be used in %1."
+msgstr "De thema's van de tekst erin kunnen niet worden gebruikt in %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings, keyboard shortcuts and editor themes can't be used in %1."
+msgstr "De instellingen, sneltoetsen en thema's van de tekst erin kunnen niet worden gebruikt in %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and keyboard shortcuts can't be used in %1."
+msgstr "De instellingen en sneltoetsen erin kunnen niet worden gebruikt in %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings and editor themes can't be used in %1."
+msgstr "De instellingen en thema's van de tekst erin kunnen niet worden gebruikt in %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts and editor themes can't be used in %1."
+msgstr "De sneltoetsen en thema's van de tekst erin kunnen niet worden gebruikt in %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its settings can't be used in %1."
+msgstr "De instellingen erin kunnen niet worden gebruikt in %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its keyboard shortcuts can't be used in %1."
+msgstr "De sneltoetsen erin kunnen niet worden gebruikt in %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its editor theme can't be used in %1."
+msgstr "Het thema van de tekst erin kan niet worden gebruikt in %1."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for VS Code."
+msgstr "Dit is een thema voor VS Code."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This is a theme for %1."
+msgstr "Dit is een thema voor %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has the keyboard shortcuts of %1."
+msgstr "Dit bestand bevat de sneltoetsen van %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file has user defined languages of %1."
+msgstr "Dit bestand bevat zelfgedefinieerde talen van %1."
+
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by a Chrono program."
+msgstr "Dit bestand is gemaakt door een Chrono-programma."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "This file was made by %1."
+msgstr "Dit bestand is gemaakt door %1."
+
+#, qt-format
+msgctxt "chrono_quick::CExchange|"
+msgid "Its User Defined Languages can't be used in %1."
+msgstr "De zelfgedefinieerde talen erin kunnen niet worden gebruikt in %1."
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Home"
+msgstr "Persoonlijke map"
+
+msgctxt "chrono_quick::CFiles|"
+msgid "Computer"
+msgstr "Computer"
+
+#, qt-format
+msgctxt "chrono_quick::CFiles|"
+msgid "There is already a file or folder \"%1\"."
+msgstr "Er is al een bestand of map \"%1\"."
+
+msgctxt "chrono_quick::CFiles|"
+msgid "The folder can't be made here."
+msgstr "De map kan hier niet worden gemaakt."
+
+msgctxt "chrono_quick::CFolderModel|"
+msgid "Folder"
+msgstr "Map"
+
+msgctxt "chrono_quick::CShortcuts|"
+msgid "Keyboard shortcuts"
+msgstr "Sneltoetsen"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already used by %2."
+msgstr "%1 wordt al gebruikt door %2."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is already a key of this command."
+msgstr "%1 is al een toets van deze opdracht."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "The %1 key is reserved and cannot be assigned."
+msgstr "De toets %1 is gereserveerd en kan niet worden toegewezen."
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 and %2 more"
+msgstr "%1 en nog %2"
+
+#, qt-format
+msgctxt "chrono_quick::CShortcuts|"
+msgid "%1 is the first key of %2."
+msgstr "%1 is de eerste toets van %2."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 is available. You have version %2."
+msgstr "Versie %1 is beschikbaar. U hebt versie %2."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 was downloaded and verified."
+msgstr "Versie %1 is gedownload en gecontroleerd."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "Looking for a newer version…"
+msgstr "Zoeken naar een nieuwere versie…"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub did not answer the question (error %1). Try again later."
+msgstr "GitHub heeft de vraag niet beantwoord (fout %1). Probeer het later opnieuw."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached: the answer was not GitHub's. Try again later."
+msgstr "GitHub kon niet worden bereikt: het antwoord kwam niet van GitHub. Probeer het later opnieuw."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "GitHub could not be reached. Is this computer connected to the internet?"
+msgstr "GitHub kon niet worden bereikt. Is deze computer verbonden met internet?"
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "You have the newest version, %1."
+msgstr "U hebt de nieuwste versie, %1."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved in %1. Choose Update to try again."
+msgstr "De update kon niet worden opgeslagen in %1. Kies Bijwerken om het opnieuw te proberen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Downloading version %1"
+msgstr "Versie %1 wordt gedownload"
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete: the update could not be written, so check the free space in your Downloads folder. Nothing was installed. Choose Update to try again."
+msgstr "De download is niet voltooid: de update kon niet worden geschreven, dus controleer de vrije ruimte in uw map Downloads. Er is niets geïnstalleerd. Kies Bijwerken om het opnieuw te proberen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The download did not complete. Nothing was installed. Choose Update to try again."
+msgstr "De download is niet voltooid. Er is niets geïnstalleerd. Kies Bijwerken om het opnieuw te proberen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The downloaded file does not match GitHub's fingerprint, so it was not kept and nothing was installed."
+msgstr "Het gedownloade bestand komt niet overeen met de vingerafdruk van GitHub, dus het is niet bewaard en er is niets geïnstalleerd."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update could not be saved. Nothing was installed. Choose Update to try again."
+msgstr "De update kon niet worden opgeslagen. Er is niets geïnstalleerd. Kies Bijwerken om het opnieuw te proberen."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update has changed since it was checked, so it was not installed. Choose Update to download it again."
+msgstr "De update is gewijzigd sinds hij werd gecontroleerd, dus hij is niet geïnstalleerd. Kies Bijwerken om hem opnieuw te downloaden."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The setup could not be started. It is still in its folder; choose Install to try again."
+msgstr "Het installatieprogramma kon niet worden gestart. Het staat nog in zijn map; kies Installeren om het opnieuw te proberen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This system's software installer could not be reached: %1. Choose Install to try again."
+msgstr "Het software-installatieprogramma van dit systeem kon niet worden bereikt: %1. Kies Installeren om het opnieuw te proberen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Installing version %1."
+msgstr "Versie %1 wordt geïnstalleerd."
+
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed. Choose Install to try again."
+msgstr "De update is niet geïnstalleerd. Kies Installeren om het opnieuw te proberen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "The update was not installed: %1. Choose Install to try again."
+msgstr "De update is niet geïnstalleerd: %1. Kies Installeren om het opnieuw te proberen."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "Version %1 has been installed.\nRestart to use the new version."
+msgstr "Versie %1 is geïnstalleerd.\nStart opnieuw om de nieuwe versie te gebruiken."
+
+#, qt-format
+msgctxt "chrono_quick::CUpdater|"
+msgid "This copy was not installed from a package, so it cannot update itself. It is version %1."
+msgstr "Deze kopie is niet vanuit een pakket geïnstalleerd, dus hij kan zichzelf niet bijwerken. Het is versie %1."
+
+msgctxt "CWebReader|"
+msgid "This is not the address of a website."
+msgstr "Dit is niet het adres van een website."
+
+msgctxt "CWebReader|"
+msgid "The request can't be sent like this."
+msgstr "Het verzoek kan zo niet worden verzonden."
+
+msgctxt "CWebReader|"
+msgid "The website was not found. Check the address and the internet connection."
+msgstr "De website is niet gevonden. Controleer het adres en de internetverbinding."
+
+msgctxt "CWebReader|"
+msgid "No connection could be made with the website."
+msgstr "Er kon geen verbinding met de website worden gemaakt."
+
+msgctxt "CWebReader|"
+msgid "The website could not prove that it is the real one: its certificate was refused."
+msgstr "De website kon niet bewijzen dat het de echte is: het certificaat is geweigerd."
+
+msgctxt "CWebReader|"
+msgid "The website took too long to answer."
+msgstr "De website deed er te lang over om te antwoorden."
+
+msgctxt "CWebReader|"
+msgid "The connection was lost before the answer was complete."
+msgstr "De verbinding is verbroken voordat het antwoord volledig was."
+
+msgctxt "CWebReader|"
+msgid "The website sent the request on to another address too many times."
+msgstr "De website heeft het verzoek te vaak naar een ander adres doorgestuurd."
+
+msgctxt "CWebReader|"
+msgid "The answer of the website is too large."
+msgstr "Het antwoord van de website is te groot."
+
+msgctxt "CWebReader|"
+msgid "The file could not be saved. Check the folder and the free space on the disk."
+msgstr "Het bestand kon niet worden opgeslagen. Controleer de map en de vrije ruimte op de schijf."
+
+msgctxt "CWebReader|"
+msgid "The request was stopped."
+msgstr "Het verzoek is gestopt."
+
+msgctxt "CWebReader|"
+msgid "The chosen browser is not known. Choose another one."
+msgstr "De gekozen browser is niet bekend. Kies een andere."
+
+msgctxt "CWebReader|"
+msgid "This version of the program can't read websites as a browser."
+msgstr "Deze versie van het programma kan websites niet als browser lezen."
+
+msgctxt "QPlatformTheme|"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "QPlatformTheme|"
+msgid "Save"
+msgstr "Opslaan"
+
+msgctxt "QPlatformTheme|"
+msgid "Save All"
+msgstr "Alles opslaan"
+
+msgctxt "QPlatformTheme|"
+msgid "Open"
+msgstr "Openen"
+
+msgctxt "QPlatformTheme|"
+msgid "&Yes"
+msgstr "&Ja"
+
+msgctxt "QPlatformTheme|"
+msgid "Yes to &All"
+msgstr "Ja op &alles"
+
+msgctxt "QPlatformTheme|"
+msgid "&No"
+msgstr "&Nee"
+
+msgctxt "QPlatformTheme|"
+msgid "N&o to All"
+msgstr "Nee &op alles"
+
+msgctxt "QPlatformTheme|"
+msgid "Abort"
+msgstr "Afbreken"
+
+msgctxt "QPlatformTheme|"
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
+msgctxt "QPlatformTheme|"
+msgid "Ignore"
+msgstr "Negeren"
+
+msgctxt "QPlatformTheme|"
+msgid "Close"
+msgstr "Sluiten"
+
+msgctxt "QPlatformTheme|"
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgctxt "QPlatformTheme|"
+msgid "Discard"
+msgstr "Verwerpen"
+
+msgctxt "QPlatformTheme|"
+msgid "Help"
+msgstr "Help"
+
+msgctxt "QPlatformTheme|"
+msgid "Apply"
+msgstr "Toepassen"
+
+msgctxt "QPlatformTheme|"
+msgid "Reset"
+msgstr "Reset"
+
+msgctxt "QPlatformTheme|"
+msgid "Restore Defaults"
+msgstr "Standaard herstellen"

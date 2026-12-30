@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultOverview.qml 2.0.154
+// VaultOverview.qml 2.0.156
 
 // --- Version history ----------------------------------------------------
+// v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: The place Archive has a text of its own (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
@@ -41,6 +42,8 @@ CScrollView {
     signal leakSettingRequested()
     readonly property var audit: VaultController.audit
     contentWidth: availableWidth
+    // Larger text in a narrow window: one card in a row, so its words stay whole.
+    readonly property int cardsBeside: CScale.textGrowth > 1 && availableWidth < 200 * CScale.textGrowth * CScale.factor ? 1 : 2
 
     component Count: T.AbstractButton {
         id: card
@@ -50,6 +53,8 @@ CScrollView {
         property color numberColour: CStyle.colours.text
         Layout.fillWidth: true
         Layout.preferredWidth: 160 * CScale.factor
+        // Larger text can break in one card and not in the one beside it.
+        Layout.fillHeight: CScale.textGrowth > 1
         padding: 14 * CScale.factor
         implicitWidth: implicitContentWidth + leftPadding + rightPadding
         implicitHeight: implicitContentHeight + topPadding + bottomPadding
@@ -70,13 +75,16 @@ CScrollView {
                 text: card.text
                 opacity: 0.7
                 elide: Text.ElideRight
+                wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
                 Layout.fillWidth: true
             }
             CText {
                 text: card.instead !== "" ? card.instead : card.count
                 color: card.numberColour
                 elide: Text.ElideRight
-                font.pointSize: Application.font.pointSize * 1.8
+                // Words are no larger than they were, so they fit the card with larger text too.
+                font.pointSize: card.instead !== "" && CScale.textGrowth > 1 ? 18 : CScale.font.pointSize + 8
+                wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
                 Layout.fillWidth: true
             }
         }
@@ -117,7 +125,7 @@ CScrollView {
             objectName: "overviewName"
             text: VaultController.vaultName
             textFormat: Text.PlainText
-            font.pointSize: Application.font.pointSize * 1.6
+            font.pointSize: CScale.font.pointSize + 6
             elide: Text.ElideRight
             Layout.fillWidth: true
             Layout.margins: 20 * CScale.factor
@@ -128,7 +136,7 @@ CScrollView {
             objectName: "auditBlock"
             gap: 8 * CScale.factor
             Layout.fillWidth: true
-            Layout.maximumWidth: 640 * CScale.factor
+            Layout.maximumWidth: 640 * CScale.textGrowth * CScale.factor
             Layout.leftMargin: 20 * CScale.factor
             Layout.rightMargin: 20 * CScale.factor
             CExactRow {
@@ -155,11 +163,11 @@ CScrollView {
                     text: qsTr("%1%").arg(overview.audit.score)
                     color: overview.scoreColour
                     font.bold: true
-                    font.pointSize: Application.font.pointSize * 1.4
+                    font.pointSize: CScale.font.pointSize + 4
                 }
             }
             GridLayout {
-                columns: 2
+                columns: overview.cardsBeside
                 uniformCellWidths: true
                 columnSpacing: 12 * CScale.factor
                 rowSpacing: 12 * CScale.factor
@@ -178,12 +186,12 @@ CScrollView {
             Layout.leftMargin: 20 * CScale.factor
         }
         GridLayout {
-            columns: 2
+            columns: overview.cardsBeside
             uniformCellWidths: true
             columnSpacing: 12 * CScale.factor
             rowSpacing: 12 * CScale.factor
             Layout.fillWidth: true
-            Layout.maximumWidth: 640 * CScale.factor
+            Layout.maximumWidth: 640 * CScale.textGrowth * CScale.factor
             Layout.leftMargin: 20 * CScale.factor
             Layout.rightMargin: 20 * CScale.factor
             Layout.bottomMargin: 20 * CScale.factor
