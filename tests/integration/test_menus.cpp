@@ -37,9 +37,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_menus.cpp 2.1.157
+// test_menus.cpp 2.1.158
 
 // --- Version history ----------------------------------------------------
+// v2.1.158: On a small screen the sidebar starts at its narrowest (D-094)
 // v2.1.157: The gaps of the spacing standard; the splitters are held beside their line (D-093)
 // v2.0.151: With the windows of the Chrono Quick Library
 // v1.2.149: The code's ring between its copy button and the three dots (D-039)
@@ -763,7 +764,7 @@ void TestMenus::the_sidebar_snaps_shut_and_open_when_its_splitter_is_dragged()
         QVERIFY(QMetaObject::invokeMethod(visualItem(quickWindow->contentItem(), QStringLiteral("sidebarToggle")),
                                           "clicked"));
     }
-    QTRY_VERIFY(column->width() > 180);
+    QTRY_VERIFY(column->width() >= 180); // on this small screen it starts at its narrowest (D-094)
     const int y = 300;
     const auto moveTo = [&](int x) {
         QCursor::setPos(quickWindow->mapToGlobal(QPoint(x, y)));

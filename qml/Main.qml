@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Main.qml 2.1.157
+// Main.qml 2.1.158
 
 // --- Version history ----------------------------------------------------
+// v2.1.158: A smallest size that grows with the UI scaling (D-094)
 // v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: An edit in the tray survives a logout on Wayland (D-092)
@@ -92,6 +93,41 @@ CWindow {
     property real scaleAtStart: 1
     firstSize: Qt.size(960 * scaleAtStart, 640 * scaleAtStart)
     Component.onCompleted: scaleAtStart = CScale.factor
+    // Never smaller than its three parts need at this UI scaling, nor larger than its screen has room for (D-094).
+    readonly property size screenRoom: { screen; visibility; active; return CWindowTools.roomFor(mainWindow) }
+    minimumWidth: Math.min(vaultPage.leastWidth, screenRoom.width)
+    minimumHeight: Math.min(Math.ceil(400 * CScale.factor), screenRoom.height)
+    onMinimumWidthChanged: Qt.callLater(growWhole)
+    onMinimumHeightChanged: Qt.callLater(growWhole)
+    // No longer maximized. The system can give the old place back a moment later than it says so.
+    onVisibilityChanged: if (mainWindow.visibility === Window.Windowed) restored.restart()
+    Timer {
+        id: restored
+        interval: 200
+        onTriggered: mainWindow.minimumWidth !== mainWindow.fitsFor ? mainWindow.growWhole() : mainWindow.grow()
+    }
+    // The smallest width it was last brought to: only another one moves the window.
+    property int fitsFor: 0
+    function grow() {
+        if (visibility !== Window.Windowed)
+            return
+        if (width < minimumWidth)
+            width = minimumWidth
+        if (height < minimumHeight)
+            height = minimumHeight
+    }
+    // What it grows by stays on the screen.
+    function growWhole() {
+        if (visibility !== Window.Windowed)
+            return
+        grow()
+        fitsFor = minimumWidth
+        const area = CWindowTools.areaOf(mainWindow)
+        if (width === minimumWidth && x + width > area.x + area.width)
+            x = Math.max(area.x, area.x + area.width - width)
+        if (height === minimumHeight && y + height > area.y + area.height)
+            y = Math.max(area.y, area.y + area.height - height)
+    }
     // A Quit that was held up and then given up: no restart follows it.
     signal quitAbandoned()
     onQuitAbandoned: {
@@ -442,7 +478,7 @@ CWindow {
             anchors.rightMargin: 12 * CScale.factor
             gap: 6 * CScale.factor
 
-            // Larger text: where the menus would lose room to the two buttons, Generate Password leaves out its words, then
+            // Larger text, or a small screen: where the menus would lose room to the two buttons, Generate Password leaves out its words, then
             // New Item too. Settled after the layout, as what the row needs depends on it.
             property int without: 0
             function settle() {
@@ -450,7 +486,7 @@ CWindow {
                 const more = button => CScale.whole(button.implicitWidth) - CScale.whole(button.implicitBackgroundWidth)
                 const second = more(generateWords), first = more(newItemWords)
                 const needs = implicitWidth + (without > 0 ? second : 0) + (without > 1 ? first : 0)
-                without = CScale.textGrowth <= 1 || needs <= width ? 0 : needs - second <= width ? 1 : 2
+                without = needs <= width ? 0 : needs - second <= width ? 1 : 2
             }
             onImplicitWidthChanged: Qt.callLater(settle)
             onWidthChanged: Qt.callLater(settle)
@@ -1385,13 +1421,6 @@ CWindow {
     CShortcutsWindow {
         id: shortcutsWindow
         objectName: "shortcutsWindow"
-        // Larger text in a window not yet made wider: the list, as wide as the buttons below it, gives up what the names of the
-        // commands beside their keys lack, at most until it is as wide as its own names.
-        readonly property real room: width - 2 * edge - 18 * CScale.factor
-        readonly property real pageNeeds: ((shownPage && shownSection.keysWidth || 0) + (108 + 65 * CScale.textGrowth) * CScale.factor)
-                                          + 2 * (24 + CScale.moreLine) * CScale.factor
-        listShare: CScale.textGrowth > 1 && room - leastList < pageNeeds
-                   ? 100 * Math.max(130 * CScale.factor, namesWidth, room - pageNeeds) / room : 0
         transientParent: mainWindow
         importExport: importExport
     }

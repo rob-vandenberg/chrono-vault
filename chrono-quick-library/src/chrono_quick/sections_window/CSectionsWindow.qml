@@ -19,9 +19,10 @@ import QtQuick.Templates as T
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CSectionsWindow.qml 0.0.25
+// CSectionsWindow.qml 0.0.27
 
 // --- Version history ----------------------------------------------------
+// v0.0.27: A list with a share of the room is never narrower than the buttons below it
 // v0.0.25: The spacing standard: 18 beside the list, 6 between the buttons and below the search field
 // v0.0.14: A higher message line with larger text, and the buttons in two rows where one has no room for them
 // v0.0.11: Never wider in another language (D-041)
@@ -58,7 +59,8 @@ CDialogWindow {
     property list<string> nextKeys: ["PgDown"]
     // More keys of the program that work here, as CWindowKeys has them.
     property var otherKeys: []
-    // The percentage of the room for the list and the page that the list gets; 0: as wide as its longest name.
+    // The percentage of the room for the list and the page that the list gets, but never less than the buttons below it need; 0: as wide
+    // as its longest name.
     property real listShare: 0
     // The rows of the list, as {section, index, isParent, isDivider}.
     property var rows: []
@@ -384,7 +386,8 @@ CDialogWindow {
         }
         return (most + 6 + 6 + 2 + 18) * CScale.factor
     }
-    readonly property real listWidth: Math.round(listShare > 0 ? (width - 2 * edge - 18 * CScale.factor) * listShare / 100
+    // The buttons below the list are always whole.
+    readonly property real listWidth: Math.round(listShare > 0 ? Math.max(underList.implicitWidth, (width - 2 * edge - 18 * CScale.factor) * listShare / 100)
                                                  : leastList)
     readonly property real leastList: Math.max(namesWidth, underList.implicitWidth, 130 * CScale.factor)
 }

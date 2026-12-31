@@ -51,7 +51,7 @@ CShortcutsWindow { id: shortcuts; transientParent: window; importExport: exchang
 
 ## What the user sees
 
-1. `CShortcutsWindow` is a [settings window](preferences-window.md) with a list of the commands under their headings, their keys, and for each one a button to add a key and to remove one. The window of its own is the rule. `CKeyboardShortcutsSection {}` puts the list on a page of the Preferences window instead; its keys then go into an export as settings, without a part Keyboard shortcuts, and `CImportExport` gets no `shortcuts`.
+1. `CShortcutsWindow` is a [settings window](preferences-window.md) with a list of the commands under their headings, their keys, and for each one a button to add a key and to remove one. The window of its own is the rule. `CKeyboardShortcutsSection {}` puts the list on a page of the Preferences window instead; its keys then go into an export as settings, without a part Keyboard shortcuts, and `CImportExport` gets no `shortcuts`. Where larger text leaves the names too little room beside the keys, the keys stand below the names, so no name breaks inside a word.
 2. A key that is in use already is taken from the other command only after a question. A key that is the first of a pair is in the way of a single key, and the other way round.
 3. **Keys that can't be chosen**: those that windows and fields need themselves, such as Esc, Enter, Tab, the space bar, the arrows, Delete, Backspace, a letter without Ctrl or Alt, F4 alone (Ctrl+F4 can be chosen), and what a field does with Ctrl (Ctrl+C, Ctrl+V, Ctrl+Z, ...). A program that needs one of them derives from `CCommandKeys` and answers itself:
 

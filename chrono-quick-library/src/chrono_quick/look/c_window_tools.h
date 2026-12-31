@@ -20,13 +20,15 @@
 #include <QRect>
 #include <QFont>
 #include <QSize>
+#include <QStringList>
 #include <QWindow>
 #include <QtQml/qqmlregistration.h>
 
 // --- Version ------------------------------------------------------------
-// c_window_tools.h 0.0.15
+// c_window_tools.h 0.0.27
 
 // --- Version history ----------------------------------------------------
+// v0.0.27: widthOfWords()
 // v0.0.15: A minimized window comes back maximized when it was
 // v0.0.2: Initial release
 
@@ -54,6 +56,8 @@ public:
     Q_INVOKABLE static void endMinimized(QWindow* window);
     // The width of a text at 100%.
     Q_INVOKABLE static qreal widthOf(const QString& text, const QFont& font);
+    // The width at 100% of the widest piece of the texts that is left when they break between words.
+    Q_INVOKABLE static qreal widthOfWords(const QStringList& texts, const QFont& font);
     // Whether the window takes the keyboard when it shows.
     Q_INVOKABLE static void setTakesKeyboard(QWindow* window, bool takes);
     Q_INVOKABLE static int dialogFlags(bool mayMaximize);

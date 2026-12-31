@@ -36,9 +36,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_tray.cpp 2.0.151
+// test_tray.cpp 2.1.158
 
 // --- Version history ----------------------------------------------------
+// v2.1.158: The size that was left is not smaller than the smallest one (D-094)
 // v2.0.151: With the windows of the Chrono Quick Library
 // v0.8.124: The icon only while the setting is on (D-019)
 // v0.6.96: One tray icon, the owner's, on every tray (D-064)
@@ -248,7 +249,12 @@ void TestTray::started_hidden_or_minimized_the_window_comes_back_as_it_was_left(
             settings.remove(key);
         }
     };
-    const auto after = qScopeGuard(forget);
+    // Half as large, so the size it was left at is not smaller than the smallest one (D-094).
+    chrono_quick::CProgram::instance()->setScale(50);
+    const auto after = qScopeGuard([&forget]() {
+        forget();
+        chrono_quick::CProgram::instance()->setScale(100);
+    });
     for (const bool trayAvailable : {true, false}) {
         for (const bool maximized : {false, true}) {
             forget();

@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultPage.qml 2.1.157
+// VaultPage.qml 2.1.158
 
 // --- Version history ----------------------------------------------------
+// v2.1.158: The splitters keep their places at another UI scaling, and give way where the window has no room (D-094)
 // v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: setEditAside(); the place Archive has a text of its own (D-091, D-092)
@@ -120,18 +121,40 @@ Item {
     // The sidebar collapsed to its icons (D-042).
     readonly property bool collapsed: VaultController.sidebarCollapsed
     readonly property real collapsedWidth: 64 * CScale.factor
-    property real expandedWidth: 220 * CScale.factor
     function setCollapsed(on) {
-        if (on === collapsed)
-            return
-        if (on)
-            expandedWidth = vaultColumn.width
-        VaultController.sidebarCollapsed = on
-        vaultColumn.T.SplitView.preferredWidth = on ? collapsedWidth : expandedWidth
+        if (on !== collapsed)
+            VaultController.sidebarCollapsed = on
     }
-    Component.onCompleted: if (collapsed) vaultColumn.T.SplitView.preferredWidth = collapsedWidth
     // The narrowest the expanded sidebar gets (the owner, 23 November 2026).
     readonly property real sidebarMinimum: 180 * CScale.factor
+    readonly property real listMinimum: 200 * CScale.factor
+    // What the part at the right needs with the item editor open: the names, a password with Generate beside it, and the "⋮".
+    // On a screen without that room it has what the other two leave; less only by what the user took with a splitter (at 100%).
+    readonly property real rightWhole: parts.width <= 0 ? 436 * CScale.factor
+        : Math.min(436 * CScale.factor, Math.max(rightLeast, partsRoom - sidebarLeast - listMinimum))
+    readonly property real rightNeeds: rightWhole - takenFromRight * CScale.factor
+    property real takenFromRight: 0
+    readonly property real splitterWidth: 2
+    // The least the three parts need together: the smallest width of the window (D-094). Larger text doesn't change it.
+    // The sidebar counts with the width that shows its names whole.
+    readonly property real leastWidth: Math.ceil((220 + 200 + 436) * CScale.factor + 2 * splitterWidth)
+    // Larger text breaks and stands below its name in that part, which can then be narrower before it scrolls.
+    readonly property real rightScrollsAt: (CScale.textGrowth > 1 ? 236 : 436) * CScale.factor
+
+    // The widths at 100% that the sidebar and the list have where there is room.
+    property real sidebarWanted: 220
+    property real listWanted: 300
+    readonly property real partsRoom: parts.width - (VaultController.sidebarHidden ? 1 : 2) * splitterWidth
+    readonly property real sidebarLeast: VaultController.sidebarHidden ? 0 : collapsed ? collapsedWidth : sidebarMinimum
+    // How narrow the part at the right gets by a splitter, or on a screen too small for the three parts: it then scrolls sideways.
+    readonly property real rightLeast: parts.width <= 0 ? 436 * CScale.factor : Math.max(80 * CScale.factor, Math.min(200 * CScale.factor, partsRoom - sidebarLeast - listMinimum))
+    readonly property real roomBeside: partsRoom - Math.max(rightLeast, rightNeeds)
+    // Without room for both, the one the user moved last keeps its width and the other gives way first; at the start the list does.
+    property bool isListFirst: false
+    readonly property real sidebarWidth: VaultController.sidebarHidden ? 0 : collapsed ? collapsedWidth
+        : Math.max(sidebarMinimum, Math.min(sidebarWanted * CScale.factor,
+                                            roomBeside - (isListFirst ? Math.max(listMinimum, listWanted * CScale.factor) : listMinimum)))
+    readonly property real listWidth: Math.max(listMinimum, Math.min(listWanted * CScale.factor, roomBeside - sidebarWidth))
     // Dragging its splitter: the sidebar holds at its minimum, or at its icons,
     // while the pointer travels 80 pixels more; then it snaps shut or open, as
     // the collapse button does (the owner, 23 November 2026).
@@ -139,9 +162,9 @@ Item {
     function dragSidebarTo(x) {
         if (!collapsed && x < sidebarMinimum - snapTravel) {
             setCollapsed(true)
-            expandedWidth = sidebarMinimum
+            sidebarWanted = sidebarMinimum / CScale.factor
         } else if (collapsed && x > collapsedWidth + snapTravel) {
-            expandedWidth = sidebarMinimum
+            sidebarWanted = sidebarMinimum / CScale.factor
             setCollapsed(false)
         }
     }
@@ -684,13 +707,39 @@ Item {
     }
 
     CSplitView {
+        id: parts
+        objectName: "parts"
         anchors.fill: parent
+        // Where the user leaves a splitter is kept, at another UI scaling too (D-094).
+        property real sidebarBefore: 0
+        property real listBefore: 0
+        onResizingChanged: {
+            if (resizing) {
+                sidebarBefore = vaultColumn.width
+                listBefore = listColumn.width
+                return
+            }
+            const sidebar = vaultColumn.width / CScale.factor
+            const list = listColumn.width / CScale.factor
+            const taken = Math.max(0, (vaultPage.rightWhole - rightPart.width) / CScale.factor)
+            const isSidebarMoved = !vaultPage.collapsed && Math.abs(vaultColumn.width - sidebarBefore) > 0.5
+            const isListMoved = Math.abs(listColumn.width - listBefore) > 0.5
+            if (!isSidebarMoved && !isListMoved)
+                return
+            // The other part stays as wide as it is, and keeps the width it has again when there is room.
+            vaultPage.takenFromRight = taken
+            vaultPage.isListFirst = !isSidebarMoved
+            if (isSidebarMoved)
+                vaultPage.sidebarWanted = sidebar
+            else
+                vaultPage.listWanted = list
+        }
         // 8 pixels to catch with the mouse (the owner); the line shown stays
         // as thin as before (D-042).
         handle: Item {
             id: splitHandle
             // Only as wide as its line, so the gaps beside it are as wide as they look (D-093).
-            implicitWidth: 2
+            implicitWidth: vaultPage.splitterWidth
             containmentMask: Item {
                 width: Math.max(8, 8 * CScale.factor)
                 height: splitHandle.height
@@ -721,7 +770,7 @@ Item {
             objectName: "vaultColumn"
             // View > Hide Sidebar (D-039).
             visible: !VaultController.sidebarHidden
-            T.SplitView.preferredWidth: 220 * CScale.factor
+            T.SplitView.preferredWidth: vaultPage.sidebarWidth
             // Collapsed: a narrow column of fixed width (D-042).
             T.SplitView.minimumWidth: vaultPage.collapsed ? vaultPage.collapsedWidth : vaultPage.sidebarMinimum
             T.SplitView.maximumWidth: vaultPage.collapsed ? vaultPage.collapsedWidth : Number.POSITIVE_INFINITY
@@ -1120,8 +1169,10 @@ Item {
 
         // Middle: the search, the order, and the items under letter headings.
         CExactColumn {
-            T.SplitView.preferredWidth: 300 * CScale.factor
-            T.SplitView.minimumWidth: 200 * CScale.factor
+            id: listColumn
+            objectName: "listColumn"
+            T.SplitView.preferredWidth: vaultPage.listWidth
+            T.SplitView.minimumWidth: vaultPage.listMinimum
             gap: 6 * CScale.factor
 
             CTextField {
@@ -1149,16 +1200,34 @@ Item {
                 Layout.rightMargin: 12 * CScale.factor
             }
 
-            CExactRow {
-                gap: 6 * CScale.factor
+            // On two lines where the list is too narrow for one.
+            Flow {
+                objectName: "sortLine"
+                spacing: 6 * CScale.factor
+                Layout.fillWidth: true
                 Layout.leftMargin: 12 * CScale.factor
+                Layout.rightMargin: 6 * CScale.factor
                 CText {
                     text: qsTr("Sort By:")
                     opacity: 0.7
+                    height: sortButton.height
+                    verticalAlignment: Text.AlignVCenter
                 }
                 CButton {
+                    id: sortButton
                     flat: true
                     objectName: "sortButton"
+                    width: Math.min(CScale.whole(implicitWidth), parent.width)
+                    height: CScale.whole(implicitHeight)
+                    // Larger text: a name that is too long for the list goes on at a next line.
+                    contentItem: CText {
+                        text: sortButton.text
+                        font: sortButton.font
+                        color: sortButton.textColor
+                        wrapMode: Text.Wrap
+                        verticalAlignment: Text.AlignVCenter
+                        horizontalAlignment: sortButton.y > 0 ? Text.AlignLeft : Text.AlignHCenter
+                    }
                     // In the order of VaultController.sortBy (D-081).
                     readonly property var names: [qsTr("Title"), qsTr("URL"), qsTr("Created Time"), qsTr("Modified Time"),
                                                   qsTr("Recently Used"), qsTr("Frequently Used")]
@@ -1411,50 +1480,126 @@ Item {
             }
         }
 
-        // Right: nothing chosen, the chosen item read-only, or the editor.
-        StackLayout {
+        // Right: nothing chosen, the chosen item read-only, or the editor. With less room than it needs it scrolls sideways (D-094).
+        Item {
+            id: rightPart
+            objectName: "rightPart"
             T.SplitView.fillWidth: true
-            currentIndex: editor.itemId !== "" ? 2 : (vaultPage.chosenItemId !== "" ? 1 : 0)
-
-            VaultOverview {
-                objectName: "vaultOverview"
-                onFilterChosen: function(filter) { vaultPage.choose(filter) }
-                onCategoriesRequested: vaultPage.categoriesRequested()
-                onTagsRequested: vaultPage.tagsRequested()
-                onLeakSettingRequested: vaultPage.leakSettingRequested()
-            }
-            ItemDetails {
-                itemId: vaultPage.chosenItemId
-                revealAll: vaultPage.revealAll
-                onEditRequested: vaultPage.editChosen()
-                onTrashRequested: vaultPage.deleteItems([vaultPage.chosenItemId])
-                onRestoreRequested: vaultPage.restoreItems([vaultPage.chosenItemId])
-                onArchiveRequested: vaultPage.archiveItems([vaultPage.chosenItemId])
-                onConflictRequested: function(itemId) { vaultPage.conflictRequested(itemId) }
-                onItemRequested: function(itemId) { vaultPage.showAnywhere(itemId) }
-            }
-            ItemEditor {
-                id: editor
-                objectName: "itemEditor"
-                // Closed: back to the item it showed, when it is still there; a
-                // deleted item is no longer shown.
-                onClosed: function(wasOpen) {
-                    if (vaultPage.chosenItemId !== "" && !vaultPage.stillShown(vaultPage.chosenItemId))
-                        vaultPage.chosenItemId = ""
-                    itemList.currentIndex = vaultPage.chosenItemId === "" ? -1
-                                            : VaultController.items.rowOf(vaultPage.chosenItemId)
-                    // The editor held the keyboard: back to the list.
-                    if (wasOpen && vaultPage.visible)
-                        itemList.forceActiveFocus()
+            T.SplitView.minimumWidth: vaultPage.rightLeast
+            Flickable {
+                id: sideways
+                objectName: "sideways"
+                width: parent.width
+                height: parent.height - (sidewaysBar.visible ? sidewaysBar.height : 0)
+                contentWidth: parts.width > 0 && width < vaultPage.rightScrollsAt - 1 ? vaultPage.rightScrollsAt : width
+                contentHeight: height
+                flickableDirection: Flickable.HorizontalFlick
+                boundsBehavior: Flickable.StopAtBounds
+                interactive: contentWidth > width
+                clip: interactive
+                T.ScrollBar.horizontal: CScrollBar {
+                    id: sidewaysBar
+                    objectName: "sidewaysBar"
+                    parent: rightPart
+                    y: rightPart.height - height
+                    width: rightPart.width
                 }
-                onStored: function(itemId) {
-                    vaultPage.chosenItemId = itemId
-                    itemList.currentIndex = VaultController.items.rowOf(itemId)
-                    // Stored, but not in the list shown: seen, not selected.
-                    if (itemList.currentIndex < 0) {
-                        vaultPage.selectedIds = []
-                        vaultPage.unlisted = true
+                StackLayout {
+                    id: stack
+                    width: sideways.contentWidth
+                    height: sideways.height
+                    currentIndex: editor.itemId !== "" ? 2 : (vaultPage.chosenItemId !== "" ? 1 : 0)
+
+                    VaultOverview {
+                        objectName: "vaultOverview"
+                        onFilterChosen: function(filter) { vaultPage.choose(filter) }
+                        onCategoriesRequested: vaultPage.categoriesRequested()
+                        onTagsRequested: vaultPage.tagsRequested()
+                        onLeakSettingRequested: vaultPage.leakSettingRequested()
                     }
+                    ItemDetails {
+                        itemId: vaultPage.chosenItemId
+                        revealAll: vaultPage.revealAll
+                        onEditRequested: vaultPage.editChosen()
+                        onTrashRequested: vaultPage.deleteItems([vaultPage.chosenItemId])
+                        onRestoreRequested: vaultPage.restoreItems([vaultPage.chosenItemId])
+                        onArchiveRequested: vaultPage.archiveItems([vaultPage.chosenItemId])
+                        onConflictRequested: function(itemId) { vaultPage.conflictRequested(itemId) }
+                        onItemRequested: function(itemId) { vaultPage.showAnywhere(itemId) }
+                    }
+                    ItemEditor {
+                        id: editor
+                        objectName: "itemEditor"
+                        // Closed: back to the item it showed, when it is still there; a
+                        // deleted item is no longer shown.
+                        onClosed: function(wasOpen) {
+                            if (vaultPage.chosenItemId !== "" && !vaultPage.stillShown(vaultPage.chosenItemId))
+                                vaultPage.chosenItemId = ""
+                            itemList.currentIndex = vaultPage.chosenItemId === "" ? -1
+                                                    : VaultController.items.rowOf(vaultPage.chosenItemId)
+                            // The editor held the keyboard: back to the list.
+                            if (wasOpen && vaultPage.visible)
+                                itemList.forceActiveFocus()
+                        }
+                        onStored: function(itemId) {
+                            vaultPage.chosenItemId = itemId
+                            itemList.currentIndex = VaultController.items.rowOf(itemId)
+                            // Stored, but not in the list shown: seen, not selected.
+                            if (itemList.currentIndex < 0) {
+                                vaultPage.selectedIds = []
+                                vaultPage.unlisted = true
+                            }
+                        }
+                    }
+                }
+                // What gets the keyboard comes into view, unless enough of it shows. When the width changes, the place is reckoned
+                // again from the left edge, unless the user scrolled to it.
+                property bool isPlacedByUser: false
+                onMovementStarted: isPlacedByUser = true
+                onWidthChanged: placeAgain()
+                onContentWidthChanged: placeAgain()
+                function placeAgain() {
+                    if (isPlacedByUser && interactive) {
+                        contentX = Math.min(contentX, contentWidth - width)
+                        return
+                    }
+                    isPlacedByUser = false
+                    contentX = 0
+                    showFocused()
+                }
+                // Something else is shown: from its left edge.
+                function startAgain() {
+                    isPlacedByUser = false
+                    contentX = 0
+                    Qt.callLater(showFocused) // the keyboard first goes to where it belongs
+                }
+                readonly property string shown: stack.currentIndex + (editor.itemId !== "" ? editor.itemId : vaultPage.chosenItemId)
+                onShownChanged: startAgain()
+                function showFocused() {
+                    if (!interactive)
+                        return
+                    const item = vaultPage.Window.window ? vaultPage.Window.window.activeFocusItem : null
+                    for (let each = item; each; each = each.parent) {
+                        if (each !== stack)
+                            continue
+                        const from = item.mapToItem(stack, 0, 0).x
+                        const shown = Math.min(from + item.width, contentX + width) - Math.max(from, contentX)
+                        if (shown >= Math.min(item.width, 120 * CScale.factor))
+                            return
+                        if (from + item.width > contentX + width)
+                            contentX = Math.min(contentWidth - width, from + item.width + 12 * CScale.factor - width)
+                        if (from < contentX)
+                            contentX = Math.max(0, from - 12 * CScale.factor)
+                        return
+                    }
+                }
+                Connections {
+                    target: vaultPage.Window.window
+                    function onActiveFocusItemChanged() { sideways.showFocused() }
+                }
+                Connections {
+                    target: sidewaysBar
+                    function onPressedChanged() { if (sidewaysBar.pressed) sideways.isPlacedByUser = true }
                 }
             }
         }

@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CKeyboardShortcutsSection.qml 0.0.25
+// CKeyboardShortcutsSection.qml 0.0.27
 
 // --- Version history ----------------------------------------------------
+// v0.0.27: The keys stand below their names where larger text leaves the names no room beside them
 // v0.0.25: The button for a command of the user stands below the rows, no longer over them
 // v0.0.14: Its rows grow with larger text
 // v0.0.10: The names of the keys follow the language
@@ -73,6 +74,23 @@ CSettingsSection {
     readonly property string noKey: qsTr("no key")
     readonly property real side: Math.round((24 + CScale.moreLine) * CScale.factor)
 
+    // What the names need when they break between words only; a command of the user has a button that doesn't break, and one before it.
+    readonly property real namesWidth: {
+        const names = []
+        for (const group of groups) {
+            for (const action of group.actions)
+                names.push(action.name)
+        }
+        if (!isOwn)
+            return Math.ceil(CWindowTools.widthOfWords(names, sample.font) * CScale.factor)
+        const widest = names.reduce((most, name) => Math.max(most, CWindowTools.widthOf(name, sample.font)), 0)
+        return Math.ceil(side + (18 + widest + 10) * CScale.factor) + 4
+    }
+    // Inside a frame, as if the page always had its scroll bar: that comes and goes with the height of the rows.
+    readonly property real rowWidth: width - 2 * (1 + Math.round(12 * CScale.factor)) - 18 * CScale.factor
+    // Where larger text leaves the names too little room beside the keys, the keys stand below them.
+    readonly property bool isStacked: rowWidth > 0 && rowWidth - keysWidth - 2 * side - (18 + 24 + 18 - 12) * CScale.factor < namesWidth
+
     CKeyQuestion { id: question; over: section.window }
     component KeyButton: CButton {
         readonly property bool isLeftOutOfSearch: true
@@ -82,87 +100,112 @@ CSettingsSection {
         Layout.preferredWidth: section.side
         Layout.preferredHeight: section.side
     }
+    // The name of a command, or what changes and removes one of the user.
+    component Name: CExactRow {
+        id: name
+        required property var action
+        gap: 18 * CScale.factor
+        Layout.fillWidth: true
+        Layout.alignment: Qt.AlignTop
+        KeyButton {
+            visible: section.isOwn
+            icon.source: CIcons.source("delete", section.CStyle.colours.isDark)
+            icon.color: "transparent"
+            Layout.alignment: Qt.AlignTop
+            Accessible.name: CShortcuts.ownTexts.remove ?? ""
+            CToolTip { visible: parent.hovered; text: CShortcuts.ownTexts.remove ?? "" }
+            onClicked: CShortcuts.removeOwn(name.action.id)
+        }
+        CText {
+            visible: !section.isOwn
+            text: name.action.name
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            topPadding: section.isStacked ? 0 : (section.side - (17 + CScale.lineChange) * CScale.factor) / 2
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignTop
+        }
+        CButton {
+            visible: section.isOwn
+            text: CMnemonics.escaped(name.action.name)
+            flat: true
+            Layout.alignment: Qt.AlignTop
+            CToolTip { visible: parent.hovered; text: CShortcuts.ownTexts.change ?? "" }
+            onClicked: CShortcuts.editOwn(name.action.id)
+        }
+        Item { visible: section.isOwn; implicitHeight: 1; Layout.fillWidth: true }
+    }
     component Rows: CExactColumn {
         id: rows
         property var actions: []
-        gap: 6 * CScale.factor
+        // Keys below their name stand nearer to it than to the next name.
+        gap: (section.isStacked ? 18 : 6) * CScale.factor
         Layout.fillWidth: true
         Repeater {
             model: rows.actions
-            CExactRow {
-                id: row
+            CExactColumn {
+                id: command
                 required property var modelData
                 readonly property var keys: { CShortcuts.revision; return CShortcuts.keys(modelData.id) }
-                gap: 18 * CScale.factor
+                gap: 6 * CScale.factor
                 Layout.fillWidth: true
-                KeyButton {
-                    visible: section.isOwn
-                    icon.source: CIcons.source("delete", section.CStyle.colours.isDark)
-                    icon.color: "transparent"
-                    Layout.alignment: Qt.AlignTop
-                    Accessible.name: CShortcuts.ownTexts.remove ?? ""
-                    CToolTip { visible: parent.hovered; text: CShortcuts.ownTexts.remove ?? "" }
-                    onClicked: CShortcuts.removeOwn(row.modelData.id)
-                }
-                CText {
-                    visible: !section.isOwn
-                    text: row.modelData.name
-                    textFormat: Text.PlainText
-                    wrapMode: Text.Wrap
-                    topPadding: (section.side - (17 + CScale.lineChange) * CScale.factor) / 2
+                Loader {
+                    active: section.isStacked
+                    visible: active
                     Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignTop
+                    sourceComponent: Component { Name { action: command.modelData } }
                 }
-                CButton {
-                    visible: section.isOwn
-                    text: CMnemonics.escaped(row.modelData.name)
-                    flat: true
-                    Layout.alignment: Qt.AlignTop
-                    CToolTip { visible: parent.hovered; text: CShortcuts.ownTexts.change ?? "" }
-                    onClicked: CShortcuts.editOwn(row.modelData.id)
-                }
-                Item { visible: section.isOwn; implicitHeight: 1; Layout.fillWidth: true }
-                CExactColumn {
-                    gap: 6 * CScale.factor
-                    Layout.alignment: Qt.AlignTop
-                    CText {
-                        visible: row.keys.length === 0
-                        readonly property bool isLeftOutOfSearch: true
-                        text: section.noKey
-                        color: section.CStyle.colours.textSecondary
-                        verticalAlignment: Text.AlignVCenter
-                        Layout.preferredWidth: section.keysWidth + 24 * CScale.factor + section.side
-                        Layout.preferredHeight: section.side
-                    }
-                    Repeater {
-                        model: row.keys
-                        CExactRow {
-                            required property string modelData
-                            required property int index
-                            gap: 24 * CScale.factor
-                            CText {
-                                text: { CShortcuts.revision; return CShortcuts.text(parent.modelData) }
-                                textFormat: Text.PlainText
-                                verticalAlignment: Text.AlignVCenter
-                                Layout.preferredWidth: section.keysWidth
-                                Layout.preferredHeight: section.side
-                            }
-                            KeyButton {
-                                text: "\u00d7"
-                                Accessible.name: qsTr("Remove %1 from %2").arg(CShortcuts.text(parent.modelData)).arg(row.modelData.name)
-                                onClicked: { adding.forceActiveFocus(); CShortcuts.take(row.modelData.id, parent.index) }
+                CExactRow {
+                    gap: 18 * CScale.factor
+                    Layout.fillWidth: true
+                    Name { visible: !section.isStacked; action: command.modelData }
+                    CExactColumn {
+                        gap: 6 * CScale.factor
+                        Layout.fillWidth: section.isStacked
+                        Layout.alignment: Qt.AlignTop
+                        CText {
+                            visible: command.keys.length === 0
+                            readonly property bool isLeftOutOfSearch: true
+                            text: section.noKey
+                            color: section.CStyle.colours.textSecondary
+                            verticalAlignment: Text.AlignVCenter
+                            Layout.fillWidth: section.isStacked
+                            Layout.preferredWidth: section.keysWidth + 24 * CScale.factor + section.side
+                            Layout.preferredHeight: section.side
+                        }
+                        Repeater {
+                            model: command.keys
+                            CExactRow {
+                                required property string modelData
+                                required property int index
+                                gap: 24 * CScale.factor
+                                Layout.fillWidth: section.isStacked
+                                CText {
+                                    text: { CShortcuts.revision; return CShortcuts.text(parent.modelData) }
+                                    textFormat: Text.PlainText
+                                    verticalAlignment: Text.AlignVCenter
+                                    wrapMode: section.isStacked ? Text.Wrap : Text.NoWrap
+                                    Layout.fillWidth: section.isStacked
+                                    Layout.preferredWidth: section.keysWidth
+                                    Layout.preferredHeight: section.isStacked ? Math.max(section.side, implicitHeight) : section.side
+                                }
+                                KeyButton {
+                                    text: "\u00d7"
+                                    Accessible.name: qsTr("Remove %1 from %2").arg(CShortcuts.text(parent.modelData)).arg(command.modelData.name)
+                                    onClicked: { adding.forceActiveFocus(); CShortcuts.take(command.modelData.id, parent.index) }
+                                }
                             }
                         }
                     }
-                }
-                KeyButton {
-                    id: adding
-                    text: "+"
-                    Layout.leftMargin: -12 * CScale.factor
-                    Layout.alignment: Qt.AlignTop
-                    objectName: "add " + row.modelData.id
-                    Accessible.name: qsTr("Add a key to %1").arg(row.modelData.name)
-                    onClicked: question.ask(row.modelData.id)
+                    KeyButton {
+                        id: adding
+                        text: "+"
+                        Layout.leftMargin: -12 * CScale.factor
+                        Layout.alignment: Qt.AlignTop
+                        objectName: "add " + command.modelData.id
+                        Accessible.name: qsTr("Add a key to %1").arg(command.modelData.name)
+                        onClicked: question.ask(command.modelData.id)
+                    }
                 }
             }
         }

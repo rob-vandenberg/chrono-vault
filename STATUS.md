@@ -2,6 +2,11 @@
 
 ## Now
 
+**Version 2.1.158**: the main window has a smallest size that grows with the UI scaling (D-094): at 130% the item editor no longer
+runs past the right edge of a small window. Splitters stay where the user put them, also at another UI scaling, as far as there is
+room; on a screen that is too small the part at the right scrolls sideways. On the Chrono Quick Library 0.0.27: the slider of a
+scroll bar stands inside its bar. The vault file, the sync, the storages and the settings files are as they were.
+
 **Version 2.1.157**: every gap in every window is 6, 12, 18 or 24 pixels at 100%, as it is drawn (D-093): 12 around a window, 24
 above its buttons, 6 between controls that belong together, 18 between groups. The scroll bars have a new shape and stand beside
 what they scroll. On the Chrono Quick Library 0.0.26. Only the look changed: the vault file, the sync, the storages and the

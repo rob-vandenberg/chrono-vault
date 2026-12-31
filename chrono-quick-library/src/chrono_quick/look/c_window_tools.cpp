@@ -20,12 +20,17 @@
 
 #include <QFontMetricsF>
 #include <QGuiApplication>
+#include <QTextLayout>
+#include <QTextOption>
 #include <QVariant>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// c_window_tools.cpp 0.0.15
+// c_window_tools.cpp 0.0.27
 
 // --- Version history ----------------------------------------------------
+// v0.0.27: widthOfWords()
 // v0.0.15: A minimized window comes back maximized when it was
 // v0.0.2: Initial release
 
@@ -74,6 +79,24 @@ QSize CWindowTools::roomFor(QWindow* window)
 qreal CWindowTools::widthOf(const QString& text, const QFont& font)
 {
     return QFontMetricsF(font).horizontalAdvance(text);
+}
+
+qreal CWindowTools::widthOfWords(const QStringList& texts, const QFont& font)
+{
+    qreal most = 0;
+    for (const QString& text : texts) {
+        QTextLayout layout(text, font);
+        QTextOption option;
+        option.setWrapMode(QTextOption::WordWrap);
+        layout.setTextOption(option);
+        layout.beginLayout();
+        for (QTextLine line = layout.createLine(); line.isValid(); line = layout.createLine()) {
+            line.setLineWidth(1);
+            most = std::max(most, line.naturalTextWidth());
+        }
+        layout.endLayout();
+    }
+    return most;
 }
 
 void CWindowTools::setTakesKeyboard(QWindow* window, bool takes)

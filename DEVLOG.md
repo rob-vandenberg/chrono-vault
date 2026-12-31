@@ -1318,3 +1318,12 @@ narrower than a scroll bar, the bar needs room of its own beside the content. Te
 above the buttons.
 A handle of the splitters is as wide as its line now, with a wider mask to hold it: the gaps beside it are then what they look
 like. On a closed screen a drag of the sidebar follows the real pointer, so a test asks who holds the mouse, not how wide it got.
+
+## 31 December 2026: 2.1.158, the smallest size of the main window
+
+The main window has a smallest size that grows with the UI scaling (D-094), with the library 0.0.27. The places of the splitters are
+kept as sizes at 100%, so another scaling takes them along. What it taught: before its first layout a part of a split view has no
+width yet, and an editor that is opened then must not be scrolled for that width. New tests: test_smallest_size,
+test_smallest_size_languages and test_splitters. Changed tests: test_tray starts at a UI scaling at which its kept size is allowed;
+test_menus lets the sidebar start at its narrowest on a small screen; test_font_scaling finds Generate below the password only in a
+narrower window, because the list now gives way to the editor.

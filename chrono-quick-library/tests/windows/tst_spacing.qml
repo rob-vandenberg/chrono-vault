@@ -129,6 +129,52 @@ TestCase {
         window.closeWithoutAsking()
     }
 
+    // On the page Keyboard Shortcuts a name breaks between words only: with larger text the keys stand below it where there is no room beside
+    // it. The buttons below the list are whole, also of a list with a share of the room.
+    Component { id: shortcutsWindow; CShortcutsWindow { importExport: exchange } }
+    function test_theNamesOfTheCommands() {
+        Outside.nameCommands({open: "Zwischenablage automatisch leeren", save: "Master-Passwort ändern", comment: "Tastenkombinationen anzeigen", other: "設定を開く"})
+        const window = createTemporaryObject(shortcutsWindow, test)
+        window.open()
+        window.width = window.minimumWidth
+        window.height = window.minimumHeight
+        for (const scale of [100, 90, 130]) {
+            CProgram.scale = scale
+            for (const points of [0, 8]) {
+                CProgram.fontScaling = points
+                for (const language of scale === 100 ? ["da", "de", "en_GB", "es", "fr", "it", "nl", "nb", "pt_PT", "fi", "sv", "ja", "en_US"] : ["de", "fr", "ja"]) {
+                    CProgram.language = language
+                    for (const share of language === "de" ? [0, 15] : [0]) {
+                        window.listShare = share
+                        wait(20)
+                        const where = [language, scale, points, share].join(" ")
+                        const page = window.shownSection
+                        for (const button of all(window.contentItem, item => item instanceof CButton && item.text !== "+" && item.text !== "\u00d7"))
+                            verify(button.width >= button.implicitWidth - 1, where + ": " + button.text + " " + button.width + " of " + button.implicitWidth)
+                        for (const name of ["Zwischenablage automatisch leeren", "Master-Passwort ändern", "Tastenkombinationen anzeigen"]) {
+                            const text = one(window, item => item instanceof CText && item.text === name)
+                            verify(text, where + ": " + name)
+                            verify(text.width >= CWindowTools.widthOfWords([name], text.font) * CScale.factor - 1.1, where + ": " + name + " in " + text.width)
+                            // A layout works on whole pixels.
+                            let frame = text
+                            while (!(frame instanceof CGroupBox))
+                                frame = frame.parent
+                            verify(place(text).right <= place(frame.contentItem).right + 1, where + ": " + name + " ends at " + place(text).right)
+                            verify(text.contentWidth <= text.width + 1.1, where + ": " + name)
+                        }
+                        if (points === 0 && share === 0)
+                            verify(!page.isStacked, where)
+                        if (points === 8 && language === "de")
+                            verify(page.isStacked, where)
+                    }
+                }
+            }
+        }
+        window.closeWithoutAsking()
+        CProgram.language = "en_US"
+        Outside.nameCommands({})
+    }
+
     // The button for a new command of the user stands below the rows.
     Component {
         id: own
@@ -241,13 +287,17 @@ TestCase {
             compare(bar[across], wanted + 2 * margin)
             compare(painted[across], wanted)
             compare(painted[start], margin)
+            // The handle stands inside it, with 2 of the bar on either side, whatever width the bar has.
+            const inner = Math.round(2 * factor)
             // None at the ends
             compare(painted[along], bar[along])
             compare(painted[from], 0)
             fuzzyCompare(painted.radius, 4 * factor, 0.001)
-            compare(handle[across], wanted)
-            compare(handle[start], margin)
-            verify(handle[along] >= thick - 0.01)
+            compare(handle[across], wanted - 2 * inner)
+            compare(handle[start], margin + inner)
+            if (bar !== window.wide && data.scale === 100)
+                compare(handle[across], 10)
+            verify(handle[along] >= 32 * factor - 0.01)
             fuzzyCompare(handle.radius, Math.min(handle.width, handle.height) / 2, 0.001)
             // The handle runs between the arrows, which stand in the middle.
             verify(handle[from] >= thick && handle[from] + handle[along] <= bar[along] - thick + 0.01)
@@ -259,6 +309,43 @@ TestCase {
                 fuzzyCompare(middle[start], bar[across] / 2, 0.001, "the arrow at " + data.scale)
             }
         }
+        window.hide()
+    }
+    // Its handle is 32 long at least and shorter only where the bar is too short, so it can always be dragged to both ends; a press beside it
+    // in the bar takes it too.
+    function test_theHandleIsDragged_data() {
+        const all = []
+        for (const scale of [90, 100, 130])
+            for (const length of [200, 64, 56, 40])
+                all.push({tag: scale + " " + length, scale: scale, length: length})
+        return all
+    }
+    function test_theHandleIsDragged(data) {
+        CProgram.scale = data.scale
+        const window = createTemporaryObject(bars, test)
+        window.open()
+        tryVerify(() => window.active)
+        const bar = window.standing, factor = data.scale / 100
+        bar.size = 0.01
+        bar.height = Math.round(data.length * factor)
+        wait(30)
+        const handle = bar.contentItem, track = bar.height - 2 * bar.thickness
+        if (track >= 40 * factor)
+            verify(handle.height >= 32 * factor - 0.01, handle.height)
+        verify(handle.height < track && handle.height > 0)
+        // At its left edge: in the painted bar, beside the handle.
+        const x = bar.x + bar.margin + 0.5, from = bar.y + handle.y + handle.height / 2
+        verify(bar.margin + 0.5 < handle.x)
+        mousePress(window.contentItem, x, from)
+        verify(bar.pressed)
+        compare(bar.position, 0)
+        mouseMove(window.contentItem, x, from + track)
+        fuzzyCompare(bar.position, 1 - bar.size, 0.001)
+        fuzzyCompare(handle.y + handle.height, bar.height - bar.thickness, 0.01)
+        mouseMove(window.contentItem, x, from - track)
+        fuzzyCompare(bar.position, 0, 0.001)
+        fuzzyCompare(handle.y, bar.thickness, 0.01)
+        mouseRelease(window.contentItem, x, from - track)
         window.hide()
     }
     // The bar as it is painted: nothing in its margin, no border, and arrows that are the same to the left and to the right.

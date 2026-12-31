@@ -120,7 +120,7 @@ CMenuBar {
 | `CTable` | A table with columns, sorting and more than one row chosen |
 | `CTree` | A tree |
 | `CScrollView` | A page that scrolls. `edge` is room around its content |
-| `CScrollBar` | The scroll bar, for a `ListView` or `Flickable` of your own: `T.ScrollBar.vertical: CScrollBar {}` with `import QtQuick.Templates as T`. It is there when there is something to scroll. At 100% it takes 18 pixels: the painted bar of 14, with 2 empty on either side. Make the rows as much narrower as it is wide while it is there: `width: list.width - (bar.visible ? bar.width : 0)` |
+| `CScrollBar` | The scroll bar, for a `ListView` or `Flickable` of your own: `T.ScrollBar.vertical: CScrollBar {}` with `import QtQuick.Templates as T`. It is there when there is something to scroll. At 100% it takes 18 pixels: the painted bar of 14, with 2 empty on either side; its slider is 10 wide in the middle of the bar, and at least 32 long. Make the rows as much narrower as it is wide while it is there: `width: list.width - (bar.visible ? bar.width : 0)` |
 
 ### CTable
 

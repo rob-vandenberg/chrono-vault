@@ -102,3 +102,4 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-091](decisions/D-091.md) | Thirteen languages, chosen in Settings > General, at once; the first start follows the computer; what a vault holds is never translated |
 | [D-092](decisions/D-092.md) | An edit that is not saved survives a logout on Wayland while the window is in the tray: a sealed copy on the disk, taken in at the next unlock |
 | [D-093](decisions/D-093.md) | The spacing standard: every gap in every window is 6, 12, 18 or 24 pixels at 100%, as it is drawn |
+| [D-094](decisions/D-094.md) | The main window has a smallest size, 860 by 400 at 100%, that grows with the UI scaling and never exceeds its screen; the splitters keep the places the user gave them |

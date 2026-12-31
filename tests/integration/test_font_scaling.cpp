@@ -25,9 +25,10 @@
 #include <QtQml/QQmlExtensionPlugin>
 
 // --- Version ------------------------------------------------------------
-// test_font_scaling.cpp 2.1.157
+// test_font_scaling.cpp 2.1.158
 
 // --- Version history ----------------------------------------------------
+// v2.1.158: Generate goes below the password in a narrower window than before (D-094)
 // v2.1.157: A longer name: the wider pane holds the old one (D-093)
 // v2.0.156: Initial release
 
@@ -153,6 +154,9 @@ class TestFontScaling : public IntuitiveFixture
         if (points > 1) {
             // In the smallest window too the password can be seen while it is typed.
             window->resize(760, 480);
+            QTest::qWait(150);
+            // The list gives way to the editor (D-094): only narrower than this has Generate no room beside the password.
+            window->resize(620, 480);
             QTest::qWait(150);
             QTRY_VERIFY(part("generateBelow"));
             for (const char* name : {"addButton", "saveButton", "cancelButton"}) {

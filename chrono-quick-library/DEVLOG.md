@@ -2,6 +2,11 @@
 
 One entry per version, newest first. An entry is never changed later.
 
+## 0.0.27 (31 December 2026)
+
+The slider of the scroll bar stands inside the bar and no longer touches its edges: 10 wide in the bar of 14, and at least 32 long. In a very short bar it leaves some room to move, or it could not be dragged to the end. On the page
+Keyboard Shortcuts names broke inside words with larger text in German; the keys stand below the names now where there is no room beside them. A list with a share of the room, `listShare`, is never narrower than the buttons below it, which were cut off.
+
 ## 0.0.26 (31 December 2026)
 
 Two things that ran out of their room, before the new spacing as well. On Regional Formats the list of date letters stands below the fields when the frame has no room for it beside them: with larger text, or with the longer words of a language. There a long

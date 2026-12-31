@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 2.0.156
+# tests/integration/CMakeLists.txt 2.1.158
 
 # --- Version history ----------------------------------------------------
+# v2.1.158: test_smallest_size, test_smallest_size_languages, test_splitters (D-094)
 # v2.0.156: test_font_scaling, test_font_sizes_1, test_font_sizes_2 and test_old_vault; the library is the copy in this project
 # v2.0.154: test_languages (D-091), test_edit_in_tray (D-092)
 # v2.0.152: Longer limits for the slowest tests
@@ -407,6 +408,23 @@ chrono_vault_strict_warnings(test_old_vault)
 chrono_vault_add_test(test_old_vault)
 
 # The program ends, or stays, while another of its windows is open.
+qt_add_executable(test_smallest_size test_smallest_size.cpp intuitive_fixture.h)
+target_link_libraries(test_smallest_size PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_smallest_size)
+chrono_vault_add_test(test_smallest_size)
+
+# Its editor in every language, and its splitters, in a program of their own: each stays within the time limit (OR-11)
+qt_add_executable(test_smallest_size_languages test_smallest_size.cpp intuitive_fixture.h)
+target_compile_definitions(test_smallest_size_languages PRIVATE CHRONO_VAULT_LANGUAGES)
+target_link_libraries(test_smallest_size_languages PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_smallest_size_languages)
+chrono_vault_add_test(test_smallest_size_languages)
+qt_add_executable(test_splitters test_smallest_size.cpp intuitive_fixture.h)
+target_compile_definitions(test_splitters PRIVATE CHRONO_VAULT_SPLITTERS)
+target_link_libraries(test_splitters PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_splitters)
+chrono_vault_add_test(test_splitters)
+
 qt_add_executable(test_closing test_closing.cpp intuitive_fixture.h)
 target_link_libraries(test_closing PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::GuiPrivate Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_closing)

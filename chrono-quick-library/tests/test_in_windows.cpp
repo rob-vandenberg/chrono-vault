@@ -36,9 +36,10 @@
 #include <QtQuickTest/quicktest.h>
 
 // --- Version ------------------------------------------------------------
-// test_in_windows.cpp 0.0.2
+// test_in_windows.cpp 0.0.27
 
 // --- Version history ----------------------------------------------------
+// v0.0.27: nameCommands()
 // v0.0.2: Initial release
 
 Q_IMPORT_QML_PLUGIN(Chrono_QuickPlugin)
@@ -72,6 +73,12 @@ public:
     }
     Q_INVOKABLE QVariant setting(const QString& key) { return settings.value(key); }
     Q_INVOKABLE void forget() { settings.clear(); }
+    // Other names for the commands, such as long ones of another language: by their ids. Without any they have their own again.
+    Q_INVOKABLE void nameCommands(const QVariantMap& names)
+    {
+        commandNames = names;
+        CShortcuts::instance()->tellChanged();
+    }
     // The window of the program in front of the others, for a question that a window opened by itself.
     Q_INVOKABLE QObject* front() const { return kept(QGuiApplication::focusWindow()); }
     // What a function gives to QML without a parent, QML deletes when it likes, unless it is said to stay.
@@ -122,6 +129,7 @@ private:
 
 public:
     QSettings settings;
+    QVariantMap commandNames;
 };
 
 class Setup : public QObject
@@ -136,10 +144,15 @@ public slots:
                          .repository = QStringLiteral("owner/chrono-example"), .firstReleaseYear = 2026, .settings = &m_outside->settings});
         using Action = CShortcutProgram::Action;
         m_keys = std::make_unique<CCommandKeys>(
-            [] { return QList<Action>{{QStringLiteral("open"), QStringLiteral("File"), QStringLiteral("Open")},
+            [names = &m_outside->commandNames] {
+                QList<Action> actions{{QStringLiteral("open"), QStringLiteral("File"), QStringLiteral("Open")},
                                       {QStringLiteral("save"), QStringLiteral("File"), QStringLiteral("Save")},
                                       {QStringLiteral("comment"), QStringLiteral("Edit"), QStringLiteral("Comment")},
-                                      {QStringLiteral("other"), QStringLiteral("Edit"), QStringLiteral("Other")}}; },
+                                      {QStringLiteral("other"), QStringLiteral("Edit"), QStringLiteral("Other")}};
+                for (Action& action : actions)
+                    action.name = names->value(action.id, action.name).toString();
+                return actions;
+            },
             QHash<QString, QStringList>{{QStringLiteral("open"), {QStringLiteral("Ctrl+O")}}, {QStringLiteral("save"), {QStringLiteral("Ctrl+S")}},
                                         {QStringLiteral("comment"), {QStringLiteral("Ctrl+K, Ctrl+C")}}},
             &m_outside->settings);

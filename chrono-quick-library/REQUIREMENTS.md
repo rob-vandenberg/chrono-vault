@@ -40,5 +40,6 @@
 17. A scroll bar is painted 14 pixels wide at 100%, with an empty margin of 2 on either side of it, so it takes 18 in all; there is no margin at its ends. These sizes grow with the UI scaling.
     1. It has no border, and its end corners are rounded by 4.
     2. It has an arrow at each end, in the middle of its width, which keeps scrolling while it is held.
-    3. Its slider runs between the arrows, is as wide as the painted bar and has round ends.
+    3. Its slider runs between the arrows and has round ends. It is 10 wide in the middle of the bar of 14, so 2 of the bar shows on either side, whatever width a program gives the bar; a press beside it, within the bar, catches it too.
     4. Nothing stands under it or is cut off by it.
+    5. The slider is never shorter than 32. In a bar too short for that it is shorter, so it always fits between the arrows and the end of the content can always be reached.
