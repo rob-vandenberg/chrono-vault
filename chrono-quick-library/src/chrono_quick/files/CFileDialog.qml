@@ -19,9 +19,10 @@ import QtQuick.Templates as T
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CFileDialog.qml 0.0.14
+// CFileDialog.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 6 between everything; the scroll bar of the places covers no name
 // v0.0.14: The places are wider with larger text
 // v0.0.11: Every head of the list can be read in every language
 // v0.0.2: Initial release
@@ -58,7 +59,7 @@ CDialog {
     title: saves ? qsTr("Save file") : choosesFolder ? qsTr("Choose folder") : mode === CFileDialog.Open ? qsTr("Open file") : qsTr("Open files")
     firstSize: Qt.size(760, 480)
     // Beside the places, the heads of the list can be read in every language, with text of 10 points: larger text makes no window larger.
-    minimumWidth: Math.min(CWindowTools.roomFor(dialog).width, Math.max(520 * CScale.factor, Math.ceil(headsWidth + 290 * CScale.factor + 2 * edge)))
+    minimumWidth: Math.min(CWindowTools.roomFor(dialog).width, Math.max(520 * CScale.factor, Math.ceil(headsWidth + 298 * CScale.factor + 2 * edge)))
     // Wider with larger text, but never so that the list has no room.
     readonly property real placesWidth: CScale.textGrowth === 1 ? 160 * CScale.factor : Math.max(160 * CScale.factor, Math.min(160 * CScale.textGrowth * CScale.factor, width * 0.3))
     FontMetrics { id: standardFont; font.family: CScale.font.family; font.pointSize: 10 }
@@ -269,7 +270,7 @@ CDialog {
 
     RowLayout {
         Layout.fillWidth: true
-        spacing: 4 * CScale.factor
+        spacing: 6 * CScale.factor
         CIconButton { icon.source: CIcons.source("go-back", dialog.CStyle.colours.isDark); tip: qsTr("Back"); enabled: dialog.before.length > 0; onClicked: dialog.goBack() }
         CIconButton { icon.source: CIcons.source("go-forward", dialog.CStyle.colours.isDark); tip: qsTr("Forward"); enabled: dialog.after.length > 0; onClicked: dialog.goForward() }
         CIconButton { icon.source: CIcons.source("folder-up", dialog.CStyle.colours.isDark); icon.color: "transparent"; tip: qsTr("One folder up"); enabled: CFiles.above(files.folder) !== files.folder; onClicked: dialog.goUp() }
@@ -296,7 +297,7 @@ CDialog {
     RowLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
-        spacing: 8 * CScale.factor
+        spacing: 6 * CScale.factor
         Rectangle {
             Layout.preferredWidth: dialog.placesWidth
             Layout.fillHeight: true
@@ -316,10 +317,10 @@ CDialog {
                 Accessible.role: Accessible.List
                 Keys.onReturnPressed: if (currentItem) dialog.go(currentItem.modelData.path)
                 Keys.onSpacePressed: if (currentItem) dialog.go(currentItem.modelData.path)
-                T.ScrollBar.vertical: CScrollBar {}
+                T.ScrollBar.vertical: CScrollBar { id: placesBar }
                 delegate: CListRow {
                     required property var modelData
-                    width: ListView.view.width
+                    width: ListView.view.width - (placesBar.visible ? placesBar.width : 0)
                     text: modelData.name
                     icon.source: CIcons.source(modelData.icon, highlighted ? true : dialog.CStyle.colours.isDark)
                     icon.color: "transparent"
@@ -387,8 +388,8 @@ CDialog {
     GridLayout {
         Layout.fillWidth: true
         columns: 2
-        columnSpacing: 8 * CScale.factor
-        rowSpacing: 8 * CScale.factor
+        columnSpacing: 6 * CScale.factor
+        rowSpacing: 6 * CScale.factor
         CText { text: dialog.choosesFolder ? qsTr("Folder:") : qsTr("File name:") }
         CTextField {
             id: nameField

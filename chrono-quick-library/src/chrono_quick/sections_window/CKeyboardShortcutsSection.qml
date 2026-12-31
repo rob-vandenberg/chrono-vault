@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CKeyboardShortcutsSection.qml 0.0.14
+// CKeyboardShortcutsSection.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The button for a command of the user stands below the rows, no longer over them
 // v0.0.14: Its rows grow with larger text
 // v0.0.10: The names of the keys follow the language
 // v0.0.2: Initial release
@@ -177,13 +178,20 @@ CSettingsSection {
         }
     }
     CGroupBox {
+        id: only
         visible: section.isOwn || (section.groups.length === 1 && section.page.ids.length > 0)
         Layout.fillWidth: true
-        Rows { width: parent.width; actions: section.groups.length > 0 && parent.visible ? section.groups[0].actions : [] }
-        CButton {
-            visible: section.isOwn
-            text: CShortcuts.ownTexts.add ?? ""
-            onClicked: CShortcuts.editOwn("")
+        // One item: a group doesn't put its items under one another.
+        CExactColumn {
+            width: parent.width
+            gap: 6 * CScale.factor
+            Rows { objectName: "rows"; visible: actions.length > 0; actions: section.groups.length > 0 && only.visible ? section.groups[0].actions : [] }
+            CButton {
+                objectName: "addOwn"
+                visible: section.isOwn
+                text: CShortcuts.ownTexts.add ?? ""
+                onClicked: CShortcuts.editOwn("")
+            }
         }
     }
 }

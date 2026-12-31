@@ -20,9 +20,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Main.qml 0.0.14
+// Main.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard
 // v0.0.14: A CWindow now, so it follows the font scaling; its lists are wider with larger text
 // v0.0.2: Initial release
 
@@ -55,7 +56,8 @@ CWindow {
         GridLayout {
             Layout.margins: 12 * CScale.factor
             columns: 3
-            columnSpacing: 16 * CScale.factor
+            columnSpacing: 18 * CScale.factor
+            rowSpacing: 18 * CScale.factor
             CGroupBox {
                 title: "Buttons"
                 Layout.fillHeight: true
@@ -95,6 +97,7 @@ CWindow {
             }
             CGroupBox {
                 title: "Sliders and progress"
+                Layout.alignment: Qt.AlignTop
                 CExactColumn {
                     CSlider { from: 50; to: 200; value: 120; tickEvery: 10; largerTick: 100; Layout.preferredWidth: 220 * CScale.factor }
                     CSlider { value: 0.4; enabled: false }
@@ -104,6 +107,7 @@ CWindow {
             }
             CGroupBox {
                 title: "A list"
+                Layout.alignment: Qt.AlignTop
                 Column {
                     CListRow { width: 180 * CScale.textGrowth * CScale.factor; text: "Row with the keyboard"; highlighted: true }
                     CListRow { width: 180 * CScale.textGrowth * CScale.factor; text: "Selected row"; isSelected: true }
@@ -112,6 +116,7 @@ CWindow {
             }
             CGroupBox {
                 title: "Lines of text"
+                Layout.alignment: Qt.AlignTop
                 CTextArea {
                     implicitWidth: 220 * CScale.factor
                     implicitHeight: 110 * CScale.factor
@@ -200,7 +205,7 @@ CWindow {
                     }
                 }
             }
-            panel: CText { x: 8 * CScale.factor; y: x; text: "The preview" }
+            panel: CText { x: 6 * CScale.factor; y: x; text: "The preview" }
         }
     }
 }

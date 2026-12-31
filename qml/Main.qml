@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Main.qml 2.0.156
+// Main.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: An edit in the tray survives a logout on Wayland (D-092)
 // v2.0.151: The library's window, About box and update steps
@@ -415,8 +416,8 @@ CWindow {
         id: topBar
         objectName: "topBar"
         width: parent.width
-        // 5 pixels more above and below (the owner, 23 November 2026).
-        height: barRow.implicitHeight + 10 * CScale.factor
+        // 6 pixels more above and below (the owner, D-093).
+        height: barRow.implicitHeight + 12 * CScale.factor
         color: CStyle.colours.menuBarBackground
         // Never seen: as wide as the two buttons are with their words, to the pixel.
         CButton {
@@ -436,9 +437,9 @@ CWindow {
         CExactRow {
             id: barRow
             anchors.fill: parent
-            anchors.topMargin: 5 * CScale.factor
-            anchors.bottomMargin: 5 * CScale.factor
-            anchors.rightMargin: 8 * CScale.factor
+            anchors.topMargin: 6 * CScale.factor
+            anchors.bottomMargin: 6 * CScale.factor
+            anchors.rightMargin: 12 * CScale.factor
             gap: 6 * CScale.factor
 
             // Larger text: where the menus would lose room to the two buttons, Generate Password leaves out its words, then
@@ -1222,7 +1223,7 @@ CWindow {
             text: VaultController.message
             font.bold: VaultController.messageIsTrouble
             wrapMode: Text.Wrap
-            padding: 8 * CScale.factor
+            padding: 12 * CScale.factor
             Layout.fillWidth: true
         }
         CExactRow {
@@ -1232,13 +1233,13 @@ CWindow {
                 text: qsTr("A change is not saved yet. The vault on disk is unchanged.")
                 font.bold: true
                 wrapMode: Text.Wrap
-                padding: 8 * CScale.factor
+                padding: 12 * CScale.factor
                 Layout.fillWidth: true
             }
             CButton {
                 text: qsTr("Try saving again")
                 onClicked: VaultController.retrySave()
-                Layout.rightMargin: 8 * CScale.factor
+                Layout.rightMargin: 12 * CScale.factor
             }
         }
     }
@@ -1386,7 +1387,7 @@ CWindow {
         objectName: "shortcutsWindow"
         // Larger text in a window not yet made wider: the list, as wide as the buttons below it, gives up what the names of the
         // commands beside their keys lack, at most until it is as wide as its own names.
-        readonly property real room: width - 2 * edge - 16 * CScale.factor
+        readonly property real room: width - 2 * edge - 18 * CScale.factor
         readonly property real pageNeeds: ((shownPage && shownSection.keysWidth || 0) + (108 + 65 * CScale.textGrowth) * CScale.factor)
                                           + 2 * (24 + CScale.moreLine) * CScale.factor
         listShare: CScale.textGrowth > 1 && room - leastList < pageNeeds
@@ -1421,7 +1422,7 @@ CWindow {
         onAccepted: VaultController.trustCertificate(true)
         onRejected: VaultController.trustCertificate(false)
         CExactColumn {
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             CText {
                 text: qsTr("The WebDAV server's certificate is not trusted by this system. Trust it only when it is your server's. Its SHA-256 fingerprint:")

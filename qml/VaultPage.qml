@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultPage.qml 2.0.156
+// VaultPage.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: setEditAside(); the place Archive has a text of its own (D-091, D-092)
 // v2.0.151: On the Chrono Quick Library
@@ -287,7 +288,7 @@ Item {
         property bool folded: false
         signal foldToggled()
         gap: 0
-        Layout.topMargin: 14 * CScale.factor
+        Layout.topMargin: 18 * CScale.factor
         Layout.fillWidth: true
         CButton {
             flat: true
@@ -688,7 +689,13 @@ Item {
         // as thin as before (D-042).
         handle: Item {
             id: splitHandle
-            implicitWidth: Math.max(8, 8 * CScale.factor)
+            // Only as wide as its line, so the gaps beside it are as wide as they look (D-093).
+            implicitWidth: 2
+            containmentMask: Item {
+                width: Math.max(8, 8 * CScale.factor)
+                height: splitHandle.height
+                x: (splitHandle.width - width) / 2
+            }
             // The sidebar's own splitter, while held: where the pointer is
             // decides whether the sidebar snaps shut or open.
             Timer {
@@ -780,10 +787,10 @@ Item {
 
                 CExactColumn {
                     id: sideColumn
-                    readonly property real aside: vaultPage.collapsed ? 4 * CScale.factor : 0
+                    readonly property real aside: vaultPage.collapsed ? Math.min(6 * CScale.factor, (columnScroll.availableWidth - Math.round(36 * CScale.factor)) / 2) : 0
                     x: aside
                     width: columnScroll.availableWidth - 2 * aside
-                    gap: 2 * CScale.factor
+                    gap: 0
 
                     // Collapses the sidebar to its icons, or expands it (D-042).
                     PictureButton {
@@ -801,7 +808,7 @@ Item {
                         id: vaultChooser
                         objectName: "vaultChooser"
                         Layout.fillWidth: true
-                        Layout.bottomMargin: 14 * CScale.factor
+                        Layout.bottomMargin: 18 * CScale.factor
                         horizontalPadding: vaultPage.collapsed ? 0 : 6 * CScale.factor
                         onClicked: vaultMenu.popup(this, 0, height)
                         CToolTip { visible: vaultPage.collapsed && parent.hovered; text: VaultController.vaultName }
@@ -964,7 +971,7 @@ Item {
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                         opacity: 0.6
-                        Layout.leftMargin: 8 * CScale.factor
+                        Layout.leftMargin: 6 * CScale.factor
                     }
                     Repeater {
                         model: VaultController.showTags && !VaultController.tagsFolded ? vaultColumn.tagList : []
@@ -976,7 +983,7 @@ Item {
                             icon.source: "qrc:/icons/tag.svg"
                             icon.color: CStyle.colours.buttonText
                             // A nested tag stands under the one above it.
-                            leftPadding: (vaultPage.collapsed ? 6 : 8 + 16 * modelData.depth) * CScale.factor
+                            leftPadding: (vaultPage.collapsed ? 6 : 6 + 18 * modelData.depth) * CScale.factor
                             chosen: VaultController.filter === "tag:" + modelData.tag
                             Layout.fillWidth: true
                             onClicked: vaultPage.choose("tag:" + modelData.tag)
@@ -1115,7 +1122,7 @@ Item {
         CExactColumn {
             T.SplitView.preferredWidth: 300 * CScale.factor
             T.SplitView.minimumWidth: 200 * CScale.factor
-            gap: 4 * CScale.factor
+            gap: 6 * CScale.factor
 
             CTextField {
                 id: searchField
@@ -1137,14 +1144,14 @@ Item {
                 text: VaultController.searchText
                 onTextEdited: VaultController.searchText = text
                 Layout.fillWidth: true
-                Layout.topMargin: 8 * CScale.factor
-                Layout.leftMargin: 13 * CScale.factor
-                Layout.rightMargin: 13 * CScale.factor
+                Layout.topMargin: 12 * CScale.factor
+                Layout.leftMargin: 12 * CScale.factor
+                Layout.rightMargin: 12 * CScale.factor
             }
 
             CExactRow {
-                gap: 2 * CScale.factor
-                Layout.leftMargin: 13 * CScale.factor
+                gap: 6 * CScale.factor
+                Layout.leftMargin: 12 * CScale.factor
                 CText {
                     text: qsTr("Sort By:")
                     opacity: 0.7
@@ -1204,21 +1211,14 @@ Item {
                 }
             }
 
-            // The Trash as a whole (D-062).
-            CExactRow {
-                visible: vaultPage.inTrash && CScale.textGrowth <= 1
-                gap: 6 * CScale.factor
-                Layout.leftMargin: 13 * CScale.factor
-                RestoreAll {}
-                EmptyTrash {}
-            }
-            // Larger text: below each other where they have no room beside each other.
+            // The Trash as a whole (D-062). Below each other where they have no room beside each other: with larger text, and in a
+            // language with longer words (D-093).
             Flow {
-                visible: vaultPage.inTrash && CScale.textGrowth > 1
+                visible: vaultPage.inTrash
                 spacing: 6 * CScale.factor
                 Layout.fillWidth: true
-                Layout.leftMargin: 13 * CScale.factor
-                Layout.rightMargin: 13 * CScale.factor
+                Layout.leftMargin: 12 * CScale.factor
+                Layout.rightMargin: 12 * CScale.factor
                 RestoreAll {}
                 EmptyTrash {}
             }
@@ -1232,9 +1232,9 @@ Item {
                 currentIndex: -1
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                // 5 pixels more at the left and right (the owner, 23 November 2026).
-                Layout.leftMargin: 5 * CScale.factor
-                Layout.rightMargin: 5 * CScale.factor
+                // 6 pixels more at the left and right (the owner, D-093).
+                Layout.leftMargin: 6 * CScale.factor
+                Layout.rightMargin: 6 * CScale.factor
                 activeFocusOnTab: true
                 keyNavigationEnabled: false
                 highlightMoveDuration: 0 // the view is there at once, however far
@@ -1316,7 +1316,7 @@ Item {
                     opacity: 0.7
                     leftPadding: 12 * CScale.factor
                     topPadding: 6 * CScale.factor
-                    bottomPadding: 2 * CScale.factor
+                    bottomPadding: 6 * CScale.factor
                 }
 
                 delegate: CListRow {

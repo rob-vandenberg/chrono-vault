@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultBox.qml 2.0.156
+// VaultBox.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
@@ -119,9 +120,9 @@ CDropDown {
         readonly property real inside: vaultBox.Window.window ? vaultBox.Window.window.height : 0
         readonly property real below: inside - fromTop - vaultBox.height - 12 * CScale.factor
         readonly property bool fits: below >= Math.min(contentItem.implicitHeight + 2, 180 * CScale.factor)
-        implicitHeight: Math.min(contentItem.implicitHeight + 2, fits ? below : inside - 16 * CScale.factor)
-        y: fits ? vaultBox.height + 4 * CScale.factor
-                : Math.min(vaultBox.height + 4 * CScale.factor, inside - fromTop - implicitHeight - 8 * CScale.factor)
+        implicitHeight: Math.min(contentItem.implicitHeight + 2, fits ? below : inside - 12 * CScale.factor)
+        y: fits ? vaultBox.height + 6 * CScale.factor
+                : Math.min(vaultBox.height + 6 * CScale.factor, inside - fromTop - implicitHeight - 6 * CScale.factor)
         width: vaultBox.width
         padding: 1
         margins: 0
@@ -133,7 +134,7 @@ CDropDown {
         contentItem: ListView {
             clip: true
             boundsBehavior: Flickable.StopAtBounds // no bounce (the owner, D-046)
-            T.ScrollBar.vertical: CScrollBar {}
+            T.ScrollBar.vertical: CScrollBar { id: listBar }
             implicitHeight: contentHeight
             model: vaultBox.popup.visible ? vaultBox.delegateModel : null
             currentIndex: vaultBox.highlightedIndex
@@ -146,7 +147,7 @@ CDropDown {
         readonly property bool isOther: modelData === vaultBox.other
         readonly property bool missing: !isOther && VaultController.foundVaults.indexOf(modelData) < 0
         objectName: isOther ? "openOrCreateAnother" : "unlockVault_" + VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
-        width: vaultBox.width - 2
+        width: vaultBox.width - 2 - (listBar.visible ? listBar.width : 0)
         height: (isOther ? 48 + CScale.moreLine : 60 + 2 * CScale.moreLine) * CScale.factor
         font: vaultBox.font
         // A vault not found can be chosen: what now is asked (D-086).

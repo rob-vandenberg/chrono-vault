@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// CategoriesPage.qml 2.0.156
+// CategoriesPage.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: Without a heading of its own: the settings window names the page
 // v0.6.92: Exact sizes (D-069)
@@ -33,7 +34,7 @@ import Chrono.Quick
 CExactColumn {
     id: categoriesPage
     objectName: "categoriesPage"
-    gap: 8 * CScale.factor
+    gap: 6 * CScale.factor
 
     // The widest row of the list decides whether the buttons of all of them go to a line of their own.
     readonly property real most: {

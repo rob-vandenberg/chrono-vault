@@ -19,9 +19,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// RowName.qml 0.0.3
+// RowName.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The room for the frame stands outside the name
 // v0.0.3: Initial release
 
 // The name of a row, and after it the names of its colours in the code; when those are not shown, they stand in a tip that a click
@@ -33,19 +34,19 @@ Item {
     property bool isFound: false
     property bool follows: false
     readonly property bool showsCodes: EditorSettings.showsCodeNames
-    implicitWidth: text.implicitWidth + 4
+    implicitWidth: text.implicitWidth
     implicitHeight: text.implicitHeight + 2
     CText {
         id: text
-        x: 2
         y: 1
-        width: Math.min(implicitWidth, name.width - 4)
+        width: Math.min(implicitWidth, name.width)
         wrapMode: Text.Wrap
         text: name.showsCodes && name.codes !== "" ? "%1 (%2)".arg(name.words).arg(name.codes) : name.words
         color: !enabled ? name.CStyle.colours.textDisabled : name.follows ? name.CStyle.colours.textSecondary : name.CStyle.colours.text
     }
     Rectangle {
         visible: name.isFound
+        x: -2
         width: text.width + 4
         height: name.height
         color: "transparent"

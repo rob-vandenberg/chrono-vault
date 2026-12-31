@@ -2,6 +2,18 @@
 
 One entry per version, newest first. An entry is never changed later.
 
+## 0.0.26 (31 December 2026)
+
+Two things that ran out of their room, before the new spacing as well. On Regional Formats the list of date letters stands below the fields when the frame has no room for it beside them: with larger text, or with the longer words of a language. There a long
+example goes on at the next line, and a format field is narrower where it must be. In the sample windows of the UI Theme Editor the panel puts a value below its name when it is too narrow for both, and its links go on at the next line.
+
+## 0.0.25 (31 December 2026)
+
+One standard for all gaps (points 16 and 17 of REQUIREMENTS.md): 6, 12, 18 or 24 at 100%, measured from the edge of what is drawn. Radio buttons, tick boxes and switches had room of their own around them, so
+no layout could give them the right gap; they have none now, and a mask keeps the clicks just beside them. The scroll bar got its new shape. It lay over the rows in long dropdown lists, long menus, the places of the file window,
+fields of several lines and the page of the UI Theme Editor; it stands beside them now. On a page with commands that the user makes, the button for a new one lay over the rows; it stands below them.
+What it taught: `rotation` turns an item with an odd width round a point half a pixel beside its middle, so the arrows of the scroll bar turn with a `Rotation` of their own; and a group box doesn't put its items under one another.
+
 ## 0.0.24 (30 December 2026)
 
 Reading websites closed. An answer in chunks that breaks off over plain `http` can, rarely, still count as whole with Qt's own network: it has no

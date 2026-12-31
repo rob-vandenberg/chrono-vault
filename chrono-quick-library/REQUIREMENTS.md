@@ -30,3 +30,15 @@
     3. A window that can be resized never grows with the font size, not through its smallest size either: the user makes it larger. A dialog box, which can't be resized, changes its size to fit its text, also while it is open.
     4. At 10 points every window looks as it does without the font scaling.
     5. The page General has a slider for it, which a program can leave out.
+16. Every gap is 6, 12, 18 or 24 pixels at 100%, measured from the edge of the text or control as it is drawn, and grows with the UI scaling. The space inside a control is its own and is not a gap.
+    1. 12 between the edge of a window and its content, on all four sides, and 18 in the About box.
+    2. 24 above the row of buttons at the bottom of a window, and 6 between two buttons.
+    3. 18 between the list of sections and the page.
+    4. 6 from a heading to its frame, 12 from the frame to what stands in it on all four sides, and 18 from the frame to the next heading.
+    5. 6 between controls under one another and beside each other, and 12 from a slider to its value.
+    6. 18 from the icon of a message box to its text.
+17. A scroll bar is painted 14 pixels wide at 100%, with an empty margin of 2 on either side of it, so it takes 18 in all; there is no margin at its ends. These sizes grow with the UI scaling.
+    1. It has no border, and its end corners are rounded by 4.
+    2. It has an arrow at each end, in the middle of its width, which keeps scrolling while it is held.
+    3. Its slider runs between the arrows, is as wide as the painted bar and has round ends.
+    4. Nothing stands under it or is cut off by it.

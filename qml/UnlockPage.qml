@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// UnlockPage.qml 2.0.156
+// UnlockPage.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vault's name follows a rename (D-084)
@@ -174,7 +175,7 @@ Item {
         objectName: "startScroll"
         anchors.fill: parent
         contentWidth: width
-        contentHeight: Math.max(height, startColumn.implicitHeight + 32 * CScale.factor)
+        contentHeight: Math.max(height, startColumn.implicitHeight + 24 * CScale.factor)
         interactive: contentHeight > height
         clip: interactive
         boundsBehavior: Flickable.StopAtBounds
@@ -191,9 +192,9 @@ Item {
                     continue
                 const top = typedIn.mapToItem(startScroll.contentItem, 0, 0).y
                 if (top < contentY)
-                    contentY = Math.max(0, top - 8 * CScale.factor)
+                    contentY = Math.max(0, top - 6 * CScale.factor)
                 else if (top + typedIn.height > contentY + height)
-                    contentY = Math.min(contentHeight - height, top + typedIn.height + 8 * CScale.factor - height)
+                    contentY = Math.min(contentHeight - height, top + typedIn.height + 6 * CScale.factor - height)
                 return
             }
         }
@@ -202,7 +203,7 @@ Item {
             id: startColumn
             anchors.centerIn: parent
             gap: 12 * CScale.factor
-            width: Math.min(parent.width - 32 * CScale.factor, 500 * CScale.textGrowth * CScale.factor)
+            width: Math.min(parent.width - (startScroll.interactive ? 48 : 24) * CScale.factor, 500 * CScale.textGrowth * CScale.factor)
 
             Image {
                 source: "qrc:/icons/chrono-vault.svg"
@@ -239,8 +240,8 @@ Item {
                 wrapMode: Text.Wrap
                 horizontalAlignment: Text.AlignHCenter
                 Layout.fillWidth: true
-                Layout.topMargin: 24 * CScale.factor
-                Layout.bottomMargin: 8 * CScale.factor
+                Layout.topMargin: 12 * CScale.factor
+                Layout.bottomMargin: 6 * CScale.factor
             }
 
             // Every vault Chrono Vault knows, each with its own master password;

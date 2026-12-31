@@ -19,9 +19,10 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CTable.qml 0.0.14
+// CTable.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 18 above the text of an empty table
 // v0.0.14: Rows, head and given widths grow with larger text
 // v0.0.11: The menu key and Shift+F10 ask for the menu of a row; a column is as wide as its head
 // v0.0.2: Initial release
@@ -365,7 +366,7 @@ T.Control {
         CText {
             visible: list.count === 0 && text !== ""
             anchors.horizontalCenter: parent.horizontalCenter
-            y: table.rowHeight + 16 * CScale.factor
+            y: table.rowHeight + 18 * CScale.factor
             text: table.emptyText
             color: table.colours.textSecondary
         }

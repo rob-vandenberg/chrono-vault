@@ -152,7 +152,7 @@ TestCase {
                     verify(from >= end, language + ": " + button.text)
                     end = from + button.width
                 }
-                verify(end <= one.width - 15, language + ": the buttons end at " + end)
+                verify(end <= one.width - one.edge + 1, language + ": the buttons end at " + end)
             }
         }
         keys.closeWithoutAsking()

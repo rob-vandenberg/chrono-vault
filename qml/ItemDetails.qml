@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ItemDetails.qml 2.0.156
+// ItemDetails.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: A date too long for its place wraps, in every language (D-091)
 // v2.0.151: On the Chrono Quick Library
@@ -121,10 +122,9 @@ Item {
 
         // The header: icon, title, and the pencil, the star and "…".
         CExactRow {
-            gap: 16 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
-            Layout.margins: 24 * CScale.factor
-            Layout.bottomMargin: 16 * CScale.factor
+            Layout.margins: 12 * CScale.factor
             Image {
                 source: itemDetails.item.icon ? "data:image/png;base64," + itemDetails.item.icon
                         : (itemDetails.item.defaultIcon || "")
@@ -132,6 +132,7 @@ Item {
                 Layout.preferredWidth: Math.round(40 * CScale.factor)
                 Layout.preferredHeight: Math.round(40 * CScale.factor)
                 Layout.alignment: Qt.AlignTop
+                Layout.rightMargin: 12 * CScale.factor // 18 to the title
             }
             CText {
                 objectName: "itemTitle"
@@ -195,9 +196,9 @@ Item {
             maximumLineCount: 3
             elide: Text.ElideRight
             Layout.fillWidth: true
-            Layout.leftMargin: 24 * CScale.factor
-            Layout.rightMargin: 24 * CScale.factor
-            Layout.bottomMargin: 16 * CScale.factor
+            Layout.leftMargin: 12 * CScale.factor
+            Layout.rightMargin: 12 * CScale.factor
+            Layout.bottomMargin: 12 * CScale.factor
         }
         Rectangle {
             Layout.fillWidth: true
@@ -213,11 +214,11 @@ Item {
             clip: true
 
             CExactColumn {
-                width: fieldsScroll.availableWidth - 2 * 24 * CScale.factor
-                x: 24 * CScale.factor
+                width: fieldsScroll.availableWidth - 2 * 12 * CScale.factor
+                x: 12 * CScale.factor
                 gap: 12 * CScale.factor
 
-                Item { Layout.preferredHeight: 12 * CScale.factor }
+                Item { Layout.preferredHeight: 0 }
 
                 // In the Trash or the Archive: said, with the way out.
                 CExactRow {
@@ -248,7 +249,7 @@ Item {
                     objectName: "mergeNote"
                     visible: itemDetails.mergeNotes.length > 0
                     Layout.fillWidth: true
-                    implicitHeight: noteLayout.implicitHeight + 2 * 10 * CScale.factor
+                    implicitHeight: noteLayout.implicitHeight + 2 * (1 + 12 * CScale.factor)
                     radius: Math.round(6 * CScale.factor)
                     color: "transparent"
                     border.color: CStyle.colours.textAlarm
@@ -256,8 +257,8 @@ Item {
                     CExactRow {
                         id: noteLayout
                         anchors.fill: parent
-                        anchors.margins: 10 * CScale.factor
-                        gap: 8 * CScale.factor
+                        anchors.margins: 1 + 12 * CScale.factor
+                        gap: 6 * CScale.factor
                         CText {
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
@@ -296,7 +297,7 @@ Item {
                     delegate: CExactColumn {
                         id: cardBlock
                         required property var modelData
-                        gap: 8 * CScale.factor
+                        gap: 6 * CScale.factor
                         Layout.fillWidth: true
                         CText {
                             objectName: "sectionHeading"
@@ -305,7 +306,7 @@ Item {
                             textFormat: Text.PlainText
                             font.bold: true
                             opacity: 0.7
-                            leftPadding: itemDetails.namesAbove ? 16 * CScale.factor : itemDetails.labelWidth + 24 * CScale.factor
+                            leftPadding: itemDetails.namesAbove ? 12 * CScale.factor : itemDetails.labelWidth + 24 * CScale.factor
                             Layout.topMargin: 6 * CScale.factor
                         }
                         Rectangle {
@@ -371,9 +372,9 @@ Item {
                                 }
                                 CExactRow {
                                     anchors.fill: parent
-                                    anchors.leftMargin: 16 * CScale.factor
-                                    anchors.rightMargin: 8 * CScale.factor
-                                    gap: 10 * CScale.factor
+                                    anchors.leftMargin: 12 * CScale.factor
+                                    anchors.rightMargin: 12 * CScale.factor
+                                    gap: 6 * CScale.factor
                                     Image {
                                         source: "qrc:/icons/attachment.svg"
                                         sourceSize: Qt.size(Math.round(16 * CScale.factor), Math.round(16 * CScale.factor))
@@ -404,8 +405,8 @@ Item {
                     columns: itemDetails.namesAbove ? 1 : 2
                     Layout.fillWidth: true
                     columnSpacing: 24 * CScale.factor
-                    rowSpacing: 8 * CScale.factor
-                    Layout.topMargin: 16 * CScale.factor
+                    rowSpacing: 6 * CScale.factor
+                    Layout.topMargin: 6 * CScale.factor
                     CText {
                         text: qsTr("Last Modified:")
                         opacity: 0.7
@@ -448,7 +449,7 @@ Item {
                     }
                 }
 
-                Item { Layout.preferredHeight: 24 * CScale.factor }
+                Item { Layout.preferredHeight: 0 }
             }
         }
     }

@@ -19,9 +19,10 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CDropDown.qml 0.0.6
+// CDropDown.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The scroll bar of a long list stands beside the rows
 // v0.0.6: An "&" in a choice is shown
 // v0.0.2: Initial release
 
@@ -90,6 +91,10 @@ T.ComboBox {
         readonly property real room: control.Window.window ? control.Window.window.height - 2 * margins : 400
         margins: 6 * CScale.factor
         padding: 1
+        // Beside the rows, never over them.
+        readonly property real barRoom: bar.visible ? bar.width : 0
+        rightPadding: padding + (Application.layoutDirection === Qt.RightToLeft ? 0 : barRoom)
+        leftPadding: padding + (Application.layoutDirection === Qt.RightToLeft ? barRoom : 0)
         contentItem: ListView {
             clip: true
             implicitHeight: contentHeight
@@ -97,7 +102,13 @@ T.ComboBox {
             currentIndex: control.highlightedIndex
             highlightMoveDuration: 0
             boundsBehavior: Flickable.StopAtBounds
-            T.ScrollBar.vertical: CScrollBar {}
+            T.ScrollBar.vertical: CScrollBar {
+                id: bar
+                parent: list.contentItem.parent
+                x: Application.layoutDirection === Qt.RightToLeft ? list.padding : list.width - list.padding - width
+                y: list.topPadding
+                height: list.availableHeight
+            }
         }
         background: CPopupPanel {}
         Connections {

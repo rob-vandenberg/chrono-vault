@@ -18,9 +18,10 @@ import QtQuick
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SampleDetails.qml 0.0.14
+// SampleDetails.qml 0.0.26
 
 // --- Version history ----------------------------------------------------
+// v0.0.26: Nothing runs out of a narrow panel
 // v0.0.14: Follows the font scaling
 // v0.0.3: Initial release
 
@@ -56,8 +57,8 @@ Item {
                 model: [["Name", "hall-printer"], ["Address", "192.0.2.20"], ["Answer time", "4 ms"]]
                 Item {
                     required property var modelData
-                    // Larger text has no room for two in a row in a narrow panel.
-                    readonly property bool isNarrow: CScale.textGrowth > 1 && column.width < (96 + 90) * CScale.textGrowth * CScale.factor
+                    // A narrow panel has no room for two in a row.
+                    readonly property bool isNarrow: column.width < (96 * CScale.textGrowth + CWindowTools.widthOf("hall-printer", CScale.font)) * CScale.factor
                     readonly property real line: (17 + CScale.moreLine) * CScale.factor
                     width: column.width
                     height: isNarrow ? 2 * line : line
@@ -71,8 +72,8 @@ Item {
                 width: parent.width
                 wrapMode: Text.Wrap
             }
-            Words { text: "Open the device's web page"; role: "TextLink"; font.underline: true; HoverHandler { cursorShape: Qt.PointingHandCursor } }
-            Words { text: "Help on answer times (visited)"; role: "TextVisited"; font.underline: true }
+            Words { text: "Open the device's web page"; role: "TextLink"; font.underline: true; width: parent.width; wrapMode: Text.Wrap; HoverHandler { cursorShape: Qt.PointingHandCursor } }
+            Words { text: "Help on answer times (visited)"; role: "TextVisited"; font.underline: true; width: parent.width; wrapMode: Text.Wrap }
             Words { text: "Port 21 is open: files are sent without a password"; role: "MessageDanger"; width: parent.width; wrapMode: Text.Wrap }
             Item { width: 1; height: 6 * CScale.factor }
             Words { text: "Open ports"; font.bold: true }

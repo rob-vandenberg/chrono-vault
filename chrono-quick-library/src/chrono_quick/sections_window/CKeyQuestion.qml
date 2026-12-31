@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CKeyQuestion.qml 0.0.14
+// CKeyQuestion.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 18 beside the icon
 // v0.0.14: Grows with larger text
 // v0.0.10: The names of the keys follow the language
 // v0.0.2: Initial release
@@ -142,7 +143,7 @@ Item {
             asker.given(asker.action)
         }
         CExactRow {
-            gap: 16 * CScale.factor
+            gap: 18 * CScale.factor
             Layout.fillWidth: true
             CIcon { name: "message-warning"; size: 32; Layout.preferredWidth: width; Layout.preferredHeight: height; Layout.alignment: Qt.AlignTop }
             CExactColumn {

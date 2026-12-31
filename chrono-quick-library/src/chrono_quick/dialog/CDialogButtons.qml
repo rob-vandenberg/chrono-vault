@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CDialogButtons.qml 0.0.4
+// CDialogButtons.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 6 between two buttons
 // v0.0.4: Buttons a program makes itself
 // v0.0.2: Initial release
 
@@ -40,7 +41,7 @@ CExactRow {
     property Item defaultItem: null
     readonly property bool hasOwn: ownLeft.children.length + ownRight.children.length > 0
     Binding { target: row.defaultItem; property: "isDefault"; value: true }
-    gap: 8 * CScale.factor
+    gap: 6 * CScale.factor
 
     signal clicked(var button)
 

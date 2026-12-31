@@ -25,9 +25,10 @@
 #include <QtQml/QQmlExtensionPlugin>
 
 // --- Version ------------------------------------------------------------
-// test_font_scaling.cpp 2.0.156
+// test_font_scaling.cpp 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: A longer name: the wider pane holds the old one (D-093)
 // v2.0.156: Initial release
 
 Q_IMPORT_QML_PLUGIN(ChronoVaultPlugin)
@@ -119,9 +120,9 @@ class TestFontScaling : public IntuitiveFixture
         QTest::qWait(100);
         QVERIFY2(wrongIn(window).isEmpty(), qPrintable(wrongIn(window)));
         // A longer name goes on at a next line with larger text.
-        login[QStringLiteral("title")] = QStringLiteral("My bank at the corner");
+        login[QStringLiteral("title")] = QStringLiteral("My bank at the corner of the square");
         QVERIFY(controller->saveItem(login));
-        QTRY_COMPARE(part("itemTitle")->property("text").toString(), QStringLiteral("My bank at the corner"));
+        QTRY_COMPARE(part("itemTitle")->property("text").toString(), QStringLiteral("My bank at the corner of the square"));
         QTest::qWait(100);
         QCOMPARE(wrongIn(part("itemTitle")).isEmpty(), points > 1 || points < 0);
         if (points > 1) {

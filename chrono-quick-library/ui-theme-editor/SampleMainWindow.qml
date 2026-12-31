@@ -21,9 +21,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// SampleMainWindow.qml 0.0.14
+// SampleMainWindow.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard
 // v0.0.14: Follows the font scaling
 // v0.0.3: Initial release
 
@@ -135,8 +136,8 @@ CWindow {
     CTabBar {
         id: tabs
         x: 12 * CScale.factor
-        y: toolbar.y + toolbar.height + 8 * CScale.factor
-        width: parent.width - 2 * x - corner.width - 8 * CScale.factor
+        y: toolbar.y + toolbar.height + 6 * CScale.factor
+        width: parent.width - 2 * x - corner.width - 6 * CScale.factor
         CTabButton { text: "Devices" }
         CTabButton { text: "History" }
         CTabButton { text: "Disabled tab"; enabled: false }
@@ -146,7 +147,7 @@ CWindow {
         anchors.right: parent.right
         anchors.rightMargin: 12 * CScale.factor
         y: tabs.y + (tabs.height - height) / 2
-        spacing: 2 * CScale.factor
+        spacing: 6 * CScale.factor
         CIconButton { text: "\u2023"; tip: "Play"; checkable: true; checked: true }
         CIconButton { text: checked ? "\u{1F512}" : "\u{1F513}"; tip: "Lock"; checkable: true }
         CIconButton { text: "\u{1F5A8}\uFE0F"; tip: "Print" }
@@ -165,7 +166,7 @@ CWindow {
         x: 12 * CScale.factor
         y: tabs.y + tabs.height
         width: parent.width - x
-        height: buttons.y - y - 8 * CScale.factor
+        height: buttons.y - y - 6 * CScale.factor
         currentIndex: tabs.currentIndex
         CPreviewPanel {
             panelSwitch: details
@@ -208,7 +209,7 @@ CWindow {
     Row {
         id: buttons
         x: 12 * CScale.factor
-        y: statusBar.y - height - 8 * CScale.factor
+        y: statusBar.y - height - 6 * CScale.factor
         spacing: 6 * CScale.factor
         Repeater {
             model: ["Information...", "Question...", "Discard...", "Warning...", "Critical..."]

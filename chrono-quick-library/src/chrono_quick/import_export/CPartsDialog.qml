@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CPartsDialog.qml 0.0.11
+// CPartsDialog.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 6 between the tick boxes
 // v0.0.11: Preview on the row of the buttons (D-047)
 // v0.0.2: Initial release
 
@@ -54,7 +55,7 @@ CDialogBox {
 
     CText { text: dialog.sentence; textFormat: Text.PlainText; wrapMode: Text.Wrap; Layout.fillWidth: true }
     CExactColumn {
-        gap: 0
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
         Repeater {
             model: dialog.parts

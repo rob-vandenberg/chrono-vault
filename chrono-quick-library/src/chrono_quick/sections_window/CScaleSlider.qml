@@ -19,9 +19,10 @@ import QtQuick.Templates as T
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CScaleSlider.qml 0.0.17
+// CScaleSlider.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 12 from the slider to its value
 // v0.0.17: neededTextWidth and textWidth, for sliders that stand below each other
 // v0.0.2: Initial release
 
@@ -41,7 +42,7 @@ RowLayout {
     readonly property real neededTextWidth: Math.ceil(widest.advanceWidth * CScale.factor) + 1
     property real textWidth: neededTextWidth
     signal chosen(real value)
-    spacing: 8 * CScale.factor
+    spacing: 12 * CScale.factor
     onValueChanged: slider.value = value
     CSlider {
         id: slider

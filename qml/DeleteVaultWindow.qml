@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// DeleteVaultWindow.qml 2.0.156
+// DeleteVaultWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vault's name follows a rename (D-084)
@@ -95,10 +96,10 @@ DialogWindow {
     }
 
     CExactColumn {
-        gap: 16 * CScale.factor
+        gap: 18 * CScale.factor
         Layout.fillWidth: true
         CExactColumn {
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             CText {
                 objectName: "deleteWarning"

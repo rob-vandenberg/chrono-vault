@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// IconPicker.qml 2.0.156
+// IconPicker.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Scrolls where larger text needs more height than the window has
 // v2.0.151: On the Chrono Quick Library
 // v0.8.120: Resized by the person; the question in the one width (D-082)
@@ -189,7 +190,7 @@ DialogWindow {
     component Heading: CText {
         font.bold: true
         opacity: 0.7
-        Layout.topMargin: 8 * CScale.factor
+        Layout.topMargin: 12 * CScale.factor
     }
 
     // As the search field above the item list (the owner).
@@ -321,9 +322,9 @@ DialogWindow {
                     outline(to)
             }
             // Room for the outline of the first column.
-            x: 4 * CScale.factor
+            x: 6 * CScale.factor
             width: scroll.availableWidth - x
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
 
             // The vault's own icons have no names: not shown while searching.
             Heading {
@@ -334,7 +335,7 @@ DialogWindow {
                 objectName: "customIcons"
                 visible: picker.searchText === ""
                 Layout.fillWidth: true
-                spacing: 10 * CScale.factor
+                spacing: 12 * CScale.factor
                 Tile {
                     objectName: "defaultIconTile"
                     key: "default"
@@ -358,11 +359,11 @@ DialogWindow {
                     id: section
                     required property var modelData
                     Layout.fillWidth: true
-                    gap: 8 * CScale.factor
+                    gap: 6 * CScale.factor
                     Heading { text: section.modelData.heading }
                     Flow {
                         Layout.fillWidth: true
-                        spacing: 10 * CScale.factor
+                        spacing: 12 * CScale.factor
                         Repeater {
                             model: section.modelData.icons
                             delegate: Tile {

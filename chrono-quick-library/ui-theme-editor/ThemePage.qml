@@ -20,9 +20,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// ThemePage.qml 0.0.19
+// ThemePage.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard; the scroll bars stand beside the page, no longer over it
 // v0.0.19: Rows with several colours of an application
 // v0.0.18: The colours of an application in one plain list
 // v0.0.14: Follows the font scaling, and scrolls sideways when larger text needs it
@@ -45,10 +46,10 @@ Flickable {
         const gap = 6 * CScale.factor
         const preview = allRows.some(row => row.behind !== undefined) ? Math.ceil((CWindowTools.widthOf("Sample text", CScale.font) + 16) * CScale.factor) : 0
         const places = {previewWidth: preview, foregroundWidth: wide("foreground"), backgroundWidth: wide("background"), borderWidth: wide("border")}
-        places.foreground = 24 * CScale.factor + (preview > 0 ? preview + gap : 0)
+        places.foreground = 20 * CScale.factor + (preview > 0 ? preview + gap : 0)
         places.background = places.foreground + (places.foregroundWidth > 0 ? places.foregroundWidth + gap : 0)
         places.border = places.background + (places.backgroundWidth > 0 ? places.backgroundWidth + gap : 0)
-        places.all = Math.max(places.border + places.borderWidth, allRows.some(row => row.patches !== undefined) ? PickerWidths.colour + 30 * CScale.factor : 0)
+        places.all = Math.max(places.border + places.borderWidth, allRows.some(row => row.patches !== undefined) ? PickerWidths.colour + 26 * CScale.factor : 0)
         return places
     }
     readonly property real baseNames: {
@@ -67,10 +68,13 @@ Flickable {
     readonly property bool isClicked: ThemeEditor.group < 0
     clip: true
     boundsBehavior: Flickable.StopAtBounds
-    contentWidth: Math.max(width, Math.max(columns.all, basesWidth) + 44 * CScale.factor + (bar.visible ? bar.width : 0))
+    contentWidth: Math.max(width, Math.max(columns.all, basesWidth) + 2 * (Math.round(12 * CScale.factor) + 1) + 24 * CScale.factor)
     contentHeight: content.height + 24 * CScale.factor
-    T.ScrollBar.vertical: CScrollBar { id: bar }
-    T.ScrollBar.horizontal: CScrollBar {}
+    // The bars stand beside the page and each other: what holds the page leaves this room at its right and below it.
+    readonly property real standingRoom: bar.visible ? bar.width : 0
+    readonly property real lyingRoom: lyingBar.visible ? lyingBar.height : 0
+    T.ScrollBar.vertical: CScrollBar { id: bar; parent: view.parent; x: view.x + view.width; y: view.y; height: view.height }
+    T.ScrollBar.horizontal: CScrollBar { id: lyingBar; parent: view.parent; x: view.x; y: view.y + view.height; width: view.width }
 
     // The first row that the click found, scrolled into view once the page stands.
     property Item target: null
@@ -91,8 +95,8 @@ Flickable {
         id: content
         x: 12 * CScale.factor
         y: x
-        width: view.contentWidth - 2 * x - (bar.visible ? bar.width : 0)
-        spacing: 12 * CScale.factor
+        width: view.contentWidth - 2 * x
+        spacing: 18 * CScale.factor
         enabled: ThemeEditor.canChange
         CText { visible: view.page.title !== ""; text: view.page.title; font.bold: true }
         Repeater {
@@ -103,11 +107,13 @@ Flickable {
                 // One plain list: no frame and no title.
                 readonly property bool isPlain: modelData.isPlain === true
                 title: isPlain ? "" : modelData.name
-                padding: isPlain ? 0 : Math.round(9 * CScale.factor)
+                padding: isPlain ? 0 : 1 + Math.round(12 * CScale.factor)
                 Component.onCompleted: background.visible = !isPlain
                 width: content.width
                 Column {
                     width: parent.width
+                    // The other rows have their room above them.
+                    spacing: box.modelData.isBase ? 6 * CScale.factor : 0
                     Item {
                         visible: !box.modelData.isBase && !box.isPlain && box.modelData.rows.length > 0
                         width: parent.width

@@ -18,15 +18,16 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CExactColumn.qml 0.0.2
+// CExactColumn.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 6 between the items where no gap is given
 // v0.0.2: Initial release
 
 // A column that is exactly its size at 100% times the UI scaling, as CExactRow.
 ColumnLayout {
     id: control
-    property real gap: 5 * CScale.factor
+    property real gap: 6 * CScale.factor
     function along(item: Item) : real {
         const at = item.Layout
         return (at.preferredHeight >= 0 ? at.preferredHeight : item.implicitHeight) + at.topMargin + at.bottomMargin

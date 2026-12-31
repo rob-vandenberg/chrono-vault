@@ -21,9 +21,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// EditorWindow.qml 0.0.18
+// EditorWindow.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard
 // v0.0.18: The windows of a program stand before About box, which is in the menu View too; a click in them finds their colours
 // v0.0.15: A program can add its own windows, each with a button and an entry in the menu View
 // v0.0.14: Follows the font scaling
@@ -223,7 +224,7 @@ CWindow {
         title: "Open a UI theme"
         nameFilters: ["UI theme files (*.json *.xml *.ini)", "All files (*)"]
         extra: CExactRow {
-            gap: 16 * CScale.factor
+            gap: 18 * CScale.factor
             SpaceChoice { space: opening.space; onChosen: space => opening.space = space }
             CText {
                 readonly property int savedIn: opening.highlighted === "" ? -1 : ThemeEditor.savedIn(opening.highlighted)
@@ -443,14 +444,14 @@ CWindow {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 12 * CScale.factor
-        spacing: 8 * CScale.factor
+        spacing: 6 * CScale.factor
         RowLayout {
             id: top
             readonly property bool isTooWide: (CScale.textGrowth > 1 || editor.ownWindows.length > 0) && themeChoice.Layout.minimumWidth + windowButtons.inOneRow + 30 * CScale.factor > editor.width
             spacing: 6 * CScale.factor
             RowLayout {
                 id: themeChoice
-                spacing: 4 * CScale.factor
+                spacing: 6 * CScale.factor
                 Layout.minimumWidth: groups.Layout.preferredWidth
                 CText { text: "Theme:" }
                 CRadioButton {
@@ -460,6 +461,7 @@ CWindow {
                 }
                 CRadioButton {
                     text: "&Light"
+                    Layout.leftMargin: 12 * CScale.factor
                     checked: !ThemeEditor.isDark
                     onClicked: { editor.useSide(false); checked = Qt.binding(() => !ThemeEditor.isDark) }
                 }
@@ -500,7 +502,7 @@ CWindow {
             visible: top.isTooWide
         }
         RowLayout {
-            spacing: 8 * CScale.factor
+            spacing: 6 * CScale.factor
             Layout.fillWidth: true
             Layout.fillHeight: true
             T.Control {
@@ -551,7 +553,10 @@ CWindow {
                 Layout.fillHeight: true
                 color: "transparent"
                 border.color: editor.CStyle.colours.groupBorder
-                ThemePage { id: page; anchors.fill: parent; anchors.margins: 1 }
+                ThemePage {
+                    id: page
+                    anchors { fill: parent; margins: 1; rightMargin: 1 + standingRoom; bottomMargin: 1 + lyingRoom }
+                }
             }
         }
         CText {

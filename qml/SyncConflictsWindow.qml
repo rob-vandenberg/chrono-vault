@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SyncConflictsWindow.qml 2.0.156
+// SyncConflictsWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
@@ -98,7 +99,7 @@ DialogWindow {
         metrics.font // asked again when the text changes size
         return Math.ceil(metrics.advanceWidth(qsTr("Why")) * CScale.factor) + 28 * CScale.factor
     }
-    readonly property real barRoom: list.contentHeight > list.height ? 16 * CScale.factor : 0
+    readonly property real barRoom: listBar.visible ? listBar.width : 0
     readonly property int freeWidth: Math.max(0, table.width - tickWidth - whyWidth - barRoom)
     onFreeWidthChanged: fitColumns()
     function smallestOf(column) {
@@ -310,7 +311,7 @@ DialogWindow {
     }
 
     CExactColumn {
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
@@ -403,7 +404,7 @@ DialogWindow {
                 activeFocusOnTab: true
                 keyNavigationEnabled: false
                 highlightMoveDuration: 0
-                T.ScrollBar.vertical: CScrollBar {}
+                T.ScrollBar.vertical: CScrollBar { id: listBar }
                 // Where a range of ticks begins.
                 property int anchorRow: 0
                 function tickRange(row) {
@@ -463,7 +464,7 @@ DialogWindow {
                     readonly property bool selected: ListView.isCurrentItem
                     readonly property color ink: selected ? CStyle.colours.selectionText : CStyle.colours.text
                     objectName: "conflictRow_" + index
-                    width: list.width
+                    width: list.width - conflictsWindow.barRoom
                     height: metrics.height * CScale.factor + 8 * CScale.factor
                     color: selected ? CStyle.colours.selectionBackground : "transparent"
                     signal doubleClicked()
@@ -520,7 +521,7 @@ DialogWindow {
                 visible: conflictsWindow.rows.length === 0
                 anchors.top: header.bottom
                 anchors.left: parent.left
-                anchors.margins: 8 * CScale.factor
+                anchors.margins: 6 * CScale.factor
                 text: qsTr("No conflicts to settle.")
                 opacity: 0.7
             }
@@ -532,13 +533,13 @@ DialogWindow {
         // right.
         CExactRow {
             visible: CScale.textGrowth <= 1
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             readonly property real useWidth: Math.ceil(Math.max(useLeft.implicitWidth, useRight.implicitWidth))
             readonly property real settleWidth: Math.ceil(Math.max(retry.implicitWidth, keepHere.implicitWidth, keepBoth.implicitWidth))
             UseLeft { id: useLeft; Layout.preferredWidth: parent.useWidth }
             UseRight { id: useRight; Layout.preferredWidth: parent.useWidth }
-            Item { Layout.preferredWidth: 16 * CScale.factor }
+            Item { Layout.preferredWidth: 6 * CScale.factor }
             RetrySync { id: retry; Layout.preferredWidth: parent.settleWidth }
             KeepHere { id: keepHere; Layout.preferredWidth: parent.settleWidth }
             KeepBoth { id: keepBoth; Layout.preferredWidth: parent.settleWidth }
@@ -549,15 +550,15 @@ DialogWindow {
         Flow {
             id: settleFlow
             visible: CScale.textGrowth > 1
-            spacing: 8 * CScale.factor
+            spacing: 6 * CScale.factor
             Layout.fillWidth: true
             readonly property real useWidth: Math.ceil(Math.max(useLeft.implicitWidth, useRight.implicitWidth))
             readonly property real settleWidth: Math.ceil(Math.max(retry.implicitWidth, keepHere.implicitWidth, keepBoth.implicitWidth))
-            readonly property real needs: Math.ceil(2 * useWidth + 3 * settleWidth + invert.width + 7 * spacing + 16 * CScale.factor)
+            readonly property real needs: Math.ceil(2 * useWidth + 3 * settleWidth + invert.width + 7 * spacing + 6 * CScale.factor)
             readonly property bool isBroken: needs > width - 1
             UseLeft { width: settleFlow.useWidth }
             UseRight { width: settleFlow.useWidth }
-            Item { visible: !settleFlow.isBroken; width: 16 * CScale.factor; height: 1 }
+            Item { visible: !settleFlow.isBroken; width: 6 * CScale.factor; height: 1 }
             RetrySync { width: settleFlow.settleWidth }
             KeepHere { width: settleFlow.settleWidth }
             KeepBoth { width: settleFlow.settleWidth }

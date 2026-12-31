@@ -19,9 +19,10 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CGroupBox.qml 0.0.4
+// CGroupBox.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 12 between the outline and what stands in it
 // v0.0.4: Its content on whole pixels
 // v0.0.2: Initial release
 
@@ -33,8 +34,8 @@ T.GroupBox {
     Layout.preferredWidth: CScale.whole(implicitWidth)
     Layout.preferredHeight: CScale.whole(implicitHeight)
     spacing: 6 * CScale.factor
-    // On whole pixels, or the edges of what stands in it get lost.
-    padding: Math.round(9 * CScale.factor)
+    // From the outline, which is a pixel wide at every scale; on whole pixels, or the edges of what stands in it get lost.
+    padding: 1 + Math.round(12 * CScale.factor)
     topPadding: padding + (title === "" ? 0 : Math.round(implicitLabelHeight + spacing))
     label: CText {
         width: control.width

@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// DialogWindow.qml 2.0.156
+// DialogWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: A window that the person resizes keeps its size when the text grows and scrolls where that is too small; a dialog of text grows with it
 // v2.0.154: Wide enough for its buttons in every language (D-091)
 // v2.0.151: The library's dialog, with this program's own rules
@@ -177,10 +178,10 @@ CDialogWindow {
     Binding on width { when: dialogWindow.fitsContent && !dialogWindow.widthResizable; value: dialogWindow.simpleWidth }
     Binding on height { when: dialogWindow.fitsContent; value: dialogWindow.fittedHeight }
 
-    // Paragraphs for one text with textFormat Text.RichText, 8 pixels apart,
-    // as within a group (D-082); never read as markup.
+    // Paragraphs for one text with textFormat Text.RichText, 6 pixels apart,
+    // as within a group (D-093); never read as markup.
     function paragraphs(list) {
-        return list.map((words, index) => "<p style=\"margin-top:0; margin-bottom:" + (index + 1 < list.length ? 8 : 0) + "px\">"
+        return list.map((words, index) => "<p style=\"margin-top:0; margin-bottom:" + (index + 1 < list.length ? 6 : 0) + "px\">"
                                           + escaped(words) + "</p>").join("")
     }
     // A link for a text: the words (already translated) never read as markup.
@@ -201,12 +202,12 @@ CDialogWindow {
         Layout.fillHeight: true
         implicitWidth: contentArea.implicitWidth
         implicitHeight: contentArea.implicitHeight
-        // Where larger text makes it scroll, the bar stands in the edge of the window and takes no room from the content. One bar for
+        // Where larger text makes it scroll, the bar stands beside the content, which gives it its room (D-093). One bar for
         // both: one that another takes the place of stays hidden for good.
         CScrollBar {
             id: contentBar
             objectName: "contentBar"
-            x: scroller.isShort ? frame.width + CScale.factor : frame.width - width
+            x: frame.width - width
             height: frame.height
             visible: scroller.interactive
         }
@@ -246,8 +247,8 @@ CDialogWindow {
             CExactColumn {
                 id: contentArea
                 objectName: "dialogContent"
-                gap: 8 * CScale.factor
-                width: scroller.width
+                gap: 6 * CScale.factor
+                width: scroller.width - (contentBar.visible ? contentBar.width : 0)
                 readonly property bool grows: visibleChildren.some ? visibleChildren.some(one => one.Layout.fillHeight)
                                                                    : Array.from(visibleChildren).some(one => one.Layout.fillHeight)
                 readonly property real leastHeight: implicitHeight - dialogWindow.spareHeight

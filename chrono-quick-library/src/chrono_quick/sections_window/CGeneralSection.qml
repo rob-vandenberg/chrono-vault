@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CGeneralSection.qml 0.0.17
+// CGeneralSection.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard: 6 between controls, 18 from a frame to the next heading
 // v0.0.17: The two sliders are equally long
 // v0.0.14: The slider "Font scaling", which hasFontScaling: false leaves out
 // v0.0.4: A name for the tests
@@ -82,7 +83,7 @@ CSettingsSection {
                 // Two columns of the same width, where the widest cell fits in half.
                 columns: width / 2 >= importing.needed ? 2 : 1
                 columnSpacing: 0
-                rowSpacing: 0
+                rowSpacing: 6 * CScale.factor
                 id: themes
                 readonly property list<CRadioButton> all: [light_, contrastLight_, dark_, contrastDark_, system_, own_]
                 component Choice: CRadioButton {
@@ -104,7 +105,7 @@ CSettingsSection {
                     readonly property real needed: own_.implicitWidth + importTheme.implicitWidth + spacing
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    spacing: 8 * CScale.factor
+                    spacing: 6 * CScale.factor
                     Choice { id: own_; theme: CProgram.Custom; text: qsTr("Custom"); enabled: page.program.hasCustomTheme }
                     CButton {
                         id: importTheme
@@ -163,8 +164,8 @@ CSettingsSection {
                 // The answer goes below the button where there is no room beside it.
                 readonly property bool isWide: width > 440 * CScale.textGrowth * CScale.factor
                 columns: isWide ? 3 : 2
-                columnSpacing: 8 * CScale.factor
-                rowSpacing: 8 * CScale.factor
+                columnSpacing: 6 * CScale.factor
+                rowSpacing: 6 * CScale.factor
                 CDropDown {
                     id: howOften
                     objectName: "updateInterval"
@@ -194,7 +195,7 @@ CSettingsSection {
         },
         CExactColumn {
             id: own
-            gap: 12 * CScale.factor
+            gap: 18 * CScale.factor
             visible: children.length > 0
             Layout.fillWidth: true
         },

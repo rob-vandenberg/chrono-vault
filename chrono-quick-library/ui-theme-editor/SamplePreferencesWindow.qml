@@ -20,9 +20,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// SamplePreferencesWindow.qml 0.0.15
+// SamplePreferencesWindow.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard
 // v0.0.15: A normal window: it no longer stays in front of the others, and can be minimized
 // v0.0.14: Has a font scaling of its own, as its UI scaling
 // v0.0.3: Initial release
@@ -111,9 +112,9 @@ CSectionsWindow {
             Layout.fillWidth: true
             Column {
                 width: parent.width
-                spacing: 8 * CScale.factor
+                spacing: 6 * CScale.factor
                 Edges { width: parent.width; height: 4 }
-                Edges { width: parent.width; height: (28 + CScale.moreLine) * CScale.factor; CText { x: 8 * CScale.factor; anchors.verticalCenter: parent.verticalCenter; text: "A sunken panel" } }
+                Edges { width: parent.width; height: (28 + CScale.moreLine) * CScale.factor; CText { x: 6 * CScale.factor; anchors.verticalCenter: parent.verticalCenter; text: "A sunken panel" } }
             }
         }
     }
@@ -124,6 +125,7 @@ CSectionsWindow {
             Layout.fillWidth: true
             Column {
                 width: parent.width
+                spacing: 6 * CScale.factor
                 CScaleSlider { width: parent.width; largerTick: 100; value: 125; onChosen: given => value = given }
                 CScaleSlider { width: parent.width; largerTick: 100; value: 100; enabled: false }
             }
@@ -152,7 +154,7 @@ CSectionsWindow {
             title: "Switches"
             Layout.fillWidth: true
             Row {
-                spacing: 12 * CScale.factor
+                spacing: 24 * CScale.factor
                 CSwitch { text: "On"; checked: true }
                 CSwitch { text: "Off" }
                 CSwitch { text: "Disabled switch"; enabled: false }
@@ -181,13 +183,13 @@ CSectionsWindow {
                     Row {
                         id: message
                         required property string modelData
-                        spacing: 8 * CScale.factor
+                        spacing: 6 * CScale.factor
                         CButton {
                             id: patch
                             readonly property var sampleElement: ({name: "Color button", isWhole: true, base: message.modelData,
                                                                    roles: ["ButtonTop", "ButtonBottom", "ButtonPressed", "ButtonPressedBottom", "ButtonBorder", "FocusRing", "FieldBorder"]})
                             width: 60 * CScale.factor
-                            height: 26 * CScale.factor
+                            height: (26 + CScale.moreLine) * CScale.factor
                             Rectangle {
                                 anchors.fill: parent
                                 anchors.margins: 6 * CScale.factor
@@ -195,7 +197,7 @@ CSectionsWindow {
                                 border.color: window.colours.fieldBorder
                             }
                         }
-                        CIcon { name: "message-" + message.modelData; size: 24 }
+                        CIcon { name: "message-" + message.modelData; size: 24; anchors.verticalCenter: parent.verticalCenter }
                         CText { height: patch.height; verticalAlignment: Text.AlignVCenter; text: ThemeEditor.nameOf("base/" + message.modelData) }
                     }
                 }

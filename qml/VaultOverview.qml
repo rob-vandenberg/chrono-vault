@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// VaultOverview.qml 2.0.156
+// VaultOverview.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: The place Archive has a text of its own (D-091)
 // v2.0.151: On the Chrono Quick Library
@@ -120,7 +121,7 @@ CScrollView {
 
     CExactColumn {
         width: overview.availableWidth
-        gap: 16 * CScale.factor
+        gap: 18 * CScale.factor
         CText {
             objectName: "overviewName"
             text: VaultController.vaultName
@@ -128,17 +129,17 @@ CScrollView {
             font.pointSize: CScale.font.pointSize + 6
             elide: Text.ElideRight
             Layout.fillWidth: true
-            Layout.margins: 20 * CScale.factor
+            Layout.margins: 12 * CScale.factor
             Layout.bottomMargin: 0
         }
         // The audit (D-065): the part of the passwords in none of its lists.
         CExactColumn {
             objectName: "auditBlock"
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             Layout.maximumWidth: 640 * CScale.textGrowth * CScale.factor
-            Layout.leftMargin: 20 * CScale.factor
-            Layout.rightMargin: 20 * CScale.factor
+            Layout.leftMargin: 12 * CScale.factor
+            Layout.rightMargin: 12 * CScale.factor
             CExactRow {
                 visible: overview.audit.score >= 0
                 gap: 12 * CScale.factor
@@ -180,56 +181,58 @@ CScrollView {
             }
             AuditSource { visible: VaultController.checkLeaks }
         }
-        CText {
-            text: qsTr("Vault")
-            font.bold: true
-            Layout.leftMargin: 20 * CScale.factor
-        }
-        GridLayout {
-            columns: overview.cardsBeside
-            uniformCellWidths: true
-            columnSpacing: 12 * CScale.factor
-            rowSpacing: 12 * CScale.factor
+        CExactColumn {
             Layout.fillWidth: true
             Layout.maximumWidth: 640 * CScale.textGrowth * CScale.factor
-            Layout.leftMargin: 20 * CScale.factor
-            Layout.rightMargin: 20 * CScale.factor
-            Layout.bottomMargin: 20 * CScale.factor
-            Count {
-                objectName: "countItems"
-                text: qsTr("Items")
-                count: overview.countOf("")
-                onClicked: overview.filterChosen("")
+            Layout.leftMargin: 12 * CScale.factor
+            Layout.rightMargin: 12 * CScale.factor
+            Layout.bottomMargin: 12 * CScale.factor
+            CText {
+                text: qsTr("Vault")
+                font.bold: true
             }
-            Count {
-                objectName: "countFavorites"
-                text: qsTr("Favorites")
-                count: overview.countOf("favourites")
-                onClicked: overview.filterChosen("favourites")
-            }
-            Count {
-                objectName: "countCategories"
-                text: qsTr("Categories")
-                count: VaultController.revision >= 0 ? VaultController.categories().length : 0
-                onClicked: overview.categoriesRequested()
-            }
-            Count {
-                objectName: "countTags"
-                text: qsTr("Tags")
-                count: VaultController.revision >= 0 ? VaultController.tags().length : 0
-                onClicked: overview.tagsRequested()
-            }
-            Count {
-                objectName: "countArchive"
-                text: qsTr("Archive", "the place")
-                count: overview.countOf("archive")
-                onClicked: overview.filterChosen("archive")
-            }
-            Count {
-                objectName: "countTrash"
-                text: qsTr("Trash")
-                count: overview.countOf("trash")
-                onClicked: overview.filterChosen("trash")
+            GridLayout {
+                columns: overview.cardsBeside
+                uniformCellWidths: true
+                columnSpacing: 12 * CScale.factor
+                rowSpacing: 12 * CScale.factor
+                Layout.fillWidth: true
+                Count {
+                    objectName: "countItems"
+                    text: qsTr("Items")
+                    count: overview.countOf("")
+                    onClicked: overview.filterChosen("")
+                }
+                Count {
+                    objectName: "countFavorites"
+                    text: qsTr("Favorites")
+                    count: overview.countOf("favourites")
+                    onClicked: overview.filterChosen("favourites")
+                }
+                Count {
+                    objectName: "countCategories"
+                    text: qsTr("Categories")
+                    count: VaultController.revision >= 0 ? VaultController.categories().length : 0
+                    onClicked: overview.categoriesRequested()
+                }
+                Count {
+                    objectName: "countTags"
+                    text: qsTr("Tags")
+                    count: VaultController.revision >= 0 ? VaultController.tags().length : 0
+                    onClicked: overview.tagsRequested()
+                }
+                Count {
+                    objectName: "countArchive"
+                    text: qsTr("Archive", "the place")
+                    count: overview.countOf("archive")
+                    onClicked: overview.filterChosen("archive")
+                }
+                Count {
+                    objectName: "countTrash"
+                    text: qsTr("Trash")
+                    count: overview.countOf("trash")
+                    onClicked: overview.filterChosen("trash")
+                }
             }
         }
     }

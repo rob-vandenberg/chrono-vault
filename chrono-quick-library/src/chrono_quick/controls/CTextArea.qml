@@ -19,9 +19,10 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CTextArea.qml 0.0.4
+// CTextArea.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: Its scroll bars stand beside the text and beside each other
 // v0.0.4: A text that wraps takes the width of its room
 // v0.0.2: Initial release
 
@@ -63,21 +64,49 @@ T.Pane {
     Flickable {
         id: view
         parent: control
-        x: control.leftPadding
+        x: control.leftPadding + (control.mirrored && hasVertical ? bar.width : 0)
         y: control.topPadding
-        width: control.availableWidth
-        height: control.availableHeight
+        // The scroll bars stand beside the text, never over it.
+        width: control.availableWidth - (hasVertical ? bar.width : 0)
+        height: control.availableHeight - (hasHorizontal ? lyingBar.height : 0)
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         contentWidth: typed.width * CScale.factor
         contentHeight: typed.height * CScale.factor
         // Seen a moment later: the height of the text follows its width, and the width the scroll bar.
-        property bool overflows: false
-        function look() { overflows = contentHeight > height + 1 }
-        onContentHeightChanged: Qt.callLater(look)
-        onHeightChanged: Qt.callLater(look)
-        T.ScrollBar.vertical: CScrollBar {}
-        T.ScrollBar.horizontal: CScrollBar { policy: typed.wrapMode === TextEdit.NoWrap ? T.ScrollBar.AsNeeded : T.ScrollBar.AlwaysOff }
+        property bool hasVertical: false
+        property bool hasHorizontal: false
+        readonly property real wordsHeight: typed.implicitHeight * CScale.factor
+        readonly property real wordsWidth: typed.wrapMode === TextEdit.NoWrap ? typed.implicitWidth * CScale.factor : 0
+        function look() {
+            // Each bar takes room of the other one.
+            const wide = control.availableWidth + 1, high = control.availableHeight + 1
+            hasHorizontal = wordsWidth > wide || (wordsWidth > wide - bar.width && wordsHeight > high)
+            hasVertical = wordsHeight > high - (hasHorizontal ? lyingBar.height : 0)
+        }
+        onWordsHeightChanged: Qt.callLater(look)
+        onWordsWidthChanged: Qt.callLater(look)
+        Connections {
+            target: control
+            function onAvailableWidthChanged() { Qt.callLater(view.look) }
+            function onAvailableHeightChanged() { Qt.callLater(view.look) }
+        }
+        T.ScrollBar.vertical: CScrollBar {
+            id: bar
+            parent: control
+            policy: view.hasVertical ? T.ScrollBar.AlwaysOn : T.ScrollBar.AlwaysOff
+            x: control.mirrored ? control.leftPadding : control.width - control.rightPadding - width
+            y: control.topPadding
+            height: view.height
+        }
+        T.ScrollBar.horizontal: CScrollBar {
+            id: lyingBar
+            parent: control
+            policy: view.hasHorizontal ? T.ScrollBar.AlwaysOn : T.ScrollBar.AlwaysOff
+            x: view.x
+            y: control.height - control.bottomPadding - height
+            width: view.width
+        }
         function follow() {
             const at = typed.cursorRectangle
             const top = at.y * CScale.factor
@@ -98,7 +127,7 @@ T.Pane {
         T.TextArea {
             id: typed
             focus: true
-            readonly property real room: (view.width - (view.overflows ? view.T.ScrollBar.vertical.width : 0)) / CScale.factor
+            readonly property real room: view.width / CScale.factor
             width: wrapMode === TextEdit.NoWrap ? Math.max(room, implicitWidth) : room
             height: Math.max(view.height / CScale.factor, implicitHeight)
             scale: CScale.factor

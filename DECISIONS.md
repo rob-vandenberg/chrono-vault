@@ -90,7 +90,7 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-079](decisions/D-079.md) | Question dialogs fit their text; Enter on the selected button, Esc on Cancel, Y and N; where a vault is kept |
 | [D-080](decisions/D-080.md) | One cloud storage base class with a class per storage, one sync for all; Google Drive with `drive.file` |
 | [D-081](decisions/D-081.md) | Sort By: six orders either way, kept per vault; headings by title only; a key brings its heading to the top |
-| [D-082](decisions/D-082.md) | One design for every dialog, as the owner's mockups: 16 all round, 8 inside a group, buttons alike only inside a group, buttons and fields 28 high; fixed or resizable by its content; Google Drive shows only its file dialog once signed in |
+| [D-082](decisions/D-082.md) | One design for every dialog, as the owner's mockups (its spaces since 2.1.157: D-093); buttons alike only inside a group, buttons and fields 28 high; fixed or resizable by its content; Google Drive shows only its file dialog once signed in |
 | [D-083](decisions/D-083.md) | Delete a vault: every vault's menu; the primary, open or closed say why not; a locked vault: the warning with Continue, then its own password with Delete red at the left; on its server first, then everything of it on this computer |
 | [D-084](decisions/D-084.md) | A vault's name: its file's, a cloud vault's on the server; Rename… renames the file since 1.1.136 (D-086); the full file name in Settings > Vaults |
 | [D-085](decisions/D-085.md) | Every vault has its own code (UUID) inside it; a working copy never makes one; Lock and Close first try to sync |
@@ -101,3 +101,4 @@ a password is used, translations, the order of the platforms, how releases are b
 | [D-090](decisions/D-090.md) | Version 2.0 on the Chrono Quick Library: its controls, dialogs, settings frame and UI themes; the settings of version 1 taken over; Qt 6.10 at the least, no Qt Widgets |
 | [D-091](decisions/D-091.md) | Thirteen languages, chosen in Settings > General, at once; the first start follows the computer; what a vault holds is never translated |
 | [D-092](decisions/D-092.md) | An edit that is not saved survives a logout on Wayland while the window is in the tray: a sealed copy on the disk, taken in at the next unlock |
+| [D-093](decisions/D-093.md) | The spacing standard: every gap in every window is 6, 12, 18 or 24 pixels at 100%, as it is drawn |

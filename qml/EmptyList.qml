@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// EmptyList.qml 2.0.152
+// EmptyList.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
@@ -35,7 +36,7 @@ CExactColumn {
     id: emptyList
     property var categories: []
     signal settingsRequested()
-    gap: 4 * CScale.factor
+    gap: 6 * CScale.factor
 
     readonly property string filter: VaultController.filter
     readonly property bool searching: VaultController.searchText !== ""
@@ -116,11 +117,11 @@ CExactColumn {
         text: emptyList.onlineState === "failed" ? qsTr("Check now") : qsTr("Settings…")
         onClicked: emptyList.onlineState === "failed" ? VaultController.checkLeaksNow() : emptyList.settingsRequested()
         Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 8 * CScale.factor
+        Layout.topMargin: 6 * CScale.factor
     }
     AuditSource {
         visible: !emptyList.searching && emptyList.onlineState === "done"
         Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 8 * CScale.factor
+        Layout.topMargin: 6 * CScale.factor
     }
 }

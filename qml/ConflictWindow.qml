@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ConflictWindow.qml 2.0.156
+// ConflictWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: Wide enough for its buttons in every language (D-091)
 // v2.0.151: On the Chrono Quick Library
@@ -414,14 +415,14 @@ DialogWindow {
 
     CExactColumn {
         id: contentLayout
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
         GridLayout {
             columns: 2
             columnSpacing: 12 * CScale.factor
-            rowSpacing: 4 * CScale.factor
+            rowSpacing: 6 * CScale.factor
             Layout.fillWidth: true
             CText { text: qsTr("What") }
             CText { text: conflictWindow.conflict.what || ""; textFormat: Text.PlainText; wrapMode: Text.Wrap; Layout.fillWidth: true }
@@ -481,8 +482,8 @@ DialogWindow {
                 id: choices
                 width: fields.availableWidth
                 columns: 4
-                columnSpacing: 10 * CScale.factor
-                rowSpacing: 4 * CScale.factor
+                columnSpacing: 12 * CScale.factor
+                rowSpacing: 6 * CScale.factor
 
                 CText {
                     text: qsTr("Field")

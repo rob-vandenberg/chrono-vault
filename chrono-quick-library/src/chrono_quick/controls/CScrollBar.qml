@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CScrollBar.qml 0.0.2
+// CScrollBar.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 14 wide with 2 empty on either side, a handle with round ends as wide as the bar, rounded corners, and arrows in the middle at every width
 // v0.0.2: Initial release
 
 // A normal scroll bar: a track, an arrow at each end that keeps moving while held, and a handle. It shows whenever the content is
@@ -28,32 +29,53 @@ import QtQuick.Templates as T
 T.ScrollBar {
     id: control
     property int thickness: Math.round(14 * CScale.factor)
-    implicitWidth: vertical ? thickness : 3 * thickness
-    implicitHeight: vertical ? 3 * thickness : thickness
-    topPadding: vertical ? thickness : 2
-    bottomPadding: vertical ? thickness : 2
-    leftPadding: vertical ? 2 : thickness
-    rightPadding: vertical ? 2 : thickness
+    // The empty room on either side of the painted bar, where what lies behind it shows. There is none at its ends.
+    readonly property int margin: Math.round(2 * CScale.factor)
+    implicitWidth: vertical ? thickness + 2 * margin : 3 * thickness
+    implicitHeight: vertical ? 3 * thickness : thickness + 2 * margin
+    topPadding: vertical ? thickness : margin
+    bottomPadding: vertical ? thickness : margin
+    leftPadding: vertical ? margin : thickness
+    rightPadding: vertical ? margin : thickness
     visible: policy === T.ScrollBar.AlwaysOn || (policy === T.ScrollBar.AsNeeded && size < 0.9999)
-    minimumSize: 0.08 // a handle long enough to see and grab
+    // A handle long enough to see and grab, and never shorter than it is wide.
+    minimumSize: Math.min(1, Math.max(0.08, thickness / Math.max(1, vertical ? availableHeight : availableWidth)))
     stepSize: 0.05
     hoverEnabled: true
     contentItem: Rectangle {
-        implicitWidth: control.thickness - 4
-        implicitHeight: control.thickness - 4
-        radius: Math.round(2 * CScale.factor)
+        implicitWidth: control.thickness
+        implicitHeight: control.thickness
+        radius: Math.min(width, height) / 2
         color: control.pressed || control.hovered ? control.CStyle.colours.scrollbarHandleHover : control.CStyle.colours.scrollbarHandle
     }
-    background: Rectangle { color: control.CStyle.colours.scrollbarGroove }
+    topInset: vertical ? 0 : margin
+    bottomInset: topInset
+    leftInset: vertical ? margin : 0
+    rightInset: leftInset
+    background: Rectangle {
+        radius: 4 * CScale.factor
+        color: control.CStyle.colours.scrollbarGroove
+    }
     component Step: Item {
         id: step
         property bool towardsEnd: false
-        width: control.thickness
-        height: control.thickness
+        // As wide as the painted bar, whatever width the bar was given.
+        readonly property real across: (control.vertical ? control.width : control.height) - 2 * control.margin
+        width: control.vertical ? across : control.thickness
+        height: control.vertical ? control.thickness : across
         CArrow {
-            anchors.centerIn: parent
-            width: control.thickness
-            rotation: control.vertical ? (step.towardsEnd ? 0 : 180) : step.towardsEnd !== control.mirrored ? -90 : 90
+            id: arrow
+            x: (step.width - width) / 2
+            y: (step.height - height) / 2
+            width: step.across
+            // An odd size in an even width, or the other way round, can't stand in the middle.
+            size: Math.round(7 * CScale.factor) + (Math.round(7 * CScale.factor) + Math.round(step.across)) % 2
+            // Not "rotation": that turns an odd width round a point half a pixel beside its middle.
+            transform: Rotation {
+                origin.x: arrow.width / 2
+                origin.y: arrow.height / 2
+                angle: control.vertical ? (step.towardsEnd ? 0 : 180) : step.towardsEnd !== control.mirrored ? -90 : 90
+            }
             color: area.pressed ? control.CStyle.colours.scrollbarHandleHover : control.CStyle.colours.icon
         }
         MouseArea {
@@ -70,10 +92,13 @@ T.ScrollBar {
             }
         }
     }
-    Step {}
+    Step {
+        x: control.vertical ? control.margin : 0
+        y: control.vertical ? 0 : control.margin
+    }
     Step {
         towardsEnd: true
-        x: control.vertical ? 0 : control.width - width
-        y: control.vertical ? control.height - height : 0
+        x: control.vertical ? control.margin : control.width - width
+        y: control.vertical ? control.height - height : control.margin
     }
 }

@@ -106,7 +106,7 @@ A color that your program has now and that is none of these, such as green for g
 ## UI scaling
 
 1. **The rule: a photocopier.** The program at a scale is the program at 100%, copied larger or smaller as a whole. What fits at 100% fits at every scale. Every window except the main window keeps its size at 100% and is shown at that size times the scale.
-2. A size in QML is written at 100% and multiplied by `CScale.factor`: `width: 120 * CScale.factor`. That holds for sizes, margins, spacing, radii and icon sizes.
+2. A size in QML is written at 100% and multiplied by `CScale.factor`: `width: 120 * CScale.factor`. That holds for sizes, margins, spacing, radii and icon sizes. Every gap is 6, 12, 18 or 24 at 100%, measured from the edge of the text or control as it is drawn: 12 around a window and inside a frame, 24 above the buttons at the bottom, 18 from a frame to the next heading, and 6 between controls and from a heading to its frame.
    1. A font size is not multiplied: `CText` and every control are drawn at the size of 100% and then enlarged, so 110% is exactly 110%. `font.pointSize: 12` is right at every scale.
    2. A line of 1 pixel stays 1 pixel.
    3. `CScale.px(size)` is a size in whole pixels, for what must stand on them, such as a picture. Qt's layouts round each item up to a whole pixel, which adds up: use `CExactRow` and `CExactColumn` ([controls](controls.md)) where rows must keep their proportion, and `CScale.whole(implicitWidth)` as the `Layout.preferredWidth` of a control of your own.

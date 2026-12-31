@@ -19,9 +19,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// RoleRow.qml 0.0.14
+// RoleRow.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard
 // v0.0.14: Rows grow with larger text
 // v0.0.3: Initial release
 
@@ -36,7 +37,7 @@ Item {
     readonly property var keys: (entry.foreground ?? []).concat(entry.background ?? [], entry.border ?? [])
     readonly property bool isOwn: { ThemeEditor.revision; return keys.some(key => ThemeEditor.isOwn(key)) }
     readonly property real above: (entry.hasGap ? 18 : 6) * CScale.factor
-    implicitHeight: above + first.height + 3 * CScale.factor + (24 + CScale.moreLine) * CScale.factor
+    implicitHeight: above + first.height + 6 * CScale.factor + (24 + CScale.moreLine) * CScale.factor
     Component.onCompleted: if (entry.isFound) EditorWork.window.found(row)
 
     Item {
@@ -48,14 +49,13 @@ Item {
             id: tick
             objectName: "ownColours"
             y: Math.round(((20 + CScale.moreLine) * CScale.factor - height) / 2)
-            verticalPadding: 0
             checked: row.isOwn
             Accessible.name: row.entry.name
             onToggled: { ThemeEditor.tick(row.keys, checked); checked = Qt.binding(() => row.isOwn) }
         }
         RowName {
             id: name
-            x: 24 * CScale.factor
+            x: 20 * CScale.factor
             width: parent.width - x
             words: row.entry.name
             codes: row.entry.codes ?? ""
@@ -65,8 +65,8 @@ Item {
     }
     Rectangle {
         visible: row.entry.behind !== undefined
-        x: 24 * CScale.factor
-        y: first.y + first.height + 3 * CScale.factor
+        x: 20 * CScale.factor
+        y: first.y + first.height + 6 * CScale.factor
         width: row.columns.previewWidth
         height: (24 + CScale.moreLine) * CScale.factor
         color: { ThemeEditor.revision; return row.entry.behind ? ThemeEditor.colour(row.entry.behind) : "transparent" }
@@ -84,7 +84,7 @@ Item {
             readonly property var keys: row.entry[modelData] ?? []
             visible: keys.length > 0
             x: row.columns[modelData]
-            y: first.y + first.height + 3 * CScale.factor
+            y: first.y + first.height + 6 * CScale.factor
             width: row.columns[modelData + "Width"]
             height: (24 + CScale.moreLine) * CScale.factor
             FollowPicker {
@@ -95,14 +95,14 @@ Item {
             }
             Row {
                 visible: row.isOwn
-                spacing: 4 * CScale.factor
+                spacing: 6 * CScale.factor
                 Repeater {
                     model: place.keys
                     Swatch {
                         required property string modelData
                         required property int index
                         colourKey: modelData
-                        width: (place.width - (place.keys.length - 1) * 4 * CScale.factor) / place.keys.length
+                        width: (place.width - (place.keys.length - 1) * 6 * CScale.factor) / place.keys.length
                         height: place.height
                         tip: place.keys.length === 1 ? place.modelData.charAt(0).toUpperCase() + place.modelData.slice(1) + " color"
                              : index === 0 ? "Top color" : "Bottom color"

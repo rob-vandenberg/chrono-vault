@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// CategoryEditor.qml 2.0.151
+// CategoryEditor.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.151: On the Chrono Quick Library
 // v0.6.92: Exact sizes (D-069)
 // v0.2.58: "Show in sidebar", under "Name:" and 4 pixels higher (the owner)
@@ -61,11 +62,12 @@ DialogWindow {
     // The icon at the left with a pen in a small circle, the whole icon a
     // button; the name to its right (the owner, as the item editor's).
     CExactColumn {
-        gap: 12 * CScale.factor
+        gap: 6 * CScale.factor
         CExactRow {
-            gap: 16 * CScale.factor
+            gap: 12 * CScale.factor
             Item {
                 objectName: "categoryIcon"
+                Layout.rightMargin: 6 * CScale.factor // 18 to the name
                 Layout.preferredWidth: 52 * CScale.factor
                 Layout.preferredHeight: 52 * CScale.factor
                 Image {
@@ -117,15 +119,13 @@ DialogWindow {
                 onAccepted: categoryEditor.accept()
             }
         }
-        // Under "Name:", 4 pixels higher (the owner): past the icon and the
+        // Under "Name:": past the icon and the
         // row's spacing.
         CTickBox {
             id: shownBox
             objectName: "categoryShownBox"
             text: qsTr("Show in sidebar")
-            // Its own padding taken off, so its square stands under "Name:".
-            Layout.leftMargin: (52 + 16) * CScale.factor - leftPadding
-            Layout.topMargin: -4 * CScale.factor
+            Layout.leftMargin: (52 + 18) * CScale.factor
         }
     }
 

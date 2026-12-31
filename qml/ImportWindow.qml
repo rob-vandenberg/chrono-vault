@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ImportWindow.qml 2.0.154
+// ImportWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.154: The word on its button follows a change of language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vaults' names follow a rename (D-084)
@@ -174,12 +175,12 @@ DialogWindow {
     onRejected: VaultController.cancelImport()
 
     CExactColumn {
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
 
         CExactColumn {
             visible: importWindow.step === "choose"
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             CText {
                 text: qsTr("Import into “%1” from:").arg(VaultController.vaultName)
@@ -195,7 +196,7 @@ DialogWindow {
             }
             CExactRow {
                 enabled: importWindow.source === "vault"
-                gap: 8 * CScale.factor
+                gap: 6 * CScale.factor
                 Layout.fillWidth: true
                 // The vault list starts under the words "Another vault" (the
                 // owner, D-082).

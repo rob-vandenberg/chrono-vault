@@ -22,9 +22,10 @@
 #include <QQmlComponent>
 
 // --- Version ------------------------------------------------------------
-// test_vault_rows.cpp 2.0.152
+// test_vault_rows.cpp 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: A menu is measured as it is drawn
 // v2.0.152: Builds on Windows without a warning
 // v2.0.151: The Chrono Quick Library's test helpers
 // v1.2.148: A row shows the full name of the vault's file (D-084)
@@ -554,7 +555,8 @@ private slots:
         QQuickItem* entryOf = nullptr;
         QMetaObject::invokeMethod(large, "itemAt", Q_RETURN_ARG(QQuickItem*, entryOf), Q_ARG(int, 1));
         QVERIFY(entryOf && entryOf->implicitWidth() > 120);
-        QVERIFY(qAbs(large->property("width").toDouble() - entryOf->implicitWidth()) <= 4);
+        // As it is drawn: before its first layout it still keeps room for a scroll bar.
+        QTRY_VERIFY(qAbs(large->property("width").toDouble() - entryOf->implicitWidth()) <= 4);
         // Another window has the keyboard.
         QWindow other;
         other.show();

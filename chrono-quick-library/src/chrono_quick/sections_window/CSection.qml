@@ -19,9 +19,10 @@ import QtQuick.Templates as T
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CSection.qml 0.0.14
+// CSection.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 18 from a frame to the next heading
 // v0.0.14: What has the keyboard stays where it is when the size of the text changes
 // v0.0.2: Initial release
 
@@ -56,9 +57,9 @@ FocusScope {
             return
         const at = item.mapToItem(column, 0, 0).y
         if (at < flickable.contentY)
-            flickable.contentY = Math.max(0, at - 8 * CScale.factor)
+            flickable.contentY = Math.max(0, at - 6 * CScale.factor)
         else if (at + item.height > flickable.contentY + scroll.height)
-            flickable.contentY = Math.min(Math.max(0, flickable.contentHeight - scroll.height), at + item.height + 8 * CScale.factor - scroll.height)
+            flickable.contentY = Math.min(Math.max(0, flickable.contentHeight - scroll.height), at + item.height + 6 * CScale.factor - scroll.height)
     }
     CScrollView {
         id: scroll
@@ -70,7 +71,7 @@ FocusScope {
             id: column
             width: scroll.availableWidth
             height: section.isFilling ? scroll.availableHeight : implicitHeight
-            gap: 12 * CScale.factor
+            gap: 18 * CScale.factor
         }
     }
     // Larger text moves everything on the page down: what the user is working with, such as the slider of the font scaling, stays where it is.

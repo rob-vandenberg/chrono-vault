@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CMenu.qml 0.0.2
+// CMenu.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The scroll bar of a long menu stands beside the entries
 // v0.0.2: Initial release
 
 // A menu inside its window. It never takes the keyboard of the desktop, and closes when another window or program gets it.
@@ -39,6 +40,10 @@ T.Menu {
     margins: 0
     padding: 1
     verticalPadding: 2 * CScale.factor
+    // Beside the entries, never over them.
+    readonly property real barRoom: bar.visible ? bar.width : 0
+    rightPadding: padding + (Application.layoutDirection === Qt.RightToLeft ? 0 : barRoom)
+    leftPadding: padding + (Application.layoutDirection === Qt.RightToLeft ? barRoom : 0)
     overlap: 1
     implicitWidth: Math.max(120 * CScale.factor, Math.ceil(longest) + leftPadding + rightPadding)
     implicitHeight: implicitContentHeight + topPadding + bottomPadding
@@ -51,7 +56,13 @@ T.Menu {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         interactive: contentHeight > height + 1
-        T.ScrollBar.vertical: CScrollBar {}
+        T.ScrollBar.vertical: CScrollBar {
+            id: bar
+            parent: control.contentItem.parent
+            x: Application.layoutDirection === Qt.RightToLeft ? control.padding : control.width - control.padding - width
+            y: control.topPadding
+            height: control.availableHeight
+        }
     }
     background: CPopupPanel {}
     Connections {

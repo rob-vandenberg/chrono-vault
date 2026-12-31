@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// BreakingRow.qml 2.0.156
+// BreakingRow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Initial release
 
 // A row with buttons at its right. With larger text the buttons go to a line of their own where they don't fit beside the rest, and
@@ -79,7 +80,7 @@ GridLayout {
     }
     columns: isBroken || !canBreak ? 1 : 2
     columnSpacing: 6 * CScale.factor
-    rowSpacing: 4 * CScale.factor
+    rowSpacing: 6 * CScale.factor
     Layout.fillWidth: true
     // As narrow as its room is, so it sees that it does not fit.
     Layout.minimumWidth: canBreak ? 0 : -1

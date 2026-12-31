@@ -19,9 +19,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// BaseRow.qml 0.0.14
+// BaseRow.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: As high as its colors; the page gives the room between the rows
 // v0.0.14: Follows the font scaling
 // v0.0.3: Initial release
 
@@ -31,7 +32,7 @@ Item {
     required property var entry
     required property real nameWidth
     readonly property var keys: entry.background
-    implicitHeight: (28 + CScale.moreLine) * CScale.factor
+    implicitHeight: (24 + CScale.moreLine) * CScale.factor
     Component.onCompleted: if (entry.isFound) EditorWork.window.found(row)
     RowName {
         anchors.verticalCenter: parent.verticalCenter

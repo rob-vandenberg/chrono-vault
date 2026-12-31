@@ -56,7 +56,7 @@ CSectionsWindow {
    them.
 6. **Buttons**: `listButtons` below the list, `pageButtons` at the left below the page, `rightButtons` at the right. `abovePage` is a row above the page, level with the search field.
 7. **A message** for the whole window: `message` stands above the buttons, `messageHint` is its tooltip.
-8. **Sizes** at 100%: it is at least 760 wide and 420 high, and 600 high the first time; wider when its buttons need that in another language. A page that needs more room gets a scroll bar. Larger text doesn't make it wider: where its buttons no longer stand in one row, those at the right get a row of their own. The list is as wide as its longest name, or `listShare` percent of the room.
+8. **Sizes** at 100%: it is at least 760 wide and 420 high, and 600 high the first time; wider when its buttons need that in another language. The list and the page stand 18 apart, a frame and the next heading 18, and the buttons 6. A page that needs more room gets a scroll bar. Larger text doesn't make it wider: where its buttons no longer stand in one row, those at the right get a row of their own. The list is as wide as its longest name, or `listShare` percent of the room.
 9. The list is painted in the role `sidebar_background`.
 10. Anything that is not a `CSection` may stand in the window too, such as a dialog box that a page opens.
 

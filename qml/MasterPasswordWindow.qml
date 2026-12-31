@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// MasterPasswordWindow.qml 2.0.151
+// MasterPasswordWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.151: On the Chrono Quick Library
 // v0.8.121: The current password apart from the new pair (D-082)
 // v0.8.120: The one width of every dialog; no text bold as a whole (D-082)
@@ -78,7 +79,7 @@ DialogWindow {
     }
 
     CExactColumn {
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
         PasswordField {
             id: currentPassword
             objectName: "currentPasswordField"
@@ -91,7 +92,7 @@ DialogWindow {
             placeholderText: qsTr("New master password")
             Layout.fillWidth: true
             // The current password apart from the new pair (the owner, D-082).
-            Layout.topMargin: 8 * CScale.factor
+            Layout.topMargin: 12 * CScale.factor
         }
         PasswordField {
             id: repeatedPassword
@@ -107,16 +108,12 @@ DialogWindow {
         CTickBox {
             id: useKeyfile
             objectName: "changeUseKeyfileBox"
-            // 22 high, at the left edge, as in the mockup (D-082).
-            topPadding: 2 * CScale.factor
-            bottomPadding: 2 * CScale.factor
-            leftPadding: 0
-            Layout.topMargin: 8 * CScale.factor
+            Layout.topMargin: 12 * CScale.factor
             text: qsTr("Also lock the vault with a keyfile")
         }
         CExactColumn {
             visible: useKeyfile.checked
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             CText {
                 text: qsTr("Without its keyfile the vault cannot be opened, not even with the right password. Keep a copy of the keyfile somewhere safe, apart from the vault.")
                 wrapMode: Text.Wrap

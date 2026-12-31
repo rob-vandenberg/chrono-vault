@@ -18,16 +18,17 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CExactRow.qml 0.0.2
+// CExactRow.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 6 between the items where no gap is given
 // v0.0.2: Initial release
 
 // A row that is exactly its size at 100% times the UI scaling. Qt's layouts round each item up to a whole pixel, which adds up: here
 // the sum of it comes out of the room between them. "gap" is that room.
 RowLayout {
     id: control
-    property real gap: 5 * CScale.factor
+    property real gap: 6 * CScale.factor
     function along(item: Item) : real {
         const at = item.Layout
         return (at.preferredWidth >= 0 ? at.preferredWidth : item.implicitWidth) + at.leftMargin + at.rightMargin

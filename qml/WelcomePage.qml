@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// WelcomePage.qml 2.0.156
+// WelcomePage.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.0.134: The vault's name follows a rename (D-084)
@@ -74,7 +75,7 @@ Item {
         objectName: "startScroll"
         anchors.fill: parent
         contentWidth: width
-        contentHeight: Math.max(height, startColumn.implicitHeight + 32 * CScale.factor)
+        contentHeight: Math.max(height, startColumn.implicitHeight + 24 * CScale.factor)
         interactive: contentHeight > height
         clip: interactive
         boundsBehavior: Flickable.StopAtBounds
@@ -91,9 +92,9 @@ Item {
                     continue
                 const top = typedIn.mapToItem(startScroll.contentItem, 0, 0).y
                 if (top < contentY)
-                    contentY = Math.max(0, top - 8 * CScale.factor)
+                    contentY = Math.max(0, top - 6 * CScale.factor)
                 else if (top + typedIn.height > contentY + height)
-                    contentY = Math.min(contentHeight - height, top + typedIn.height + 8 * CScale.factor - height)
+                    contentY = Math.min(contentHeight - height, top + typedIn.height + 6 * CScale.factor - height)
                 return
             }
         }
@@ -102,7 +103,7 @@ Item {
             id: startColumn
             anchors.centerIn: parent
             gap: 12 * CScale.factor
-            width: Math.min(parent.width - 32 * CScale.factor, 500 * CScale.textGrowth * CScale.factor)
+            width: Math.min(parent.width - (startScroll.interactive ? 48 : 24) * CScale.factor, 500 * CScale.textGrowth * CScale.factor)
 
             // As the unlock page: no vault found, so only open and create (the owner, D-058).
             Image {
@@ -120,7 +121,7 @@ Item {
                 Layout.preferredWidth: CScale.whole(implicitWidth)
                 Layout.maximumWidth: startColumn.width
                 Layout.alignment: Qt.AlignHCenter
-                Layout.bottomMargin: 24 * CScale.factor
+                Layout.bottomMargin: 12 * CScale.factor
             }
             // No vault found: said, and looked for again now and then (the owner, D-058).
             CExactRow {
@@ -297,7 +298,7 @@ Item {
         }
 
         CExactColumn {
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             CText {
                 text: qsTr("This password opens the vault. Nobody can open it without it, not even you, so choose one you will remember.")
                 wrapMode: Text.Wrap
@@ -320,19 +321,15 @@ Item {
                 visible: secondPassword.text !== "" && !newVaultDialog.passwordsAgree
                 text: qsTr("The two passwords are not the same yet.")
             }
-            // The two tick boxes close together, 16 below the fields (the
-            // owner, D-082).
+            // The two tick boxes close together, 18 below the fields (the
+            // owner, D-093).
             CExactColumn {
-                gap: 4 * CScale.factor
-                Layout.topMargin: 8 * CScale.factor
+                gap: 6 * CScale.factor
+                Layout.topMargin: 12 * CScale.factor
             // First the saved password, then the keyfile (the owner).
             CTickBox {
                 id: saveInPrimary
                 objectName: "saveInPrimaryBox"
-                // 22 high, at the left edge, as in the mockup (D-082).
-                topPadding: 2 * CScale.factor
-                bottomPadding: 2 * CScale.factor
-                leftPadding: 0
                 visible: newVaultDialog.offerSave
                 // What the primary vault is for, said where it matters (the owner, D-058).
                 // Its text wraps with the window, as every text does (the owner).
@@ -349,16 +346,12 @@ Item {
             CTickBox {
                 id: useKeyfile
                 objectName: "useKeyfileBox"
-                // 22 high, at the left edge, as in the mockup (D-082).
-                topPadding: 2 * CScale.factor
-                bottomPadding: 2 * CScale.factor
-                leftPadding: 0
                 text: qsTr("Also lock the vault with a keyfile")
             }
             }
             CExactColumn {
                 visible: useKeyfile.checked
-                gap: 8 * CScale.factor
+                gap: 6 * CScale.factor
                 CText {
                     text: qsTr("Without its keyfile the vault cannot be opened, not even with the right password. Keep a copy of the keyfile somewhere safe, apart from the vault.")
                     wrapMode: Text.Wrap

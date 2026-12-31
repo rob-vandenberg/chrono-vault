@@ -19,9 +19,10 @@
 #include "intuitive_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_delete_vault_windows.cpp 2.0.151
+// test_delete_vault_windows.cpp 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The gaps of the spacing standard (D-093)
 // v2.0.151: The Chrono Quick Library's test helpers
 // v1.2.148: A renamed vault's row shows its file's full new name (D-084)
 // v1.1.141: The drag tests moved to test_vault_card_drag (each test file under 20 seconds)
@@ -183,7 +184,7 @@ private slots:
         QVERIFY(cancel && cancel->property("text").toString() == QStringLiteral("Cancel"));
         const qreal continueRight = remove->mapToScene(QPointF(remove->width(), 0)).x();
         QVERIFY(remove->mapToScene(QPointF(0, 0)).x() > question->width() / 2);
-        QVERIFY(std::abs(cancel->mapToScene(QPointF(0, 0)).x() - continueRight - 8) <= 1); // 8 apart
+        QVERIFY(std::abs(cancel->mapToScene(QPointF(0, 0)).x() - continueRight - 6) <= 1); // 6 apart (D-093)
 
         // Enter on the window presses Cancel: nothing asked, nothing deleted.
         cancel->forceActiveFocus();
@@ -218,7 +219,7 @@ private slots:
         QCOMPARE(action->property("text").toString(), QStringLiteral("Delete"));
         QCOMPARE(action->property("contentItem").value<QObject*>()->property("color").value<QColor>(),
                  action->isEnabled() ? chrono_quick::CColours::ofProgram()->textAlarm() : chrono_quick::CColours::ofProgram()->buttonTextDisabled());
-        QVERIFY(std::abs(action->mapToScene(QPointF(0, 0)).x() - 16) <= 1);
+        QVERIFY(std::abs(action->mapToScene(QPointF(0, 0)).x() - 12) <= 1);
         QVERIFY(!qobject_cast<QQuickItem*>(asked->findChild<QObject*>(QStringLiteral("askOk")))->isVisible());
         auto* askCancel = qvariant_cast<QQuickItem*>(asked->property("enterTarget"));
         QVERIFY(askCancel && askCancel->property("text").toString() == QStringLiteral("Cancel"));

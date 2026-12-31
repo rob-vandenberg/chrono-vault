@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// StorageWindow.qml 2.0.156
+// StorageWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.152: The library's own icon parts in place of Qt's private ones
 // v2.0.151: On the Chrono Quick Library
@@ -158,7 +159,7 @@ DialogWindow {
     // design, D-077). The list takes what room the window has beyond the tiles.
     CExactColumn {
         visible: storageWindow.opening
-        gap: 10 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.preferredWidth: 560 * CScale.textGrowth * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -176,12 +177,12 @@ DialogWindow {
             spacing: 6 * CScale.factor
             model: storageWindow.listShown ? storageWindow.known : []
             boundsBehavior: Flickable.StopAtBounds
-            T.ScrollBar.vertical: CScrollBar {}
+            T.ScrollBar.vertical: CScrollBar { id: vaultsBar }
             readonly property real rowHeight: (64 + 2 * CScale.moreLine) * CScale.factor
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: visible ? rowHeight * Math.min(count, 2) : 0
-            Layout.preferredHeight: visible ? Math.min(count, 4) * (rowHeight + spacing) : 0
+            Layout.preferredHeight: visible ? Math.min(count, 4) * (rowHeight + spacing) - spacing : 0
             Keys.onReturnPressed: storageWindow.openSelected()
             Keys.onEnterPressed: storageWindow.openSelected()
             Keys.onUpPressed: storageWindow.selected = model[Math.max(0, model.indexOf(storageWindow.selected) - 1)] || ""
@@ -193,7 +194,7 @@ DialogWindow {
                 readonly property bool found: VaultController.foundVaults.indexOf(modelData) >= 0
                 readonly property string name: VaultController.vaultNameOf(modelData, VaultController.vaultNamesRevision)
                 objectName: "knownVault_" + name
-                width: ListView.view.width - 12 * CScale.factor
+                width: ListView.view.width - (vaultsBar.visible ? vaultsBar.width : 0)
                 height: vaultList.rowHeight
                 radius: Math.round(6 * CScale.factor)
                 color: storageWindow.selected === modelData ? Qt.alpha(CStyle.colours.selectionBackground, 0.45)
@@ -214,8 +215,8 @@ DialogWindow {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    anchors.margins: 10 * CScale.factor
-                    gap: 8 * CScale.factor
+                    anchors.margins: 12 * CScale.factor
+                    gap: 6 * CScale.factor
                     // Where it is kept: a places picture in the text colour (the owner, D-079).
                     CIconText {
                         icon.source: knownRow.place.placePicture
@@ -282,11 +283,11 @@ DialogWindow {
         CText {
             text: qsTr("Storage locations")
             font.pointSize: CScale.font.pointSize + 3
-            Layout.topMargin: storageWindow.listShown ? 8 * CScale.factor : 0
+            Layout.topMargin: storageWindow.listShown ? 12 * CScale.factor : 0
         }
         CExactRow {
             visible: CScale.textGrowth <= 1
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             OpenDeviceTile {}
             Repeater {
                 model: VaultController.storages
@@ -296,7 +297,7 @@ DialogWindow {
         // Larger text: the tiles that have no room in the row go on at a next one.
         Flow {
             visible: CScale.textGrowth > 1
-            spacing: 8 * CScale.factor
+            spacing: 6 * CScale.factor
             Layout.fillWidth: true
             OpenDeviceTile {}
             Repeater {
@@ -308,7 +309,7 @@ DialogWindow {
 
     CExactColumn {
         visible: !storageWindow.opening
-        gap: 10 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
 
         // As Open a vault: one row of storage locations (the owner, 0.7.109).
@@ -317,7 +318,7 @@ DialogWindow {
             font.pointSize: CScale.font.pointSize + 3
         }
         CExactRow {
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Tile {
                 objectName: "deviceTile"
                 text: qsTr("This Device")

@@ -63,7 +63,7 @@ CDialogBox {
    ```
 
    `ownAtLeft`, `ownAtRight`, `defaultItem` and `enterNeedsButton` are the same as in [the dialog window](dialog-window.md#a-window-with-fields). `finish(button)` closes the box with that answer.
-9. **Spacing** at 100%: 16 around, 16 beside the icon, 8 between the parts, 16 above the buttons.
+9. **Spacing** at 100%: 12 around, 18 beside the icon, 6 between the parts and between the buttons, 24 above the buttons.
 10. `text` is plain text: a file name with `<` is shown as it is. `textFormat: Text.StyledText` is for words of the program itself in bold.
 11. `transientParent` is the window it belongs to. Set it always: the box stands on top of that window and closes with it. A box written inside a window has that window by itself.
 12. Its close button in the title bar is there, minimize and maximize are not, as far as [the desktop](dialog-window.md#the-buttons-of-the-title-bar) allows.

@@ -149,7 +149,7 @@ CDialogWindow {
 9. With `enterNeedsButton: true` Enter presses only the button that has the keyboard: for a window in which Enter does something else.
 10. **Buttons the program makes itself** go in `ownAtLeft` and `ownAtRight`, beside those of the lists and as wide. `defaultItem` names the one of them that Enter presses.
 11. The keyboard starts in the first field, or in `firstItem`.
-12. `contentGap` is the room between the contents, 8 at 100%; `edge` that around it, 16; `aboveButtons` that above the buttons, 16.
+12. `contentGap` is the room between the contents, 6 at 100%; `edge` that around it, 12; `aboveButtons` that above the buttons, 24.
 13. `block()` lets a window that is open already block from now on, for example when work starts that must be finished.
 
 ### Closed by the program

@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ItemEditor.qml 2.0.156
+// ItemEditor.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: The names of fields follow a change of language (D-091)
 // v2.0.151: On the Chrono Quick Library
@@ -309,9 +310,8 @@ Item {
         // "Add ▾" at the left; the blue Save and Cancel at the right, 12
         // pixels between the buttons and the icon below (the owner, D-050).
         BreakingRow {
-            columnSpacing: 5 * CScale.factor
-            Layout.margins: 16 * CScale.factor
-            Layout.bottomMargin: 14 * CScale.factor
+            columnSpacing: 6 * CScale.factor
+            Layout.margins: 12 * CScale.factor
             CButton {
                 objectName: "addButton"
                 text: qsTr("Add") + "  ▾"
@@ -361,11 +361,11 @@ Item {
 
         // The icon with its pencil badge, and the title across the width.
         CExactRow {
-            gap: 16 * CScale.factor
+            gap: 18 * CScale.factor
             Layout.fillWidth: true
-            Layout.leftMargin: 16 * CScale.factor
-            Layout.rightMargin: 16 * CScale.factor
-            Layout.bottomMargin: 16 * CScale.factor
+            Layout.leftMargin: 12 * CScale.factor
+            Layout.rightMargin: 12 * CScale.factor
+            Layout.bottomMargin: 12 * CScale.factor
             // A click anywhere on the icon opens the icon picker (D-050).
             Item {
                 objectName: "itemIcon"
@@ -428,16 +428,16 @@ Item {
             clip: true
 
             CExactColumn {
-                width: scroller.availableWidth - 2 * 24 * CScale.factor
-                x: 24 * CScale.factor
-                gap: 4 * CScale.factor
+                width: scroller.availableWidth - 2 * 12 * CScale.factor
+                x: 12 * CScale.factor
+                gap: 6 * CScale.factor
 
-                Item { Layout.preferredHeight: 12 * CScale.factor }
+                Item { Layout.preferredHeight: 6 * CScale.factor }
 
                 Column {
                     id: fieldColumn
                     Layout.fillWidth: true
-                    spacing: 4 * CScale.factor
+                    spacing: 6 * CScale.factor
 
                     // The row whose top is nearest to y, for dragging.
                     function indexAt(y) {
@@ -464,9 +464,12 @@ Item {
                             // Kept but never shown, as in the reference program (D-033).
                             visible: !(model.deleted === true || model.kind === "hidden")
                             width: fieldColumn.width
-                            height: visible ? Math.max((44 + CScale.moreLine) * CScale.factor,
-                                                       line.implicitHeight + (nameAbove.visible ? nameAbove.implicitHeight : 0)
+                            height: visible ? Math.max((40 + CScale.moreLine) * CScale.factor,
+                                                       fieldHeight + (nameAbove.visible ? nameAbove.implicitHeight : 0)
                                                        + belowHeight + 12 * CScale.factor) : 0
+                            // The round button at the end may be higher than the field; the gaps are those between the fields (D-093).
+                            readonly property real fieldHeight: line.implicitHeight > optionsButton.implicitHeight + 1 ? line.implicitHeight
+                                                                : (28 + CScale.moreLine) * CScale.factor
                             // Larger text in a narrow window: Generate goes below, so the password keeps its room.
                             readonly property bool isGenerateBelow: editor.namesAbove && model.kind === "password"
                                                                     && width < 200 * CScale.factor + generateButton.implicitWidth * 1.5
@@ -507,7 +510,7 @@ Item {
                                     text: "≡"
                                     font.pointSize: 13 // a sign, as those of the buttons
                                     opacity: fieldRow.active ? 0.8 : 0
-                                    Layout.leftMargin: 10 * CScale.factor
+                                    Layout.leftMargin: 12 * CScale.factor
                                     MouseArea {
                                         id: dragArea
                                         anchors.fill: parent
@@ -542,7 +545,7 @@ Item {
                                     opacity: 0.7
                                     leftPadding: editor.namesAbove ? 0 : editor.labelWidth - 18 * CScale.factor
                                     Layout.fillWidth: true
-                                    Layout.topMargin: 10 * CScale.factor
+                                    Layout.topMargin: 12 * CScale.factor
                                 }
                                 CTextField {
                                     visible: !fieldRow.isSection && !fieldRow.isSecret && fieldRow.model.kind !== "multiline"
@@ -585,6 +588,7 @@ Item {
                                 }
                                 // Field Options, in blue, under the mouse.
                                 PictureButton {
+                                    id: optionsButton
                                     objectName: "fieldOptionsButton"
                                     dots: true
                                     menuOpen: fieldOptions.visible && fieldOptions.fieldIndex === fieldRow.index
@@ -612,7 +616,7 @@ Item {
                 CText {
                     text: qsTr("Notes")
                     opacity: 0.7
-                    Layout.topMargin: 16 * CScale.factor
+                    Layout.topMargin: 12 * CScale.factor
                 }
                 CTextArea {
                     id: noteArea
@@ -629,7 +633,7 @@ Item {
                 CText {
                     text: qsTr("Tags")
                     opacity: 0.7
-                    Layout.topMargin: 16 * CScale.factor
+                    Layout.topMargin: 12 * CScale.factor
                 }
                 Flow {
                     Layout.fillWidth: true
@@ -661,7 +665,7 @@ Item {
                     visible: attachmentsModel.count > 0 || editor.waitingFor.length > 0
                     text: qsTr("Attachments")
                     opacity: 0.7
-                    Layout.topMargin: 16 * CScale.factor
+                    Layout.topMargin: 12 * CScale.factor
                 }
                 Repeater {
                     model: attachmentsModel
@@ -700,7 +704,7 @@ Item {
                     opacity: 0.7
                 }
 
-                Item { Layout.preferredHeight: 24 * CScale.factor }
+                Item { Layout.preferredHeight: 6 * CScale.factor }
             }
         }
     }
@@ -788,12 +792,12 @@ Item {
             }
             isNewField = false
         }
-        // 8 between rows, 12 between a label and its field, as every dialog
-        // with labels at the left (the owner, D-082).
+        // 6 between rows, 12 between a label and its field, as every dialog
+        // with labels at the left (the owner, D-093).
         GridLayout {
             columns: 2
             columnSpacing: 12 * CScale.factor
-            rowSpacing: 8 * CScale.factor
+            rowSpacing: 6 * CScale.factor
             Layout.fillWidth: true
             CText { text: fieldOptions.isSection ? qsTr("Section Name") : qsTr("Field Name") }
             CTextField {

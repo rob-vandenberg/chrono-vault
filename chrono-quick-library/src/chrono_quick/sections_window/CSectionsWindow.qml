@@ -19,9 +19,10 @@ import QtQuick.Templates as T
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CSectionsWindow.qml 0.0.14
+// CSectionsWindow.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard: 18 beside the list, 6 between the buttons and below the search field
 // v0.0.14: A higher message line with larger text, and the buttons in two rows where one has no room for them
 // v0.0.11: Never wider in another language (D-041)
 // v0.0.4: A row above the page takes no room while it shows nothing
@@ -217,9 +218,9 @@ CDialogWindow {
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 16 * CScale.factor
+            spacing: 18 * CScale.factor
             CExactColumn {
-                gap: 8 * CScale.factor
+                gap: 6 * CScale.factor
                 Layout.fillHeight: true
                 Layout.fillWidth: false
                 Layout.preferredWidth: window.listWidth
@@ -295,7 +296,7 @@ CDialogWindow {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.margins: 6 * CScale.factor
-                        y: 4 * CScale.factor
+                        y: 6 * CScale.factor
                         visible: window.rows.length === 0
                         text: qsTr("Nothing found")
                         wrapMode: Text.Wrap
@@ -313,8 +314,8 @@ CDialogWindow {
                     Layout.fillWidth: true
                     // Only as high as what it shows; with nothing it takes no room, its distance to the page included.
                     Layout.fillHeight: false
-                    Layout.bottomMargin: implicitHeight > 0 ? 8 * CScale.factor : 0
-                    spacing: 8 * CScale.factor
+                    Layout.bottomMargin: implicitHeight > 0 ? 6 * CScale.factor : 0
+                    spacing: 6 * CScale.factor
                 }
                 Item {
                     id: pages
@@ -329,7 +330,7 @@ CDialogWindow {
             CText {
                 id: messageLine
                 anchors.left: parent.left
-                anchors.leftMargin: window.listWidth + 16 * CScale.factor
+                anchors.leftMargin: window.listWidth + 18 * CScale.factor
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 text: window.message
@@ -344,36 +345,36 @@ CDialogWindow {
         RowLayout {
             id: firstRow
             Layout.fillWidth: true
-            spacing: 16 * CScale.factor
+            spacing: 18 * CScale.factor
             RowLayout {
                 id: underList
                 visible: children.length > 0
-                spacing: 8 * CScale.factor
+                spacing: 6 * CScale.factor
                 Layout.preferredWidth: window.listWidth
                 Layout.maximumWidth: window.listWidth
             }
             RowLayout {
                 id: underPage
-                spacing: 8 * CScale.factor
+                spacing: 6 * CScale.factor
             }
             Item { Layout.fillWidth: true }
             RowLayout {
                 id: atRight
                 parent: window.isInTwoRows ? secondRow : firstRow
-                spacing: 8 * CScale.factor
+                spacing: 6 * CScale.factor
             }
         },
         RowLayout {
             id: secondRow
             visible: window.isInTwoRows
             Layout.fillWidth: true
-            Layout.topMargin: 8 * CScale.factor
+            Layout.topMargin: 6 * CScale.factor
             Item { Layout.fillWidth: true }
         }
     ]
     // Larger text doesn't make the window wider: where the buttons no longer stand in one row, those at the right get a row of their own.
-    readonly property bool isInTwoRows: CScale.textGrowth > 1 && (underList.visible ? listWidth + 16 * CScale.factor : 0) + underPage.implicitWidth
-                                        + atRight.implicitWidth + 2 * 16 * CScale.factor > width - 2 * edge
+    readonly property bool isInTwoRows: CScale.textGrowth > 1 && (underList.visible ? listWidth + 18 * CScale.factor : 0) + underPage.implicitWidth
+                                        + atRight.implicitWidth + 2 * 18 * CScale.factor > width - 2 * edge
     // The names are measured, not the rows: a list that is searched keeps its width.
     readonly property real namesWidth: {
         CScale.factor
@@ -383,7 +384,7 @@ CDialogWindow {
         }
         return (most + 6 + 6 + 2 + 18) * CScale.factor
     }
-    readonly property real listWidth: Math.round(listShare > 0 ? (width - 2 * edge - 16 * CScale.factor) * listShare / 100
+    readonly property real listWidth: Math.round(listShare > 0 ? (width - 2 * edge - 18 * CScale.factor) * listShare / 100
                                                  : leastList)
     readonly property real leastList: Math.max(namesWidth, underList.implicitWidth, 130 * CScale.factor)
 }

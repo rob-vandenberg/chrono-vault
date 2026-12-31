@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// ExportWindow.qml 2.0.154
+// ExportWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.154: The word on its button follows a change of language (D-091)
 // v2.0.151: On the Chrono Quick Library
 // v0.8.128: The password dialog's action: export (D-073)
@@ -98,7 +99,7 @@ DialogWindow {
     }
 
     CExactColumn {
-        gap: 10 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
         CText {
             text: qsTr("The export holds every password of “%1” unencrypted: anyone who gets the file can read them all. Keep it safe, and delete it when you no longer need it.").arg(VaultController.vaultName)

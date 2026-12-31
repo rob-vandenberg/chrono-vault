@@ -37,9 +37,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_menus.cpp 2.0.151
+// test_menus.cpp 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The gaps of the spacing standard; the splitters are held beside their line (D-093)
 // v2.0.151: With the windows of the Chrono Quick Library
 // v1.2.149: The code's ring between its copy button and the three dots (D-039)
 // v1.2.148: Delete Permanently's own key; a default key given away before; the copy button under the mouse (D-089, D-039)
@@ -523,10 +524,10 @@ void TestMenus::clear_clipboard_empties_it_and_the_code_has_a_copy_button()
     QTRY_VERIFY(!visualItem(root, QStringLiteral("copyButton")));
     QTest::mouseMove(quickWindow, value->mapToScene(QPointF(10, value->height() / 2)).toPoint());
     QTRY_VERIFY((copyCode = visualItem(root, QStringLiteral("copyButton"))) != nullptr);
-    // The ring of 26 stands between it and the three dots, 6 and 10 beside it.
+    // The ring of 26 stands between it and the three dots, 6 and 12 beside it (D-093).
     QQuickItem* dots = visualItem(value->parentItem(), QStringLiteral("rowMenuButton"));
     QVERIFY(dots);
-    QCOMPARE(qRound(dots->x() - (copyCode->x() + copyCode->width())), 42);
+    QCOMPARE(qRound(dots->x() - (copyCode->x() + copyCode->width())), 44);
     QVERIFY(QMetaObject::invokeMethod(copyCode, "clicked"));
     QCOMPARE(clipboard->text(), controller->oneTimeCode(codeSecret));
 
@@ -595,12 +596,14 @@ void TestMenus::the_sidebar_collapses_to_icons_and_its_groups_fold()
     QVERIFY(QMetaObject::invokeMethod(foldCategories, "clicked"));
     QTRY_VERIFY(visualItem(root, QStringLiteral("categoryEntry_login")));
 
-    // The splitters catch the mouse over 8 pixels, not Fusion's 2.
+    // The splitters are 2 wide and catch the mouse over 8 pixels (D-093).
+    QList<QQuickItem*> splitters;
     int handles = 0;
     std::function<void(QQuickItem*)> walk = [&](QQuickItem* item) {
         if (QString(item->metaObject()->className()).startsWith(QLatin1String("QQuickItem")) &&
-            qFuzzyCompare(item->implicitWidth(), 8.0) && item->childItems().size() == 1) {
+            qFuzzyCompare(item->implicitWidth(), 2.0) && item->containmentMask() && item->childItems().size() == 1) {
             ++handles;
+            splitters.append(item);
         }
         for (QQuickItem* child : item->childItems()) {
             walk(child);
@@ -608,6 +611,17 @@ void TestMenus::the_sidebar_collapses_to_icons_and_its_groups_fold()
     };
     walk(root);
     QCOMPARE(handles, 2);
+    // Pressed 3 pixels beside the line, at its left and at its right, it is the splitter that gets the mouse.
+    auto* itsWindow = qobject_cast<QQuickWindow*>(window);
+    for (QQuickItem* splitter : splitters) {
+        for (const qreal beside : {-3.0, 4.0}) {
+            const QPoint at = splitter->mapToScene(QPointF(beside, splitter->height() / 2)).toPoint();
+            QTest::mousePress(itsWindow, Qt::LeftButton, Qt::NoModifier, at);
+            QQuickItem* holder = itsWindow->mouseGrabberItem();
+            QTest::mouseRelease(itsWindow, Qt::LeftButton, Qt::NoModifier, at);
+            QCOMPARE(holder, splitter);
+        }
+    }
 }
 
 #else

@@ -32,7 +32,7 @@ CGroupBox {
 |---|---|
 | `CButton` | `text`, `icon.source`, `flat`, `checkable`. `isDefault` marks the button that Enter presses; a dialog does that itself. Enter and the space bar press the button that has the keyboard; with `takesEnter: false` only the space bar and a click do, for a button that deletes for good. `textColor` is for a warning on it. In a dialog it is 28 high and at least 88 wide, elsewhere 24 and 80 |
 | `CIconButton` | A small round button: [icon button](icon-button.md) |
-| `CTickBox` | A tick box; `tristate` with `checkState` for one that is partly on |
+| `CTickBox` | A tick box; `tristate` with `checkState` for one that is partly on. It has no room around it, as `CRadioButton` and `CSwitch`: the layout gives the gap, 6 at 100% under one another. A click just beside it counts too |
 | `CRadioButton` | Those with the same parent belong together. When each stands in a row of its own, give each the list of all of them: `group: [first, second]`, and a `ButtonGroup`. An arrow key goes to the nearest one in its direction and chooses it at once |
 | `CSwitch` | On or off, with its text at the left and the switch at the right end |
 
@@ -120,7 +120,7 @@ CMenuBar {
 | `CTable` | A table with columns, sorting and more than one row chosen |
 | `CTree` | A tree |
 | `CScrollView` | A page that scrolls. `edge` is room around its content |
-| `CScrollBar` | The scroll bar, for a `ListView` or `Flickable` of your own: `T.ScrollBar.vertical: CScrollBar {}` with `import QtQuick.Templates as T`. It is there when there is something to scroll |
+| `CScrollBar` | The scroll bar, for a `ListView` or `Flickable` of your own: `T.ScrollBar.vertical: CScrollBar {}` with `import QtQuick.Templates as T`. It is there when there is something to scroll. At 100% it takes 18 pixels: the painted bar of 14, with 2 empty on either side. Make the rows as much narrower as it is wide while it is there: `width: list.width - (bar.visible ? bar.width : 0)` |
 
 ### CTable
 
@@ -171,7 +171,7 @@ CTree {
 3. `CSplitView`: its items with a bar between them, that has a grip. `T.SplitView.preferredWidth` and `T.SplitView.fillWidth` on the items.
 4. `CPreviewPanel`: [preview panel](preview-panel.md).
 5. `CProgressBar` (`value`, or `indeterminate`: a full bar with stripes that move along it), `CBusyIndicator`. The bar shows no text: a `CText` stands beside it.
-6. `CExactRow` and `CExactColumn`: a `RowLayout` and `ColumnLayout` that are at every scale exactly as large as at 100%, enlarged. `gap` (5 at 100%) takes the place of `spacing`.
+6. `CExactRow` and `CExactColumn`: a `RowLayout` and `ColumnLayout` that are at every scale exactly as large as at 100%, enlarged. `gap` (6 at 100%) takes the place of `spacing`.
 
 ## Parts for a control of your own
 

@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// TemplateEditor.qml 2.0.156
+// TemplateEditor.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v0.8.121: The list of fields grows, Add a field right under it (D-082)
@@ -106,7 +107,7 @@ DialogWindow {
     // Name and Category at the top; the list of fields takes all extra room,
     // "Add a field" right under it (the owner, D-082).
     CExactColumn {
-        gap: 16 * CScale.factor
+        gap: 18 * CScale.factor
         Layout.preferredWidth: 520 * CScale.textGrowth * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -114,7 +115,7 @@ DialogWindow {
         GridLayout {
             columns: 2
             columnSpacing: 12 * CScale.factor
-            rowSpacing: 8 * CScale.factor
+            rowSpacing: 6 * CScale.factor
             Layout.fillWidth: true
             CText { text: qsTr("Name:") }
             CTextField {
@@ -133,7 +134,7 @@ DialogWindow {
         }
 
         CExactColumn {
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
         CText {
@@ -150,7 +151,7 @@ DialogWindow {
             Layout.preferredWidth: fieldColumn.implicitWidth + leftPadding + rightPadding // never its own width, which the window would follow
             contentWidth: availableWidth
             clip: true
-            edge: 4 * CScale.factor
+            edge: 1 + Math.round(12 * CScale.factor)
             background: Rectangle {
                 color: CStyle.colours.fieldBackground
                 border.color: CStyle.colours.fieldBorder
@@ -165,7 +166,7 @@ DialogWindow {
                         required property int index
                         required property var model
                         Layout.fillWidth: true
-                        gap: 4 * CScale.factor
+                        gap: 6 * CScale.factor
                         CTextField {
                             visible: fieldRow.model.role === ""
                             text: fieldRow.model.label

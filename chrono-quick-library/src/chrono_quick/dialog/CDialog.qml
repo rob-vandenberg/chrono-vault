@@ -19,9 +19,10 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CDialog.qml 0.0.14
+// CDialog.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard: 12 around, 24 above the buttons, 6 between the parts
 // v0.0.14: An ApplicationWindow with the font of the program, so all in it follows the font scaling
 // v0.0.6: The end of the session closes it without a question
 // v0.0.4: Buttons a program makes itself; Enter only on the button that has the keyboard
@@ -62,8 +63,8 @@ T.ApplicationWindow {
     property bool isClosable: true
     // Fields and buttons in a dialog are 28 pixels high, buttons at least 88 wide.
     readonly property bool dialogDesign: true
-    property real edge: 16 * CScale.factor
-    property real aboveButtons: 16 * CScale.factor
+    property real edge: 12 * CScale.factor
+    property real aboveButtons: 24 * CScale.factor
     readonly property bool hasButtons: row.all.length > 0 || row.hasOwn
     readonly property real buttonsWidth: row.implicitWidth
     readonly property real wantedWidth: layout.implicitWidth + 2 * edge
@@ -205,7 +206,7 @@ T.ApplicationWindow {
         }
         CExactColumn {
             id: contents
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             Layout.fillHeight: true
         }

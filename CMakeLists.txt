@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-vault VERSION 2.0.156 LANGUAGES CXX)
+project(chrono-vault VERSION 2.1.157 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.156
+# CMakeLists.txt 2.1.157
 
 # --- Version history ----------------------------------------------------
+# v2.1.157: Chrono Quick Library 0.0.26
 # v2.0.156: Chrono Quick Library 0.0.24, from the copy in this project
 # v2.0.155: Chrono Quick Library 0.0.11
 # v2.0.154: Chrono Quick Library 0.0.10; thirteen languages

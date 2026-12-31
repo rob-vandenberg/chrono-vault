@@ -20,9 +20,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// FieldRow.qml 2.0.156
+// FieldRow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.2.150: A label too long for its column wraps onto two lines (D-033)
@@ -56,10 +57,10 @@ Item {
     // What the audit says of a password (D-065).
     readonly property var remarks: kind === "password" && VaultController.audit
                                    ? VaultController.auditRemarks(details.itemId, modelData.uid || 0) : []
-    readonly property real remarksHeight: remarks.length > 0 ? remarkColumn.implicitHeight + 4 * CScale.factor : 0
-    readonly property real nameRoom: details.namesAbove ? nameText.implicitHeight + 2 * CScale.factor : 0
-    implicitHeight: Math.max(details.rowHeight, nameText.implicitHeight + 20 * CScale.factor,
-                             nameRoom + valueText.implicitHeight + remarksHeight + 30 * CScale.factor)
+    readonly property real remarksHeight: remarks.length > 0 ? remarkColumn.implicitHeight + 6 * CScale.factor : 0
+    readonly property real nameRoom: details.namesAbove ? nameText.implicitHeight + 6 * CScale.factor : 0
+    implicitHeight: Math.max(details.rowHeight, nameText.implicitHeight + 24 * CScale.factor,
+                             nameRoom + valueText.implicitHeight + remarksHeight + 24 * CScale.factor)
 
     HoverHandler { id: hover }
     readonly property string toCopy: kind === "totp" ? code : modelData.value
@@ -110,18 +111,18 @@ Item {
         elide: Text.ElideRight
         x: details.namesAbove ? valueText.x : 0
         // One rule for both: an anchor taken away while the item shows would leave the name where it was.
-        y: details.namesAbove ? 15 * CScale.factor : centered.y
+        y: details.namesAbove ? 12 * CScale.factor : centered.y
         width: details.namesAbove ? valueText.width : details.labelWidth
     }
     CText {
         id: valueText
         objectName: "fieldValue"
-        x: details.namesAbove ? 16 * CScale.factor : details.labelWidth + 24 * CScale.factor
+        x: details.namesAbove ? 12 * CScale.factor : details.labelWidth + 24 * CScale.factor
         // Never under the copy button: 78 from the right edge, 114 beside a ring.
-        width: parent.width - x - (row.kind === "totp" ? 120 + CScale.moreLine : 90) * CScale.factor
+        width: parent.width - x - (row.kind === "totp" ? 126 + CScale.moreLine : 94) * CScale.factor
         anchors.verticalCenter: row.kind === "multiline" ? undefined : parent.verticalCenter
         anchors.verticalCenterOffset: (row.nameRoom - row.remarksHeight) / 2
-        y: row.kind === "multiline" ? 15 * CScale.factor + row.nameRoom : 0
+        y: row.kind === "multiline" ? 12 * CScale.factor + row.nameRoom : 0
         text: row.isSecret ? "••••••••"
               : row.kind === "totp" ? (row.code.length === 6 ? row.code.slice(0, 3) + " " + row.code.slice(3) : row.code)
               : row.isLink ? details.link(row.kind === "email" ? "mailto:" + row.modelData.value : row.modelData.value,
@@ -148,8 +149,8 @@ Item {
         x: valueText.x
         width: valueText.width
         anchors.top: valueText.bottom
-        anchors.topMargin: 4 * CScale.factor
-        spacing: 2 * CScale.factor
+        anchors.topMargin: 6 * CScale.factor
+        spacing: 6 * CScale.factor
         Repeater {
             model: row.remarks
             delegate: CText {
@@ -208,7 +209,7 @@ Item {
         width: (26 + CScale.moreLine) * CScale.factor
         height: width
         anchors.right: menuButton.left
-        anchors.rightMargin: 10 * CScale.factor
+        anchors.rightMargin: 12 * CScale.factor
         anchors.verticalCenter: parent.verticalCenter
         Canvas {
             anchors.fill: parent
@@ -242,7 +243,7 @@ Item {
         dots: true
         menuOpen: rowMenu.visible
         anchors.right: parent.right
-        anchors.rightMargin: 8 * CScale.factor
+        anchors.rightMargin: 12 * CScale.factor
         anchors.verticalCenter: parent.verticalCenter
         onClicked: rowMenu.popup(this, 0, height)
         CMenu {

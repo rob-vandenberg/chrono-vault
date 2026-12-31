@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CDialogBox.qml 0.0.14
+// CDialogBox.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard: 18 beside the icon, 6 between the parts
 // v0.0.14: Wider with larger text, so everything in it still fits
 // v0.0.2: Initial release
 
@@ -52,7 +53,7 @@ CDialog {
     maximumHeight: fittedHeight
 
     CExactRow {
-        gap: 16 * CScale.factor
+        gap: 18 * CScale.factor
         Layout.fillWidth: true
         visible: box.isTextVisible
         CIcon {
@@ -74,7 +75,7 @@ CDialog {
     CExactColumn {
         id: partArea
         visible: children.length > 0
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
     }
     Shortcut {

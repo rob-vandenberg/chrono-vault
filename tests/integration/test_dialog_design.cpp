@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// test_dialog_design.cpp 2.0.151
+// test_dialog_design.cpp 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: 12 edge, 6 between buttons, 24 above them (D-093)
 // v2.0.151: With the windows of the Chrono Quick Library
 // v1.2.144: The About box left to test_about_box (section 6, D-021)
 // v0.8.121: 16 edge, 8 in a group, 28 high, groups, Discard left, Yes and No words, growth at the top (D-082)
@@ -37,8 +38,8 @@ Q_IMPORT_QML_PLUGIN(ChronoVaultPlugin)
 
 // Every dialog the program has, opened from a clean start: a dialog that fits
 // its content is 440 wide (WebDAV 580, wider by hand) and exactly as tall as its
-// content; the edge 16 all round; buttons and fields 28 high, buttons at least
-// 88 wide, 8 apart and alike inside a group; Discard at the far left; Yes and No
+// content; the edge 12 all round, 24 above the buttons (D-093); buttons and fields 28 high, buttons at least
+// 88 wide, 6 apart and alike inside a group; Discard at the far left; Yes and No
 // show their words; a resizable one made taller keeps its content at the top
 // and its buttons at the bottom (the owner, D-082). Built twice: at 100%, and
 // with CHRONO_VAULT_DESIGN_200 at 200%, so each stays under 20 seconds (OR-11).
@@ -88,8 +89,8 @@ class TestDialogDesign : public IntuitiveFixture
     {
         QStringList faults;
         const double factor = scale / 100.0;
-        const double edge = 16 * factor;
-        const double gap = 8 * factor;
+        const double edge = 12 * factor;
+        const double gap = 6 * factor;
         const double high = std::round(28 * factor);
         const bool fits = one->property("fitsContent").toBool();
         const bool wider = one->property("widthResizable").toBool();
@@ -155,7 +156,7 @@ class TestDialogDesign : public IntuitiveFixture
                     faults << QStringLiteral("an & shown");
                 }
             }
-            // 8 between the buttons of a group, alike in width; more between
+            // 6 between the buttons of a group, alike in width; more between
             // groups.
             if (i > 0) {
                 const double apart = placeOf(button).left() - placeOf(row[i - 1]).right();
@@ -174,6 +175,12 @@ class TestDialogDesign : public IntuitiveFixture
         }
         if (!withEdge) {
             return faults.join(QStringLiteral(", "));
+        }
+        // The row of buttons 24 below the content (D-093).
+        QQuickItem* content = seen(one->contentItem(), QStringLiteral("dialogContent"));
+        const double above = content ? placeOf(row.constFirst()).top() - placeOf(content).bottom() : 24 * factor;
+        if (fits && one->height() >= one->minimumHeight() && std::abs(above - 24 * factor) > 1) {
+            faults << QStringLiteral("%1 above the buttons").arg(above);
         }
         // A window the screen keeps smaller than its content is left aside.
         if (one->height() >= one->minimumHeight() && std::abs(one->height() - lowest - edge) > 1) {

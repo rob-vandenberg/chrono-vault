@@ -21,9 +21,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// GoogleDriveWindow.qml 2.0.151
+// GoogleDriveWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.151: On the Chrono Quick Library
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
 // v1.1.136: Find vault… and a vault not found (D-086)
@@ -232,7 +233,7 @@ DialogWindow {
     }
 
     CExactColumn {
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
 
         CText {
             visible: driveWindow.mode === "move"

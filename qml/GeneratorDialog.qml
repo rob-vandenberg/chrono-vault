@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// GeneratorDialog.qml 2.0.151
+// GeneratorDialog.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.151: On the Chrono Quick Library
 // v0.8.121: The design of every dialog: groups 16 apart, the tick boxes close together (D-082)
 // v0.8.120: The one width of every dialog (D-082)
@@ -55,10 +56,10 @@ DialogWindow {
     onShown: makeOne()
     onAccepted: usePassword(password)
 
-    // The design of every dialog (the owner, D-082): 16 between groups, the
+    // The design of every dialog (the owner, D-093): 18 between groups, the
     // tick boxes close together.
     CExactColumn {
-        gap: 16 * CScale.factor
+        gap: 18 * CScale.factor
 
         CTextField {
             text: generatorDialog.password
@@ -81,13 +82,9 @@ DialogWindow {
             }
         }
         CExactColumn {
-            gap: 4 * CScale.factor
+            gap: 6 * CScale.factor
         CTickBox {
             id: uppercase
-            // 22 high, at the left edge (D-082).
-            topPadding: 2 * CScale.factor
-            bottomPadding: 2 * CScale.factor
-            leftPadding: 0
             text: qsTr("Capital letters (A-Z)")
             checked: true
             enabled: !checked || generatorDialog.kindsTicked > 1
@@ -95,10 +92,6 @@ DialogWindow {
         }
         CTickBox {
             id: lowercase
-            // 22 high, at the left edge (D-082).
-            topPadding: 2 * CScale.factor
-            bottomPadding: 2 * CScale.factor
-            leftPadding: 0
             text: qsTr("Small letters (a-z)")
             checked: true
             enabled: !checked || generatorDialog.kindsTicked > 1
@@ -106,10 +99,6 @@ DialogWindow {
         }
         CTickBox {
             id: digits
-            // 22 high, at the left edge (D-082).
-            topPadding: 2 * CScale.factor
-            bottomPadding: 2 * CScale.factor
-            leftPadding: 0
             text: qsTr("Digits (0-9)")
             checked: true
             enabled: !checked || generatorDialog.kindsTicked > 1
@@ -117,10 +106,6 @@ DialogWindow {
         }
         CTickBox {
             id: symbols
-            // 22 high, at the left edge (D-082).
-            topPadding: 2 * CScale.factor
-            bottomPadding: 2 * CScale.factor
-            leftPadding: 0
             text: qsTr("Symbols (!#$%…)")
             checked: true
             enabled: !checked || generatorDialog.kindsTicked > 1

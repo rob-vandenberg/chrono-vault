@@ -19,9 +19,10 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CRadioButton.qml 0.0.2
+// CRadioButton.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: No room around it, so what stands beside it is as far away as the window says; a click counts a little beside it too
 // v0.0.2: Initial release
 
 // A radio button with its text.
@@ -32,7 +33,14 @@ T.RadioButton {
     implicitHeight: Math.max(implicitContentHeight, implicitIndicatorHeight) + topPadding + bottomPadding
     Layout.preferredWidth: CScale.whole(implicitWidth)
     Layout.preferredHeight: CScale.whole(implicitHeight)
-    padding: 6 * CScale.factor
+    padding: 0
+    // The room of the click reaches half the way to the next one below or above; it takes no place itself.
+    containmentMask: Item {
+        x: -6 * CScale.factor
+        y: -3 * CScale.factor
+        width: control.width - 2 * x
+        height: control.height - 2 * y
+    }
     spacing: 6 * CScale.factor
     hoverEnabled: true
     // The buttons the arrow keys go through; without a list those with the same parent.

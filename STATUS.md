@@ -2,6 +2,11 @@
 
 ## Now
 
+**Version 2.1.157**: every gap in every window is 6, 12, 18 or 24 pixels at 100%, as it is drawn (D-093): 12 around a window, 24
+above its buttons, 6 between controls that belong together, 18 between groups. The scroll bars have a new shape and stand beside
+what they scroll. On the Chrono Quick Library 0.0.26. Only the look changed: the vault file, the sync, the storages and the
+settings files are as they were.
+
 **Version 2.0.156**: larger or smaller text, with the slider Font scaling in Settings, General: it works at once and is kept,
 also in an export of the settings. Every text follows, and rows, cards, buttons and fields grow with it; at 0 everything looks
 as before. On the Chrono Quick Library 0.0.24, which now comes with the program in its own folder. The vault file, the sync,

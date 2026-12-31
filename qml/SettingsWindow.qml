@@ -21,9 +21,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// SettingsWindow.qml 2.0.156
+// SettingsWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.154: The word on its button follows a change of language (D-091)
 // v2.0.152: The library's own icon parts in place of Qt's private ones
@@ -399,12 +400,12 @@ CPreferencesWindow {
         closePolicy: T.Popup.NoAutoClose
         visible: settingsWindow.visible && !settingsWindow.helloOnTheLine
                  && (VaultController.quickUnlockBusy || VaultController.quickUnlockMessage !== "")
-        padding: 16 * CScale.factor
+        padding: 12 * CScale.factor
         implicitWidth: contentWidth + leftPadding + rightPadding
         implicitHeight: contentHeight + topPadding + bottomPadding
         background: CPopupPanel {}
         contentItem: CExactColumn {
-            gap: 12 * CScale.factor
+            gap: 24 * CScale.factor
             CText {
                 objectName: "quickUnlockMessage"
                 text: VaultController.quickUnlockMessage
@@ -464,7 +465,7 @@ CPreferencesWindow {
             Layout.fillWidth: true
             CExactColumn {
                 anchors.fill: parent
-                gap: 8 * CScale.factor
+                gap: 6 * CScale.factor
                 WrappingTickBox {
                     objectName: "startAtStartupBox"
                     text: qsTr("Start Chrono Vault at startup")
@@ -504,7 +505,7 @@ CPreferencesWindow {
             Layout.fillWidth: true
             CExactColumn {
                 anchors.fill: parent
-                gap: 8 * CScale.factor
+                gap: 6 * CScale.factor
                 WrappingTickBox {
                     objectName: "showSubtitlesBox"
                     text: qsTr("Show subtitles in the item list")
@@ -522,8 +523,7 @@ CPreferencesWindow {
                     text: qsTr("Each website in your vault is asked for its own icon, which that website can then see. The icons are kept only while the vault is unlocked, never on the disk.")
                     wrapMode: Text.Wrap
                     opacity: 0.7
-                    Layout.topMargin: -6 * CScale.factor // close to its tick box
-                    leftPadding: 28 * CScale.factor
+                    leftPadding: 20 * CScale.factor
                     Layout.fillWidth: true
                 }
             }
@@ -533,10 +533,9 @@ CPreferencesWindow {
             Layout.fillWidth: true
             CExactColumn {
                 anchors.fill: parent
-                gap: 8 * CScale.factor
+                gap: 6 * CScale.factor
                 // One line; 0 shows as "Never" (D-049).
                 CExactRow {
-                    Layout.topMargin: 5 * CScale.factor
                     CText {
                         text: qsTr("Clear the clipboard after")
                         wrapMode: CScale.textGrowth > 1 ? Text.Wrap : Text.NoWrap
@@ -622,10 +621,9 @@ CPreferencesWindow {
             objectName: "autolockGroup"
             title: qsTr("Autolock when")
             Layout.fillWidth: true
-            Layout.topMargin: 8 * CScale.factor
             CExactColumn {
                 anchors.fill: parent
-                gap: 8 * CScale.factor
+                gap: 6 * CScale.factor
                 WrappingTickBox {
                     objectName: "lockWhenClosedBox"
                     text: qsTr("Main window is closed")
@@ -705,7 +703,6 @@ CPreferencesWindow {
             checked: VaultController.quickUnlockEnabled || VaultController.quickUnlockBusy
             // No vault needs to be open: the master password is asked (the owner, D-043).
             enabled: VaultController.quickUnlockAvailable && !VaultController.quickUnlockBusy
-            Layout.topMargin: 8 * CScale.factor
             onToggled: {
                 // The primary open: its owner is the administrator, nothing asked.
                 if (checked && VaultController.vaultPath === VaultController.primaryVault
@@ -725,21 +722,22 @@ CPreferencesWindow {
             text: qsTr("Hide sensitive fields: show them as dots until asked")
             checked: vaultSettings.hideSensitive
             onToggled: vaultSettings.hideSensitive = checked
-            Layout.topMargin: 8 * CScale.factor
         }
-        WrappingTickBox {
-            objectName: "checkLeaksBox"
-            text: qsTr("Check for leaked passwords and breached websites")
-            checked: vaultSettings.checkLeaks
-            onToggled: vaultSettings.checkLeaks = checked
-            Layout.topMargin: 8 * CScale.factor
-        }
-        CText {
-            text: qsTr("With Have I Been Pwned. Of each password only the first 5 characters of its hash are sent, never the password itself. The list of breached websites is fetched whole.")
-            wrapMode: Text.Wrap
-            opacity: 0.7
-            leftPadding: 28 * CScale.factor
+        CExactColumn {
             Layout.fillWidth: true
+            WrappingTickBox {
+                objectName: "checkLeaksBox"
+                text: qsTr("Check for leaked passwords and breached websites")
+                checked: vaultSettings.checkLeaks
+                onToggled: vaultSettings.checkLeaks = checked
+            }
+            CText {
+                text: qsTr("With Have I Been Pwned. Of each password only the first 5 characters of its hash are sent, never the password itself. The list of breached websites is fetched whole.")
+                wrapMode: Text.Wrap
+                opacity: 0.7
+                leftPadding: 20 * CScale.factor
+                Layout.fillWidth: true
+            }
         }
     }
 
@@ -755,7 +753,7 @@ CPreferencesWindow {
         CExactColumn {
             id: vaultsPage
             objectName: "vaultsPage"
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             Repeater {
                 model: VaultController.vaults
@@ -853,7 +851,7 @@ CPreferencesWindow {
                     CExactRow {
                         anchors.left: parent.left
                         anchors.right: parent.right
-                        gap: 8 * CScale.factor
+                        gap: 6 * CScale.factor
                         // The grip: the sign that the card can be dragged (the owner, D-087).
                         CText {
                             id: vaultGrip
@@ -1388,7 +1386,7 @@ CPreferencesWindow {
                     }
                 }
                 CExactColumn {
-                    gap: 8 * CScale.factor
+                    gap: 6 * CScale.factor
                     Layout.fillWidth: true
                     CText {
                         visible: moveStatus.busy
@@ -1529,7 +1527,7 @@ CPreferencesWindow {
                     }
                 }
                 CExactColumn {
-                    gap: 8 * CScale.factor
+                    gap: 6 * CScale.factor
                     Layout.fillWidth: true
                     CText {
                         visible: findStatus.busy

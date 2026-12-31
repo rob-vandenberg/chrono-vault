@@ -22,9 +22,10 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// WebDavFileDialog.qml 2.0.156
+// WebDavFileDialog.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.155: Where Move… is, in the sentence about Google Drive
 // v2.0.151: On the Chrono Quick Library
@@ -168,7 +169,7 @@ DialogWindow {
     // The list of files takes all extra room; the rest keeps its size (the
     // owner, D-082).
     CExactColumn {
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
         Layout.fillHeight: true
 
@@ -183,7 +184,7 @@ DialogWindow {
             Layout.fillWidth: true
         }
         CExactRow {
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             CButton {
                 objectName: "fileDialogBackButton"
@@ -219,7 +220,7 @@ DialogWindow {
         CExactRow {
             id: newFolderRow
             visible: false
-            gap: 8 * CScale.factor
+            gap: 6 * CScale.factor
             Layout.fillWidth: true
             CTextField {
                 id: folderNameField
@@ -260,10 +261,11 @@ DialogWindow {
                 gap: 0
                 // The columns' names.
                 CExactRow {
-                    gap: 0
+                    gap: 6 * CScale.factor
                     Layout.fillWidth: true
-                    Layout.leftMargin: 8 * CScale.factor
-                    Layout.rightMargin: 8 * CScale.factor
+                    Layout.topMargin: 6 * CScale.factor
+                    Layout.leftMargin: 6 * CScale.factor
+                    Layout.rightMargin: 6 * CScale.factor + (browserBar.visible ? browserBar.width : 0)
                     CText { text: qsTr("Name"); font.bold: true; Layout.fillWidth: true }
                     CText { text: qsTr("Size"); font.bold: true; Layout.preferredWidth: 90 * CScale.textGrowth * CScale.factor }
                     CText { text: qsTr("Modified"); font.bold: true; Layout.preferredWidth: 150 * CScale.textGrowth * CScale.factor }
@@ -275,7 +277,7 @@ DialogWindow {
                     boundsBehavior: Flickable.StopAtBounds
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    T.ScrollBar.vertical: CScrollBar {}
+                    T.ScrollBar.vertical: CScrollBar { id: browserBar }
                     model: fileDialog.entries
                     currentIndex: -1
                     delegate: CListRow {
@@ -283,11 +285,11 @@ DialogWindow {
                         required property var modelData
                         required property int index
                         objectName: (modelData.folder ? "folder_" : "file_") + modelData.name
-                        width: ListView.view.width
+                        width: ListView.view.width - (browserBar.visible ? browserBar.width : 0)
                         enabled: !fileDialog.waiting && (modelData.folder || fileDialog.mode !== "folder")
                         highlighted: !modelData.folder && modelData.name === nameField.text
                         contentItem: CExactRow {
-                            gap: 8 * CScale.factor
+                            gap: 6 * CScale.factor
                             Image {
                                 source: row.modelData.folder ? "qrc:/icons/folder.svg" : "qrc:/icons/chrono-vault.svg"
                                 sourceSize: Qt.size(Math.round(20 * CScale.factor), Math.round(20 * CScale.factor))
@@ -344,7 +346,7 @@ DialogWindow {
         }
         CExactRow {
             visible: fileDialog.mode !== "folder"
-            gap: 8 * CScale.factor
+            gap: 12 * CScale.factor
             Layout.fillWidth: true
             CText { text: qsTr("File name:") }
             CTextField {

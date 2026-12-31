@@ -19,9 +19,10 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 
 // --- Version ------------------------------------------------------------
-// CSwitch.qml 0.0.2
+// CSwitch.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: No room around it, so what stands beside it is as far away as the window says; a click counts a little beside it too
 // v0.0.2: Initial release
 
 // A rounded track with a round knob. Off: a grey track, the knob at the left; on: the accent colour, the knob at the right.
@@ -33,7 +34,14 @@ T.Switch {
     implicitHeight: Math.max(implicitContentHeight, implicitIndicatorHeight) + topPadding + bottomPadding
     Layout.preferredWidth: CScale.whole(implicitWidth)
     Layout.preferredHeight: CScale.whole(implicitHeight)
-    padding: 6 * CScale.factor
+    padding: 0
+    // The room of the click reaches half the way to the next one below or above; it takes no place itself.
+    containmentMask: Item {
+        x: -6 * CScale.factor
+        y: -3 * CScale.factor
+        width: control.width - 2 * x
+        height: control.height - 2 * y
+    }
     spacing: 8 * CScale.factor
     Accessible.name: CMnemonics.plain(text)
     indicator: Rectangle {

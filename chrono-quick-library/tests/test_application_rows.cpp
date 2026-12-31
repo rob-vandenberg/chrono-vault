@@ -462,9 +462,26 @@ void TestApplicationRows::whatDoesNotFitGoesOnTheNextLine()
             const QQuickItem* heading = itemsNamed(all.at(i), u"heading"_s).constFirst();
             const QQuickItem* text = heading->childItems().constFirst();
             QVERIFY2(text->property("contentWidth").toReal() <= text->width() + 1 && !text->property("truncated").toBool(), where.constData());
-            QVERIFY2(heading->x() + 4 + text->width() <= patch->width() + 0.5, where.constData());
+            QVERIFY2(heading->x() + text->x() + text->width() <= patch->width() + 0.5, where.constData());
             QVERIFY2(heading->y() + text->property("contentHeight").toReal() + 24 * percent / 100.0 <= patch->height(), where.constData());
         }
+        // The scroll bars stand beside the page and each other.
+        const QQuickItem* page = all.at(0);
+        while (page && !page->property("standingRoom").isValid())
+            page = page->parentItem();
+        QVERIFY(page);
+        const double right = page->x() + page->width();
+        const double bottom = page->y() + page->height();
+        QCOMPARE(right + page->property("standingRoom").toReal() + 1, page->parentItem()->width());
+        QCOMPARE(bottom + page->property("lyingRoom").toReal() + 1, page->parentItem()->height());
+        int bars = 0;
+        for (const QQuickItem* bar : page->parentItem()->childItems()) {
+            if (bar == page || !bar->isVisible() || !bar->property("policy").isValid())
+                continue;
+            ++bars;
+            QVERIFY2(bar->x() >= right || bar->y() >= bottom, name.toUtf8().constData());
+        }
+        QVERIFY(bars > 0 || percent == 100);
         if (percent == 100 && larger == 0)
             QVERIFY(all.at(1)->y() == 0 && all.at(2)->y() == 0 && all.at(2)->x() > all.at(1)->x() && all.at(1)->x() > 0); // side by side
         QVERIFY(all.at(5)->y() == 0 && all.at(9)->y() > 0);

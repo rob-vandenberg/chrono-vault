@@ -19,9 +19,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// PatchRow.qml 0.0.20
+// PatchRow.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: The spacing standard
 // v0.0.20: The tick boxes stand in one line with those of the plain list
 // v0.0.19: Initial release
 
@@ -34,7 +35,7 @@ Item {
     // The room around a colour for its frame. It stands outside the row, so that the tick boxes are in line with those of the other rows.
     readonly property real edge: 3 * CScale.factor
     readonly property bool isOwn: { ThemeEditor.revision; return entry.patches.some(patch => ThemeEditor.isOwn(patch.key)) }
-    implicitHeight: name.y + name.height + 3 * CScale.factor + patches.height + 4 * CScale.factor
+    implicitHeight: name.y + name.height + 3 * CScale.factor + patches.height + 3 * CScale.factor
     Component.onCompleted: if (entry.isFound || entry.patches.some(patch => patch.isFound)) EditorWork.window.found(row)
 
     RowName {
@@ -62,13 +63,12 @@ Item {
                 readonly property var keys: [modelData.key]
                 readonly property bool isOwn: { ThemeEditor.revision; return ThemeEditor.isOwn(modelData.key) }
                 readonly property string label: "%1, %2".arg(row.entry.name).arg(modelData.heading)
-                width: Math.min(patches.width, 24 * CScale.factor + Math.max(PickerWidths.colour, Math.ceil(heading.implicitWidth)) + 2 * row.edge)
-                height: heading.y + heading.height + 3 * CScale.factor + (24 + CScale.moreLine) * CScale.factor + row.edge
+                width: Math.min(patches.width, 20 * CScale.factor + Math.max(PickerWidths.colour, Math.ceil(heading.implicitWidth)) + 2 * row.edge)
+                height: heading.y + heading.height + 6 * CScale.factor + (24 + CScale.moreLine) * CScale.factor + row.edge
                 CTickBox {
                     objectName: "ownColours"
                     x: row.edge
                     y: row.edge + Math.round(((20 + CScale.moreLine) * CScale.factor - height) / 2)
-                    verticalPadding: 0
                     checked: patch.isOwn
                     Accessible.name: patch.label
                     onToggled: { ThemeEditor.tick(patch.keys, checked); checked = Qt.binding(() => patch.isOwn) }
@@ -76,7 +76,7 @@ Item {
                 RowName {
                     id: heading
                     objectName: "heading"
-                    x: row.edge + 24 * CScale.factor
+                    x: row.edge + 20 * CScale.factor
                     y: row.edge
                     width: patch.width - x - row.edge
                     words: patch.modelData.heading
@@ -84,7 +84,7 @@ Item {
                 }
                 Item {
                     x: heading.x
-                    y: heading.y + heading.height + 3 * CScale.factor
+                    y: heading.y + heading.height + 6 * CScale.factor
                     width: Math.min(PickerWidths.colour, heading.width)
                     height: (24 + CScale.moreLine) * CScale.factor
                     FollowPicker {

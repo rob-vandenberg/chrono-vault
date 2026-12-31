@@ -20,9 +20,10 @@ import QtQuick.Layouts
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// AskWindow.qml 2.0.156
+// AskWindow.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.156: Its texts and sizes follow the font scaling
 // v2.0.151: On the Chrono Quick Library
 // v1.1.138: The owner's decisions: sync before Lock, Close and Quit; Find vault…'s texts (D-085, D-086)
@@ -240,7 +241,7 @@ DialogWindow {
 
     // The design of every dialog: its text, then the fields (the owner, D-082).
     CExactColumn {
-        gap: 8 * CScale.factor
+        gap: 6 * CScale.factor
         Layout.fillWidth: true
         CText {
             objectName: "askHeading"
@@ -304,7 +305,7 @@ DialogWindow {
             placeholderText: qsTr("New PIN (at least %1 characters)").arg(VaultController.pinShortest)
             Layout.fillWidth: true
             // The new PIN apart from the password (the owner, D-082).
-            Layout.topMargin: 8 * CScale.factor
+            Layout.topMargin: 12 * CScale.factor
             onAccepted: askWindow.go()
         }
         CText {

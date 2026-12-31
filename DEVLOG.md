@@ -1309,3 +1309,12 @@ wait for the disk after each file, also in 1.2.150: many seconds on a busy disk;
 test_library_windows, test_closing and test_theme_colours, new; the others
 use the library's windows; the tests of what is now the library's own went with it (test_about_box, test_appearance,
 test_exact_scaling, test_updater, test_update_windows).
+
+## 31 December 2026: 2.1.157, the spacing standard
+
+Every gap is 6, 12, 18 or 24 (D-093), with the library 0.0.26. What it taught: a tick box and a radio button of the library have no
+room around them any more, so the extra room some places took off or added again went away; and where a window's edge became
+narrower than a scroll bar, the bar needs room of its own beside the content. Tests: test_dialog_design also measures the 24
+above the buttons.
+A handle of the splitters is as wide as its line now, with a wider mask to hold it: the gaps beside it are then what they look
+like. On a closed screen a drag of the sidebar follows the real pointer, so a test asks who holds the mouse, not how wide it got.

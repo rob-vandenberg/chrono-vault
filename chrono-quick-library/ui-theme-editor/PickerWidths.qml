@@ -20,9 +20,10 @@ import Chrono.Quick
 import Chrono.UiThemeEditor
 
 // --- Version ------------------------------------------------------------
-// PickerWidths.qml 0.0.14
+// PickerWidths.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 6 between the two colors of a gradient
 // v0.0.14: Follows the font scaling
 // v0.0.3: Initial release
 
@@ -32,7 +33,7 @@ QtObject {
     readonly property var gradients: ThemeEditor.choices(true)
     readonly property real colour: widest(colours)
     readonly property real gradient: widest(gradients)
-    readonly property real patches: 2 * 56 * CScale.factor + 4 * CScale.factor
+    readonly property real patches: 2 * 56 * CScale.factor + 6 * CScale.factor
     function widest(list) {
         let most = 0
         for (const each of list)

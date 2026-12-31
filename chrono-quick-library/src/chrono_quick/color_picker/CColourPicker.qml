@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CColourPicker.qml 0.0.14
+// CColourPicker.qml 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: 12 between its parts
 // v0.0.14: Room for the place of the pointer with larger text
 // v0.0.2: Initial release
 
@@ -181,7 +182,7 @@ CDialog {
             gap: 12 * CScale.factor
             Layout.fillHeight: true
             CExactRow {
-                gap: 10 * CScale.factor
+                gap: 12 * CScale.factor
                 Item {
                     id: field
                     property bool isCrossHidden: false
@@ -274,7 +275,7 @@ CDialog {
             }
             Item { Layout.fillHeight: true; implicitWidth: 1 }
             CExactRow {
-                gap: 10 * CScale.factor
+                gap: 12 * CScale.factor
                 Item {
                     id: preview
                     implicitWidth: 60 * CScale.factor

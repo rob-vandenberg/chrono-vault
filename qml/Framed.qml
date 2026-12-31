@@ -20,14 +20,15 @@ import QtQuick.Templates as T
 import Chrono.Quick
 
 // --- Version ------------------------------------------------------------
-// Framed.qml 2.0.151
+// Framed.qml 2.1.157
 
 // --- Version history ----------------------------------------------------
+// v2.1.157: The spacing standard: every gap 6, 12, 18 or 24 (D-093)
 // v2.0.151: Initial release
 
 // A thin line around its contents.
 T.Frame {
-    padding: 9 * CScale.factor
+    padding: 1 + Math.round(12 * CScale.factor)
     implicitWidth: contentWidth + leftPadding + rightPadding
     implicitHeight: contentHeight + topPadding + bottomPadding
     background: Rectangle {

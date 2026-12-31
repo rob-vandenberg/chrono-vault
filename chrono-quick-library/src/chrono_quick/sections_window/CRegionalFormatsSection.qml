@@ -18,9 +18,11 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CRegionalFormatsSection.qml 0.0.14
+// CRegionalFormatsSection.qml 0.0.26
 
 // --- Version history ----------------------------------------------------
+// v0.0.26: The letters of a format stand below the fields when there is no room beside them
+// v0.0.25: The spacing standard: 6 between controls and lines under one another
 // v0.0.14: Its fields are wider with larger text
 // v0.0.2: Initial release
 
@@ -52,7 +54,7 @@ CSettingsSection {
             Follow { group: box.group }
             CExactColumn {
                 id: parts
-                gap: 0
+                gap: 6 * CScale.factor
                 enabled: !page.follows(box.group)
                 Layout.fillWidth: true
             }
@@ -74,6 +76,8 @@ CSettingsSection {
         readonly property bool isLeftOutOfSearch: true
         text: page.example(group)
         textFormat: Text.PlainText
+        wrapMode: Text.Wrap
+        Layout.fillWidth: true
     }
     component Choice: CRadioButton {
         required property string part
@@ -105,14 +109,23 @@ CSettingsSection {
             title: qsTr("Date")
             visible: page.groups.includes(CFormats.Date)
             Layout.fillWidth: true
-            RowLayout {
+            GridLayout {
+                id: dateParts
+                // Larger text, or the longer words of a language, can leave no room for the letters beside the fields.
+                readonly property bool isStacked: width < fields.implicitWidth + legend.implicitWidth + 2 * columnSpacing
                 width: parent.width
-                spacing: 18 * CScale.factor
+                columns: isStacked ? 1 : 3
+                columnSpacing: 18 * CScale.factor
+                rowSpacing: 18 * CScale.factor
                 CExactColumn {
-                    gap: 0
+                    id: fields
+                    objectName: "dateFields"
+                    Layout.fillWidth: dateParts.isStacked
+                    gap: 6 * CScale.factor
                     Layout.alignment: Qt.AlignTop
                     Follow { group: CFormats.Date }
                     GridLayout {
+                        Layout.fillWidth: true
                         columns: 2
                         columnSpacing: 6 * CScale.factor
                         rowSpacing: 6 * CScale.factor
@@ -140,10 +153,13 @@ CSettingsSection {
                         }
                         Item {
                             implicitWidth: 160 * CScale.textGrowth * CScale.factor
+                            // Narrower only where the frame has no room for it.
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: implicitWidth
                             implicitHeight: separator.implicitHeight
                             enabled: !page.follows(CFormats.Date)
                             Field { id: separator; part: "dateSeparator"; visible: !dates.isCustom; width: 48 * CScale.textGrowth * CScale.factor; Accessible.name: qsTr("Separator") }
-                            Field { part: "dateFormat"; visible: dates.isCustom; width: 160 * CScale.textGrowth * CScale.factor; Accessible.name: qsTr("Format") }
+                            Field { part: "dateFormat"; visible: dates.isCustom; width: parent.width; Accessible.name: qsTr("Format") }
                         }
                         Example { group: CFormats.Date; Layout.columnSpan: 2 }
                         PartHeading { visible: page.hasLongDate; text: qsTr("Long date") }
@@ -153,23 +169,26 @@ CSettingsSection {
                             enabled: !page.follows(CFormats.Date)
                             part: "longDateFormat"
                             wide: 160
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: Layout.preferredWidth
                             Accessible.name: qsTr("Format")
                         }
                         Example { visible: page.hasLongDate; group: CFormats.LongDate; Layout.columnSpan: 2 }
                     }
                 }
-                Item { Layout.fillWidth: true }
+                Item { visible: !dateParts.isStacked; Layout.fillWidth: true }
                 // The letters of a format with what they give, while there is a format to type.
                 GridLayout {
                     id: legend
+                    objectName: "dateLetters"
                     readonly property bool isLeftOutOfSearch: true
                     readonly property var names: { page.title; page.formats.revision; return page.formats.letterNames() }
-                    // It keeps its room, so the group has one height.
+                    // Beside the fields it keeps its room, so the group has one height.
                     opacity: !page.follows(CFormats.Date) && (dates.isCustom || page.hasLongDate) ? 1 : 0
-                    visible: page.hasLongDate || opacity > 0
+                    visible: opacity > 0 || (page.hasLongDate && !dateParts.isStacked)
                     columns: 2
                     columnSpacing: 18 * CScale.factor
-                    rowSpacing: 2 * CScale.factor
+                    rowSpacing: 6 * CScale.factor
                     Layout.alignment: Qt.AlignTop
                     Repeater {
                         model: ["d", "1 \u2026 31", "dd", "01 \u2026 31", "ddd", legend.names[0], "dddd", legend.names[1], "m", "1 \u2026 12",
