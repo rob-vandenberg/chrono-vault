@@ -2,6 +2,11 @@
 
 ## Now
 
+**Version 2.1.159**: in Settings and Keyboard Shortcuts the list at the left is 20 pixels wider, and so are both windows (780), and
+no button below it is cut in any language: in German Import and Export were. With large text "Check Now" and "Import Theme..." on
+the page General go below what stands beside them where they have no room. On the Chrono Quick Library 0.0.29, with which a menu has
+the right width from the moment it opens. The vault file, the sync, the storages and the settings files are as they were.
+
 **Version 2.1.158**: the main window has a smallest size that grows with the UI scaling (D-094): at 130% the item editor no longer
 runs past the right edge of a small window. Splitters stay where the user put them, also at another UI scaling, as far as there is
 room; on a screen that is too small the part at the right scrolls sideways. On the Chrono Quick Library 0.0.27: the slider of a

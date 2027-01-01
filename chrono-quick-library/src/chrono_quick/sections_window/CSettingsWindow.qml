@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CSettingsWindow.qml 0.0.11
+// CSettingsWindow.qml 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: OK, Apply and Cancel are a little narrower where that keeps the buttons in one row
 // v0.0.11: The buttons fit in the smallest window in every language
 // v0.0.4: Enter is OK
 // v0.0.2: Initial release
@@ -139,28 +140,42 @@ CSectionsWindow {
             onClicked: restoreQuestion.open()
         }
     ]
-    // Equally wide, unless the row has no room for that in the smallest window: then each is as wide as its own words.
+    // Equally wide, unless the row has no room for that in the smallest window: then each is as wide as its own words, and 88 at least. Where
+    // that is too much as well, those with room around their words give up to 8 of it, if that keeps the row in one.
     readonly property real answersWidth: {
+        // The same on every page: a program shows buttons of its own on some of them, in place of Restore Defaults.
+        const others = Array.from(pageButtons).filter(each => each !== restore && each.implicitWidth > 0).map(each => CScale.whole(each.implicitWidth))
+        const pages = Math.max(pageButtonsWidth, restore.implicitWidth, others.reduce((all, each) => all + Math.ceil(each) + 6 * CScale.factor, -6 * CScale.factor))
         const least = 88 * CScale.factor
         const same = Math.max(least, ok.implicitWidth, apply.implicitWidth, cancel.implicitWidth)
-        const room = leastWidth * CScale.factor - 2 * edge - leastList - restore.implicitWidth
-                     - (3 * 16 + 2 * 8) * CScale.factor // the distances in the row
-        return 3 * same <= room ? same : least
+        // The distances in the row: 18 twice and 6 twice
+        const room = leastWidth * CScale.factor - 2 * edge - leastList - (2 * 18 + 2 * 6) * CScale.factor
+        // 16 to spare
+        if (3 * same <= room - pages - 16 * CScale.factor)
+            return same
+        const own = [ok, apply, cancel].map(ownWidth)
+        const needs = width => own.reduce((all, each) => all + Math.ceil(CScale.whole(Math.max(width, each))), 0)
+        for (let width = least; width >= 80 * CScale.factor; --width) {
+            if (needs(width) <= room - pages)
+                return width
+        }
+        return least
     }
+    function ownWidth(button) { return button.implicitContentWidth + button.leftPadding + button.rightPadding }
     rightButtons: [
         CButton {
             id: ok
             text: CStandardButton.words(CStandardButton.Ok)
             icon.source: CIcons.source("ok", window.CStyle.colours.isDark)
             icon.color: "transparent"
-            Layout.preferredWidth: Math.max(window.answersWidth, ok.implicitWidth)
+            Layout.preferredWidth: CScale.whole(Math.max(window.answersWidth, window.ownWidth(ok)))
             onClicked: window.accept()
         },
         CButton {
             id: apply
             text: CStandardButton.words(CStandardButton.Apply)
             enabled: window.hasChanges
-            Layout.preferredWidth: Math.max(window.answersWidth, apply.implicitWidth)
+            Layout.preferredWidth: CScale.whole(Math.max(window.answersWidth, window.ownWidth(apply)))
             onClicked: window.save()
         },
         CButton {
@@ -168,7 +183,7 @@ CSectionsWindow {
             text: CStandardButton.words(CStandardButton.Cancel)
             icon.source: CIcons.source("cancel", window.CStyle.colours.isDark)
             icon.color: "transparent"
-            Layout.preferredWidth: Math.max(window.answersWidth, cancel.implicitWidth)
+            Layout.preferredWidth: CScale.whole(Math.max(window.answersWidth, window.ownWidth(cancel)))
             onClicked: window.pressEscape()
         }
     ]

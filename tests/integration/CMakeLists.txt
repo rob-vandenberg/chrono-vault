@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# tests/integration/CMakeLists.txt 2.1.158
+# tests/integration/CMakeLists.txt 2.1.159
 
 # --- Version history ----------------------------------------------------
+# v2.1.159: test_settings_buttons
 # v2.1.158: test_smallest_size, test_smallest_size_languages, test_splitters (D-094)
 # v2.0.156: test_font_scaling, test_font_sizes_1, test_font_sizes_2 and test_old_vault; the library is the copy in this project
 # v2.0.154: test_languages (D-091), test_edit_in_tray (D-092)
@@ -391,6 +392,10 @@ qt_add_executable(test_font_scaling test_font_scaling.cpp intuitive_fixture.h)
 target_link_libraries(test_font_scaling PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
 chrono_vault_strict_warnings(test_font_scaling)
 chrono_vault_add_test(test_font_scaling)
+qt_add_executable(test_settings_buttons test_settings_buttons.cpp intuitive_fixture.h)
+target_link_libraries(test_settings_buttons PRIVATE chrono_vault_ui chrono_vault_uiplugin Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Test)
+chrono_vault_strict_warnings(test_settings_buttons)
+chrono_vault_add_test(test_settings_buttons)
 # Every page at four sizes of the text, two in each program, and what stays in place at every size: each program stays well within its time.
 foreach(half 1 2)
     qt_add_executable(test_font_sizes_${half} test_font_scaling.cpp intuitive_fixture.h)

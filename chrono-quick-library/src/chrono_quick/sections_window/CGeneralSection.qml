@@ -18,9 +18,10 @@ import QtQuick
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CGeneralSection.qml 0.0.25
+// CGeneralSection.qml 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: "Check Now" stands below the dropdown, and "Import Theme..." below "Custom", where there is no room beside it
 // v0.0.25: The spacing standard: 6 between controls, 18 from a frame to the next heading
 // v0.0.17: The two sliders are equally long
 // v0.0.14: The slider "Font scaling", which hasFontScaling: false leaves out
@@ -100,12 +101,16 @@ CSettingsSection {
                 Choice { id: dark_; theme: CProgram.Dark; text: qsTr("Dark"); Layout.fillWidth: true; Layout.preferredWidth: 1 }
                 Choice { id: contrastDark_; theme: CProgram.HighContrastDark; text: qsTr("High-contrast dark"); Layout.fillWidth: true; Layout.preferredWidth: 1 }
                 Choice { id: system_; theme: CProgram.System; text: qsTr("Follow the system"); Layout.fillWidth: true; Layout.preferredWidth: 1 }
-                RowLayout {
+                GridLayout {
                     id: importing
-                    readonly property real needed: own_.implicitWidth + importTheme.implicitWidth + spacing
+                    readonly property real needed: Math.ceil(own_.implicitWidth) + Math.ceil(importTheme.Layout.preferredWidth) + columnSpacing
+                    // The button below the choice
+                    readonly property bool isStacked: importTheme.visible && needed > themes.width
+                    columns: isStacked ? 1 : 3
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    spacing: 6 * CScale.factor
+                    columnSpacing: 6 * CScale.factor
+                    rowSpacing: 6 * CScale.factor
                     Choice { id: own_; theme: CProgram.Custom; text: qsTr("Custom"); enabled: page.program.hasCustomTheme }
                     CButton {
                         id: importTheme
@@ -113,7 +118,7 @@ CSettingsSection {
                         text: qsTr("Import Theme...")
                         onClicked: page.window.importExport.importFiles(page.window, CImportExport.UiTheme)
                     }
-                    Item { Layout.fillWidth: true }
+                    Item { visible: !importing.isStacked; Layout.fillWidth: true }
                 }
             }
         },
@@ -163,24 +168,34 @@ CSettingsSection {
                 width: parent.width
                 // The answer goes below the button where there is no room beside it.
                 readonly property bool isWide: width > 440 * CScale.textGrowth * CScale.factor
-                columns: isWide ? 3 : 2
+                columns: isWide ? 2 : 1
                 columnSpacing: 6 * CScale.factor
                 rowSpacing: 6 * CScale.factor
-                CDropDown {
-                    id: howOften
-                    objectName: "updateInterval"
-                    model: [qsTr("Daily"), qsTr("Weekly"), qsTr("Monthly"), qsTr("Quarterly"), qsTr("Never")]
-                    currentIndex: page.program.howOften
-                    // 30% wider than its longest choice needs.
-                    Layout.preferredWidth: Math.round(implicitWidth * 1.3)
-                    Accessible.name: qsTr("Check for updates")
-                    onActivated: index => page.program.howOften = index
-                    onModelChanged: currentIndex = Qt.binding(() => page.program.howOften)
-                }
-                CButton {
-                    text: qsTr("Check Now")
-                    enabled: page.program.updater !== null && page.program.updater.canUpdate && !page.program.updater.isChecking
-                    onClicked: { page.hasAsked = true; page.program.updater.checkNow() }
+                // The button too, below the dropdown.
+                readonly property bool isStacked: howOften.Layout.preferredWidth + checkNow.Layout.preferredWidth + asking.columnSpacing > width
+                GridLayout {
+                    id: asking
+                    columns: updates.isStacked ? 1 : 2
+                    columnSpacing: 6 * CScale.factor
+                    rowSpacing: 6 * CScale.factor
+                    Layout.fillWidth: false
+                    CDropDown {
+                        id: howOften
+                        objectName: "updateInterval"
+                        model: [qsTr("Daily"), qsTr("Weekly"), qsTr("Monthly"), qsTr("Quarterly"), qsTr("Never")]
+                        currentIndex: page.program.howOften
+                        // 30% wider than its longest choice needs.
+                        Layout.preferredWidth: Math.round(implicitWidth * 1.3)
+                        Accessible.name: qsTr("Check for updates")
+                        onActivated: index => page.program.howOften = index
+                        onModelChanged: currentIndex = Qt.binding(() => page.program.howOften)
+                    }
+                    CButton {
+                        id: checkNow
+                        text: qsTr("Check Now")
+                        enabled: page.program.updater !== null && page.program.updater.canUpdate && !page.program.updater.isChecking
+                        onClicked: { page.hasAsked = true; page.program.updater.checkNow() }
+                    }
                 }
                 CText {
                     // A found update is offered in a window of its own; the other answers stand here. An opening window starts without one.
@@ -188,7 +203,6 @@ CSettingsSection {
                           : page.hasAsked ? page.program.updater.answer : ""
                     wrapMode: Text.Wrap
                     visible: updates.isWide || text !== ""
-                    Layout.columnSpan: updates.isWide ? 1 : 2
                     Layout.fillWidth: true
                 }
             }

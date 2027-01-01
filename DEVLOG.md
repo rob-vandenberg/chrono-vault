@@ -1327,3 +1327,11 @@ width yet, and an editor that is opened then must not be scrolled for that width
 test_smallest_size_languages and test_splitters. Changed tests: test_tray starts at a UI scaling at which its kept size is allowed;
 test_menus lets the sidebar start at its narrowest on a small screen; test_font_scaling finds Generate below the password only in a
 narrower window, because the list now gives way to the editor.
+
+## 1 January 2027: 2.1.159, no cut buttons in Settings
+
+The library 0.0.29: Settings and Keyboard Shortcuts are 780 wide and their list 20 wider, so Import and Export are whole beside the
+two buttons of the page Vaults in German, which they were not. Nothing in the program itself counted on the 760. New test:
+test_settings_buttons, in all languages with normal text and in the four longest ones with the largest. Changed in
+test_font_scaling: the width of the two windows, 780 in place of 760.
+test_smallest_size_languages gave the line above the list 5 ms for its layout, too little on a busy computer; it waits for it now.

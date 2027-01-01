@@ -26,9 +26,10 @@
 #include <QtQml/QQmlExtensionPlugin>
 
 // --- Version ------------------------------------------------------------
-// test_smallest_size.cpp 2.1.158
+// test_smallest_size.cpp 2.1.159
 
 // --- Version history ----------------------------------------------------
+// v2.1.159: Waits for the layout of the line above the list, whatever the computer does besides
 // v2.1.158: Initial release
 
 Q_IMPORT_QML_PLUGIN(ChronoVaultPlugin)
@@ -140,10 +141,10 @@ private slots:
             // Above the list, what it is sorted by stays inside the list too.
             for (int by = 0; by < 6; ++by) {
                 controller->setProperty("sortBy", by);
-                QTest::qWait(5);
                 const QQuickItem* button = part("sortButton");
                 const auto* words = button->property("contentItem").value<QQuickItem*>();
-                QVERIFY2(rightOf(button) <= rightOf(part("listColumn")) && !words->property("truncated").toBool() && words->width() >= words->property("contentWidth").toDouble() - 1,
+                // Once it is laid out, which takes longer on a busy computer
+                QTRY_VERIFY2(rightOf(button) <= rightOf(part("listColumn")) && !words->property("truncated").toBool() && words->width() >= words->property("contentWidth").toDouble() - 1,
                          qPrintable(what + button->property("text").toString()));
             }
         };

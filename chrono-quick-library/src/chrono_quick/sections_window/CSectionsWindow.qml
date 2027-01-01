@@ -19,9 +19,10 @@ import QtQuick.Templates as T
 import QtQuick.Layouts
 
 // --- Version ------------------------------------------------------------
-// CSectionsWindow.qml 0.0.27
+// CSectionsWindow.qml 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: The list and the window are 20 wider; no button in the row below is cut: those at the right go to the second row first
 // v0.0.27: A list with a share of the room is never narrower than the buttons below it
 // v0.0.25: The spacing standard: 18 beside the list, 6 between the buttons and below the search field
 // v0.0.14: A higher message line with larger text, and the buttons in two rows where one has no room for them
@@ -59,15 +60,15 @@ CDialogWindow {
     property list<string> nextKeys: ["PgDown"]
     // More keys of the program that work here, as CWindowKeys has them.
     property var otherKeys: []
-    // The percentage of the room for the list and the page that the list gets, but never less than the buttons below it need; 0: as wide
-    // as its longest name.
+    // The percentage of the room for the list and the page that the list gets, but never less than the buttons below it need; 0: 20 more
+    // than its longest name or the buttons below it need.
     property real listShare: 0
     // The rows of the list, as {section, index, isParent, isDivider}.
     property var rows: []
     property var found: []
     buttons: []
     // The same in every language: its texts are not measured for it (D-041).
-    readonly property real leastWidth: 760
+    readonly property real leastWidth: 780
     smallestSize: Qt.size(leastWidth, 420)
     firstSize: Qt.size(leastWidth, 600)
     firstItem: hasSearch ? search : list
@@ -347,22 +348,26 @@ CDialogWindow {
         RowLayout {
             id: firstRow
             Layout.fillWidth: true
-            spacing: 18 * CScale.factor
+            spacing: 0
             RowLayout {
                 id: underList
                 visible: children.length > 0
                 spacing: 6 * CScale.factor
+                Layout.minimumWidth: window.listWidth
                 Layout.preferredWidth: window.listWidth
                 Layout.maximumWidth: window.listWidth
+                Layout.rightMargin: 18 * CScale.factor
             }
             RowLayout {
                 id: underPage
+                Layout.fillWidth: false
                 spacing: 6 * CScale.factor
             }
             Item { Layout.fillWidth: true }
             RowLayout {
                 id: atRight
                 parent: window.isInTwoRows ? secondRow : firstRow
+                Layout.fillWidth: false
                 spacing: 6 * CScale.factor
             }
         },
@@ -374,9 +379,11 @@ CDialogWindow {
             Item { Layout.fillWidth: true }
         }
     ]
-    // Larger text doesn't make the window wider: where the buttons no longer stand in one row, those at the right get a row of their own.
-    readonly property bool isInTwoRows: CScale.textGrowth > 1 && (underList.visible ? listWidth + 18 * CScale.factor : 0) + underPage.implicitWidth
-                                        + atRight.implicitWidth + 2 * 18 * CScale.factor > width - 2 * edge
+    // Neither larger text nor another language makes the window wider: where the buttons have no room in one row, with 18 between those below
+    // the page and those at the right, the last get a row of their own.
+    readonly property real pageButtonsWidth: underPage.implicitWidth
+    readonly property bool isInTwoRows: (underList.visible ? listWidth + 18 * CScale.factor : 0) + pageButtonsWidth
+                                        + atRight.implicitWidth + 18 * CScale.factor > width - 2 * edge + 0.5
     // The names are measured, not the rows: a list that is searched keeps its width.
     readonly property real namesWidth: {
         CScale.factor
@@ -389,5 +396,5 @@ CDialogWindow {
     // The buttons below the list are always whole.
     readonly property real listWidth: Math.round(listShare > 0 ? Math.max(underList.implicitWidth, (width - 2 * edge - 18 * CScale.factor) * listShare / 100)
                                                  : leastList)
-    readonly property real leastList: Math.max(namesWidth, underList.implicitWidth, 130 * CScale.factor)
+    readonly property real leastList: Math.max(namesWidth, underList.implicitWidth, 130 * CScale.factor) + 20 * CScale.factor
 }

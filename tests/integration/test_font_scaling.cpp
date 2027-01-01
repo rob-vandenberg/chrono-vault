@@ -25,9 +25,10 @@
 #include <QtQml/QQmlExtensionPlugin>
 
 // --- Version ------------------------------------------------------------
-// test_font_scaling.cpp 2.1.158
+// test_font_scaling.cpp 2.1.159
 
 // --- Version history ----------------------------------------------------
+// v2.1.159: Settings and Keyboard Shortcuts are 780 wide (library 0.0.29)
 // v2.1.158: Generate goes below the password in a narrower window than before (D-094)
 // v2.1.157: A longer name: the wider pane holds the old one (D-093)
 // v2.0.156: Initial release
@@ -409,8 +410,8 @@ private slots:
             QQuickWindow* one = dialog(name);
             QVERIFY(QMetaObject::invokeMethod(one, "open"));
             QVERIFY(comesUp(one));
-            QCOMPARE(one->minimumWidth(), 760);
-            QCOMPARE(one->width(), 760);
+            QCOMPARE(one->minimumWidth(), 780);
+            QCOMPARE(one->width(), 780);
             QVERIFY(QMetaObject::invokeMethod(one, "closeWithoutAsking"));
         }
         scaleText(0);

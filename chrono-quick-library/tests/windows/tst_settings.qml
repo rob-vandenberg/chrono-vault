@@ -136,12 +136,12 @@ TestCase {
         for (const one of [window, keys]) {
             one.importExport = exchange
             one.open()
-            one.width = 760
+            one.width = 780
             for (const language of ["da", "de", "en_GB", "es", "fr", "it", "nl", "nb", "pt_PT", "fi", "sv", "ja", "en_US"]) {
                 CProgram.language = language
                 waitForRendering(one.contentItem)
-                compare(one.width, 760, language)
-                compare(one.minimumWidth, 760, language)
+                compare(one.width, 780, language)
+                compare(one.minimumWidth, 780, language)
                 const row = buttonsIn(one.contentItem).filter(each => Math.abs(each.mapToItem(null, 0, 0).y - one.okButton.mapToItem(null, 0, 0).y) < 1)
                 compare(row.length, 6, language)
                 let end = 0
@@ -166,7 +166,7 @@ TestCase {
         tryCompare(again, "width", 900)
         compare(again.height, 640)
         again.closeWithoutAsking()
-        window.width = 760
+        window.width = 780
         window.height = 600
     }
 }
